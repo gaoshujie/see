@@ -605,8 +605,9 @@
   .sc-row .prev .gsq{flex:none;display:inline-block;border:1px solid #1f2937;box-sizing:border-box;background:transparent}
   .sc-row .prev .gsq.fill{background:#1f2937}
   .sc-row .prev .prev-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-  .sc-row.capped{opacity:.45}
-  .sc-row.capped .prev::after{content:" · 超出屏幕短边";font-size:9px;color:#b45309}
+  .sc-row.capped{background:#fffbeb;border-left:3px solid #b45309;padding-left:9px}
+  .sc-row.capped .lv::after{content:" 终端短边";font-size:10px;color:#b45309;font-weight:700}
+  .sc-row.capped .prev::after{content:" · 最大字号";font-size:9px;color:#b45309}
   .sc-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:14px;max-width:960px}
   .sc-note b{color:var(--txt)}
   @media(max-width:980px){.sc-scale-head,.sc-row{grid-template-columns:56px 66px 76px 70px 80px 84px minmax(0,1fr)}#sc-scale.mode-print .sc-scale-head,#sc-scale.mode-print .sc-row{grid-template-columns:56px 66px 76px 70px 80px minmax(0,1fr)}.sc-row .dist,.sc-scale-head .h-dist{display:none}}
@@ -1274,8 +1275,8 @@
       <!-- 上传后：完整展示界面 -->
       <div class="show-body" id="show-body" hidden>
         <div class="show-mode-pill" id="show-mode">
-          <button type="button" class="sm-btn active" data-mode="angle">等比展示</button>
           <button type="button" class="sm-btn" data-mode="size">等尺寸展示</button>
+          <button type="button" class="sm-btn active" data-mode="angle">等比展示</button>
         </div>
         <div class="stage-placeholder" id="stage-placeholder"></div>
         <div class="float-dists">
@@ -1515,13 +1516,13 @@
     <!-- 表头控制条：距离、比例、预览模式都直接驱动表格与实时预览，放在表头随手可调 -->
     <div class="sc-table-bar">
       <div class="sc-tb-item">
-        <span class="sc-tb-lab">人距应用设备</span>
-        <input type="number" id="tm-dist" value="30" min="5" step="1" title="人距离应用媒介设备的距离">
+        <span class="sc-tb-lab">人距终端设备</span>
+        <input type="number" id="tm-dist" value="30" min="5" step="1" title="人距离终端设备的距离">
         <span class="sc-tb-unit">cm</span>
       </div>
       <div class="sc-tb-item sc-tb-ratio entry-wrap">
         <span class="sc-tb-lab">层级比例</span>
-        <input type="number" id="sc-ratio-custom" value="1.067" min="1.01" max="3" step="0.001" title="比例值，可直接输入">
+        <input type="number" id="sc-ratio-custom" value="1.067" min="1" max="4" step="0.001" title="比例值，可直接输入">
         <span class="sc-tb-unit">: 1</span>
         <button type="button" class="sc-tb-drop entry-set" data-bubble="bubble-scale-ratio" title="选择预设比例">
           <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1529,57 +1530,66 @@
         <div class="pop-bubble ratio-pop" id="bubble-scale-ratio">
           <div class="ratio-top">
             <select id="sc-ratio" hidden>
-              <option value="1.0666667" selected>1.067</option><option value="1.125">1.125</option>
-              <option value="1.2">1.2</option><option value="1.25">1.25</option>
-              <option value="1.3333333">1.333</option><option value="1.4142136">1.414</option>
-              <option value="1.5">1.5</option><option value="1.6">1.6</option>
-              <option value="1.6666667">1.667</option><option value="2">2</option>
-              <option value="1.0594631">1.059</option><option value="1.0717735">1.072</option>
-              <option value="1.0800597">1.080</option><option value="1.1224620">1.122</option>
-              <option value="1.1486984">1.149</option><option value="1.2599210">1.260</option>
-              <option value="1.1220185">1.122</option><option value="1.2589254">1.259</option>
-              <option value="1.5848932">1.585</option><option value="custom">自定义</option>
+              <option value="1">1</option><option value="1.0666667" selected>1.067</option>
+              <option value="1.125">1.125</option><option value="1.2">1.2</option>
+              <option value="1.25">1.25</option><option value="1.3333333">1.333</option>
+              <option value="1.4142136">1.414</option><option value="1.5">1.5</option>
+              <option value="1.6">1.6</option><option value="1.618">1.618</option>
+              <option value="1.6666667">1.667</option><option value="1.7777778">1.778</option>
+              <option value="1.875">1.875</option><option value="2">2</option>
+              <option value="2.5">2.5</option><option value="2.6666667">2.667</option>
+              <option value="3">3</option><option value="4">4</option>
+              <option value="1.0717735">1.072</option><option value="1.1486984">1.149</option>
+              <option value="1.2599210">1.260</option><option value="1.1220185">1.122</option>
+              <option value="1.2589254">1.259</option><option value="1.5848932">1.585</option>
+              <option value="custom">自定义</option>
             </select>
             <div class="ratio-input-row">
-              <input type="number" id="sc-ratio-mirror" value="1.067" min="1.01" max="3" step="0.001" title="比例值（与表头同步）">
+              <input type="number" id="sc-ratio-mirror" value="1.067" min="1" max="4" step="0.001" title="比例值（与表头同步）">
               <span class="ratio-x">: 1</span>
             </div>
           </div>
           <div class="ratio-list" id="ratio-list">
             <div class="ratio-grp">音乐音程</div>
-            <div class="ratio-item" data-val="1.0666667"><span class="rn">16:15 – minor second</span><span class="rv">1.067</span></div>
-            <div class="ratio-item" data-val="1.125"><span class="rn">9:8 – major second</span><span class="rv">1.125</span></div>
-            <div class="ratio-item" data-val="1.2"><span class="rn">6:5 – minor third</span><span class="rv">1.2</span></div>
-            <div class="ratio-item" data-val="1.25"><span class="rn">5:4 – major third</span><span class="rv">1.25</span></div>
-            <div class="ratio-item" data-val="1.3333333"><span class="rn">4:3 – perfect fourth</span><span class="rv">1.333</span></div>
-            <div class="ratio-item" data-val="1.4142136"><span class="rn">1:√2 – aug. fourth / dim. fifth</span><span class="rv">1.414</span></div>
-            <div class="ratio-item" data-val="1.5"><span class="rn">2:3 – perfect fifth</span><span class="rv">1.5</span></div>
-            <div class="ratio-item" data-val="1.6"><span class="rn">5:8 – minor sixth</span><span class="rv">1.6</span></div>
-            <div class="ratio-item" data-val="1.6666667"><span class="rn">3:5 – major sixth</span><span class="rv">1.667</span></div>
-            <div class="ratio-item" data-val="2"><span class="rn">1:2 – octave</span><span class="rv">2</span></div>
+            <div class="ratio-item" data-val="1"><span class="rn">1:1 – 齐奏 unison</span><span class="rv">1</span></div>
+            <div class="ratio-item" data-val="1.0666667"><span class="rn">16:15 – 小二度 minor second</span><span class="rv">1.067</span></div>
+            <div class="ratio-item" data-val="1.125"><span class="rn">9:8 – 大二度 major second</span><span class="rv">1.125</span></div>
+            <div class="ratio-item" data-val="1.2"><span class="rn">6:5 – 小三度 minor third</span><span class="rv">1.2</span></div>
+            <div class="ratio-item" data-val="1.25"><span class="rn">5:4 – 大三度 major third</span><span class="rv">1.25</span></div>
+            <div class="ratio-item" data-val="1.3333333"><span class="rn">4:3 – 纯四度 perfect fourth</span><span class="rv">1.333</span></div>
+            <div class="ratio-item" data-val="1.4142136"><span class="rn">1:√2 – 增四度／减五度 aug. fourth / dim. fifth</span><span class="rv">1.414</span></div>
+            <div class="ratio-item" data-val="1.5"><span class="rn">2:3 – 纯五度 perfect fifth</span><span class="rv">1.5</span></div>
+            <div class="ratio-item" data-val="1.6"><span class="rn">5:8 – 小六度 minor sixth</span><span class="rv">1.6</span></div>
+            <div class="ratio-item" data-val="1.618"><span class="rn">1:1.618 – 黄金分割 golden section</span><span class="rv">1.618</span></div>
+            <div class="ratio-item" data-val="1.6666667"><span class="rn">3:5 – 大六度 major sixth</span><span class="rv">1.667</span></div>
+            <div class="ratio-item" data-val="1.7777778"><span class="rn">9:16 – 小七度 minor seventh</span><span class="rv">1.778</span></div>
+            <div class="ratio-item" data-val="1.875"><span class="rn">8:15 – 大七度 major seventh</span><span class="rv">1.875</span></div>
+            <div class="ratio-item" data-val="2"><span class="rn">1:2 – 八度 octave</span><span class="rv">2</span></div>
+            <div class="ratio-item" data-val="2.5"><span class="rn">2:5 – 大十度 major tenth</span><span class="rv">2.5</span></div>
+            <div class="ratio-item" data-val="2.6666667"><span class="rn">3:8 – 第十一主音 major eleventh</span><span class="rv">2.667</span></div>
+            <div class="ratio-item" data-val="3"><span class="rn">1:3 – 第十二主音 major twelfth</span><span class="rv">3</span></div>
+            <div class="ratio-item" data-val="4"><span class="rn">1:4 – 双八度 double octave</span><span class="rv">4</span></div>
             <div class="ratio-grp">指数比例</div>
-            <div class="ratio-item" data-val="1.0594631"><span class="rn">2^(1/12) – 半音</span><span class="rv">1.059</span></div>
-            <div class="ratio-item" data-val="1.0717735"><span class="rn">2^0.1</span><span class="rv">1.072</span></div>
-            <div class="ratio-item" data-val="1.0800597"><span class="rn">2^(1/9)</span><span class="rv">1.080</span></div>
-            <div class="ratio-item" data-val="1.1224620"><span class="rn">2^(1/6)</span><span class="rv">1.122</span></div>
-            <div class="ratio-item" data-val="1.1486984"><span class="rn">2^0.2</span><span class="rv">1.149</span></div>
-            <div class="ratio-item" data-val="1.2599210"><span class="rn">2^(1/3)</span><span class="rv">1.260</span></div>
-            <div class="ratio-item" data-val="1.1220185"><span class="rn">10^0.05</span><span class="rv">1.122</span></div>
-            <div class="ratio-item" data-val="1.2589254"><span class="rn">10^0.1</span><span class="rv">1.259</span></div>
-            <div class="ratio-item" data-val="1.5848932"><span class="rn">10^0.2</span><span class="rv">1.585</span></div>
+            <div class="ratio-item" data-val="1.0717735"><span class="rn">2^0.1 – 10步2倍</span><span class="rv">1.072</span></div>
+            <div class="ratio-item" data-val="1.1486984"><span class="rn">2^0.2 – 5步2倍</span><span class="rv">1.149</span></div>
+            <div class="ratio-item" data-val="1.2599210"><span class="rn">2^(1/3) – 3步2倍</span><span class="rv">1.260</span></div>
+            <div class="ratio-item" data-val="1.4142136"><span class="rn">2^0.5 – 2步2倍</span><span class="rv">1.414</span></div>
+            <div class="ratio-item" data-val="1.1220185"><span class="rn">10^0.05 – 20步10倍</span><span class="rv">1.122</span></div>
+            <div class="ratio-item" data-val="1.2589254"><span class="rn">10^0.1 – 10步10倍</span><span class="rv">1.259</span></div>
+            <div class="ratio-item" data-val="1.5848932"><span class="rn">10^0.2 – 5步10倍</span><span class="rv">1.585</span></div>
           </div>
         </div>
       </div>
       <!-- 预览模式：只决定右侧「实时预览」列的呈现效果，默认等尺寸 -->
       <div class="sc-tb-item sc-tb-preview">
         <span class="sc-tb-lab">实时预览</span>
-        <div class="sc-mode-pill" id="sc-mode" title="只影响右侧实时预览的呈现效果：等尺寸=按 CSS 字号 1:1 显示；等比=按人距屏幕距离缩放">
-          <button type="button" class="sm-btn" data-mode="angle">等比展示</button>
+        <div class="sc-mode-pill" id="sc-mode" title="只影响右侧实时预览的呈现效果：等尺寸=按 CSS 字号 1:1 显示；等比=按人距当前设备距离缩放">
           <button type="button" class="sm-btn active" data-mode="size">等尺寸展示</button>
+          <button type="button" class="sm-btn" data-mode="angle">等比展示</button>
         </div>
-        <!-- 等比模式才需要：人距屏幕（电脑显示设备）的距离 -->
+        <!-- 等比模式才需要：人距当前设备（电脑显示设备）的距离 -->
         <div class="sc-tb-item sc-screen-dist" id="sc-screen-dist" hidden>
-          <span class="sc-tb-lab">人距屏幕</span>
+          <span class="sc-tb-lab">人距当前设备</span>
           <input type="number" id="sc-dist" value="30" min="5" step="1" title="用户距离电脑屏幕的距离，仅等比预览用">
           <span class="sc-tb-unit">cm</span>
           <button type="button" class="sc-mini-btn" id="sc-use-rec">用推荐距离</button>
@@ -1601,7 +1611,7 @@
       汉字复杂度按 IOVS《Legibility Variations of Chinese Characters》实测分 CC1~CC6 六档（系数=极限辨识视角 5.8′~10.2′），默认 CC3（8–9画、7.5′）；下方「汉字可读性分析」可查给定视角覆盖到第几档、占通用规范汉字多少。
       注：MNREAD 体系中 RA 指"能读出的最小字号"，CPS 才是"达到最大阅读速度的最小字号"，本工具算的是后者；此处 RA 仅作动态最小分辨角的场景化命名。
       标准条件、视力1.0、成人读一般文章时约 <b>34 角分</b>（文献 24.2′ 对应储备3.4、CC3折后储备2.6 时约 21′）；所有系数均为预设默认值、可按场景修改。
-      未单列的次要因素：瞳孔直径（由亮度间接决定、最佳约2.5mm）、视网膜偏心度、波长色差等——对正注视阅读影响较小，故不列入。字号超过媒介短边即截止。
+      未单列的次要因素：瞳孔直径（由亮度间接决定、最佳约2.5mm）、视网膜偏心度、波长色差等——对正注视阅读影响较小，故不列入。字号上限按终端媒介短边：电子设备不超过屏幕短边像素数（如 2880×1800 → 1800px），印刷媒介不超过纸张物理短边，超过即截止。
     </div>
 
     <div class="panel">
@@ -3629,7 +3639,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const unitMul=LEN[$('u-im-size').value]*1000;   // 单位→毫米
       const wmm=Math.max(0.1,(parseFloat($('im-size-w').value)||21)*unitMul);
       const hmm=Math.max(0.1,(parseFloat($('im-size-h').value)||29.7)*unitMul);
-      return {mode:'print', shortMM:Math.min(wmm,hmm), mmPerCssPx:25.4/96, dpr:1,
+      return {mode:'print', shortMM:Math.min(wmm,hmm), shortPx:0, mmPerCssPx:25.4/96, dpr:1,
         label:'印刷媒介 '+fmt(wmm/10)+'×'+fmt(hmm/10)+'cm', cssW:0, cssH:0, diagIn:0};
     }
     // 电子媒介：物理/逻辑分辨率 + 屏幕尺寸（全局 im-dev-*）
@@ -3644,7 +3654,8 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const cssW=lw/dpr;
     const mmPerCssPx=wmm/cssW;
     const label=($('im-model').options[$('im-model').selectedIndex]||{}).text||'自定义';
-    return {mode:'device', shortMM:Math.min(wmm,hmm), mmPerCssPx, dpr, label,
+    // shortPx = 终端设备逻辑分辨率短边（像素）：最大字号（实际字号 @DPR 物理像素）不得超过它
+    return {mode:'device', shortMM:Math.min(wmm,hmm), shortPx:Math.min(lw,lh), mmPerCssPx, dpr, label,
       cssW, cssH:lh/dpr, diagIn:inchRaw};
   }
   // 展示模式：等比(angle) / 等尺寸(size)
@@ -3667,7 +3678,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   }
 
   function ratioValue(){
-    return Math.max(1.01,parseFloat($('sc-ratio-custom').value)||1.067);
+    return Math.max(1,parseFloat($('sc-ratio-custom').value)||1.067);
   }
   // 同步列表高亮 + 隐藏镜像下拉/输入框（供外部读取当前比例）
   function syncRatioUI(){
@@ -3684,7 +3695,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   function render(){
     // 视力：唯一数据源 = 导航栏「观看者参数」
     const acuity=Math.max(0.1,parseFloat($('viewer-vision').value)||1);
-    // 应用媒介距离（人距应用设备）= 表头 tm-dist：决定表格里的物理字高/CSS 字号/视角
+    // 终端设备距离（人距终端设备）= 表头 tm-dist：决定表格里的物理字高/CSS 字号/视角
     const appDistCm=Math.max(1,parseFloat($('tm-dist').value)||30);
     const appDmm=appDistCm*10;
     // 屏幕距离（人距电脑设备）= sc-dist：只在「等比预览」时用于缩放预览字号
@@ -3714,7 +3725,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const pxBase=hApp/dev.mmPerCssPx;
     // 实时预览：渲染在电脑屏幕上，用「电脑屏幕每 CSS px 毫米」换算。
     //   等尺寸 = 预览物理高度就是表格物理字高 h（1:1），不随应用媒介/距离变化。
-    //   等比   = 把字从「人距应用设备」搬到「人距屏幕」处保持视角 → 物理高度 × devDmm/appDmm
+    //   等比   = 把字从「人距终端设备」搬到「人距当前设备」处保持视角 → 物理高度 × devDmm/appDmm
     //            （同第二页 dispHmm = imgHmm × sdDist/imDist）。
     const previewScale=mode==='angle'?(devDmm/appDmm):1;
     const screenMmPx=screenMmPerCssPx();
@@ -3725,8 +3736,10 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(mbadge)mbadge.textContent=(dev.mode==='print'?'印刷':'电子');
 
     // 设备信息条（印刷媒介无 CSS px 概念，改显示每 pt 毫米）
-    $('sc-device').innerHTML='应用媒介：<b>'+esc(dev.label)+'</b> · 物理短边 <b>'+fmt(dev.shortMM)+' mm</b> · '+
-      (isPrint?'每 pt <b>'+(25.4/72).toFixed(4)+' mm</b>':'每 CSS px <b>'+dev.mmPerCssPx.toFixed(4)+' mm</b>')+' · 人距应用设备 <b>'+fmt(appDistCm)+' cm</b>';
+    $('sc-device').innerHTML='应用媒介：<b>'+esc(dev.label)+'</b> · '+
+      (isPrint?'物理短边 <b>'+fmt(dev.shortMM)+' mm</b> · 每 pt <b>'+(25.4/72).toFixed(4)+' mm</b>'
+              :'屏幕短边 <b>'+fmt(dev.shortPx)+' px</b>（物理 '+fmt(dev.shortMM)+' mm） · 每 CSS px <b>'+dev.mmPerCssPx.toFixed(4)+' mm</b>')+
+      ' · 人距终端设备 <b>'+fmt(appDistCm)+' cm</b>';
 
     // 推导链（表格数值，与预览模式无关）：展示场景化 CPS 公式的连乘结果
     const glyph=parseFloat($('cps-glyph').value)||7.1;
@@ -3739,23 +3752,36 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       ['标准 MAR = 1/V',cps.mar.toFixed(2)+' <small>角分</small>'],
       ['阅读视敏度 RA '+sceneFactors,cps.readAcuity.toFixed(2)+' <small>角分</small>'],
       ['× 汉字 '+fmt(glyph)+' × 有效储备 '+f('cps-reserve',4)+'×(1−'+cps.gamma.toFixed(2)+')='+cps.reserve.toFixed(2)+' × 任务'+fmt(cog),cpsArcmin.toFixed(2)+' <small>角分 · CPS</small>'],
-      ['人距应用设备 '+fmt(appDistCm)+'cm',hApp.toFixed(2)+' <small>mm 字高</small>'],
+      ['人距终端设备 '+fmt(appDistCm)+'cm',hApp.toFixed(2)+' <small>mm 字高</small>'],
       isPrint?['字号 pt',(hApp*PT_PER_MM).toFixed(1)+' <small>pt</small>']:['CSS 字号 @1x',pxBase.toFixed(1)+' <small>px</small>']
     ];
     $('sc-chain').innerHTML=steps.map(s=>'<div class="sc-step"><div class="sc-k">'+esc(s[0])+'</div><div class="sc-v">'+s[1]+'</div></div>').join('');
 
-    // 层级列表：正文为 ms(0)，向上下按 r 展开；字高超过媒介短边即截止
+    // 层级列表：正文为 ms(0)，向上下按 r 展开
+    // 上限：电子媒介按终端设备逻辑分辨率短边（shortPx，如 MacBook Pro 2017 的 1800px），
+    //       实际字号 @DPR 物理像素不得超过它；印刷媒介无像素概念，按纸张物理短边(shortMM)截止。
     const dpr=dev.dpr||1;
     const rows=[];
-    for(let n=-3;n<=16;n++){
+    // 齐奏 1:1（r=1）时字高不随层级变化，只输出基准行（否则会生成 300 行相同的行）
+    if(r<=1.0001){
+      const h=hApp,ang=2*Math.atan(h/(2*appDmm))/radPerArcmin;
+      rows.push({n:0,h,ang,px:h/dev.mmPerCssPx,rpx:h/dev.mmPerCssPx*dpr,mul:1,capped:false});
+    }
+    for(let n=-3;n<=300 && r>1.0001;n++){
       const h=hApp*Math.pow(r,n);
       const ang=2*Math.atan(h/(2*appDmm))/radPerArcmin;   // 应用媒介距离处的张角
       const px=h/dev.mmPerCssPx;                          // CSS 字号 = @1x 一倍图
       const rpx=px*dpr;                                   // 实际字号 = 物理像素
-      const capped=h>dev.shortMM;
-      if(capped && n>0 && rows.length>=6)break;
-      rows.push({n,h,ang,px,rpx,capped});
-      if(capped && n>0)break;
+      const over=isPrint ? h>dev.shortMM : (dev.shortPx>0 ? rpx>dev.shortPx : h>dev.shortMM);
+      if(over && n>0){
+        // 追加「上限行」：字号恰好等于终端短边（最大字号），作为表格最后一行
+        const capH=isPrint ? dev.shortMM : (dev.shortPx>0 ? dev.shortPx*dev.mmPerCssPx/dpr : dev.shortMM);
+        const capPx=capH/dev.mmPerCssPx,capRpx=capPx*dpr;
+        const capAng=2*Math.atan(capH/(2*appDmm))/radPerArcmin;
+        rows.push({n,h:capH,ang:capAng,px:capPx,rpx:capRpx,mul:capH/hApp,capped:true});
+        break;
+      }
+      rows.push({n,h,ang,px,rpx,mul:Math.pow(r,n),capped:false});
     }
     // 表头：印刷媒介 7 列（末列物理 pt），电子媒介 8 列（CSS 字号 @1x / 实际字号 @DPR）
     const head=$('sc-scale-head');
@@ -3765,14 +3791,19 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const scaleEl=$('sc-scale');
     scaleEl.classList.toggle('mode-print',isPrint);
     scaleEl.innerHTML=rows.map(x=>{
-      const mul=Math.pow(r,x.n);
+      const mul=x.mul;
       const preview='正文示例 The quick brown fox';
       // 方块边长 = 预览字在屏幕上的实际高度，与物理字高（经屏幕标尺/预览模式换算）同步变化
-      const gs=Math.min(x.h*previewScale/screenMmPx,150).toFixed(1)+'px';
-      const gsq='<span class="gsq fill" style="width:'+gs+';height:'+gs+'" title="实心方块：边长=该行物理字高的屏幕呈现尺寸"></span>'+
-                '<span class="gsq" style="width:'+gs+';height:'+gs+'" title="空心方块：1px 描边，边长同物理字高"></span>';
+      // 不设上限：每行严格按各自物理字高缩放，大字号行的大方块正是「实际字高有多大」的直观体现
+      const gs=(x.h*previewScale/screenMmPx).toFixed(1)+'px';
+      // 物理 1:1 说明：等尺寸时方块在屏幕上的物理宽度 = 该行物理字高；等比时按 devDmm/appDmm 放大
+      const physW=(x.h*previewScale).toFixed(2);
+      const gsqTitle='屏幕物理宽度 '+physW+' mm = '+gs+' CSS px × '+screenMmPx.toFixed(4)+' mm/px'+
+        (mode==='size'?'（与物理字高 1:1）':'（等比放大 '+(devDmm/appDmm).toFixed(2)+'×，保持视角）');
+      const gsq='<span class="gsq fill" style="width:'+gs+';height:'+gs+'" title="实心方块：'+gsqTitle+'"></span>'+
+                '<span class="gsq" style="width:'+gs+';height:'+gs+'" title="空心方块（1px 描边）：'+gsqTitle+'"></span>';
       return '<div class="sc-row'+(x.n===0?' base':'')+(x.capped?' capped':'')+'">'+
-        '<span class="lv">ms('+x.n+')</span>'+
+        '<span class="lv">'+(x.capped?'上限':'ms('+x.n+')')+'</span>'+
         '<span class="mul">×'+mul.toFixed(3)+'</span>'+
         '<span class="ang"><b>'+x.ang.toFixed(1)+'′</b></span>'+
         '<span class="dist">'+fmt(appDistCm)+' cm</span>'+
@@ -3860,7 +3891,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if($(id))$(id).addEventListener('change',render);
   });
 
-  // 等比 / 等尺寸 切换：只影响实时预览；等比时才显示「人距屏幕」距离框
+  // 等比 / 等尺寸 切换：只影响实时预览；等比时才显示「人距当前设备」距离框
   const syncPreviewMode=()=>{
     const mode=showMode();
     const box=$('sc-screen-dist');if(box)box.hidden=(mode!=='angle');
