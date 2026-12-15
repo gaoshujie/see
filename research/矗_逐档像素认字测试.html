@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<title>矗 · 逐档像素认字测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f5f6f8;color:#1c2330;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;padding:28px 26px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:25px;font-weight:800}
+.sub{color:#5b6472;font-size:14px;margin:7px 0 18px}
+.card{background:#fff;border:1px solid #e3e6eb;border-radius:12px;padding:12px;margin-bottom:16px}
+.note{background:#fff8e6;border:1px solid #ffe3a3;color:#8a5a00;border-radius:9px;padding:12px 14px;font-size:13px;line-height:1.85;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{padding:10px}
+.card .hd{font-size:13px;font-weight:800;color:#2f6fed}
+.card .n{font-weight:400;color:#5b6472}
+.card .th{font-size:11px;color:#8a93a0;margin-bottom:8px}
+.pic{height:250px;display:flex;align-items:center;justify-content:center;background:#fafbfc;border:1px solid #eef0f3;border-radius:8px;overflow:hidden}
+.pic img{max-width:100%;max-height:100%;image-rendering:pixelated}
+.tg{font-size:11px;margin-top:7px;min-height:18px}
+.pill{display:inline-block;border-radius:20px;padding:2px 8px;font-size:11px}
+.p0{background:#eaf2ff;color:#2f6fed} .p8{background:#fff0ec;color:#d9480f} .p10{background:#f0f0f0;color:#666}
+.edge{border:2px solid #f08c00} .rec{border:2px solid #d9480f}
+.tip{color:#7a8290;font-size:12px;margin-top:16px;line-height:1.9}
+</style></head><body><div class="wrap">
+<h1>矗 · 逐档像素认字测试（1 格 = 1 角分）</h1>
+<p class="sub">Noto Sans SC Regular · BOX 区域平均降采样 · 无噪点、无模糊 · 从 27 格逐级 ×2<sup>−0.1</sup> 缩到 9 格</p>
+<div class="note">
+<b>关键更正：</b>之前报的"矗认不出 = 13.5"是<b>我自己（AI）对降采样位图盲测</b>的结果，不是人眼阈值。AI 对汉字笔画的补全能力极强，能认到 13 格；你看到 15 格就觉得悬——这说明<b>人的认不出阈值更高（更早认不出）</b>。13.5 这个数不能当作人眼的认不出点。
+<br><b>请你逐格往下看：</b>遮住格子下方的标注，从左上开始，看到哪一格你觉得"认不出是矗"了，告诉我那一格的 i 和 N——那个才是人眼口径的 θ_recog。
+</div>
+<div class="grid"><div class="card ">
+<div class="hd">i=0 <span class="n">N=27</span></div>
+<div class="th">视角 26.7′</div>
+<div class="pic"><img src="chu_grid/chu_i00_N27.png" alt="i=0"></div>
+<div class="tg"><span class="pill p0">基准 27 格</span></div>
+</div><div class="card ">
+<div class="hd">i=1 <span class="n">N=25</span></div>
+<div class="th">视角 24.9′</div>
+<div class="pic"><img src="chu_grid/chu_i01_N25.png" alt="i=1"></div>
+<div class="tg"></div>
+</div><div class="card ">
+<div class="hd">i=2 <span class="n">N=23</span></div>
+<div class="th">视角 23.3′</div>
+<div class="pic"><img src="chu_grid/chu_i02_N23.png" alt="i=2"></div>
+<div class="tg"></div>
+</div><div class="card ">
+<div class="hd">i=3 <span class="n">N=22</span></div>
+<div class="th">视角 21.7′</div>
+<div class="pic"><img src="chu_grid/chu_i03_N22.png" alt="i=3"></div>
+<div class="tg"></div>
+</div><div class="card ">
+<div class="hd">i=4 <span class="n">N=20</span></div>
+<div class="th">视角 20.3′</div>
+<div class="pic"><img src="chu_grid/chu_i04_N20.png" alt="i=4"></div>
+<div class="tg"></div>
+</div><div class="card ">
+<div class="hd">i=5 <span class="n">N=19</span></div>
+<div class="th">视角 18.9′</div>
+<div class="pic"><img src="chu_grid/chu_i05_N19.png" alt="i=5"></div>
+<div class="tg"></div>
+</div><div class="card ">
+<div class="hd">i=6 <span class="n">N=18</span></div>
+<div class="th">视角 17.6′</div>
+<div class="pic"><img src="chu_grid/chu_i06_N18.png" alt="i=6"></div>
+<div class="tg"></div>
+</div><div class="card ">
+<div class="hd">i=7 <span class="n">N=16</span></div>
+<div class="th">视角 16.5′</div>
+<div class="pic"><img src="chu_grid/chu_i07_N16.png" alt="i=7"></div>
+<div class="tg"></div>
+</div><div class="card edge">
+<div class="hd">i=8 <span class="n">N=15</span></div>
+<div class="th">视角 15.4′</div>
+<div class="pic"><img src="chu_grid/chu_i08_N15.png" alt="i=8"></div>
+<div class="tg"><span class="pill p8">你截图的 15 格</span></div>
+</div><div class="card ">
+<div class="hd">i=9 <span class="n">N=14</span></div>
+<div class="th">视角 14.3′</div>
+<div class="pic"><img src="chu_grid/chu_i09_N14.png" alt="i=9"></div>
+<div class="tg"></div>
+</div><div class="card rec">
+<div class="hd">i=10 <span class="n">N=13</span></div>
+<div class="th">视角 13.4′</div>
+<div class="pic"><img src="chu_grid/chu_i10_N13.png" alt="i=10"></div>
+<div class="tg"><span class="pill p10">模型报的认不出点</span></div>
+</div><div class="card ">
+<div class="hd">i=11 <span class="n">N=12</span></div>
+<div class="th">视角 12.5′</div>
+<div class="pic"><img src="chu_grid/chu_i11_N12.png" alt="i=11"></div>
+<div class="tg"></div>
+</div><div class="card ">
+<div class="hd">i=12 <span class="n">N=12</span></div>
+<div class="th">视角 11.6′</div>
+<div class="pic"><img src="chu_grid/chu_i12_N12.png" alt="i=12"></div>
+<div class="tg"></div>
+</div><div class="card ">
+<div class="hd">i=13 <span class="n">N=11</span></div>
+<div class="th">视角 10.9′</div>
+<div class="pic"><img src="chu_grid/chu_i13_N11.png" alt="i=13"></div>
+<div class="tg"></div>
+</div><div class="card ">
+<div class="hd">i=14 <span class="n">N=10</span></div>
+<div class="th">视角 10.1′</div>
+<div class="pic"><img src="chu_grid/chu_i14_N10.png" alt="i=14"></div>
+<div class="tg"></div>
+</div><div class="card ">
+<div class="hd">i=15 <span class="n">N=9</span></div>
+<div class="th">视角 9.5′</div>
+<div class="pic"><img src="chu_grid/chu_i15_N9.png" alt="i=15"></div>
+<div class="tg"></div>
+</div></div>
+<p class="tip">
+橙框 = 你截图的 15 格（i=8）：与我的渲染一致，确实是"结构像三个叠起来的部件，但不敢断言是矗"。<br>
+红框 = 模型报的认不出点（i=10，N=13）：AI 到这档才认不出，人眼很可能在此之前就不认得了。<br>
+渲染说明：墨迹 936×904 → BOX 区域平均到 N×N → 最近邻放大显示格子。这是模拟视角缩小时"字在视觉里只剩这么几个格子"的物理模型；人眼真实模糊还叠加光学弥散斑，本模型不含那部分。
+</p>
+</div></body></html>

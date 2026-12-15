@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>口字按笔顺逐笔测量样例</title>
+<style>
+body{font-family:-apple-system,"PingFang SC",sans-serif;margin:24px;color:#1e293b;font-size:13px}
+h1{font-size:20px;margin:0 0 4px}.sub{color:#64748b;font-size:12px;margin-bottom:18px}
+.demo{display:flex;gap:24px;align-items:flex-start}
+.glyph{width:200px;height:200px;border:1px solid #e2e8f0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:130px;font-family:"Noto Sans SC",sans-serif;font-weight:400;position:relative;background:#fff}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{background:#f1f5f9;padding:8px 12px;text-align:left;border-bottom:2px solid #cbd5e1;font-size:12px}
+td{padding:8px 12px;border-bottom:1px solid #f1f5f9}
+.n{color:#64748b}.kind{font-weight:600}.v{font-weight:700;color:#dc2626;font-size:15px}
+.note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 16px;margin-top:16px;line-height:1.7;font-size:12px}
+.h{color:#0C447C}.vert{color:#085041}
+.size{margin-top:16px;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
+.size h2{font-size:13px;font-weight:600;margin:0;padding:9px 14px;background:#f1f5f9;border-bottom:1px solid #e2e8f0}
+.size .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.size .cell{padding:12px 14px;border-right:1px solid #f1f5f9}
+.size .cell:last-child{border-right:none}
+.size .lab{font-size:11px;color:#64748b;margin-bottom:4px}
+.size .val{font-size:19px;font-weight:600;color:#1e293b;font-variant-numeric:tabular-nums}
+.size .val small{font-size:12px;color:#64748b;font-weight:400}
+</style></head><body>
+<h1>口 · 按笔顺逐笔测量（样例）</h1>
+<div class="sub">只用 Noto Sans SC 可变字体（wght=400 Regular）· 1000 号字 · 笔顺编号只做定位，数值全部来自 Noto 位图</div>
+<div class="demo">
+<div class="glyph">口</div>
+<div>
+<table>
+<tr><th>笔顺</th><th>这一笔</th><th>在字上的位置</th><th>粗细</th></tr>
+<tr><td class="n">第1笔</td><td class="kind vert">竖</td><td>左边框</td><td class="v">78</td></tr>
+<tr><td class="n">第2笔</td><td class="kind h">横折 · 横段</td><td>上边框</td><td class="v">75</td></tr>
+<tr><td class="n">第2笔</td><td class="kind vert">横折 · 竖段</td><td>右边框</td><td class="v">81</td></tr>
+<tr><td class="n">第3笔</td><td class="kind h">横</td><td>下边框</td><td class="v">77</td></tr>
+</table>
+</div></div>
+<div class="size">
+<h2>整体尺寸（Noto 1000 号字，1000 设计网格）</h2>
+<div class="grid">
+<div class="cell"><div class="lab">墨迹宽 × 高</div><div class="val">750 × 790<small> 单位</small></div></div>
+<div class="cell"><div class="lab">占网格 宽 / 高</div><div class="val">75.0% / 79.0%</div></div>
+<div class="cell"><div class="lab">宽高比</div><div class="val">0.949</div></div>
+<div class="cell"><div class="lab">墨迹面积占网格</div><div class="val">36.3%</div></div>
+</div>
+</div>
+<div class="note">
+<b>口径说明</b>：笔顺编号 <b>251</b>（2竖、5折、1横）决定测量顺序和每笔类型；<b>横折是一笔，拆成横段+竖段两个值</b>（你说的"横折是一个横加一个竖"）。<br>
+<b>数值来源</b>：全部从 Noto 1000 号字位图测得——横笔按上→下取 75/77，竖笔按左→右取 78/81，再按笔顺映射成 left竖78 / 上横75 / 右竖81 / 下横77。<br>
+<b>结果</b>：78 / 75 / 81 / 77 —— 一笔一个数字，共 4 个值。最细笔 75 → 倍率 = 字高 790 ÷ 75 ≈ <b>10.53×</b>。<br>
+<b>尺寸口径</b>：字面率不满格——字号 1000 但口字墨迹只有 750×790（宽占 75%、高占 79%），墨迹面积占整格 36.3%。倍率用实际墨迹高 790 算，不用 1000 网格。
+</div>
+</body></html>

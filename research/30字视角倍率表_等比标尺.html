@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<title>30字视角倍率表 · 等比标尺</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f5f6f8;color:#1c2330;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;padding:32px 28px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:26px;font-weight:800;letter-spacing:.5px}
+.sub{color:#5b6472;font-size:14px;margin:8px 0 22px}
+.card{background:#fff;border:1px solid #e3e6eb;border-radius:14px;padding:22px 24px;margin-bottom:18px;box-shadow:0 2px 10px rgba(20,30,50,.04)}
+.formula{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.fbox{background:#f0f3f8;border:1px solid #dde3ec;border-radius:9px;padding:8px 14px;font-size:13px}
+.fbox b{color:#2f6fed}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#5b6472;margin-top:6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#fafbfc;color:#6a7280;font-weight:600;padding:10px 5px;text-align:center;border-bottom:2px solid #eceff3;white-space:nowrap;font-size:12px}
+td{padding:7px 5px;border-bottom:1px solid #f0f2f5;text-align:center}
+tr:nth-child(even) td{background:#fcfdfe}
+.ch{font-size:19px;font-weight:700;color:#1c2330}
+.num{font-variant-numeric:tabular-nums}
+.hi{color:#2f6fed;font-weight:700}
+.pw{font-size:14px;font-weight:600;white-space:nowrap}
+.rec{color:#d9480f}
+.pill{display:inline-block;border-radius:20px;padding:2px 9px;font-weight:700;min-width:44px}
+.span{background:#f0f7ff;color:#2f6fed}
+.lm{background:#fff4e0;color:#b06500}
+.barcell{width:270px;padding-left:14px}
+.track{position:relative;height:16px;background:#f2f4f7;border-radius:8px;margin:0 4px}
+.seg{position:absolute;top:5px;height:6px;border-radius:3px}
+.green{background:#37b24d}
+.orange{background:#f08c00}
+.dot{position:absolute;top:2px;width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.dot.c{background:#2f6fed}
+.dot.e{background:#f08c00}
+.dot.r{background:#d9480f}
+.stat{background:#fff8e6;border:1px solid #ffe3a3;color:#8a5a00;border-radius:9px;padding:10px 14px;font-size:13px;margin-top:14px}
+.note{color:#7a8290;font-size:12px;margin-top:12px;line-height:1.85}
+.ax{display:flex;justify-content:space-between;font-size:11px;color:#98a0ac;margin:2px 4px 0}
+</style></head><body><div class="wrap">
+<h1>30 字视角倍率表 · 等比标尺（对齐视力表档距）</h1>
+<p class="sub">从「绝对看清」追踪到「认不出」，全程跨度用视力表档数（10^0.1 档）表达 · Noto Sans SC Regular · AI 识别口径</p>
+
+<div class="card">
+<b>换算关系</b>（网格只是载体，θ = 网格 ÷ 2）：
+<div class="formula">
+<span class="fbox">基准网格 N₀ = 2 × θ_clear</span>
+<span class="fbox">第 i 档 = θ_clear × <b>2<sup>−0.1i</sup></b></span>
+<span class="fbox">全程跨度 = θ_clear ÷ θ_recog</span>
+<span class="fbox">视力表档数 = <b>10·log₁₀</b>(全程跨度)</span>
+</div>
+<div style="font-size:13px;color:#4a5361">
+<b>关于档距：</b>视力表一档 10^0.1 ≈ 2^(1/3) ≈ <b>1.26 倍</b>；我采样用 2^0.1 ≈ 1.07 倍，只是刻度更细，不改变结论。警全程 21.07÷10.5 = <b>2.0 倍</b> ＝ 视力表 <b>3 档</b> ＝ 我的 10 个小档。你看到的「只差 2^0.1」是相邻两个采样档，不是全程。
+</div>
+<div class="legend">
+<span><i style="background:#2f6fed"></i>绝对看清</span>
+<span><i style="background:#f08c00"></i>认出边界</span>
+<span><i style="background:#d9480f"></i>认不出边界</span>
+<span><i style="background:#37b24d"></i>看清→认出缓冲</span>
+<span><i style="background:#f08c00"></i>认出→认不出缓冲</span>
+</div>
+</div>
+
+<div class="card">
+<table>
+<thead><tr>
+<th>字</th><th>θ_clear<br>绝对看清</th><th>N₀<br>基准网格</th>
+<th>认出边界</th><th>认不出边界</th>
+<th>全程跨度</th><th>折合视力表<br>(档)</th>
+<th>视角倍率轴（左大→右小）</th>
+</tr></thead>
+<tbody><tr>
+      <td class="ch">矗</td>
+      <td class="num hi">26.74</td>
+      <td class="num">53</td>
+      <td class="num pw">2<sup>−0.9</sup></td>
+      <td class="num pw rec">2<sup>−1.0</sup></td>
+      <td class="num"><span class="pill span">1.98×</span></td>
+      <td class="num"><span class="pill lm">3.0</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:28.3%;width:-27.9%"></span><span class="seg orange" style="left:31.5%;width:-3.3%"></span><span class="dot c" style="left:0.4%" title="绝对看清"></span><span class="dot e" style="left:28.3%" title="认出边界"></span><span class="dot r" style="left:31.5%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">覆</td>
+      <td class="num hi">23.15</td>
+      <td class="num">46</td>
+      <td class="num pw">2<sup>−0.9</sup></td>
+      <td class="num pw rec">2<sup>−1.0</sup></td>
+      <td class="num"><span class="pill span">2.01×</span></td>
+      <td class="num"><span class="pill lm">3.0</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:35.0%;width:-28.0%"></span><span class="seg orange" style="left:38.8%;width:-3.8%"></span><span class="dot c" style="left:7.0%" title="绝对看清"></span><span class="dot e" style="left:35.0%" title="认出边界"></span><span class="dot r" style="left:38.8%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">输</td>
+      <td class="num hi">22.71</td>
+      <td class="num">45</td>
+      <td class="num pw">2<sup>−0.9</sup></td>
+      <td class="num pw rec">2<sup>−1.0</sup></td>
+      <td class="num"><span class="pill span">1.97×</span></td>
+      <td class="num"><span class="pill lm">3.0</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:35.0%;width:-27.2%"></span><span class="seg orange" style="left:38.8%;width:-3.8%"></span><span class="dot c" style="left:7.9%" title="绝对看清"></span><span class="dot e" style="left:35.0%" title="认出边界"></span><span class="dot r" style="left:38.8%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">戴</td>
+      <td class="num hi">22.61</td>
+      <td class="num">45</td>
+      <td class="num pw">2<sup>−0.7</sup></td>
+      <td class="num pw rec">2<sup>−0.9</sup></td>
+      <td class="num"><span class="pill span">1.81×</span></td>
+      <td class="num"><span class="pill lm">2.6</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:31.5%;width:-23.5%"></span><span class="seg orange" style="left:35.0%;width:-3.5%"></span><span class="dot c" style="left:8.1%" title="绝对看清"></span><span class="dot e" style="left:31.5%" title="认出边界"></span><span class="dot r" style="left:35.0%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">魔</td>
+      <td class="num hi">21.77</td>
+      <td class="num">44</td>
+      <td class="num pw">2<sup>−0.6</sup></td>
+      <td class="num pw rec">2<sup>−0.7</sup></td>
+      <td class="num"><span class="pill span">1.67×</span></td>
+      <td class="num"><span class="pill lm">2.2</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:29.9%;width:-20.1%"></span><span class="seg orange" style="left:33.3%;width:-3.4%"></span><span class="dot c" style="left:9.8%" title="绝对看清"></span><span class="dot e" style="left:29.9%" title="认出边界"></span><span class="dot r" style="left:33.3%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">警</td>
+      <td class="num hi">21.07</td>
+      <td class="num">42</td>
+      <td class="num pw">2<sup>−0.9</sup></td>
+      <td class="num pw rec">2<sup>−1.0</sup></td>
+      <td class="num"><span class="pill span">2.01×</span></td>
+      <td class="num"><span class="pill lm">3.0</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:38.8%;width:-27.6%"></span><span class="seg orange" style="left:43.0%;width:-4.1%"></span><span class="dot c" style="left:11.3%" title="绝对看清"></span><span class="dot e" style="left:38.8%" title="认出边界"></span><span class="dot r" style="left:43.0%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">置</td>
+      <td class="num hi">19.73</td>
+      <td class="num">39</td>
+      <td class="num pw">2<sup>−0.8</sup></td>
+      <td class="num pw rec">2<sup>−1.0</sup></td>
+      <td class="num"><span class="pill span">1.97×</span></td>
+      <td class="num"><span class="pill lm">3.0</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:40.9%;width:-26.6%"></span><span class="seg orange" style="left:45.2%;width:-4.3%"></span><span class="dot c" style="left:14.3%" title="绝对看清"></span><span class="dot e" style="left:40.9%" title="认出边界"></span><span class="dot r" style="left:45.2%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">爆</td>
+      <td class="num hi">19.60</td>
+      <td class="num">39</td>
+      <td class="num pw">2<sup>−0.7</sup></td>
+      <td class="num pw rec">2<sup>−0.8</sup></td>
+      <td class="num"><span class="pill span">1.78×</span></td>
+      <td class="num"><span class="pill lm">2.5</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:36.9%;width:-22.3%"></span><span class="seg orange" style="left:40.9%;width:-4.0%"></span><span class="dot c" style="left:14.6%" title="绝对看清"></span><span class="dot e" style="left:36.9%" title="认出边界"></span><span class="dot r" style="left:40.9%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">赢</td>
+      <td class="num hi">19.38</td>
+      <td class="num">39</td>
+      <td class="num pw">2<sup>−0.9</sup></td>
+      <td class="num pw rec">2<sup>−1.0</sup></td>
+      <td class="num"><span class="pill span">2.04×</span></td>
+      <td class="num"><span class="pill lm">3.1</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:43.0%;width:-27.9%"></span><span class="seg orange" style="left:47.5%;width:-4.6%"></span><span class="dot c" style="left:15.1%" title="绝对看清"></span><span class="dot e" style="left:43.0%" title="认出边界"></span><span class="dot r" style="left:47.5%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">藏</td>
+      <td class="num hi">19.04</td>
+      <td class="num">38</td>
+      <td class="num pw">2<sup>−0.7</sup></td>
+      <td class="num pw rec">2<sup>−0.9</sup></td>
+      <td class="num"><span class="pill span">1.81×</span></td>
+      <td class="num"><span class="pill lm">2.6</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:38.8%;width:-22.9%"></span><span class="seg orange" style="left:43.0%;width:-4.1%"></span><span class="dot c" style="left:15.9%" title="绝对看清"></span><span class="dot e" style="left:38.8%" title="认出边界"></span><span class="dot r" style="left:43.0%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">翻</td>
+      <td class="num hi">19.00</td>
+      <td class="num">38</td>
+      <td class="num pw">2<sup>−0.9</sup></td>
+      <td class="num pw rec">2<sup>−1.0</sup></td>
+      <td class="num"><span class="pill span">2.00×</span></td>
+      <td class="num"><span class="pill lm">3.0</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:43.0%;width:-27.0%"></span><span class="seg orange" style="left:47.5%;width:-4.6%"></span><span class="dot c" style="left:16.0%" title="绝对看清"></span><span class="dot e" style="left:43.0%" title="认出边界"></span><span class="dot r" style="left:47.5%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">整</td>
+      <td class="num hi">18.42</td>
+      <td class="num">37</td>
+      <td class="num pw">2<sup>−0.7</sup></td>
+      <td class="num pw rec">2<sup>−0.9</sup></td>
+      <td class="num"><span class="pill span">1.84×</span></td>
+      <td class="num"><span class="pill lm">2.7</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:40.9%;width:-23.5%"></span><span class="seg orange" style="left:45.2%;width:-4.3%"></span><span class="dot c" style="left:17.4%" title="绝对看清"></span><span class="dot e" style="left:40.9%" title="认出边界"></span><span class="dot r" style="left:45.2%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">籍</td>
+      <td class="num hi">18.18</td>
+      <td class="num">36</td>
+      <td class="num pw">2<sup>−0.7</sup></td>
+      <td class="num pw rec">2<sup>−0.9</sup></td>
+      <td class="num"><span class="pill span">1.82×</span></td>
+      <td class="num"><span class="pill lm">2.6</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:40.9%;width:-22.9%"></span><span class="seg orange" style="left:45.2%;width:-4.3%"></span><span class="dot c" style="left:18.0%" title="绝对看清"></span><span class="dot e" style="left:40.9%" title="认出边界"></span><span class="dot r" style="left:45.2%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">晶</td>
+      <td class="num hi">14.98</td>
+      <td class="num">30</td>
+      <td class="num pw">2<sup>−1.0</sup></td>
+      <td class="num pw rec">2<sup>−1.2</sup></td>
+      <td class="num"><span class="pill span">2.30×</span></td>
+      <td class="num"><span class="pill lm">3.6</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:58.3%;width:-31.5%"></span><span class="seg orange" style="left:64.8%;width:-6.5%"></span><span class="dot c" style="left:26.8%" title="绝对看清"></span><span class="dot e" style="left:58.3%" title="认出边界"></span><span class="dot r" style="left:64.8%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">器</td>
+      <td class="num hi">14.46</td>
+      <td class="num">29</td>
+      <td class="num pw">2<sup>−0.8</sup></td>
+      <td class="num pw rec">2<sup>−1.1</sup></td>
+      <td class="num"><span class="pill span">2.07×</span></td>
+      <td class="num"><span class="pill lm">3.2</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:55.4%;width:-26.9%"></span><span class="seg orange" style="left:61.4%;width:-6.1%"></span><span class="dot c" style="left:28.4%" title="绝对看清"></span><span class="dot e" style="left:55.4%" title="认出边界"></span><span class="dot r" style="left:61.4%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">森</td>
+      <td class="num hi">14.39</td>
+      <td class="num">29</td>
+      <td class="num pw">2<sup>−0.8</sup></td>
+      <td class="num pw rec">2<sup>−0.8</sup></td>
+      <td class="num"><span class="pill span">1.80×</span></td>
+      <td class="num"><span class="pill lm">2.5</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:52.6%;width:-24.0%"></span><span class="seg orange" style="left:55.4%;width:-2.8%"></span><span class="dot c" style="left:28.6%" title="绝对看清"></span><span class="dot e" style="left:52.6%" title="认出边界"></span><span class="dot r" style="left:55.4%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">回</td>
+      <td class="num hi">13.10</td>
+      <td class="num">26</td>
+      <td class="num pw">2<sup>−1.4</sup></td>
+      <td class="num pw rec">2<sup>−1.5</sup></td>
+      <td class="num"><span class="pill span">2.91×</span></td>
+      <td class="num"><span class="pill lm">4.6</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:76.8%;width:-43.8%"></span><span class="seg orange" style="left:81.5%;width:-4.8%"></span><span class="dot c" style="left:32.9%" title="绝对看清"></span><span class="dot e" style="left:76.8%" title="认出边界"></span><span class="dot r" style="left:81.5%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">林</td>
+      <td class="num hi">13.08</td>
+      <td class="num">26</td>
+      <td class="num pw">2<sup>−1.0</sup></td>
+      <td class="num pw rec">2<sup>−1.1</sup></td>
+      <td class="num"><span class="pill span">2.18×</span></td>
+      <td class="num"><span class="pill lm">3.4</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:64.8%;width:-31.8%"></span><span class="seg orange" style="left:68.5%;width:-3.6%"></span><span class="dot c" style="left:33.0%" title="绝对看清"></span><span class="dot e" style="left:64.8%" title="认出边界"></span><span class="dot r" style="left:68.5%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">火</td>
+      <td class="num hi">12.82</td>
+      <td class="num">26</td>
+      <td class="num pw">2<sup>−1.1</sup></td>
+      <td class="num pw rec">2<sup>−1.4</sup></td>
+      <td class="num"><span class="pill span">2.56×</span></td>
+      <td class="num"><span class="pill lm">4.1</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:68.5%;width:-34.6%"></span><span class="seg orange" style="left:76.8%;width:-8.3%"></span><span class="dot c" style="left:33.9%" title="绝对看清"></span><span class="dot e" style="left:68.5%" title="认出边界"></span><span class="dot r" style="left:76.8%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">中</td>
+      <td class="num hi">12.59</td>
+      <td class="num">25</td>
+      <td class="num pw">2<sup>−1.5</sup></td>
+      <td class="num pw rec">2<sup>−1.6</sup></td>
+      <td class="num"><span class="pill span">3.15×</span></td>
+      <td class="num"><span class="pill lm">5.0</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:81.5%;width:-46.8%"></span><span class="seg orange" style="left:86.9%;width:-5.4%"></span><span class="dot c" style="left:34.7%" title="绝对看清"></span><span class="dot e" style="left:81.5%" title="认出边界"></span><span class="dot r" style="left:86.9%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">木</td>
+      <td class="num hi">12.53</td>
+      <td class="num">25</td>
+      <td class="num pw">2<sup>−0.9</sup></td>
+      <td class="num pw rec">2<sup>−1.2</sup></td>
+      <td class="num"><span class="pill span">2.28×</span></td>
+      <td class="num"><span class="pill lm">3.6</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:64.8%;width:-29.9%"></span><span class="seg orange" style="left:72.4%;width:-7.6%"></span><span class="dot c" style="left:34.9%" title="绝对看清"></span><span class="dot e" style="left:64.8%" title="认出边界"></span><span class="dot r" style="left:72.4%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">人</td>
+      <td class="num hi">12.27</td>
+      <td class="num">25</td>
+      <td class="num pw">2<sup>−1.2</sup></td>
+      <td class="num pw rec">2<sup>−1.3</sup></td>
+      <td class="num"><span class="pill span">2.45×</span></td>
+      <td class="num"><span class="pill lm">3.9</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:72.4%;width:-36.5%"></span><span class="seg orange" style="left:76.8%;width:-4.3%"></span><span class="dot c" style="left:35.9%" title="绝对看清"></span><span class="dot e" style="left:72.4%" title="认出边界"></span><span class="dot r" style="left:76.8%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">大</td>
+      <td class="num hi">11.91</td>
+      <td class="num">24</td>
+      <td class="num pw">2<sup>−1.0</sup></td>
+      <td class="num pw rec">2<sup>−1.1</sup></td>
+      <td class="num"><span class="pill span">2.17×</span></td>
+      <td class="num"><span class="pill lm">3.4</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:68.5%;width:-31.2%"></span><span class="seg orange" style="left:72.4%;width:-4.0%"></span><span class="dot c" style="left:37.2%" title="绝对看清"></span><span class="dot e" style="left:68.5%" title="认出边界"></span><span class="dot r" style="left:72.4%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">目</td>
+      <td class="num hi">11.83</td>
+      <td class="num">24</td>
+      <td class="num pw">2<sup>−1.1</sup></td>
+      <td class="num pw rec">2<sup>−1.4</sup></td>
+      <td class="num"><span class="pill span">2.63×</span></td>
+      <td class="num"><span class="pill lm">4.2</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:72.4%;width:-34.9%"></span><span class="seg orange" style="left:81.5%;width:-9.1%"></span><span class="dot c" style="left:37.6%" title="绝对看清"></span><span class="dot e" style="left:72.4%" title="认出边界"></span><span class="dot r" style="left:81.5%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">三</td>
+      <td class="num hi">11.59</td>
+      <td class="num">23</td>
+      <td class="num pw">2<sup>−1.2</sup></td>
+      <td class="num pw rec">2<sup>−1.4</sup></td>
+      <td class="num"><span class="pill span">2.58×</span></td>
+      <td class="num"><span class="pill lm">4.1</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:76.8%;width:-38.3%"></span><span class="seg orange" style="left:81.5%;width:-4.8%"></span><span class="dot c" style="left:38.5%" title="绝对看清"></span><span class="dot e" style="left:76.8%" title="认出边界"></span><span class="dot r" style="left:81.5%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">田</td>
+      <td class="num hi">11.53</td>
+      <td class="num">23</td>
+      <td class="num pw">2<sup>−1.4</sup></td>
+      <td class="num pw rec">2<sup>−1.5</sup></td>
+      <td class="num"><span class="pill span">2.88×</span></td>
+      <td class="num"><span class="pill lm">4.6</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:81.5%;width:-42.8%"></span><span class="seg orange" style="left:86.9%;width:-5.4%"></span><span class="dot c" style="left:38.7%" title="绝对看清"></span><span class="dot e" style="left:81.5%" title="认出边界"></span><span class="dot r" style="left:86.9%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">日</td>
+      <td class="num hi">11.36</td>
+      <td class="num">23</td>
+      <td class="num pw">2<sup>−1.3</sup></td>
+      <td class="num pw rec">2<sup>−1.5</sup></td>
+      <td class="num"><span class="pill span">2.84×</span></td>
+      <td class="num"><span class="pill lm">4.5</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:81.5%;width:-42.1%"></span><span class="seg orange" style="left:86.9%;width:-5.4%"></span><span class="dot c" style="left:39.4%" title="绝对看清"></span><span class="dot e" style="left:81.5%" title="认出边界"></span><span class="dot r" style="left:86.9%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">一</td>
+      <td class="num hi">11.17</td>
+      <td class="num">22</td>
+      <td class="num pw">2<sup>−1.7</sup></td>
+      <td class="num pw rec">2<sup>−1.7</sup></td>
+      <td class="num"><span class="pill span">3.19×</span></td>
+      <td class="num"><span class="pill lm">5.0</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:93.0%;width:-52.8%"></span><span class="seg orange" style="left:93.0%;width:0.0%"></span><span class="dot c" style="left:40.2%" title="绝对看清"></span><span class="dot e" style="left:93.0%" title="认出边界"></span><span class="dot r" style="left:93.0%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">二</td>
+      <td class="num hi">10.96</td>
+      <td class="num">22</td>
+      <td class="num pw">2<sup>−1.1</sup></td>
+      <td class="num pw rec">2<sup>−1.3</sup></td>
+      <td class="num"><span class="pill span">2.44×</span></td>
+      <td class="num"><span class="pill lm">3.9</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:76.8%;width:-35.7%"></span><span class="seg orange" style="left:81.5%;width:-4.8%"></span><span class="dot c" style="left:41.0%" title="绝对看清"></span><span class="dot e" style="left:76.8%" title="认出边界"></span><span class="dot r" style="left:81.5%" title="认不出"></span></div></td>
+    </tr><tr>
+      <td class="ch">口</td>
+      <td class="num hi">10.53</td>
+      <td class="num">21</td>
+      <td class="num pw">2<sup>−1.8</sup></td>
+      <td class="num pw rec">2<sup>−1.8</sup></td>
+      <td class="num"><span class="pill span">3.51×</span></td>
+      <td class="num"><span class="pill lm">5.5</span></td>
+      <td class="barcell"><div class="track"><span class="seg green" style="left:100.0%;width:-57.1%"></span><span class="seg orange" style="left:100.0%;width:0.0%"></span><span class="dot c" style="left:42.9%" title="绝对看清"></span><span class="dot e" style="left:100.0%" title="认出边界"></span><span class="dot r" style="left:100.0%" title="认不出"></span></div></td>
+    </tr></tbody>
+</table>
+<div class="ax"><span>高倍率 27×</span><span>视角缩小 →</span><span>低倍率 3×</span></div>
+<div class="stat">全程跨度 <b>1.67× ~ 3.51×</b>，折合视力表 <b>2.2 ~ 5.5 档</b>（中位 3.3 档） ｜ 密排字 ~3 档（早糊），疏朗字 ~5 档（耐糊）</div>
+<p class="note">
+读法：<b>警</b> 从绝对看清缩到 ×2<sup>−0.9</sup>≈0.54 倍仍认得出，缩到 ×2<sup>−1.0</sup>=0.5 倍认不出；全程跨度 2.01×，折合视力表 3.0 档（相当于 E 字表往下三排）。<b>口</b> 全程 3.5×，折合 5.5 档，最耐糊。
+<br>口径：θ_clear 为物理实测（1000 网格最细笔）；认出/认不出边界来自降采样盲测；全程跨度与档距选择无关。AI 识别确定性导致认出与认不出两边界贴合，真正的概率曲线需真人实验。
+</p>
+</div>
+</div></body></html>

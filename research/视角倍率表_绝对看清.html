@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>视角倍率表 · θ_clear</title>
+<style>
+body{font-family:-apple-system,"PingFang SC",sans-serif;margin:20px;color:#1e293b;font-size:12px}
+h1{font-size:19px;margin:0 0 3px}.sub{color:#64748b;font-size:11px;margin-bottom:12px}
+.note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:11px 15px;line-height:1.7;margin-bottom:14px;font-size:11.5px}
+.note b{color:#0f172a}.warn{background:#FAEEDA;border-color:#BA7517;color:#633806}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{background:#f1f5f9;padding:8px;text-align:center;border-bottom:2px solid #cbd5e1;font-size:11px}
+td{padding:5px 8px;border-bottom:1px solid #f1f5f9;text-align:center}
+td.ch{font-size:17px;font-weight:600;color:#2563eb;width:44px}
+td.tc{color:#185FA5;font-weight:600;width:110px}.tc small{display:block;font-size:9px;color:#94a3b8;font-weight:400}
+td.bar{width:200px}.barwrap{height:12px;background:#f1f5f9;border-radius:6px;overflow:hidden}
+.barfill{height:100%;background:#378ADD;border-radius:6px}
+td.pending{color:#94a3b8;font-size:11px;width:110px}
+tr:hover td{background:#f8fafc}
+</style></head><body>
+<h1>30 字 · 绝对看清倍率 θ_clear（物理基准）</h1>
+<div class="sub">Noto Sans SC Regular · 1000 网格实测 · θ_clear = max(墨迹宽,高) ÷ 最细笔</div>
+<div class="note warn">
+<b>说明</b>：这张表只给<b>可靠的一半</b>——θ_clear 是字本身"每一笔都绝对看清"所需的最小视角倍率，纯物理测量，不依赖任何人。<br>
+<b>另一半 θ_recog（视角缩到多少认不得）暂时空缺</b>：我尝试用"渐进模糊 + AI 认字"来定，但发现执行主体不对——AI 认字靠 30 字候选先验脑补，在字已糊成灰块（对比度只剩 2%）时仍能"认出"，测出的阈值不可信；且 256px 画布在大模糊时还有边缘伪影。这两个环节已验证失败。<br>
+<b>结论</b>：θ_recog 必须由真人受试者在受控条件下测定（见此前写的 MNREAD 式实验标定方案），不能用 AI 代劳。
+</div>
+<table><thead><tr><th>字</th><th>θ_clear<br><small>绝对看清倍率</small></th><th>相对长度</th><th>θ_recog<br><small>认不得倍率</small></th></tr></thead><tbody><tr><td class="ch">口</td>
+<td class="tc">10.53<small>最细笔75单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:39%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">二</td>
+<td class="tc">10.96<small>最细笔81单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:41%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">一</td>
+<td class="tc">11.17<small>最细笔82单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:41%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">日</td>
+<td class="tc">11.36<small>最细笔74单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:42%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">田</td>
+<td class="tc">11.53<small>最细笔73单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:43%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">三</td>
+<td class="tc">11.59<small>最细笔75单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:43%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">目</td>
+<td class="tc">11.83<small>最细笔72单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:44%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">大</td>
+<td class="tc">11.91<small>最细笔77单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:44%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">人</td>
+<td class="tc">12.27<small>最细笔75单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:45%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">木</td>
+<td class="tc">12.53<small>最细笔75单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:46%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">中</td>
+<td class="tc">12.59<small>最细笔73单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:47%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">火</td>
+<td class="tc">12.82<small>最细笔71单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:47%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">林</td>
+<td class="tc">13.08<small>最细笔72单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:48%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">回</td>
+<td class="tc">13.10<small>最细笔67单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:49%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">森</td>
+<td class="tc">14.39<small>最细笔66单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:53%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">器</td>
+<td class="tc">14.46<small>最细笔65单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:54%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">晶</td>
+<td class="tc">14.98<small>最细笔59单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:55%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">籍</td>
+<td class="tc">18.18<small>最细笔51单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:67%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">整</td>
+<td class="tc">18.42<small>最细笔50单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:68%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">翻</td>
+<td class="tc">19.00<small>最细笔48单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:70%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">藏</td>
+<td class="tc">19.04<small>最细笔49单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:71%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">赢</td>
+<td class="tc">19.38<small>最细笔48单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:72%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">爆</td>
+<td class="tc">19.60<small>最细笔48单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:73%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">置</td>
+<td class="tc">19.73<small>最细笔45单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:73%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">警</td>
+<td class="tc">21.07<small>最细笔44单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:78%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">魔</td>
+<td class="tc">21.77<small>最细笔43单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:81%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">戴</td>
+<td class="tc">22.61<small>最细笔41单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:84%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">输</td>
+<td class="tc">22.71<small>最细笔41单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:84%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">覆</td>
+<td class="tc">23.15<small>最细笔40单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:86%"></div></div></td>
+<td class="pending">待真人实验</td></tr><tr><td class="ch">矗</td>
+<td class="tc">26.74<small>最细笔35单位</small></td>
+<td class="bar"><div class="barwrap"><div class="barfill" style="width:99%"></div></div></td>
+<td class="pending">待真人实验</td></tr></tbody></table>
+</body></html>

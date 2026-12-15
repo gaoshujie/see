@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>30字 · 视角倍率双点表</title>
+<style>
+body{font-family:-apple-system,"PingFang SC",sans-serif;margin:20px;color:#1e293b;font-size:12px}
+h1{font-size:19px;margin:0 0 3px}.sub{color:#64748b;font-size:11px;margin-bottom:12px}
+.note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:11px 15px;line-height:1.7;margin-bottom:14px;font-size:11.5px}
+.note b{color:#0f172a}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{background:#f1f5f9;padding:8px;text-align:center;border-bottom:2px solid #cbd5e1;font-size:11px;position:sticky;top:0}
+td{padding:6px 8px;border-bottom:1px solid #f1f5f9;text-align:center}
+td.ch{font-size:17px;font-weight:600;color:#2563eb;width:40px}
+td.num{color:#185FA5;font-weight:600;width:70px}.num.tr{color:#A32D2D}
+td.k{width:60px;color:#854F0B;font-weight:600}
+td.bar{width:240px}.track{height:14px;background:#f1f5f9;border-radius:7px;position:relative;overflow:hidden}
+.safe{position:absolute;left:0;top:0;height:100%;background:#1D9E75}
+.mid{position:absolute;top:0;height:100%;background:#EF9F27}
+tr:hover td{background:#f8fafc}
+.lg{display:flex;gap:16px;font-size:11px;color:#64748b;margin:10px 0}
+</style></head><body>
+<h1>30 字 · 视角倍率双点表</h1>
+<div class="sub">人眼最小分辨角 1′ · 光学模糊 0.5′ · 字高固定 · 按 θ_clear 动态算模糊 · AI 盲测识别</div>
+<div class="note">
+<b>模型</b>：字物理尺寸不变，距离拉远 → 视角 θ 缩小 k 倍；人眼光学模糊固定 0.5′ 不随距离变；等效图像模糊 <b>σ = 0.5 × 最细笔像素 × k</b>。每个字最细笔不同，所以同样的 k，加的模糊像素不同。<br>
+<b>θ_clear</b> = 绝对看清倍率 = max墨迹边 ÷ 最细笔（纯物理，字每一笔都能分辨）。<br>
+<b>θ_recog</b> = 认不得倍率 = θ_clear ÷ 最大可认 k。视角小于此值，AI 认不出这个字。<br>
+<b>色条</b>：<span style="color:#1D9E75">绿</span>=绝对看清区（θ &gt; θ_clear）；<span style="color:#EF9F27">橙</span>=模糊但认得出的缓冲区（θ_recog &lt; θ &lt; θ_clear）。这只是 <b>AI 口径</b>的识别阈值，非人眼 CPS。<br>
+<b>例子</b>：二 θ_clear=10.96 → 视角缩到 2.74 倍还认得（k=4），再小就不认了。
+</div>
+<div class="lg"><span>■ 绿：绝对看清</span><span>■ 橙：模糊可认</span><span>灰：认不出</span></div>
+<table><thead><tr><th>字</th><th>θ_clear<br><small>绝对看清</small></th><th>视角区间</th><th>θ_recog<br><small>认不得</small></th><th>可缩倍数</th></tr></thead><tbody><tr><td class="ch">藏</td>
+<td class="num">19.04</td>
+<td class="bar"><div class="track"><div class="safe" style="width:47%"></div><div class="mid" style="left:47%;width:24%"></div></div></td>
+<td class="num tr">12.69</td>
+<td class="k">1.5×</td></tr><tr><td class="ch">晶</td>
+<td class="num">14.98</td>
+<td class="bar"><div class="track"><div class="safe" style="width:28%"></div><div class="mid" style="left:28%;width:28%"></div></div></td>
+<td class="num tr">7.49</td>
+<td class="k">2.0×</td></tr><tr><td class="ch">整</td>
+<td class="num">18.42</td>
+<td class="bar"><div class="track"><div class="safe" style="width:27%"></div><div class="mid" style="left:27%;width:41%"></div></div></td>
+<td class="num tr">7.37</td>
+<td class="k">2.5×</td></tr><tr><td class="ch">魔</td>
+<td class="num">21.77</td>
+<td class="bar"><div class="track"><div class="safe" style="width:27%"></div><div class="mid" style="left:27%;width:54%"></div></div></td>
+<td class="num tr">7.26</td>
+<td class="k">3.0×</td></tr><tr><td class="ch">警</td>
+<td class="num">21.07</td>
+<td class="bar"><div class="track"><div class="safe" style="width:26%"></div><div class="mid" style="left:26%;width:52%"></div></div></td>
+<td class="num tr">7.02</td>
+<td class="k">3.0×</td></tr><tr><td class="ch">矗</td>
+<td class="num">26.74</td>
+<td class="bar"><div class="track"><div class="safe" style="width:25%"></div><div class="mid" style="left:25%;width:74%"></div></div></td>
+<td class="num tr">6.68</td>
+<td class="k">4.0×</td></tr><tr><td class="ch">回</td>
+<td class="num">13.10</td>
+<td class="bar"><div class="track"><div class="safe" style="width:24%"></div><div class="mid" style="left:24%;width:24%"></div></div></td>
+<td class="num tr">6.55</td>
+<td class="k">2.0×</td></tr><tr><td class="ch">爆</td>
+<td class="num">19.60</td>
+<td class="bar"><div class="track"><div class="safe" style="width:24%"></div><div class="mid" style="left:24%;width:48%"></div></div></td>
+<td class="num tr">6.53</td>
+<td class="k">3.0×</td></tr><tr><td class="ch">赢</td>
+<td class="num">19.38</td>
+<td class="bar"><div class="track"><div class="safe" style="width:24%"></div><div class="mid" style="left:24%;width:48%"></div></div></td>
+<td class="num tr">6.46</td>
+<td class="k">3.0×</td></tr><tr><td class="ch">翻</td>
+<td class="num">19.00</td>
+<td class="bar"><div class="track"><div class="safe" style="width:23%"></div><div class="mid" style="left:23%;width:47%"></div></div></td>
+<td class="num tr">6.33</td>
+<td class="k">3.0×</td></tr><tr><td class="ch">籍</td>
+<td class="num">18.18</td>
+<td class="bar"><div class="track"><div class="safe" style="width:22%"></div><div class="mid" style="left:22%;width:45%"></div></div></td>
+<td class="num tr">6.06</td>
+<td class="k">3.0×</td></tr><tr><td class="ch">覆</td>
+<td class="num">23.15</td>
+<td class="bar"><div class="track"><div class="safe" style="width:21%"></div><div class="mid" style="left:21%;width:64%"></div></div></td>
+<td class="num tr">5.79</td>
+<td class="k">4.0×</td></tr><tr><td class="ch">器</td>
+<td class="num">14.46</td>
+<td class="bar"><div class="track"><div class="safe" style="width:21%"></div><div class="mid" style="left:21%;width:32%"></div></div></td>
+<td class="num tr">5.78</td>
+<td class="k">2.5×</td></tr><tr><td class="ch">森</td>
+<td class="num">14.39</td>
+<td class="bar"><div class="track"><div class="safe" style="width:21%"></div><div class="mid" style="left:21%;width:32%"></div></div></td>
+<td class="num tr">5.76</td>
+<td class="k">2.5×</td></tr><tr><td class="ch">戴</td>
+<td class="num">22.61</td>
+<td class="bar"><div class="track"><div class="safe" style="width:21%"></div><div class="mid" style="left:21%;width:63%"></div></div></td>
+<td class="num tr">5.65</td>
+<td class="k">4.0×</td></tr><tr><td class="ch">口</td>
+<td class="num">10.53</td>
+<td class="bar"><div class="track"><div class="safe" style="width:19%"></div><div class="mid" style="left:19%;width:20%"></div></div></td>
+<td class="num tr">5.26</td>
+<td class="k">2.0×</td></tr><tr><td class="ch">木</td>
+<td class="num">12.53</td>
+<td class="bar"><div class="track"><div class="safe" style="width:19%"></div><div class="mid" style="left:19%;width:28%"></div></div></td>
+<td class="num tr">5.01</td>
+<td class="k">2.5×</td></tr><tr><td class="ch">目</td>
+<td class="num">11.83</td>
+<td class="bar"><div class="track"><div class="safe" style="width:18%"></div><div class="mid" style="left:18%;width:26%"></div></div></td>
+<td class="num tr">4.73</td>
+<td class="k">2.5×</td></tr><tr><td class="ch">三</td>
+<td class="num">11.59</td>
+<td class="bar"><div class="track"><div class="safe" style="width:17%"></div><div class="mid" style="left:17%;width:26%"></div></div></td>
+<td class="num tr">4.64</td>
+<td class="k">2.5×</td></tr><tr><td class="ch">田</td>
+<td class="num">11.53</td>
+<td class="bar"><div class="track"><div class="safe" style="width:17%"></div><div class="mid" style="left:17%;width:26%"></div></div></td>
+<td class="num tr">4.61</td>
+<td class="k">2.5×</td></tr><tr><td class="ch">输</td>
+<td class="num">22.71</td>
+<td class="bar"><div class="track"><div class="safe" style="width:17%"></div><div class="mid" style="left:17%;width:67%"></div></div></td>
+<td class="num tr">4.54</td>
+<td class="k">5.0×</td></tr><tr><td class="ch">林</td>
+<td class="num">13.08</td>
+<td class="bar"><div class="track"><div class="safe" style="width:16%"></div><div class="mid" style="left:16%;width:32%"></div></div></td>
+<td class="num tr">4.36</td>
+<td class="k">3.0×</td></tr><tr><td class="ch">火</td>
+<td class="num">12.82</td>
+<td class="bar"><div class="track"><div class="safe" style="width:16%"></div><div class="mid" style="left:16%;width:32%"></div></div></td>
+<td class="num tr">4.27</td>
+<td class="k">3.0×</td></tr><tr><td class="ch">中</td>
+<td class="num">12.59</td>
+<td class="bar"><div class="track"><div class="safe" style="width:16%"></div><div class="mid" style="left:16%;width:31%"></div></div></td>
+<td class="num tr">4.20</td>
+<td class="k">3.0×</td></tr><tr><td class="ch">人</td>
+<td class="num">12.27</td>
+<td class="bar"><div class="track"><div class="safe" style="width:15%"></div><div class="mid" style="left:15%;width:30%"></div></div></td>
+<td class="num tr">4.09</td>
+<td class="k">3.0×</td></tr><tr><td class="ch">大</td>
+<td class="num">11.91</td>
+<td class="bar"><div class="track"><div class="safe" style="width:15%"></div><div class="mid" style="left:15%;width:29%"></div></div></td>
+<td class="num tr">3.97</td>
+<td class="k">3.0×</td></tr><tr><td class="ch">置</td>
+<td class="num">19.73</td>
+<td class="bar"><div class="track"><div class="safe" style="width:15%"></div><div class="mid" style="left:15%;width:58%"></div></div></td>
+<td class="num tr">3.95</td>
+<td class="k">5.0×</td></tr><tr><td class="ch">日</td>
+<td class="num">11.36</td>
+<td class="bar"><div class="track"><div class="safe" style="width:14%"></div><div class="mid" style="left:14%;width:28%"></div></div></td>
+<td class="num tr">3.79</td>
+<td class="k">3.0×</td></tr><tr><td class="ch">一</td>
+<td class="num">11.17</td>
+<td class="bar"><div class="track"><div class="safe" style="width:10%"></div><div class="mid" style="left:10%;width:31%"></div></div></td>
+<td class="num tr">2.79</td>
+<td class="k">4.0×</td></tr><tr><td class="ch">二</td>
+<td class="num">10.96</td>
+<td class="bar"><div class="track"><div class="safe" style="width:10%"></div><div class="mid" style="left:10%;width:30%"></div></div></td>
+<td class="num tr">2.74</td>
+<td class="k">4.0×</td></tr></tbody></table>
+</body></html>
