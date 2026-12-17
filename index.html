@@ -339,11 +339,11 @@
   #page-demo .stage{grid-template-columns:1fr}
   #page-demo .right{display:none}
   /* 第三页：文字层级表铺满整个窗口（modularscale 风格） */
-  #page-viewdist,#page-cps,#page-read,#page-cps6{height:calc(100vh - 52px);overflow-y:auto}
+  #page-viewdist,#page-read,#page-cps6{height:calc(100vh - 52px);overflow-y:auto}
   /* 层级表列多时允许横向滚动（纵向仍由本容器滚动），左侧标识列用 sticky 固定 */
   #page-viewdist{overflow:auto}
-  #page-viewdist .vd-page,#page-cps .vd-page,#page-read .vd-page{width:100%;max-width:none;margin:0;padding:0 26px 30px}
-  #page-viewdist .vd-page .panel,#page-cps .vd-page .panel,#page-read .vd-page .panel{margin-bottom:14px;max-width:720px;margin-left:auto;margin-right:auto}
+  #page-viewdist .vd-page,#page-read .vd-page{width:100%;max-width:none;margin:0;padding:0 26px 30px}
+  #page-viewdist .vd-page .panel,#page-read .vd-page .panel{margin-bottom:14px;max-width:720px;margin-left:auto;margin-right:auto}
   #page-viewdist .vd-page footer,#page-read .vd-page footer{font-size:12px;padding:10px 0;max-width:none}
 
   /* ===== 第五页：版面真实尺寸预览（全屏画布，仿第二页图片拖看） ===== */
@@ -914,7 +914,6 @@
   .cps-va select{height:26px;border:1px solid var(--bd);border-radius:6px;padding:0 7px;font-size:11px;color:var(--txt);background:#fff}
   .cps-va-mar{font-size:10.5px;color:var(--muted)}
   .cps-va-mar b{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
-  /* === CPS 五因子链：每个因子一张可点击卡片，点开气泡调参 === */
   .cps-chain4{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px;margin-top:12px}
   .cps-factor{position:relative;flex:1;min-width:150px}
   .cps-factor-btn{width:100%;height:100%;min-height:64px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;
@@ -2001,7 +2000,6 @@
       <div class="tab" data-page="page-viewdist">字阶生成器</div>
       <div class="tab" data-page="page-read">字号尺寸预览</div>
       <div class="tab" data-page="page-cps6">CPS生成</div>
-      <div class="tab" data-page="page-cps">第四页</div>
     </div>
     <div class="topnav-global" id="global-entries">
       <div class="entry-wrap">
@@ -2618,7 +2616,7 @@
 
     <!-- 表头控制条：CPS视角与层级比例，底部悬浮居中 -->
     <div class="sc-table-bar">
-      <div class="sc-tb-item sc-tb-angle" id="sc-tb-angle" title="CPS视角：表格 ms(0) 基准行的视角。默认固定为 24.2′，暂不联动第四页 CPS；可直接改写，改写后表格按手动值铺开层级。">
+      <div class="sc-tb-item sc-tb-angle" id="sc-tb-angle" title="CPS视角：表格 ms(0) 基准行的视角。默认固定为 24.2′；可直接改写，改写后表格按手动值铺开层级。">
         <span class="sc-tb-lab">CPS视角<span class="cps-tip" tabindex="0"><span class="q" aria-label="什么是CPS视角">!</span><span class="tipbox"><b>CPS：Critical Print Size，临界印刷尺寸。</b><br>用户保持最快阅读速度 MRS 对应的最小视角。</span></span></span>
         <input type="number" id="base-angle" value="24.2" min="0.1" step="0.1" title="正文 ms(0) 的初始视角（角分），可直接输入调节">
         <span class="sc-tb-unit">′</span>
@@ -2770,21 +2768,8 @@
     </div>
 
     <div class="sc-note">
-      表格下方的基准行 ms(0) ×1.000 即「正文初始视角」，默认固定为 24.2′（暂不联动第四页 CPS）；可在表格上方「正文初始视角」处直接改写，改写后整条层级按手动值铺开，点「↺ 跟随 CPS」可恢复与第四页 CPS 的联动。层级比例默认 5:4 大三度（1.25 倍）。第四页 CPS 面板按场景推算「达到临界阅读速度的最小字号」。视力取自医生用标准视力表测得的数值（国标 GB11533-2011，小数记录与5分记录可切换，两者关系 L=5+lgV），
-      <b>标准MAR = 1/小数视力</b>（视角倒数）；调节能力（睫状肌/晶状体，老花=调节力下降）与视力是两个独立概念。
-      这里要求的是动态阅读场景的最小分辨角，记作 <b>RA（Reading Acuity 阅读视敏度）</b>——它和静态 MAR 只是不同场景下的名称，多数情况下 RA≈MAR，因阅读时每秒 4~5 次眼跳（注视约 250ms、眼跳期间不获取信息）而略大，故连续阅读取 ×1.1、静态查看取 ×1.0。
-      <b>RA = 标准MAR × 调节能力 × 光照 × 对比度 × 显示时间 × 目标运动 × 用眼(单/双眼) × 阅读方式</b>（静态查看时系数全为1.0、不弱化）。
-      各系数均有文献依据：夜间弱光×1.6、低对比30%×1.5（对比度比目标亮度影响更大）、快速运动140°/s×1.6（静态1.2者降到0.2以下，>60°/s迅速下降）、单眼×1.41（双眼CS约为单眼√2倍）、显示<0.1s起阈值升高（Bloch 定律）。
-      <b>CPS（达到最大阅读速度的最小字号）= ① 基础视角 × ② 字库倍率 × 认知系数 × ⑤ 视力储备</b>，其中认知系数 = 判读精度 × (1 − 饱和认知折扣)，折扣来自两条通道：<b>③ 字形熟悉度</b>（自下而上）与 <b>④ 语境预测</b>（自上而下）。五个因子点开气泡可调，全程"倍率链"，只有基础视角带角分单位。
-      <b>① 基础视角</b> = 标准MAR × 场景修正系数。标准MAR = 1 / 小数视力（国标：视角倒数）；场景系数含调节能力、光照、对比度、显示时间、目标运动、单双眼、阅读方式，均有文献依据：夜间弱光×1.6、低对比30%×1.5（对比度比目标亮度影响更大）、快速运动140°/s×1.6（静态1.2者降到0.2以下，>60°/s迅速下降）、单眼×1.41（双眼CS约为单眼√2倍）、显示<0.1s起阈值升高（Bloch 定律）、连续阅读眼跳×1.1。
-      <b>② 字库倍率</b>：这是本工具的核心改进——不用 IOVS 文献的经验值，而是逐字实测"绝对看清需要多少倍视角"。<b>口径（v1.1）：倍率 = em 全宽 ÷ 最细重要细节 f* = 1000 ÷ (f*×1000)</b>——分子固定为字号的 em 全宽（1000 网格），分母是笔画或白缝中"重要"的最细者（如「一」f*=81.5 → 12.27×；「矗」白缝 f*=34.5 → 28.99×）。用它而非墨迹外接框作分子，倍率才只反映"细节相对字号的粗细"，便于按字号直接调节。<b>通用规范一级 3500 字与扩展新增 4605 字（共 8105 字）</b>为逐字精测实测值（含白缝判定、重要性过滤、双检验）；8105 字以外沿用早期渲染估计值并标注为估计。在气泡里选字表（前1000/2000/3500字）和目标覆盖率（80~99%）即可反查物理倍率，例如"3500字·95%"→约 17.6×。这是<b>零认知基础</b>下"看清每个笔画与空隙"的绝对值。
-      <b>③ 字形熟悉度 · 通道 A（自下而上）</b>：看不清细节时，靠字形轮廓、部件、空间留白仍能认出字——如远看「置」「输」数不清横画，却认得是哪个字。认知科学称正字法加工，核心是<b>字频效应</b>：高频字在心理词典中激活阈限更低，模糊也能认。折扣 dA = 识字量 α × 0.25；锚定依据为 Jun Da 现代汉语字频表（9900字）——一级3500字表平均熟悉度约 0.22（按 rank 对数映射），故成人满档折扣取 0.25。识字初期 α=0 → 无折扣、须逐笔看清。
-      <b>④ 语境预测 · 通道 B（自上而下）</b>：靠上下文预判下一个字——读小说能猜、读陌生领域论文只能逐字读。折扣 dB = 文本可预测度 δ × 读者领域熟悉度 × 0.5，<b>文本与读者双输入</b>：同样的论文，专家 δ 高、外行 δ 低。δ 按文本类型（随机字串≈0、一般文章0.35、成语俗语≈0.5），领域熟悉度按陌生0.5/一般0.8/熟悉1.0。判读精度（扫读0.85/流畅1.0/校对1.2）独立相乘、不并入折扣。
-      <b>⑤ 视力储备</b>（acuity reserve）：临界看清只是"刚能分辨"，舒适、快速、不疲劳的阅读需要更大字号。储备 = 舒适阅读字号 ÷ 临界阈值，低视力光学常用 <b>2–4×</b>；IOVS 中文实测临界储备约 <b>3.4±0.4</b>，Displays 2015 电脑阅读提出 2× rule。默认取 <b>4.0×</b>，可在气泡里按需求改为 1（纯临界）/2/3/5×。它放在连乘链最后，是纯粹的裕度放大，不含任何认知折扣。
-      <b>为什么用两条通道 + 饱和组合</b>：你指出的两种情况是认知科学里两条不同通路——③ 字形熟悉度是自下而上的视觉模板匹配（字频效应），④ 语境预测是自上而下的语义预判（可预测性效应）。文献（Schuster 2025 等）显示正常清晰条件下两者相加、视觉变差时（模糊/低对比）会出现交互——它们会互相补偿。直接连乘会双重折扣过头，故用<b>并集饱和</b>：总折扣 = dA + dB − dA×dB，并封顶 0.55（系数下限 0.45），保证纯物理底线不被认知折扣完全抹掉。前四因子的乘积给出"临界看清视角"，再乘 ⑤ 储备得到"舒适阅读字号"。
-      <b>两处口径说明</b>：MNREAD 体系中 RA 指"能读出的最小字号"，CPS 才是"达到最大阅读速度的最小字号"，本工具算的是后者；本页"基础视角"沿用了 RA 这个场景化名称，仅指动态最小分辨角。
-      <b>默认参考值</b>：标准条件、视力1.0、成人读一般文章、倍率17.6×时：①1.00′ × ②17.6× × 认知系数(精度1.0×(1−饱和折扣0.356)=0.644) = 临界约 11′，再 ×⑤4.0 = <b>CPS 约 45 角分</b>；识字初期约 60′、陌生领域约 48′。所有系数均为预设默认值、可在各气泡里按实际场景修改。
-      未单列的次要因素：瞳孔直径（由亮度间接决定、最佳约2.5mm）、视网膜偏心度、波长色差等——对正注视阅读影响较小，故不列入。字号上限按终端媒介短边：电子设备不超过屏幕短边像素数（如 2880×1800 → 1800px），印刷媒介不超过纸张物理短边，超过即截止。
+      表格下方的基准行 ms(0) ×1.000 即「正文初始视角」，默认固定为 24.2′；可在表格上方「CPS视角」处直接改写，改写后整条层级按手动值铺开。层级比例默认 5:4 大三度（1.25 倍）。逐字 CPS（流畅阅读所需视角）请到「CPS生成」页按新公式 θ × MAR × [1 − u(1 − D)] × K 计算。
+
     </div>
 
     <footer>
@@ -2794,257 +2779,6 @@
   </div>
 </div>
 
-
-<!-- ============ 页面4：CPS 值推算（五因子链 + 阅读识别曲线） ============ -->
-<div id="page-cps" class="page">
-  <div class="vd-page">
-    <!-- 临界阅读速度最小字号 CPS：按场景用算术公式推导，放在控制条上方作为整页计算起点 -->
-    <div class="cps-panel" id="cps-panel">
-      <div class="cps-head">
-        <div class="cps-ttl">临界阅读最小字号 <span class="tag2">CPS · 五因子推算</span></div>
-        <div class="cps-out">CPS <b id="cps-result">—</b> 角分</div>
-      </div>
-
-      <!-- 五因子链：CPS = 基础视角 × 字库倍率 × 认知系数(两通道饱和折扣) × 视力储备 -->
-      <div class="cps-chain4" id="cps-chain4">
-
-        <!-- ① 基础视力 -->
-        <div class="cps-factor" id="cf-vision">
-          <button type="button" class="cps-factor-btn" data-cf="cf-vision">
-            <span class="cps-factor-top"><span class="cps-fnum">1</span>基础视力</span>
-            <span class="cps-factor-val"><span id="cf-vision-v">1.00</span><small>′ 视角</small></span>
-            <span class="cps-factor-sub" id="cf-vision-sub">视力1.0 · 标准环境</span>
-            <svg class="cps-caret" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="pop-bubble">
-            <div class="panel">
-              <div class="sec-title">① 基础视力 <span class="tag2">视力值 × 环境修正</span></div>
-              <div class="cps-grp">
-                <div class="cps-grp-t"><b>标准视力</b>：视力表测得值，<span>标准MAR = 1 / 小数视力</span></div>
-                <div class="cps-va">
-                  <span class="cps-va-lab">记录法</span>
-                  <select id="cps-vscale" title="标准对数视力表的两种记录法：小数记录 与 5分记录">
-                    <option value="decimal" selected>小数记录（1.0 / 0.8…）</option>
-                    <option value="five">5分记录（5.0 / 4.9…）</option>
-                  </select>
-                  <span class="cps-va-lab">视力</span>
-                  <select id="cps-vision-dec" title="小数记录视力（标准对数视力表）">
-                    <option value="2.0">2.0</option><option value="1.6">1.6</option><option value="1.25">1.25</option>
-                    <option value="1.0" selected>1.0（正常）</option><option value="0.8">0.8</option><option value="0.63">0.63</option>
-                    <option value="0.5">0.5</option><option value="0.4">0.4</option><option value="0.32">0.32</option>
-                    <option value="0.25">0.25</option><option value="0.2">0.2</option><option value="0.16">0.16</option>
-                    <option value="0.125">0.125</option><option value="0.1">0.1</option>
-                  </select>
-                  <select id="cps-vision-five" title="5分记录视力（标准对数视力表，L=5+lgV）" hidden>
-                    <option value="2.0">5.3</option><option value="1.6">5.2</option><option value="1.25">5.1</option>
-                    <option value="1.0" selected>5.0（正常）</option><option value="0.8">4.9</option><option value="0.63">4.8</option>
-                    <option value="0.5">4.7</option><option value="0.4">4.6</option><option value="0.32">4.5</option>
-                    <option value="0.25">4.4</option><option value="0.2">4.3</option><option value="0.16">4.2</option>
-                    <option value="0.125">4.1</option><option value="0.1">4.0</option>
-                  </select>
-                  <span class="cps-va-mar">→ <b id="cps-mar-val">1.00</b>′</span>
-                </div>
-              </div>
-              <div class="cps-grp">
-                <div class="cps-grp-t"><b>阅读环境修正</b>：调节 / 光照 / 对比 / 时间 / 运动 / 用眼 / 阅读方式<span>标准环境全为 1.0</span></div>
-                <div class="cps-factors">
-                  <label>调节 <select id="cps-age" title="调节能力，老花=调节力下降"><option value="1">正常 1.0</option><option value="1.15">减弱 1.15</option><option value="1.4">老花 1.4</option></select></label>
-                  <span class="cps-op">×</span>
-                  <label>光照 <select id="cps-light" title="环境光照"><option value="1">标准 1.0</option><option value="1.1">阴天 1.1</option><option value="1.2">室内 1.2</option><option value="1.35">傍晚 1.35</option><option value="1.6">夜间 1.6</option></select></label>
-                  <span class="cps-op">×</span>
-                  <label>对比 <select id="cps-contrast" title="显示对比度"><option value="1">高 1.0</option><option value="1.15">中 1.15</option><option value="1.35">低 1.35</option><option value="1.5">很低 1.5</option></select></label>
-                  <span class="cps-op">×</span>
-                  <label>时间 <select id="cps-time" title="刺激呈现时间"><option value="1">充足 1.0</option><option value="1.15">短暂 1.15</option><option value="1.3">极短 1.3</option></select></label>
-                  <span class="cps-op">×</span>
-                  <label>运动 <select id="cps-motion" title="动态视敏度"><option value="1">静止 1.0</option><option value="1.15">缓慢 1.15</option><option value="1.6">快速 1.6</option><option value="2">极快 2.0</option></select></label>
-                  <span class="cps-op">×</span>
-                  <label>用眼 <select id="cps-eye" title="单双眼"><option value="1">双眼 1.0</option><option value="1.41">单眼 1.41</option></select></label>
-                  <span class="cps-op">×</span>
-                  <label>方式 <select id="cps-readmode" title="阅读方式"><option value="1" selected>静态 1.0</option><option value="1.1">连续阅读 1.1</option></select></label>
-                </div>
-              </div>
-              <div class="cps-hintline">基础视角 <b id="cps-mar">1.00</b>′ × 环境系数 <b id="cps-scene-k">1.10</b> = <b id="cps-scenemar">1.10</b>′</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="cps-op4">×</div>
-
-        <!-- ② 汉字复杂度：字库覆盖率反查倍率 -->
-        <div class="cps-factor" id="cf-glyph">
-          <button type="button" class="cps-factor-btn" id="hz-open" data-cf="cf-glyph">
-            <span class="cps-factor-top"><span class="cps-fnum">2</span>汉字复杂度</span>
-            <span class="cps-factor-val"><span id="cf-glyph-v">18.0</span><small>× 倍率</small></span>
-            <span class="cps-factor-sub" id="cf-glyph-sub">一级3500字 · 覆盖95%</span>
-            <svg class="cps-caret" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <input type="hidden" id="cps-glyph" value="17.6">
-        </div>
-
-        <div class="cps-op4">×</div>
-
-        <!-- ③ 字形熟悉度（通道A·字频效应） -->
-        <div class="cps-factor" id="cf-cog">
-          <button type="button" class="cps-factor-btn" data-cf="cf-cog">
-            <span class="cps-factor-top"><span class="cps-fnum">3</span>字形熟悉度</span>
-            <span class="cps-factor-val"><span id="cf-cog-v">1.00</span><small>× 系数</small></span>
-            <span class="cps-factor-sub" id="cf-cog-sub">成人熟练 · 字形折扣25%</span>
-            <svg class="cps-caret" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="pop-bubble">
-            <div class="panel">
-              <div class="sec-title">③ 字形熟悉度 <span class="tag2">通道 A · 自下而上 · 字频效应</span></div>
-              <div class="cps-grp-t"><b>读者识字量</b>：熟悉的字即使模糊，靠轮廓/部件也能认出（如「置」「输」看不清细节仍认得）——字频越高，所需视角越低<span>系数 = 1 − 熟悉度折扣</span></div>
-              <div class="cps-factors">
-                <label>识字量 <select id="cps-alpha" title="读者识字量水平，决定字形熟悉度折扣">
-                  <option value="0">识字初期（~500字）</option>
-                  <option value="0.35">小学中年级（~1000字）</option>
-                  <option value="0.7">中学（~2500字）</option>
-                  <option value="1" selected>成人熟练（8105字+）</option>
-                </select></label>
-              </div>
-              <div class="cps-hintline">字频效应：高频字识别阈限显著更低（心理词典激活阈限差异）。基于 Jun Da 现代汉语字频表（9900字），按识字量对目标字表的熟悉比例算折扣；成人熟练 α=1 → 系数 <b id="cps-cogshow">0.85</b>。</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="cps-op4">×</div>
-
-        <!-- ④ 语境预测（通道B·文本×读者） -->
-        <div class="cps-factor" id="cf-task">
-          <button type="button" class="cps-factor-btn" data-cf="cf-task">
-            <span class="cps-factor-top"><span class="cps-fnum">4</span>语境预测</span>
-            <span class="cps-factor-val"><span id="cf-task-v">1.00</span><small>× 系数</small></span>
-            <span class="cps-factor-sub" id="cf-task-sub">一般阅读 · 语境折扣14%</span>
-            <svg class="cps-caret" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="pop-bubble">
-            <div class="panel">
-              <div class="sec-title">④ 语境预测 <span class="tag2">通道 B · 自上而下 · 文本 × 读者</span></div>
-              <div class="cps-grp-t"><b>文本类型</b>：δ 高＝文本本身可预测性强<span>如小说能猜下一字、论文不能</span></div>
-              <select id="cps-task" title="文本类型，决定文本可预测度 δ 与判读精度" style="width:100%;height:34px;border:1px solid var(--bd);border-radius:var(--r-sm);padding:0 8px;font-size:12px;background:var(--c-fill);color:var(--txt);outline:none">
-                <option value="skim">扫读 · 可容忍错字</option>
-                <option value="general" selected>一般阅读 · 流畅</option>
-                <option value="proof">校对 · 零错误容忍</option>
-                <option value="idiom">成语熟语 · 强预测</option>
-                <option value="random">随机字串 · 无语境</option>
-              </select>
-              <div class="cps-grp-t" style="margin-top:8px"><b>读者对该领域的熟悉度</b>：同样的论文，专家能预测、外行不能<span>文本 δ × 读者知识</span></div>
-              <select id="cps-domain" title="读者对阅读材料的领域知识熟悉度" style="width:100%;height:34px;border:1px solid var(--bd);border-radius:var(--r-sm);padding:0 8px;font-size:12px;background:var(--c-fill);color:var(--txt);outline:none">
-                <option value="0.5">陌生领域（逐字读）</option>
-                <option value="0.8" selected>一般熟悉</option>
-                <option value="1">熟悉领域（能预判）</option>
-              </select>
-              <input type="hidden" id="cps-cog" value="1"><input type="hidden" id="cps-delta" value="0.35">
-              <div class="cps-hintline">语境系数 = 判读精度 × (1 − δ×文本知悉度×0.5)：文本δ=<b id="cps-delta-show">一般文章 0.35</b>，领域熟悉度 <b id="cps-domain-show">0.8</b>，精度 <b id="cps-cogshow2">1.00</b> → 系数 <b id="cps-taskcoef">0.86</b></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="cps-op4">×</div>
-
-        <!-- ⑤ 视力储备：临界看清 → 舒适阅读的裕度放大 -->
-        <div class="cps-factor" id="cf-reserve">
-          <button type="button" class="cps-factor-btn" data-cf="cf-reserve">
-            <span class="cps-factor-top"><span class="cps-fnum">5</span>视力储备</span>
-            <span class="cps-factor-val"><span id="cf-reserve-v">4.00</span><small>× 系数</small></span>
-            <span class="cps-factor-sub" id="cf-reserve-sub">IOVS 基准 · 临界→舒适</span>
-            <svg class="cps-caret" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="pop-bubble">
-            <div class="panel">
-              <div class="sec-title">⑤ 视力储备 <span class="tag2">acuity reserve · 临界→舒适</span></div>
-              <div class="cps-grp-t"><b>储备倍率</b><span>舒适阅读字号 ÷ 临界辨认可读字号</span></div>
-              <select id="cps-reserve" title="视力储备：舒适阅读字号相对临界阈值的放大倍数" style="width:100%;height:34px;border:1px solid var(--bd);border-radius:var(--r-sm);padding:0 8px;font-size:12px;background:var(--c-fill);color:var(--txt);outline:none">
-                <option value="1">1.0× 临界（无储备）</option>
-                <option value="2">2.0× 最低舒适</option>
-                <option value="3">3.0× 常规阅读</option>
-                <option value="4" selected>4.0× IOVS 基准</option>
-                <option value="5">5.0× 高要求</option>
-              </select>
-              <div class="cps-hintline">视力储备是低视力光学的经典参数：常用区间 <b>2–4×</b>，IOVS 中文实测临界储备约 <b>3.4±0.4</b>。它把"刚能分辨"放大到"长时间阅读不费力"，默认取 <b>4.0×</b>。</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="cps-op4">=</div>
-
-        <!-- 结果 -->
-        <div class="cps-result-card">
-          <span class="cps-k">CPS 临界视角</span>
-          <span class="cps-v"><span id="cps-result2">—</span><small>′</small></span>
-        </div>
-      </div>
-
-      <div class="cps-hintline" id="cps-formula-line">CPS = 基础视角 × 字库倍率 × 认知系数 × 视力储备；认知系数 = 判读精度 × [1 − 饱和(字形熟悉度 + 语境预测)] —— 点开任因子可调整。</div>
-    </div>
-
-    <!-- 阅读识别曲线：从单字识别概率聚合到阅读速度，CPS 取曲线拐点 -->
-    <div class="rc-panel" id="rc-panel">
-      <div class="rc-head">
-        <div>
-          <div class="rc-ttl">阅读识别曲线 · CPS 拐点 <span class="tag2">心理测量函数</span><span class="rc-warn">代理近似 · 待实验标定</span></div>
-          <div class="rc-sub">横轴 = 实际 CSS 字号（你熟悉的 px）· 纵轴 = 能认出的字比例 · 绿带 = 日常 14–16px · 红点 = 当前 CPS</div>
-        </div>
-        <div class="rc-out">
-          <div>CPS <b id="rc-cps">—</b>′ <span style="font-size:13px;color:var(--muted)">≈</span> <b id="rc-px" style="font-size:18px">—</b><span style="font-size:12px">px</span></div>
-          <div class="rc-detail">日常 16px = <span id="rc-16ang">36.5</span>′ · 当前超出 <span id="rc-over">—</span></div>
-        </div>
-      </div>
-      <div style="margin:8px 0 2px;font-size:11px;color:var(--muted)"><label style="cursor:pointer"><input type="checkbox" id="rc-show-single"> 显示单字识别曲线（默认隐藏，只看整体）</label></div>
-      <div class="rc-chart-wrap"><canvas id="rc-chart" width="880" height="230"></canvas></div>
-      <div class="rc-note">
-        <b>三层结构</b>：① 物理可辨（弹框里的覆盖率曲线，几何"绝对看清"）→ ② 单字可识（每字 S 曲线，位置 μ = 物理阈值 − 熟悉度左移，斜率 s = 区别性代理）→ ③ 文本可读（聚合 R(m)，CPS 取 80% 平台拐点）。<br>
-        <b> aggregation</b>：R(m) = [Σ w<sub>c</sub>·P<sub>c</sub>(m) / Σ w<sub>c</sub>]<sup>γ</sup>，w<sub>c</sub> = 1/log₂(1+字频序)（Jun Da 字频），γ = 1/(1 + 6·δ·domain) 为语境补偿。<br>
-        <b>代理边界</b>：μ/s/w 全部由几何与字频推算，<b>不是真人测得的心理测量参数</b>。学术使用需以自适应阶梯法实验标定 μ/s 后重算——见实验方案文档。
-      </div>
-    </div>
-
-    <!-- 汉字可读性 / 覆盖率分析：给定视角能覆盖到第几档汉字、占通用规范汉字多少比例 -->
-    <!-- 汉字复杂度查询：点击汉字复杂度旁的按钮弹出（只考虑物理因素，不含认知折扣） -->
-    <div class="hz-modal" id="hz-modal">
-      <div class="hz-modal-box">
-        <div class="hz-modal-head">
-          <h3>汉字复杂度 · 最小分辨角倍率查询 <span class="tag2">纯物理因素 · 不含认知折扣</span></h3>
-          <button type="button" class="hz-modal-close" id="hz-modal-close" title="关闭">&times;</button>
-        </div>
-        <div class="hz-tools">
-          <label>字重 <select id="hz-weight" style="max-width:none"><option value="Regular" selected>Regular 400 常规</option><option value="Medium">Medium 500 中等</option><option value="Bold">Bold 700 粗体</option></select></label>
-          <label><span class="hz-drag-handle" id="hz-mult-drag" title="按住左右拖动调节倍率">视角倍率<span class="hz-grip">⇔</span></span> <input type="number" id="hz-mult" value="17.6" min="1" max="64" step="0.1"> × MAR</label>
-          <span style="font-size:10px;color:var(--muted)">此倍率即 CPS 的「②汉字复杂度」因子，调节会同步回主公式；纯物理口径，不含认知折扣</span>
-        </div>
-
-        <!-- 四层标准字表覆盖率：1000 / 2000 / 3500 / 全字库 -->
-        <div class="hz-level-grid" id="hz-level-cards"></div>
-
-        <!-- 覆盖曲线：倍率 → 标准字表覆盖率 -->
-        <div class="hz-section-title">倍率 → 字表覆盖率（1000 / 2000 / 3500 / 全字库）<small>文献：1000字覆盖书面语92% / 2000字98% / 3500字99.5%（字集覆盖，非物理清晰度）</small></div>
-        <div class="hz-chart-wrap"><canvas id="hz-chart" width="880" height="200"></canvas></div>
-
-        <!-- 倍率分档表：新物理数据 -->
-        <div class="hz-section-title">高频字所需倍率分布 <small id="hz-dist-weight">Regular</small></div>
-        <table class="hz-tbl">
-          <thead><tr><th>所需倍率</th><th>高频字数</th><th>日常阅读占比</th><th>累计覆盖</th><th>代表字</th><th>物理字高@30cm</th><th>当前视角</th></tr></thead>
-          <tbody id="hz-body"></tbody>
-        </table>
-
-        <!-- 单字查询：放在独立区块 -->
-        <div class="hz-section-title">单字查询 <input type="text" id="hz-char" maxlength="1" placeholder="输入一个汉字" class="hz-char-input"></div>
-        <div class="hz-single" id="hz-single">输入一个汉字，查看它在 Regular / Medium / Bold 三字重下的笔画特征、整字尺寸与所需分辨倍率。</div>
-
-        <div class="hz-note2">
-          <b>口径（v1.1）</b>：本页只回答一个问题——在纯物理条件下（0 认知基础、不考虑视觉模糊与字形猜测），视角达到多少倍 MAR 才能<b>绝对看清</b>一个字的笔画与空隙、不出现任何模糊。<b>倍率 = em 全宽 ÷ 最细重要细节 f* = 1000 ÷ (f*×1000)</b>，分子固定为字号 em 全宽（1000 网格），分母是笔画或白缝中"重要"的最细者。用 em 而非墨迹外接框作分子，倍率才只反映细节相对字号的粗细、便于按字号调节（如「口」旧口径 10.53×，新口径 1000÷74.5=13.42×）。<br>
-          <b>数据与算法</b>：通用规范一级 <b>3500 字逐字精测实测</b>——Noto Sans SC Regular 1000 网格逐笔量粗细与平行白缝，按<b>重要性判据</b>剔除不影响辨认的孤立细部（避免被无意义的最小缝误导），再经双检验（抹除该细节后与最近邻字的区分度）确认该细节确实重要；限制细节类型（笔画/白缝）与位置逐字标注，不确定度另列。<b>3500 字以外</b>的扩展字沿用早期渲染估计值（投影剖面 + 位置稳定性判据 + 骨架距离法，分子为墨迹外接框），界面标注为"估计"以示区别。<br>
-          <b>字表</b>：三层卡片用的是<b>《通用规范汉字表》一级字表 3500 字</b>（国家标准，按通用频度排序），前 1000 / 2000 / 3500 字分别对应三张卡片，均可展开查看具体哪些字看清、哪些看不清。主卡片显示 3500 字表看清比例。<br>
-          <b>辅助指标</b>：字频加权阅读占比按 Chinese TreeBank 字频表（929 个有频次记录的汉字）加权，反映"日常阅读中有多少比例的字能被绝对看清"。文献锚点：1000 高频字覆盖书面语约 92%、2000 字约 98%、3500 字约 99.5%（这是字集覆盖率，与"物理清晰度"是不同概念）。<br>
-          此倍率是「看清笔画与空隙」的物理需求，与 IOVS 的 RA（5.8~10.2′，靠轮廓猜出字的辨认阈值）是不同概念；不含认知折扣 γ。
-        </div>
-      </div>
-    </div>
-
-
-  </div>
-</div>
 
 <!-- ============ 页面5：真实尺寸文字阅读预览 ============ -->
 <div id="page-read" class="page">
@@ -3236,9 +2970,9 @@
               <span class="num-step"><button type="button" class="ns-up" title="增大 0.1%（Shift 1%）">&#9650;</button><button type="button" class="ns-down" title="减小 0.1%（Shift 1%）">&#9660;</button></span>
             </div>
             <span class="cov-vline"></span>
-            <div class="cov-slider"><input type="range" id="c6-freqcov-range" min="0" max="99.978" step="0.1" value="44" aria-label="目标频率覆盖率滑杆"></div>
+            <div class="cov-slider"><input type="range" id="c6-freqcov-range" min="0" max="99.95" step="0.1" value="44" aria-label="目标频率覆盖率滑杆"></div>
           </div>
-          <div class="quick-row" id="c6-freqcov-quick"><span class="qr-label">快捷输入</span><button type="button" data-p="90">90%</button><button type="button" data-p="95">95%</button><button type="button" data-p="99">99%</button><button type="button" data-p="99.978">最大</button></div>
+          <div class="quick-row" id="c6-freqcov-quick"><span class="qr-label">快捷输入</span><button type="button" data-p="90">90%</button><button type="button" data-p="95">95%</button><button type="button" data-p="99">99%</button><button type="button" data-p="99.95">最大</button></div>
         </div>
         <div class="ccol ccol-cps">
           <div class="ccol-title">CPS 视角</div>
@@ -3470,9 +3204,6 @@
   </div>
 </div>
 
-<script src="hanzi-data.js"></script>
-<script src="cps3500-data.js"></script>
-<script src="cps3500-override.js"></script>
 <script src="cps6-data.js"></script>
 <script>
 (function(){
@@ -5854,93 +5585,12 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   box.addEventListener('input',follow);
 })();
 
-// ===== 第三页：文字视角比例链 =====
-// 临界阅读最小字号 CPS 不再写死，而是按场景用算术公式推算：
-//   标准MAR = 1/小数视力（国标 GB11533-2011：5分记录 L=5+lgV，视角=1/V）
-//   RA(阅读视敏度) = 标准MAR × 调节能力 × 光照 × 对比度 × 显示时间 × 目标运动 × 单双眼 × 阅读方式
-//   γ(认知折扣) = 读者认知水平 α(识字量/阅历：儿童≈0,成人≈1) × 文本可预测度 δ(随机≈0,成语≈0.5)
-//   有效储备   = 基准储备 4.0 × (1−γ)   —— 4.0 是「无认知逐笔解码」的基准；文献 2.0~3.4 是折后值
-//   CPS     = RA × 汉字复杂度 × 有效储备 × 阅读任务(内部=文本预测度δ×判读精度)
-// RA≈MAR，只是"连续阅读"场景下的最小分辨角名称（眼跳使 RA 略大于静态 MAR）。
-// 静态查看(全1.0,储备4.0,汉字7.5)下 CPS≈30′，与文献 24.2′(储备3.4)同量级；连续阅读×1.1。
-// 视力=医生实测(标准视力表)，年龄/调节力与视力是两个概念(老花=调节力下降)。
+// ===== 字阶生成器：文字视角比例链（正文初始视角固定默认 24.2′，可手动改写） =====
 (function(){
   if(!$('sc-scale'))return;
   const radPerArcmin=Math.PI/10800;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-  // IOVS 六档汉字复杂度（Zhang et al. 2007）：RA=实测极限辨识视角，CPL=每字宽光栅周期
-  // 覆盖率=通用规范汉字笔画分布（1-5画11%、6-10画53.2%、11-15画31.4%、16+画4.4%）
-  const HZ_LEVELS=[
-    {k:'CC1',name:'超疏',strokes:'2–4',ex:'人口十', mult:8, cpl:1.01, share:0.045},
-    {k:'CC2',name:'疏',  strokes:'5–6', ex:'出目正', mult:11, cpl:1.28, share:0.065},
-    {k:'CC3',name:'中等',strokes:'8–9', ex:'房果学', mult:15, cpl:1.51, share:0.358},
-    {k:'CC4',name:'中密',strokes:'11–12',ex:'常眼排',mult:16, cpl:1.72, share:0.164},
-    {k:'CC5',name:'密',  strokes:'13–15',ex:'楼新察',mult:18, cpl:1.86, share:0.150},
-    {k:'CC6',name:'超密',strokes:'16–18',ex:'繁囊藏',mult:23, cpl:2.00, share:0.218}
-  ];
-  // 六档所需倍率按字重切换：Regular 为原值，Medium/Bold 由全库各笔画档实测倍率中位数相对 Regular 同比换算
-  // 实测中位（Unihan笔画×三字重倍率表）：CC1 12/10/9 CC2 13/11/13 CC3 14/14/17 CC4 15/16/20 CC5 17/18/21 CC6 18/20/24
-  const HZ_TIER_MULT={Regular:[8,11,15,16,18,23],Medium:[7,9,15,17,19,26],Bold:[6,11,18,21,22,31]};
-  // ===== 汉字复杂度查询弹框（纯物理倍率，不含认知折扣） =====
-  // 数据：window.HANZI_DATA.weights = {Regular:{metric},Medium:{metric},Bold:{metric}}
-  //       每个 metric = {倍率: 汉字串}（思源黑体SC 对应字重 27527 字逐字渲染计算）
-  //       gb1/gb2 = GB2312 一级/二级字串；metric 顶层别名指向 Regular（兼容）
-  // 新物理倍率：detail[字重][字]=[横特征,竖特征,上下倍率,左右倍率,最终倍率,块数]
-  //   覆盖率按 freq[字] 字频加权，回答"日常阅读中多少比例的字能绝对看清"
-  const HZ_WEIGHTS=['Regular','Medium','Bold'];
-  const hzWeightMaps={};
-  function hzMultiplierMap(w){
-    w=HZ_WEIGHTS.includes(w)?w:'Regular';
-    if(hzWeightMaps[w])return hzWeightMaps[w];
-    const D=window.HANZI_DATA||{};
-    const src=(D.weights&&D.weights[w]&&D.weights[w].metric)||(w==='Regular'?D.metric:{})||{};
-    const map={};
-    for(const k in src)for(const ch of src[k])map[ch]=+k;
-    hzWeightMaps[w]=map;
-    return map;
-  }
-  /* ============================================================================
-     阅读识别曲线模型（心理测量函数 · 代理近似）
-     学术定义：单字 P_c(m)=logistic((ln m − μ_c)/s_c)，m=视角倍率；
-       聚合阅读速度 R(m)=[Σ w_c·P_c(m)/Σ w_c]^γ，γ=1/(1+κ·δ·domain)；
-       CPS 曲线法 = R 达 80% 平台的最小字号。
-     代理边界：μ_c 用 θ_c(几何) − a·熟悉度(rank) 左移；s_c 用熟悉度反推；
-       字频权重 w_c=1/log2(1+rank)。这些是理论近似，非真人测得的心理测量参数，
-       需心理物理实验（自适应阶梯法）标定后才能作为学术数据。
-     ============================================================================ */
-  const READCURVE={A:1.0, S0:0.12, S1:0.15, K0:6, TARGET:0.8, cache:{}};
-  function rcFam(r){return Math.max(0,1-Math.log10(Math.max(1,r||9900))/Math.log10(9900));}
-  function rcItems(alpha){
-    const key='a'+alpha;
-    if(READCURVE.cache[key])return READCURVE.cache[key];
-    const D=window.HANZI_DATA||{},det=(D.detail&&D.detail.Regular)||{},sets=D.charSets||{},rank=D.freqRank||{};
-    const chars=sets.p3500||'';
-    const out=[];
-    for(const c of chars){
-      const th=det[c]&&det[c][4];if(!th||th<=0)continue;
-      const f=rcFam(rank[c]);
-      out.push({c, mu:Math.log(th)-READCURVE.A*(alpha||0)*f,
-                s:READCURVE.S0+READCURVE.S1*(1-f),
-                w:rank[c]?1/Math.log2(1+rank[c]):0.02,
-                th:th});
-    }
-    READCURVE.cache[key]=out;
-    return out;
-  }
-  function rcP(item,m){return 1/(1+Math.exp(-(Math.log(Math.max(0.1,m))-item.mu)/item.s));}
-  function rcCurve(alpha,delta,domain){
-    const items=rcItems(alpha);
-    const W=items.reduce((s,i)=>s+i.w,0);
-    const kappa=READCURVE.K0*Math.max(0,Math.min(1,delta))*Math.max(0,Math.min(1,domain));
-    const gamma=1/(1+kappa);
-    const Pb=m=>items.reduce((s,i)=>s+i.w*rcP(i,m),0)/W;
-    const R=m=>Math.pow(Pb(m),gamma);
-    let lo=1,hi=120;
-    for(let k=0;k<64;k++){const mid=(lo+hi)/2;if(R(mid)<READCURVE.TARGET)lo=mid;else hi=mid;}
-    const cpsMult=(lo+hi)/2;
-    return {items,W,gamma,cpsMult,Pb,R,pAtCps:Pb(cpsMult)};
-  }
   // Canvas 按设备像素比设置真实分辨率：消除放大后的文字/线条糊边。
   // 返回逻辑尺寸（CSS px），绘图代码仍按逻辑坐标写，拖动的坐标换算也用逻辑宽度。
   window.fitCanvas=function fitCanvas(cv,cssH){
@@ -5957,305 +5607,6 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     ctx.setTransform(dpr,0,0,dpr,0,0);
     return {ctx:ctx,W:cssW,H:h};
   };
-  // 绘制阅读识别曲线 + 更新 CPS 拐点数值
-  function renderReadCurve(){
-    const cv=$('rc-chart');if(!cv)return;
-    const numv=(id,d)=>{const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)?v:d;};
-    const alpha=Math.max(0,Math.min(1,numv('cps-alpha',1)));
-    const delta=Math.max(0,Math.min(1,numv('cps-delta',0.35)));   // 0 有效：随机字串
-    const domain=Math.max(0,Math.min(1,numv('cps-domain',0.8)));
-    const vision=Math.max(0.1,numv('viewer-vision',1));
-    const reserve=Math.max(1,numv('cps-reserve',4));
-    const rc=rcCurve(alpha,delta,domain);
-    // CPS 用主公式（五因子链）的值——与页面顶部 CPS 完全一致，避免两套数字打架
-    const cpsMin=parseFloat(($('cps-result')||{}).textContent)||rc.cpsMult*reserve/vision;
-    // 设备标尺：CSS px → 视角角分（30cm 处），与主表同一换算
-    const dev=tmMedium(), appDmm=Math.max(1,parseFloat(($('tm-dist')||{}).value)||30)*10;
-    const mmPerPx=dev?dev.mmPerCssPx:0.1989;
-    const angOfPx=px=>2*Math.atan(px*mmPerPx/(2*appDmm))/radPerArcmin;
-    const pxOfAng=a=>2*appDmm*Math.tan(a*radPerArcmin/2)/mmPerPx;
-    const cpsPx=pxOfAng(cpsMin), px16=pxOfAng(36.5);
-    const set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
-    set('rc-cps',cpsMin.toFixed(1));
-    set('rc-px',cpsPx.toFixed(1));
-    set('rc-16ang','36.5');
-    set('rc-p',(rc.pAtCps*100).toFixed(0));
-    set('rc-over',(cpsPx/16).toFixed(2)+'×');
-
-    const fit=fitCanvas(cv,230);if(!fit)return;
-    const ctx=fit.ctx,W=fit.W,H=fit.H;
-    const L=44,R=12,T=14,B=34, pw=W-L-R, ph=H-T-B;
-    const pxMin=8,pxMax=28;
-    const X=px=>L+(px-pxMin)/(pxMax-pxMin)*pw;
-    const Y=p=>T+(1-p)*ph;
-    ctx.clearRect(0,0,W,H);
-    ctx.fillStyle='#f8fafc';ctx.fillRect(0,0,W,H);
-    // 网格 + 轴
-    ctx.strokeStyle='#e2e8f0';ctx.lineWidth=1;ctx.font='11px sans-serif';ctx.fillStyle='#64748b';
-    // 日常字号绿带 14–16px
-    ctx.fillStyle='#e8f5ee';ctx.fillRect(X(14),T,X(16)-X(14),ph);
-    for(const p of [0,0.25,0.5,0.75,1]){const y=Y(p);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();ctx.textAlign='right';ctx.fillText((p*100)+'%',L-6,y+4);}
-    for(const px of [8,10,12,14,16,18,20,22,24,26,28]){const x=X(px);ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,H-B);ctx.stroke();ctx.textAlign='center';ctx.fillText(px,x,H-B+15);}
-    ctx.fillStyle='#5F5E5A';ctx.textAlign='center';ctx.fillText('CSS 字号（px）',L+pw/2,H-4);
-    ctx.fillStyle='#0F6E56';ctx.textAlign='left';ctx.fillText('日常 14–16px',X(14)+4,T+13);
-    // 80% 平台线
-    ctx.strokeStyle='#f59e0b';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(L,Y(0.8));ctx.lineTo(W-R,Y(0.8));ctx.stroke();ctx.setLineDash([]);
-    ctx.fillStyle='#b45309';ctx.textAlign='left';ctx.fillText('80% 速度线',L+6,Y(0.8)-5);
-    // 单字 S 曲线（受开关控制）
-    if($('rc-show-single')&&$('rc-show-single').checked){
-      const demo=['的','口','日','木','森','置','矗'];
-      const palette=['#94a3b8','#3b82f6','#10b981','#f59e0b','#8b5cf6','#ec4899','#7c3aed'];
-      demo.forEach((ch,i)=>{
-        const it=rc.items.find(o=>o.c===ch);if(!it)return;
-        ctx.strokeStyle=palette[i%palette.length];ctx.lineWidth=1;ctx.globalAlpha=0.5;
-        ctx.beginPath();let first=true;
-        for(let k=0;k<=80;k++){const px=pxMin+(pxMax-pxMin)*k/80;const m=angOfPx(px)/vision;const p=rcP(it,m);
-          if(first){ctx.moveTo(X(px),Y(p));first=false;}else ctx.lineTo(X(px),Y(p));}
-        ctx.stroke();ctx.globalAlpha=1;
-      });
-    }
-    // 聚合 R(px) 曲线
-    ctx.strokeStyle='#0f766e';ctx.lineWidth=2.5;ctx.beginPath();let f2=true;
-    for(let k=0;k<=160;k++){const px=pxMin+(pxMax-pxMin)*k/160;const m=angOfPx(px)/vision;const p=rc.R(m);
-      if(f2){ctx.moveTo(X(px),Y(p));f2=false;}else ctx.lineTo(X(px),Y(p));}
-    ctx.stroke();
-    // 当前 CPS 竖线 + 红点（落在聚合曲线上）
-    const cx=X(cpsPx),cy=Y(rc.R(angOfPx(cpsPx)/vision));
-    ctx.strokeStyle='#dc2626';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);
-    ctx.beginPath();ctx.moveTo(cx,T);ctx.lineTo(cx,H-B);ctx.stroke();ctx.setLineDash([]);
-    ctx.fillStyle='#dc2626';ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);ctx.fill();
-    ctx.font='bold 12px sans-serif';ctx.textAlign=cx>W-160?'right':'left';
-    ctx.fillText('CPS '+cpsPx.toFixed(1)+'px',cx+(cx>W-160?-8:8),cy+18);
-    // 图例（放右下空白处，避开曲线与绿带标签）
-    ctx.font='11px sans-serif';ctx.textAlign='left';
-    ctx.fillStyle='#0f766e';ctx.fillText('━ 能认出的字比例',L+pw-170,H-B-22);
-    ctx.fillStyle='#dc2626';ctx.fillText('┃ 当前 CPS',L+pw-170,H-B-8);
-  }
-  function renderHz(){
-    if(!$('hz-body'))return;
-    const w=$('hz-weight')?$('hz-weight').value:'Regular';
-    const mult=Math.max(1,parseFloat($('hz-mult').value)||15);
-    const appDistCm=Math.max(1,parseFloat($('tm-dist').value)||30);
-    const D=window.HANZI_DATA||{};
-    const detail=D.detail||{};
-    const det=detail[w]||{};
-    const sets=D.charSets||{};
-    const put=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
-    // ===== 四层：1000 / 2000 / 3500 / 全字库 27527 =====
-    const allChars=Object.keys(det);
-    const levelDefs=[[1000,sets.p1000||''],[2000,sets.p2000||''],[3500,sets.p3500||''],[allChars.length,allChars]];
-    const levelStats=levelDefs.map(([n,s])=>{
-      const chars=[...s].filter(c=>det[c]);
-      const seen=new Set();const uniq=chars.filter(c=>!seen.has(c)&&seen.add(c));
-      const ok=uniq.filter(c=>det[c][4]<=mult);
-      return {n,chars:uniq,ok:ok.length,pct:uniq.length?ok.length/uniq.length*100:0};
-    });
-    // 倍率分档表基准：前3500字表
-    const s3500=levelStats[2];
-    // 四层卡片（可展开看具体字）
-    const grid=$('hz-level-cards');
-    if(grid){
-      grid.innerHTML=levelStats.map((st,i)=>{
-        const okChars=st.chars.filter(c=>det[c][4]<=mult);
-        const noChars=st.chars.filter(c=>det[c][4]>mult);
-        return '<div class="hz-level-card">'+
-          '<div class="lv-title">'+(i===3?'全字库 '+st.n+' 字':'前 '+st.n+' 字')+' <span class="lv-pct">'+st.pct.toFixed(1)+'%</span></div>'+
-          '<div class="lv-bar"><i style="width:'+st.pct.toFixed(1)+'%"></i></div>'+
-          '<div class="lv-num">看清 '+okChars.length+' 字 · 看不清 '+noChars.length+' 字</div>'+
-          '<button class="lv-toggle" data-lv="'+i+'">查看具体字</button>'+
-          '<div class="lv-chars" id="hz-lv-chars-'+i+'">'+
-            '<div style="color:#16a34a;margin-bottom:4px">✓ 能看清（'+okChars.length+'）：'+okChars.join('')+'</div>'+
-            '<div style="color:#dc2626">✗ 看不清（'+noChars.length+'）：'+noChars.join('')+'</div>'+
-          '</div></div>';
-      }).join('');
-      grid.querySelectorAll('.lv-toggle').forEach(btn=>{
-        btn.addEventListener('click',()=>{
-          const i=btn.getAttribute('data-lv');const el=$('hz-lv-chars-'+i);
-          if(el){el.classList.toggle('show');btn.textContent=el.classList.contains('show')?'收起':'查看具体字';}
-        });
-      });
-    }
-    // ===== 倍率分档表（基于3500字表） =====
-    const bins=[[0,10],[10,12],[12,15],[15,18],[18,22],[22,999]];
-    let cum=0;
-    const tierRows=bins.map(([lo,hi])=>{
-      const inBin=s3500.chars.filter(c=>det[c][4]>=lo&&det[c][4]<hi);
-      const share=inBin.length/s3500.chars.length*100;cum+=share;
-      const ex=inBin.slice(0,6).join('');
-      const loM=lo===0?1:lo;
-      const covered=mult>=loM;
-      const physMM=2*appDistCm*10*Math.tan(loM*radPerArcmin/2);
-      return '<tr class="'+(covered?'covered ':'')+'">'+
-        '<td><b>'+lo+'–'+(hi===999?'∞':hi)+'×</b></td><td>'+inBin.length+'</td>'+
-        '<td>'+share.toFixed(1)+'%</td><td>'+cum.toFixed(1)+'%</td>'+
-        '<td>'+(ex||'—')+'</td><td>'+physMM.toFixed(2)+' mm</td>'+
-        '<td class="'+(covered?'ok':'no')+'">'+(covered?'✓':'—')+'</td></tr>';
-    }).join('');
-    $('hz-body').innerHTML=tierRows;
-    const dw=$('hz-dist-weight');if(dw)dw.textContent=w+' · 3500字表';
-    // ===== 覆盖曲线（三条：1000/2000/3500） =====
-    drawHzChart(levelStats,mult);
-    // ===== 单字查询表格 =====
-    const ch=($('hz-char').value||'').trim();
-    const box=$('hz-single');
-    const CONFUSE=new Set([...'己已巳未末日曰人入八士土木术大犬王玉天夫']);
-    const errRange=(c,f)=>{
-      if(CONFUSE.has(c))return{v:'15~35%',cls:'hz-err-c'};
-      if(f<=7)return{v:'10~25%',cls:'hz-err-b'};
-      if(f<=12)return{v:'5~15%',cls:'hz-err-b'};
-      return{v:'<5%',cls:'hz-err-a'};
-    };
-    if(ch&&box){
-      const c=ch[0];
-      const hasAny=HZ_WEIGHTS.some(x=>detail[x]&&detail[x][c]);
-      if(hasAny){
-        const wname={Regular:'Regular 400',Medium:'Medium 500',Bold:'Bold 700'};
-        const rows=HZ_WEIGHTS.map(x=>{
-          const d=(detail[x]||{})[c];
-          if(!d)return '<tr><td>'+wname[x]+'</td><td colspan="9" style="color:var(--muted)">缺数据</td></tr>';
-          const isNew=d.length>=6;
-          const gh=d[0],gv=isNew?d[1]:d[0];
-          const up=isNew?d[2]:d[1],lr=isNew?d[3]:d[2],f=isNew?d[4]:d[3],nb=isNew?d[5]:1;
-          // 反推整字宽高：h=gh×up, w=gv×lr
-          const H=Math.round(gh*up),W=Math.round(gv*lr);
-          const gAll=Math.min(gh,gv);
-          const fAll=Math.max(H,W)/gAll;
-          const noH=!isFinite(up)||up<0.5, noV=!isFinite(lr)||lr<0.5;
-          const er=errRange(c,f);
-          return '<tr class="'+(x===w?'sel':'')+'">'+
-            '<td style="text-align:left">'+wname[x]+'</td>'+
-            '<td>'+W+'×'+H+'</td>'+
-            '<td>'+Math.round(gh)+'</td><td>'+Math.round(gv)+'</td>'+
-            '<td>'+Math.round(gAll)+'</td><td>'+nb+'</td>'+
-            '<td>'+(noH?'—':up.toFixed(1)+'×')+'</td><td>'+(noV?'—':lr.toFixed(1)+'×')+'</td>'+
-            '<td class="final">'+f.toFixed(1)+'×</td>'+
-            '<td>'+fAll.toFixed(1)+'×</td>'+
-            '<td class="'+er.cls+'">'+er.v+'</td></tr>';
-        }).join('');
-        const curD=(detail[w]||{})[c];
-        const cF=curD?(curD.length>=6?curD[4]:curD[3]):null;
-        const note=curD?('「'+c+'」当前 '+w+'：最终倍率 '+cF.toFixed(1)+'× → 视力1.0(MAR=1′)时需 '+cF.toFixed(1)+'′；视力0.5时需 '+(cF*2).toFixed(1)+'′。'):'';
-        box.innerHTML='<h4>「'+c+'」三字重分辨倍率对照</h4>'+
-          '<div class="hz-sub">横/竖特征=1000设计网格下按部件分块，测主流笔画厚度与平行笔画空隙（空隙位置跨列稳定才算，斜笔夹角漂移的剔除）取小值，整字取各块最小，单位：设计单位。全局特征=横竖特征取小，全局倍率=整字长边÷全局特征。无对应笔画结构的方向显示「—」。'+note+'</div>'+
-          '<table class="hz-wt-tbl"><thead><tr><th style="text-align:left">字重</th><th>整字宽×高</th><th>横向最小笔画/间隙</th><th>竖向最小笔画/间隙</th><th>全局最小特征</th><th>结构块数</th><th>上下倍率</th><th>左右倍率</th><th>最终倍率</th><th>全局倍率</th><th>AI识错率</th></tr></thead><tbody>'+rows+'</tbody></table>';
-      }else box.textContent='「'+c+'」不在思源黑体SC 字库或缺少数据。';
-    }else box.textContent='输入一个汉字，查看它在 Regular / Medium / Bold 三字重下的笔画特征、整字尺寸与所需分辨倍率。';
-  }
-  // 覆盖曲线绘制（四条：1000/2000/3500/全字库）
-  function drawHzChart(levelStats,mult){
-    const cv=$('hz-chart');if(!cv||!cv.getContext)return;
-    const fit=fitCanvas(cv,200);if(!fit)return;
-    const ctx=fit.ctx,W=fit.W,H=fit.H;
-    const L=44,R=12,T=14,B=28;
-    ctx.clearRect(0,0,W,H);
-    const x=v=>L+(v-5)/(35-5)*(W-L-R);
-    const y=v=>H-B-(v/100)*(H-T-B);
-    // 网格
-    ctx.strokeStyle='#e2e8f0';ctx.lineWidth=1;ctx.fillStyle='#94a3b8';ctx.font='10px sans-serif';
-    for(let p=0;p<=100;p+=25){ctx.beginPath();ctx.moveTo(L,y(p));ctx.lineTo(W-R,y(p));ctx.stroke();ctx.textAlign='right';ctx.fillText(p+'%',L-4,y(p)+3);}
-    for(let m=5;m<=35;m+=5){ctx.beginPath();ctx.moveTo(x(m),T);ctx.lineTo(x(m),H-B);ctx.stroke();ctx.textAlign='center';ctx.fillText(m+'×',x(m),H-B+14);}
-    // 四条曲线（预排序倍率数组 + 二分查找，避免重复filter）
-    const colors=['#16a34a','#2563eb','#7c3aed','#dc2626'];
-    const detCur=(window.HANZI_DATA.detail||{})[document.getElementById('hz-weight').value]||{};
-    const sortedArrs=levelStats.map(st=>st.chars.map(c=>detCur[c][4]).sort((a,b)=>a-b));
-    const countLE=(arr,m)=>{let lo=0,hi=arr.length;while(lo<hi){const mid=(lo+hi)>>1;if(arr[mid]<=m)lo=mid+1;else hi=mid;}return lo;};
-    levelStats.forEach((st,idx)=>{
-      ctx.strokeStyle=colors[idx];ctx.lineWidth=idx>=2?2.5:1.6;ctx.beginPath();
-      let first=true;
-      for(let m=5;m<=35;m+=0.25){
-        const a=sortedArrs[idx];const p=a.length?countLE(a,m)/a.length*100:0;
-        if(first){ctx.moveTo(x(m),y(p));first=false;}else ctx.lineTo(x(m),y(p));
-      }
-      ctx.stroke();
-    });
-    // 图例
-    ctx.font='10px sans-serif';ctx.textAlign='left';
-    levelStats.forEach((st,idx)=>{ctx.fillStyle=colors[idx];ctx.fillText((idx===3?'全':st.n+'字'),L+8+idx*52,T+10);});
-    // 当前倍率竖线
-    if(mult>=5&&mult<=35){
-      ctx.strokeStyle='#dc2626';ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(x(mult),T);ctx.lineTo(x(mult),H-B);ctx.stroke();ctx.setLineDash([]);
-      const bset=sortedArrs[3];
-      const p=bset.length?countLE(bset,mult)/bset.length*100:0;
-      ctx.fillStyle='#dc2626';ctx.beginPath();ctx.arc(x(mult),y(p),4,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle='#dc2626';ctx.font='bold 11px sans-serif';ctx.textAlign='left';
-      ctx.fillText(mult.toFixed(1)+'× → '+p.toFixed(1)+'%',Math.min(x(mult)+8,W-90),T+24);
-    }
-  }
-
-  // 阅读任务 = 文本预测度δ（材料侧）× 判读精度cog（任务侧）的常见搭配（原两选项语义重合，合并如此）
-  const CPS_TASKS={
-    skim:   {delta:0.35,cog:0.85,label:'扫读·容忍错字'},
-    general:{delta:0.35,cog:1,   label:'一般阅读·流畅'},
-    proof:  {delta:0.35,cog:1.2, label:'校对·零错误容忍'},
-    idiom:  {delta:0.5, cog:1,   label:'成语熟语·强预测'},
-    random: {delta:0,   cog:1,   label:'随机字串·无语境'}
-  };
-  const DELTA_LABEL={'0':'随机字串 0','0.15':'低预测句 0.15','0.35':'一般文章 0.35','0.5':'成语俗语 0.5'};
-  // 选定阅读任务：把 δ/cog 写回隐藏字段供 cpsCalc 读取，并更新 δ 展示
-  function applyCpsTask(key){
-    const t=CPS_TASKS[key]||CPS_TASKS.general;
-    const d=$('cps-delta'),c=$('cps-cog');
-    if(d)d.value=String(t.delta);
-    if(c)c.value=String(t.cog);
-    const show=$('cps-delta-show');
-    if(show)show.textContent=DELTA_LABEL[String(t.delta)]||('δ '+t.delta);
-    const sel=$('cps-task');if(sel)sel.value=CPS_TASKS[key]?key:'general';
-  }
-  // 当前选中的小数视力值（两个视力下拉的 value 都是小数，5分下拉仅显示文字不同）
-  function currentVision(){
-    const scale=$('cps-vscale').value;
-    const sel=scale==='five'?$('cps-vision-five'):$('cps-vision-dec');
-    return Math.max(0.05,parseFloat(sel.value)||1);
-  }
-  // 五因子链：CPS = 基础视角 × 字库倍率 × 认知系数 × 视力储备
-  //   认知系数 = 判读精度 × (1 − 饱和认知折扣)
-  //   两条认知通道用「并集饱和」组合：A字形熟悉度(字频,自下而上) + B语境预测(文本×读者,自上而下)
-  //   总折扣 = dA + dB − dA×dB（并集，避免简单相加过头），并封顶 0.55 → 系数下限 0.45
-  function cpsCalc(){
-    const num=(id,d)=>{const el=$(id);const v=el?parseFloat(el.value):NaN;return isFinite(v)?v:d;};
-    const mar=1/currentVision();                 // 标准MAR = 1/小数视力（国标：视角倒数）
-    const age=num('cps-age',1),light=num('cps-light',1),contrast=num('cps-contrast',1),time=num('cps-time',1);
-    const motion=num('cps-motion',1),eye=num('cps-eye',1),read=num('cps-readmode',1.1);
-    const sceneK=age*light*contrast*time*motion*eye*read;            // 场景修正系数
-    const readAcuity=mar*sceneK;                                     // 基础视角(角分)
-    const glyph=Math.max(1,num('cps-glyph',18));                     // 字库倍率（0认知绝对看清）
-
-    // 通道 A（自下而上·字形熟悉度）：识字量 α 决定对目标字表的熟悉比例
-    //   3500字表平均熟悉度 0.22（Jun Da 字频 log 映射），成人满档折扣 0.22；上限 0.25
-    const alpha=Math.max(0,Math.min(1,num('cps-alpha',1)));
-    const dA=alpha*0.25;                                             // 通道A折扣 0~0.25
-
-    // 通道 B（自上而下·语境预测）：文本 δ × 读者领域熟悉度 domain
-    const delta=Math.max(0,Math.min(1,num('cps-delta',0.35)));       // 文本可预测度
-    const domain=Math.max(0,Math.min(1,num('cps-domain',0.8)));      // 读者领域熟悉度
-    const dB=delta*domain*0.5;                                       // 通道B折扣 0~0.5
-
-    // 并集饱和：两折扣不简单相加（会过头），用 1−(1−dA)(1−dB)，再封顶 0.55
-    const dTotal=Math.min(0.55,dA+dB-dA*dB);
-    const cogK=1-dTotal;                                             // 认知系数（下限 0.45）
-    const cog=num('cps-cog',1);                                      // 判读精度（扫读0.85/校对1.2）
-    const taskK=cog;                                                 // 精度独立乘，不并入折扣
-
-    // ⑤ 视力储备：临界看清 → 舒适阅读的裕度放大（低视力光学经典参数 2–4×，默认 4.0×）
-    const reserve=Math.max(1,num('cps-reserve',4));
-    const cps=readAcuity*glyph*cogK*taskK*reserve;
-    return {mar,sceneK,readAcuity,glyph,alpha,dA,delta,domain,dB,dTotal,cogK,cog,taskK,reserve,cps};
-  }
-  // 同步视力档位：主值来自导航栏 viewer-vision（小数），写入两个下拉；派生标准MAR 显示
-  function syncCpsVision(v){
-    const num=Math.max(0.05,parseFloat(v)||1);
-    // 用数值匹配 option 的实际 value（避免 "2" 与 "2.0" 字符串不等导致下拉变空）
-    const pick=sel=>{
-      if(!sel)return;
-      const hit=[...sel.options].find(o=>Math.abs(parseFloat(o.value)-num)<1e-6);
-      sel.value=hit?hit.value:String(num);
-    };
-    pick($('cps-vision-dec')); pick($('cps-vision-five'));
-    const mar=(1/num).toFixed(2);
-    if($('cps-mar-val'))$('cps-mar-val').textContent=mar;
-    if($('cps-mar'))$('cps-mar').textContent=mar;
-  }
-
   // 应用媒介信息：读取导航栏全局字段（im-*，第二页图片与本页文字共用）
   // 返回物理短边(mm) 与 每 CSS px 物理毫米。
   function tmMedium(){
@@ -6406,7 +5757,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   function ratioValue(){
     return Math.max(1,parseFloat($('sc-ratio-custom').value)||1.25);
   }
-  // 正文初始视角：默认固定 24.2′ 暂不联动；null=跟随第四页 CPS 推算；数字=手动覆盖（角分）
+  // 正文初始视角：默认固定 24.2′；数字=手动覆盖（角分），清空恢复 24.2′
   let baseAngleManual=24.2;
   // 同步列表高亮 + 隐藏镜像下拉/输入框（供外部读取当前比例）
   function syncRatioUI(){
@@ -6434,49 +5785,13 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(!dev)return;
     const isPrint=dev.mode==='print';
     const PT_PER_MM=72/25.4;                        // 1pt = 25.4/72 mm，印刷字号用物理单位 pt
-    // 正文（平台期）临界视角 = 场景面板算出的 CPS；在「终端设备距离」处达到该视角所需的物理字高 hApp
-    const cps=cpsCalc();
-    const cpsArcmin=(baseAngleManual!==null?baseAngleManual:cps.cps);
+    // 正文初始视角：固定默认 24.2′，可手动改写
+    const cpsArcmin=(baseAngleManual!==null?baseAngleManual:24.2);
     const theta=cpsArcmin*radPerArcmin;
-    // 同步表头「正文初始视角」：手动态显示手动值并标注来源；自动态显示 CPS 推算值
     const baEl=$('base-angle'), baBox=$('sc-tb-angle'), baSrc=$('base-angle-src');
     if(baEl && document.activeElement!==baEl) baEl.value=cpsArcmin.toFixed(1);
     if(baBox)baBox.classList.toggle('manual',baseAngleManual!==null);
-    if(baSrc)baSrc.textContent=(baseAngleManual!==null?(Math.abs(baseAngleManual-24.2)<0.05?'固定默认 24.2′ · 未联动':'手动覆盖 · 原CPS '+cps.cps.toFixed(1)+'′'):'来源：第四页 CPS 推算');
-    // 同步 CPS 面板显示（五因子链）
-    const disp=(id,v)=>{if($(id))$(id).textContent=v;};
-    disp('cps-result',cps.cps.toFixed(1));
-    disp('cps-result2',cps.cps.toFixed(1));
-    disp('cps-scenemar',cps.readAcuity.toFixed(2));
-    disp('cps-mar',cps.mar.toFixed(2));
-    disp('cps-scene-k',cps.sceneK.toFixed(2));
-    // 因子卡片值
-    disp('cf-vision-v',cps.readAcuity.toFixed(2));
-    disp('cf-glyph-v',cps.glyph.toFixed(1));
-    disp('cf-cog-v',(1-cps.dA).toFixed(2));        // ③只显示通道A自身系数
-    disp('cf-task-v',(1-cps.dB).toFixed(2));       // ④只显示通道B自身系数
-    disp('cf-reserve-v',cps.reserve.toFixed(2));
-    // 因子卡片副标题
-    const vScale=$('cps-vscale'),vNum=currentVision();
-    disp('cf-vision-sub','视力'+vNum.toFixed(1)+' · 场景×'+cps.sceneK.toFixed(2));
-    disp('cf-glyph-sub','点开调倍率 · 看覆盖率');
-    const alphaSel=$('cps-alpha');
-    if(alphaSel){
-      const aName={0:'识字初期',0.35:'小学中年级',0.7:'中学',1:'成人熟练'}[parseFloat(alphaSel.value)]||'成人';
-      disp('cf-cog-sub',aName+' · 字形折扣'+Math.round(cps.dA*100)+'%');
-    }
-    const taskSel=$('cps-task'),domSel=$('cps-domain');
-    if(taskSel){
-      const tName=taskSel.options[taskSel.selectedIndex]?.textContent.split(' · ')[0]||'一般阅读';
-      disp('cf-task-sub',tName+' · 语境折扣'+Math.round(cps.dB*100)+'%');
-    }
-    const reserveSel=$('cps-reserve');
-    if(reserveSel)disp('cf-reserve-sub',reserveSel.options[reserveSel.selectedIndex]?.textContent.split(' · ')[0]||'IOVS 基准');
-    // 气泡内提示
-    disp('cps-cogshow',(1-cps.dA).toFixed(2));
-    disp('cps-cogshow2',cps.cog.toFixed(2));
-    disp('cps-domain-show',cps.domain.toFixed(1));
-    disp('cps-taskcoef',cps.taskK.toFixed(2));
+    if(baSrc)baSrc.textContent=(Math.abs(cpsArcmin-24.2)<0.05?'固定默认 24.2′':'手动覆盖');
     const hApp=2*appDmm*Math.tan(theta/2);       // 表格基准字高（不随预览模式变化）
     const pxBase=hApp/dev.mmPerCssPx;
     // 实时预览：渲染在电脑屏幕上，用「电脑屏幕每 CSS px 毫米」换算。
@@ -6643,8 +5958,6 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     syncRatioUI();
     placeGrpBox();       // 各设备组淡色框按列边界定位
     updateHeadPin();     // 表头吸顶状态（通栏切换）
-    renderHz();          // 汉字倍率覆盖率（弹框打开时更新）
-    renderReadCurve();   // 阅读识别曲线 + CPS 拐点（随 α/δ/domain 联动）
   }
 
   // 表头设备组淡色框：每个框按 data-cls 对应的 .hg-dev 列边界定位，正好包住这一组
@@ -6708,98 +6021,9 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   // 人距当前设备距离改用推荐值：移入表头等比列后，通过列头旁的隐藏按钮/委托触发
   // （保留入口：若存在 #sc-use-rec 则绑定）
   if($('sc-use-rec'))$('sc-use-rec').addEventListener('click',()=>{devDistManual=null;render();});
-  // 观看者视力：唯一数据源在导航栏气泡（小数记录），改动同步到 CPS 面板两个视力下拉
-  $('viewer-vision').addEventListener('change',()=>{
-    syncCpsVision($('viewer-vision').value);
-    render();
-  });
-  // CPS 面板：记录法切换显示对应下拉、同步视力；选档位反写导航栏并派生标准MAR
-  if($('cps-vscale'))$('cps-vscale').addEventListener('change',()=>{
-    const five=$('cps-vscale').value==='five';
-    $('cps-vision-dec').hidden=five; $('cps-vision-five').hidden=!five;
-    syncCpsVision(currentVision());
-    render();
-  });
-  ['cps-vision-dec','cps-vision-five'].forEach(id=>{
-    if($(id))$(id).addEventListener('change',e=>{
-      const v=parseFloat(e.target.value)||1;
-      // 反写导航栏（用数值匹配 option 实际 value，避免 "2"/"2.0" 不匹配）
-      const nav=$('viewer-vision');
-      const hit=[...nav.options].find(o=>Math.abs(parseFloat(o.value)-v)<1e-6);
-      nav.value=hit?hit.value:String(v);
-      syncCpsVision(v); render();
-    });
-  });
-  // 汉字复杂度查询弹框：开关 + 倍率输入 + 单字查询 + 用当前 CPS 倍率
-  if($('hz-open'))$('hz-open').addEventListener('click',()=>{
-    const m=$('hz-modal');if(m)m.classList.add('show');renderHz();
-  });
-  if($('hz-modal-close'))$('hz-modal-close').addEventListener('click',()=>{
-    const m=$('hz-modal');if(m)m.classList.remove('show');
-  });
-  if($('hz-modal'))$('hz-modal').addEventListener('click',e=>{
-    if(e.target===$('hz-modal'))e.target.classList.remove('show');
-  });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('hz-modal'))$('hz-modal').classList.remove('show');});
-  if($('hz-mult'))$('hz-mult').addEventListener('input',syncGlyphFactor);
-  // 视角倍率「标题文字」= 拖拽把手：按住水平拖动改倍率（每像素 0.1×）；输入框本身保持普通可编辑
-  (function(){
-    const el=$('hz-mult'),handle=$('hz-mult-drag');if(!el||!handle)return;
-    let dragging=false,moved=false,startX=0,startVal=0,raf=0;
-    const MIN=1,MAX=64,SENS=0.1;   // 每像素变化 0.1×，与 step 一致
-    handle.addEventListener('pointerdown',e=>{
-      if(e.button!==0)return;       // 仅左键
-      dragging=true;moved=false;startX=e.clientX;startVal=parseFloat(el.value)||17.6;
-      e.preventDefault();           // 防止拖动时选中标题文字
-    });
-    document.addEventListener('pointermove',e=>{
-      if(!dragging)return;
-      const dx=e.clientX-startX;
-      if(!moved&&Math.abs(dx)<3)return;   // 位移小于 3px 视为点击，不触发拖动
-      if(!moved){moved=true;document.body.classList.add('hz-dragging');handle.classList.add('dragging');}
-      let v=startVal+dx*SENS;
-      v=Math.max(MIN,Math.min(MAX,Math.round(v*10)/10));
-      el.value=v.toFixed(1);
-      if(!raf)raf=requestAnimationFrame(()=>{raf=0;syncGlyphFactor();});  // 每帧最多重算一次
-    });
-    const end=()=>{
-      if(!dragging)return;
-      dragging=false;
-      document.body.classList.remove('hz-dragging');
-      handle.classList.remove('dragging');
-      if(raf){cancelAnimationFrame(raf);raf=0;syncGlyphFactor();}  // 同步最后一次变化
-    };
-    document.addEventListener('pointerup',end);
-    document.addEventListener('pointercancel',end);
-  })();
-  if($('hz-char'))$('hz-char').addEventListener('input',renderHz);
-  if($('hz-weight'))$('hz-weight').addEventListener('change',renderHz);
-  // 弹框倍率 → ②字库倍率因子：调倍率实时回写 cps-glyph，主公式与覆盖率同步更新
-  function syncGlyphFactor(){
-    const m=parseFloat($('hz-mult')?.value)||17.6;
-    const g=$('cps-glyph');if(g)g.value=String(Math.max(1,m));
-    dispSafe('cf-glyph-v',m.toFixed(1));
-    render();   // 重算 CPS 主公式；render 末尾会调 renderHz 更新弹框覆盖率
-  }
-  function dispSafe(id,v){const el=$(id);if(el)el.textContent=v;}
-  // 因子卡片气泡开关：点卡片按钮展开/收起对应气泡，点外部关闭
-  document.querySelectorAll('.cps-factor-btn').forEach(btn=>{
-    btn.addEventListener('click',e=>{
-      e.stopPropagation();
-      const card=btn.closest('.cps-factor');
-      const wasOpen=card.classList.contains('open');
-      closeAllBubbles();
-      if(!wasOpen){card.classList.add('open');const b=card.querySelector('.pop-bubble');if(b)b.classList.add('show');}
-    });
-  });
+  // 观看者视力：唯一数据源在导航栏气泡（小数记录）
+  $('viewer-vision').addEventListener('change',()=>{render();});
   document.addEventListener('click',ev=>closeAllBubbles(ev));
-  // 阅读任务改动实时重渲染（其余因子同理）
-  if($('cps-task'))$('cps-task').addEventListener('change',e=>{applyCpsTask(e.target.value);render();});
-  ['cps-age','cps-light','cps-contrast','cps-time','cps-motion','cps-eye','cps-readmode','cps-alpha','cps-domain','cps-reserve'].forEach(id=>{
-    if($(id))$(id).addEventListener('input',render);
-    if($(id))$(id).addEventListener('change',render);
-  });
-  if($('rc-show-single'))$('rc-show-single').addEventListener('change',renderReadCurve);
 
   // 表头「倍率」入口二：复用顶部比例气泡，临时锚定到该列头下方
   function placePop(pop,anchor){
@@ -7178,10 +6402,6 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     inp.addEventListener('change',apply);
   })();
   // 说明：原「人距当前设备」输入框已改为等比模式下的表格列，不再有独立显隐框。
-  // 初始化：CPS 视力下拉跟随导航栏，派生标准MAR；场景选标准阅读
-  syncCpsVision($('viewer-vision').value);
-  applyCpsTask('general');   // 初始化阅读任务：一般阅读（δ=0.35、判读精度=1）
-  // ②字库倍率以弹框 hz-mult 为准（默认17.6×=3500字95%覆盖），cps-glyph 已同步初值
   // 设备观看距离联动
   $('tm-dist').addEventListener('input',render);
   // 全局设备信息（sd-*）变化 → 屏幕标尺变化 → 实时预览重算
@@ -7205,7 +6425,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   document.querySelectorAll('input[name=im-medium]').forEach(r=>r.addEventListener('change',()=>{resetTmDistToRec();render();}));
   // 切到第三页时重算（全局媒介可能在别的页改过）
   document.querySelectorAll('.topnav .tab').forEach(tab=>{
-    tab.addEventListener('click',()=>{if(tab.dataset.page==='page-viewdist'||tab.dataset.page==='page-cps')render();});
+    tab.addEventListener('click',()=>{if(tab.dataset.page==='page-viewdist')render();});
   });
   // 首次渲染（延迟到预设载入后）
   setTimeout(render,0);
@@ -7835,8 +7055,8 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     keys.forEach(k=>{const i=idx.get(k);if(i!==undefined&&c.arr[i]<=thr)cnt++;});
     return {pct:tot?cnt/tot:0,cnt:cnt,tot:tot};
   }
-  // 覆盖率显示：上限是所选字表频率总和 99.978%（100% 对应全部汉字），接近上限用三位小数，避免 99.978 被 toFixed(1) 进位成 100.0
-  const fmtCov=v=>{const c=Math.min(99.978,Math.max(0,v));return c>=99.9?c.toFixed(3):c.toFixed(1);};
+  // 覆盖率显示：上限是所选字表频率总和 99.95%（100% 对应全部汉字），接近上限用三位小数，避免 99.95 被 toFixed(1) 进位成 100.0
+  const fmtCov=v=>{const c=Math.min(99.95,Math.max(0,v));return c>=99.9?c.toFixed(3):c.toFixed(1);};
   function renderHz(){
     if(!DB||!g6('c6-hz-level-cards'))return;
     const w=COVW;                      // 覆盖率区判定字重，独立于下方查字区
@@ -7863,7 +7083,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     const fv=fmtCov(freqHit);
     const fcInput=g6('c6-freqcov-input');
     if(fcInput&&document.activeElement!==fcInput&&!_freqEditing)fcInput.value=fv+'%';
-    if(g6('c6-freqcov-range'))g6('c6-freqcov-range').value=String(Math.min(99.978,freqHit));
+    if(g6('c6-freqcov-range'))g6('c6-freqcov-range').value=String(Math.min(99.95,freqHit));
     // 字重同步（全页唯一字重源）：隐藏 select + 右上角弹框里的单选按钮高亮
     const wSel=g6('c6-weight-sel');if(wSel&&String(wSel.value)!==String(COVW))wSel.value=String(COVW);
     document.querySelectorAll('#c6-weight-opts button').forEach(b=>b.classList.toggle('on',String(b.dataset.w)===String(COVW)));
@@ -8186,7 +7406,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     })();
     // 核心联动：拖「频率覆盖率」或点快捷档 → 反推刚好达标的最小 CPS
     const applyFreqCov=p=>{
-      const pp=Math.min(99.978,Math.max(0,parseFloat(p)||0));
+      const pp=Math.min(99.95,Math.max(0,parseFloat(p)||0));
       TARGET_CPS=cpsForFreqCov(pp,COVW);_popPinned=false;closeCharPop();
       updateChain();renderHz();
     };
@@ -8228,7 +7448,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
       if(box){
         const stepBy=d=>{
           const cur=numOf(freqIn.value);const base=isFinite(cur)?cur:0;
-          const v=Math.min(99.978,Math.max(0,Math.round((base+d)*10)/10));
+          const v=Math.min(99.95,Math.max(0,Math.round((base+d)*10)/10));
           freqIn.value=fmtCov(v)+'%';freqRng&&(freqRng.value=String(v));applyFreqCov(v);
         };
         const up=box.querySelector('.ns-up'),down=box.querySelector('.ns-down');
@@ -8250,7 +7470,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
       window.addEventListener('mousemove',e=>{
         if(!dragging)return;
         const scale=e.shiftKey?0.01:0.1;      // 每像素 0.1%，Shift 精调 0.01%
-        const v=Math.min(99.978,Math.max(0,Math.round((startVal+(e.clientX-startX)*scale)*100)/100));
+        const v=Math.min(99.95,Math.max(0,Math.round((startVal+(e.clientX-startX)*scale)*100)/100));
         freqIn.value=fmtCov(v)+'%';          // 拖动中直接显示目标百分比（含 %）
         if(freqRng)freqRng.value=String(v);
         applyFreqCov(v);
@@ -8397,7 +7617,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     if(!DB){setTxt('c6-loading','数据载入失败（cps6-data.js 未加载）。');return;}
     g6('c6-chips').innerHTML=EX.map(c=>'<button type="button" class="c6-chip">'+c+'</button>').join(' ');
     g6('c6-stories').innerHTML=STORIES.map(s=>'<button type="button" class="c6-story" data-c="'+s.ch+'"><div class="big">'+s.head+'</div><p>'+s.body+'</p></button>').join('');
-    g6('c6-foot').textContent='数据：Noto Sans SC，'+(window.CPS6_META.chars||Object.keys(DB).length)+' 字（通用规范一级 3500 + 扩展新增 '+(Object.keys(DB).length-3500)+'）× 4 字重，版本 '+window.CPS6_META.version+'；字频校准版：日常全部汉字频率=100%，8105 字合计约 99.978%，剩余约 0.022% 为表外字。公式 CPS = θ × MAR × [1 − u(1 − D)] × K（u、MAR、K 均由当前观看者参数决定，K 默认 3.4）。';
+    g6('c6-foot').textContent='数据：Noto Sans SC，'+(window.CPS6_META.chars||Object.keys(DB).length)+' 字（通用规范一级 3500 + 扩展新增 '+(Object.keys(DB).length-3500)+'）× 4 字重，版本 '+window.CPS6_META.version+'；字频自统计版：日常全部汉字频率=100%，8105 字合计约 99.95%，剩余约 0.05% 为表外字。公式 CPS = θ × MAR × [1 − u(1 − D)] × K（u、MAR、K 均由当前观看者参数决定，K 默认 3.4）。';
     bind();
     bindCharPop();
     renderHz();
