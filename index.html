@@ -42,12 +42,16 @@
   .topnav-in{max-width:1400px;margin:auto;padding:0 20px;height:52px;display:flex;align-items:center;gap:26px;position:relative}
   .topnav .brand{display:flex;align-items:center;gap:8px;color:var(--txt);white-space:nowrap}
   .topnav .brand-logo{height:36px;width:auto;display:block;flex-shrink:0;color:var(--txt)}
-  .topnav .brand-text{font-size:19px;font-weight:900;letter-spacing:1px;line-height:1}
-  .topnav .tabs{display:flex;gap:22px;height:100%;position:absolute;left:50%;transform:translateX(-50%)}
-  .topnav .tab{position:relative;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none;transition:color .15s;white-space:nowrap}
+  .topnav .brand-text{
+    display:flex;align-items:center;height:36px;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    font-size:24px;font-weight:700;letter-spacing:1px;line-height:1
+  }
+  .topnav .tabs{display:flex;gap:14px;height:100%;position:absolute;left:calc(50% - 32px);transform:translateX(-50%)}
+  .topnav .tab{position:relative;display:flex;align-items:center;font-size:14px;font-weight:400;color:var(--muted);cursor:pointer;user-select:none;transition:color .15s;white-space:nowrap}
   .topnav .tab:hover{color:var(--txt)}
-  .topnav .tab.active{color:var(--txt)}
-  .topnav .tab.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#ef4444;border-radius:3px 3px 0 0}
+  .topnav .tab.active{color:var(--txt);font-weight:700}
+  .topnav .tab.active::after{content:"";position:absolute;left:50%;right:auto;transform:translateX(-50%);bottom:9px;width:22px;height:4px;background:#ef4444;border-radius:4px}
   /* 全局入口区：显示设备信息常驻两页；图片信息仅第二页可见 */
   .topnav-global{margin-left:auto;display:flex;align-items:center;gap:8px;z-index:2}
   .page{display:none}
@@ -192,6 +196,13 @@
   .scrub-field .sf-step button{width:20px;height:15px;padding:0;border:0;background:transparent;color:var(--muted);font-size:8px;line-height:1;cursor:pointer}
   .scrub-field .sf-step button:hover{color:var(--accent);background:#dbe7ff}
   .scrub-field .sf-unit{flex-shrink:0;display:flex;align-items:center;justify-content:center;height:28px;padding:0 9px;background-color:#f5f7fa;border-radius:7px;color:var(--muted);font-size:12px;white-space:nowrap}
+  #fit-scrub input{flex:0 1 auto;width:3ch;min-width:2ch;max-width:90px;field-sizing:content;padding:0 0 0 4px}
+  #fit-scrub .sf-unit{height:28px;padding:0 4px 0 0;background:transparent;border-radius:0;color:var(--txt);font-size:15px;font-weight:700}
+  /* 百分比单位紧跟数字，作为一个整体显示（1 → 1%，10 → 10%） */
+  #fit-scrub input{flex:0 1 auto;width:3ch;min-width:2ch;max-width:74px;field-sizing:content;padding:0 0 0 4px}
+  #fit-scrub .sf-unit{height:100%;padding:0 5px 0 0;background:transparent;border-radius:0;font-size:15px;font-weight:700;color:var(--txt)}
+  /* 上下箭头推到输入框最右端贴边，与「数字+%」拉开距离（其余元素位置不变） */
+  #fit-scrub .sf-step{margin-left:auto}
   .scrub-group{flex:2;min-width:0;display:flex;flex-direction:column;gap:4px}
   .scrub-title{font-size:11px;color:var(--muted);white-space:nowrap}
   .mz-ctrl-row.scrub-row{align-items:flex-end}
@@ -329,6 +340,8 @@
   #page-demo .right{display:none}
   /* 第三页：文字层级表铺满整个窗口（modularscale 风格） */
   #page-viewdist,#page-cps,#page-read,#page-cps6{height:calc(100vh - 52px);overflow-y:auto}
+  /* 层级表列多时允许横向滚动（纵向仍由本容器滚动），左侧标识列用 sticky 固定 */
+  #page-viewdist{overflow:auto}
   #page-viewdist .vd-page,#page-cps .vd-page,#page-read .vd-page{width:100%;max-width:none;margin:0;padding:0 26px 30px}
   #page-viewdist .vd-page .panel,#page-cps .vd-page .panel,#page-read .vd-page .panel{margin-bottom:14px;max-width:720px;margin-left:auto;margin-right:auto}
   #page-viewdist .vd-page footer,#page-read .vd-page footer{font-size:12px;padding:10px 0;max-width:none}
@@ -362,7 +375,9 @@
   body.rd-size-dragging,body.rd-size-dragging *{cursor:ew-resize!important;user-select:none!important}
   /* 右上角：文章 + 两个收起的设置按钮（不再用 margin-left:auto，靠 toolbar 的 justify-content 靠右） */
   #page-read .rd-btnwrap{position:relative;display:inline-block}
-  #page-read .rd-toolbtn{height:34px;padding:0 12px;border:1px solid var(--bd);border-radius:9px;background:rgba(255,255,255,.95);color:var(--txt);font-size:12px;font-weight:600;cursor:pointer;box-shadow:var(--shadow-1);white-space:nowrap}
+  #page-read .rd-toolbtn{height:34px;padding:0 12px;border:1px solid var(--bd);border-radius:9px;background:rgba(255,255,255,.95);color:var(--txt);font-size:12px;font-weight:600;cursor:pointer;box-shadow:var(--shadow-1);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+  #page-read .rd-toolbtn .ic{width:14px;height:14px;color:var(--muted)}
+  #page-read .rd-toolbtn:hover .ic,#page-read .rd-toolbtn.open .ic{color:var(--accent)}
   #page-read .rd-toolbtn:hover{background:var(--fill-hover)}
   #page-read .rd-toolbtn.open{border-color:var(--accent);color:var(--accent)}
   #page-read .rd-btnwrap .pop-bubble{top:calc(100% + 10px)}
@@ -494,10 +509,10 @@
   .entry-set:hover,.entry-up:hover{border-color:var(--accent);color:var(--accent);background:#f8fbff}
   .entry-set svg,.entry-up svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.8;fill:none}
   /* 全局设备入口：铅笔图标 + 「设备信息」整块按钮（仿参考图） */
-  .entry-set.nav-device-btn{display:inline-flex;align-items:center;gap:9px;border:1px solid #cbd2dc;background:#fff;border-radius:11px;padding:7px 17px;font-size:15px;font-weight:700;color:#1f2733;line-height:1.25;box-shadow:none}
-  .entry-set.nav-device-btn:hover{border-color:var(--accent);color:var(--accent);background:#f8fbff}
-  .nav-device-btn svg.dev-pencil{width:20px;height:20px;fill:#555c66;stroke:none;flex-shrink:0}
-  .nav-device-btn:hover svg.dev-pencil{fill:var(--accent)}
+  .entry-set.nav-device-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid #cbd2dc;background:transparent;border-radius:8px;padding:4px 13px;height:32px;box-sizing:border-box;font-size:14px;font-weight:400;color:#1f2733;line-height:1;box-shadow:none}
+  .entry-set.nav-device-btn:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+  .nav-device-btn svg.dev-pencil{width:16px;height:16px;fill:none;stroke:#555c66;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  .nav-device-btn:hover svg.dev-pencil{stroke:var(--accent);fill:none}
   /* 图片入口拆分为两个独立按钮：重新上传（描边）/ 图片尺寸设置（蓝色实心） */
   .img-actions{display:flex;align-items:center;gap:10px}
   .img-act{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:9px 18px;border-radius:11px;font-size:15px;font-weight:700;line-height:1.25;white-space:nowrap;cursor:pointer;font-family:inherit;transition:.15s;box-shadow:none}
@@ -519,6 +534,49 @@
   #bubble-viewer .hfield input[type=number]{height:40px;line-height:40px;font-size:13px}
   #bubble-viewer .hrail{display:none}
   .vw-note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:6px}
+  /* ===== 观看者列表（单选）：行内 = 单选点 + 名称 + 小数视力 + MAR + 编辑 + 删除 ===== */
+  .vw-list{display:flex;flex-direction:column;gap:3px;margin:2px 0 10px}
+  .vw-item{display:flex;align-items:center;gap:6px;padding:6px 7px;border:1px solid var(--line);border-radius:9px;background:#fff}
+  .vw-item.active{background:#eff6ff;border-color:#93c5fd}
+  .vw-item .vw-pick{width:15px;height:15px;border-radius:50%;border:1.5px solid #cbd5e1;background:#fff;flex:none;padding:0;cursor:pointer}
+  .vw-item.active .vw-pick{border:5px solid var(--accent)}
+  .vw-nm{flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vw-val{font-size:11px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .vw-val small{font-size:9px;color:var(--muted);font-weight:400}
+  .vw-op{border:0;background:transparent;color:#94a3b8;cursor:pointer;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:2px;border-radius:5px;flex:none}
+  .vw-op:hover{background:#eff6ff;color:var(--accent)}
+  .vw-op.vw-del:hover{background:#fee2e2;color:#dc2626}
+  .vw-op:disabled{opacity:.28;cursor:not-allowed}
+  .vw-op .ic{width:13px;height:13px;display:block}
+  .vw-add{margin-top:2px}
+  .vw-add button{width:100%;height:31px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+  .vw-add button .ic{width:13px;height:13px;filter:brightness(0) invert(1)}
+  /* 编辑观看者浮层 */
+  .vw-edit-pop{position:fixed;z-index:120;top:0;left:0;width:360px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(15,23,42,.24);padding:0 14px 14px}
+  .vw-edit-pop[hidden]{display:none}
+  .vw-edit-head{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .vw-edit-title{font-size:14px;font-weight:800;color:var(--txt)}
+  .vw-edit-close{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:20px;line-height:1;padding:0 4px}
+  .vw-edit-close:hover{color:#dc2626}
+  .vw-field{margin-bottom:10px}
+  .vw-field>span{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px}
+  .vw-field select,.vw-field input{width:100%;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 9px;font-size:13px;background:#fff;color:var(--txt);outline:none}
+  .vw-field select:focus,.vw-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .vw-edit-row{display:flex;gap:9px}
+  .vw-edit-row .vw-field{flex:1;min-width:0}
+  .vw-uinfo{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11px;line-height:1.7;color:var(--c-text-2);margin-bottom:10px}
+  .vw-uinfo b{color:var(--accent)}
+  .vw-more-toggle{width:100%;height:32px;border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;margin-bottom:8px}
+  .vw-more-toggle:hover{background:#eff6ff}
+  .vw-more{display:none}
+  .vw-more.on{display:block}
+  .vw-more-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:9px;background:#f8fafc;border-radius:9px;margin-bottom:8px}
+  .vw-more-grid label{display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--muted)}
+  .vw-more-grid select{height:28px;border:1px solid var(--line);border-radius:6px;font-size:11px;padding:0 5px;background:#fff;color:var(--txt)}
+  .vw-edit-foot{display:flex;gap:8px;margin-top:4px}
+  .vw-edit-foot button{flex:1;height:34px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+  .vw-cancel{border:1px solid var(--line);background:#fff;color:var(--txt)}
+  .vw-save{border:1px solid var(--accent);background:var(--accent);color:#fff}
   /* ===== 统一气泡框视觉：白色卡片 + 顶部标题栏 + 细分隔线 + 一致留白 ===== */
   .pop-bubble{display:none;position:absolute;top:calc(100% + 12px);right:0;width:340px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:0 16px 16px;box-shadow:0 12px 34px rgba(30,50,90,.18);z-index:80;overflow:visible}
   .pop-bubble.show{display:block}
@@ -774,8 +832,9 @@
   .sc-tb-angle.manual .sc-angle-reset{display:inline-block}
   /* CPS视角 说明图标：感叹号 + 悬停简介 */
   .cps-tip{position:relative;display:inline-flex;align-items:center;margin-left:3px;vertical-align:middle}
-  .cps-tip .q{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--c-text-3);color:var(--c-text-2);font-size:11px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;cursor:help;font-family:var(--font-sans)}
-  .cps-tip .q:hover{border-color:var(--accent);color:var(--accent)}
+  .cps-tip .q{width:15px;height:15px;color:var(--c-text-3);display:inline-flex;align-items:center;justify-content:center;cursor:help;vertical-align:middle}
+  .cps-tip .q .ic{width:15px;height:15px;display:block}
+  .cps-tip .q:hover{color:var(--accent)}
   .cps-tip .tipbox{display:none;position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:262px;background:#1f2937;color:#fff;border-radius:9px;padding:10px 12px;font-size:11.5px;line-height:1.65;z-index:95;box-shadow:0 8px 24px rgba(15,23,42,.28);white-space:normal;font-weight:400}
   .cps-tip .tipbox::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:6px solid #1f2937}
   .cps-tip .tipbox b{color:#93c5fd}
@@ -883,7 +942,7 @@
   .cps-hintline b{color:var(--c-primary);font-weight:600}
 
   /* ===== 第六页：CPS 查字（新数据包 u=0.88/K=3.4）===== */
-  #page-cps6 .vd-page{max-width:none;padding:0 26px 34px}
+  #page-cps6 .vd-page{max-width:none;padding:50px 26px 132px}
   #page-cps6 .cps-panel{max-width:none}
   /* 顶部：4 个输入（目标CPS / MAR气泡 / u人群下拉 / K固定） */
   #page-cps6 .cps-headnote{font-size:10.5px;color:var(--c-text-3);white-space:nowrap}
@@ -906,19 +965,28 @@
   #page-cps6 .c6-cov-ttl{font-size:14px;font-weight:800;color:var(--txt)}
   #page-cps6 .c6-cov-sub{font-size:11px;color:var(--c-text-2);margin-top:4px;line-height:1.55}
   #page-cps6 .c6-cov-sub b{color:var(--accent);font-variant-numeric:tabular-nums}
+  #page-cps6 .c6-cov-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   #page-cps6 .c6-cov-tools label{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
   #page-cps6 .c6-cov-tools select{height:30px;border:1px solid var(--c-border-strong);border-radius:7px;padding:0 7px;font-size:12px;color:var(--txt);background:#fff;outline:none}
+  #page-cps6 .c6-topn-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #page-cps6 .c6-topn-control label{white-space:nowrap;color:var(--txt);font-weight:600}
+  #page-cps6 .c6-topn-control label b{color:var(--accent);font-variant-numeric:tabular-nums}
+  #page-cps6 .c6-topn-control input[type=range]{width:190px;height:30px;padding:0;accent-color:var(--accent)}
+  #page-cps6 .c6-topn-control input[type=number]{width:72px;height:30px;border:1px solid var(--c-border-strong);border-radius:7px;padding:0 6px;font-size:12px;color:var(--txt);background:#fff;outline:none}
+  #page-cps6 .c6-topn-quick{display:inline-flex;gap:4px}
+  #page-cps6 .c6-topn-quick button{border:1px solid var(--c-border-strong);background:#fff;border-radius:6px;padding:3px 8px;font-size:10.5px;color:var(--muted);cursor:pointer;line-height:1.4}
+  #page-cps6 .c6-topn-quick button:hover{color:var(--accent);border-color:var(--accent)}
   #page-cps6 .c6-cov-tools .c6-comp-toggle{cursor:pointer;user-select:none;border:1px solid var(--c-border-strong);border-radius:7px;padding:0 9px;height:30px;background:#fff}
   #page-cps6 .c6-cov-tools .c6-comp-toggle input{margin:0;cursor:pointer;accent-color:var(--accent)}
   #page-cps6 .c6-cov-tools .c6-comp-toggle small{color:var(--c-text-3);font-size:10px}
   #page-cps6 .c6-cov-note{font-size:11px;color:var(--c-text-2);line-height:1.6;margin-top:9px;border-top:1px solid var(--line);padding-top:8px}
   #page-cps6 .c6-cov-note b{color:var(--txt)}
-  #page-cps6 .hz-section-title{font-size:12px;font-weight:700;color:var(--txt);margin:14px 0 7px;padding-left:8px;border-left:3px solid var(--accent)}
+  #page-cps6 .hz-section-title{font-size:12px;font-weight:700;color:var(--txt);margin:14px 0 7px;padding-left:8px;border-left:3px solid var(--accent);display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
   #page-cps6 .hz-level-grid.c6-single-card{grid-template-columns:1fr;margin-bottom:6px}
   #page-cps6 .c6-chart-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--c-text-2);margin:2px 0 6px}
   #page-cps6 .c6-chart-legend span{display:inline-flex;align-items:center;gap:5px}
-  #page-cps6 .c6-chart-legend .sw{width:14px;height:3px;border-radius:2px;display:inline-block}
-  #page-cps6 .hz-chart-wrap{margin-top:4px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:8px}
+  #page-cps6 .c6-chart-legend .sw{width:14px;height:2px;border-radius:1px;display:inline-block}
+  #page-cps6 .hz-chart-wrap{margin-top:4px;background:transparent;border:0;border-radius:0;padding:0}
   #page-cps6 .hz-chart-wrap canvas{width:100%;height:auto;display:block;touch-action:none}
   /* 拆字查字主体：作用域化查字网页样式，融入白天模式 token */
   #page-cps6 .c6-app{font-family:inherit;color:var(--txt);line-height:1.65}
@@ -1033,6 +1101,8 @@
   #page-cps6 .c6-tbl-tools input[type=text]{flex:0 1 220px;height:30px;border:1px solid var(--c-border-strong);border-radius:7px;padding:0 9px;font-size:13px;background:#fff;color:var(--txt);outline:none}
   #page-cps6 .c6-tbl-tools input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.13)}
   #page-cps6 .c6-tbl-tools .cnt{font-size:10.5px;color:var(--c-text-3)}
+  #page-cps6 .c6-tier-filter{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--c-text-2);cursor:pointer;user-select:none}
+  #page-cps6 .c6-tier-filter input{width:13px;height:13px;accent-color:var(--accent)}
   #page-cps6 .c6-tbl-scroll{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:9px;background:#fff}
   #page-cps6 .c6-bigtable{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
   #page-cps6 .c6-bigtable th,#page-cps6 .c6-bigtable td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);color:var(--txt);white-space:nowrap}
@@ -1047,6 +1117,9 @@
   #page-cps6 .c6-bigtable tbody tr.sel td{background:#fff5f4}
   #page-cps6 .c6-bigtable tbody tr.sel td:first-child{background:#fff5f4}
   #page-cps6 .c6-bigtable .chcell{font-size:19px;font-weight:700;line-height:1.2}
+  #page-cps6 .c6-bigtable .tier-tag{display:inline-block;padding:1px 6px;border-radius:8px;font-size:9.5px;line-height:1.5;font-weight:600;white-space:nowrap}
+  #page-cps6 .c6-bigtable .tier-tag.base{background:#eef2ff;color:#4338ca}
+  #page-cps6 .c6-bigtable .tier-tag.added{background:#f1f5f9;color:#64748b}
   #page-cps6 .c6-tbl-more{text-align:center;padding:8px 0 2px}
   #page-cps6 .c6-tbl-more button{border:1px solid var(--bd);background:#fff;border-radius:7px;padding:4px 14px;font-size:11px;font-weight:600;color:var(--accent);cursor:pointer;min-height:0}
   /* 字例故事 */
@@ -1068,6 +1141,153 @@
   #page-cps6 .hz-level-grid .hz-lv-lab{font-size:11px;color:var(--c-text-2);font-weight:600}
   #page-cps6 .hz-level-grid .hz-lv-pct{font-size:22px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.25;margin:2px 0}
   #page-cps6 .hz-level-grid .hz-lv-sub{font-size:10px;color:var(--c-text-3);line-height:1.45}
+  /* 选字/视角：三个联动滑轨 */
+  #page-cps6 .c6-cov-panel{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0 12px}
+  #page-cps6 .c6-cov-panel .panel-sec{padding:9px 0;border-bottom:1px solid var(--line)}
+  #page-cps6 .c6-cov-panel .panel-sec:last-child{border-bottom:0;padding-bottom:2px}
+  /* 两个区块横排：左=覆盖率，右=所需 CPS 视角 */
+  #page-cps6 .c6-cov-panel.primary{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 18px;padding:10px 14px}
+  #page-cps6 .c6-cov-panel.primary .panel-sec{padding:6px 0;border-bottom:0;min-width:0}
+  #page-cps6 .c6-cov-panel.primary .panel-sec + .panel-sec{border-left:1px solid var(--line);padding-left:18px}
+  @media(max-width:900px){#page-cps6 .c6-cov-panel.primary{grid-template-columns:1fr}#page-cps6 .c6-cov-panel.primary .panel-sec + .panel-sec{border-left:0;border-top:1px solid var(--line);padding:10px 0 4px}}
+  #page-cps6 .c6-cov-panel .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:5px}
+  #page-cps6 .c6-cov-panel .sec-name{font-size:12px;font-weight:700;color:var(--txt)}
+  #page-cps6 .c6-cov-panel .sec-name .num{font-size:15px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;margin:0 2px}
+  #page-cps6 .c6-cov-panel.primary .sec-name .num{font-size:19px}
+  #page-cps6 .c6-cov-panel .sec-note{font-size:10px;color:var(--c-text-3)}
+  #page-cps6 .c6-cov-panel .sec-foot{font-size:10px;color:var(--c-text-3);margin-top:4px;line-height:1.5}
+  #page-cps6 .c6-cov-panel .sec-foot b{color:var(--txt);font-variant-numeric:tabular-nums}
+  #page-cps6 .c6-cov-panel .derived-line{font-size:12px;color:var(--c-text-2);padding:2px 0 4px}
+  #page-cps6 .c6-cov-panel .derived-tag{font-size:10px;color:var(--c-text-3);margin-left:8px}
+  #page-cps6 .c6-cov-panel input[type=range]{width:100%;height:24px;padding:0;margin:0;accent-color:var(--accent);background:transparent}
+  #page-cps6 .c6-cov-panel .quick-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  #page-cps6 .c6-cov-panel .quick-row button{border:1px solid var(--c-border-strong);background:#fff;border-radius:6px;padding:2px 8px;font-size:10px;color:var(--muted);cursor:pointer;line-height:1.4}
+  #page-cps6 .c6-cov-panel .quick-row button:hover{color:var(--accent);border-color:var(--accent)}
+  /* 顶部前置选择：字体 + 字重 */
+  #page-cps6 .c6-setup{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin:8px 0 12px}
+  #page-cps6 .c6-setup-item{flex:1 1 220px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  #page-cps6 .c6-setup-item .lab{font-size:11px;font-weight:700;color:var(--c-text-2);margin-bottom:5px}
+  #page-cps6 .c6-setup-item select{width:100%;height:34px;border:1px solid var(--c-border-strong);border-radius:8px;background:#fff;color:var(--txt);font-size:13px;padding:0 9px;cursor:pointer;outline:none}
+  #page-cps6 .c6-setup-item select:focus{border-color:var(--accent)}
+  /* ===== 图表标题：纯文字，无框无底 ===== */
+  #page-cps6 .c6-main-title{font-size:13px;font-weight:800;color:var(--txt);margin:8px 0 10px;padding:0;background:transparent;border:0;border-radius:0}
+  /* ===== 页面右上角全局工具栏：语境补偿 / 字体选择 / 逐字查字（仿字号页 rd-toolbtn） ===== */
+  #page-cps6 .c6-toptools{position:fixed;top:60px;right:16px;z-index:130;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  #page-cps6 .c6-tt-btn{height:34px;padding:0 12px;border:1px solid var(--bd);border-radius:9px;background:rgba(255,255,255,.95);color:var(--txt);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow-1);display:inline-flex;align-items:center;gap:6px}
+  #page-cps6 .c6-tt-btn:hover{background:var(--fill-hover)}
+  #page-cps6 .c6-tt-btn[aria-expanded=true],#page-cps6 .c6-tt-btn.open{border-color:var(--accent);color:var(--accent)}
+  #page-cps6 .c6-tt-comp{height:34px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border:1px solid var(--bd);border-radius:9px;background:rgba(255,255,255,.95);color:var(--txt);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow-1);user-select:none}
+  #page-cps6 .c6-tt-comp input{margin:0;accent-color:var(--accent);cursor:pointer}
+  #page-cps6 .c6-tt-lookup{border-color:var(--accent);background:var(--accent);color:#fff}
+  #page-cps6 .c6-tt-lookup:hover{background:var(--accent);filter:brightness(1.07);color:#fff}
+  #page-cps6 .c6-tt-font{position:relative;display:inline-block}
+  /* 字体弹框：字体只读 + 字重单选 */
+  #page-cps6 #bubble-c6-font{width:260px;right:0;top:calc(100% + 10px)}
+  #page-cps6 #bubble-c6-font .panel{padding:0}
+  #page-cps6 #bubble-c6-font .sec-title{margin:0 0 10px;padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+  #page-cps6 .c6-font-group{padding:8px 14px 4px}
+  #page-cps6 .c6-font-gl{font-size:10.5px;color:var(--muted);margin-bottom:6px}
+  #page-cps6 .c6-font-family{font-size:13px;font-weight:700;color:var(--txt);padding:7px 10px;border:1px solid var(--accent);border-radius:7px;background:#eff6ff}
+  #page-cps6 .c6-weight-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #page-cps6 .c6-weight-opts button{height:32px;border:1px solid var(--bd);border-radius:7px;background:#fff;color:var(--txt);font-size:11.5px;font-weight:600;cursor:pointer;transition:.12s}
+  #page-cps6 .c6-weight-opts button:hover{background:var(--fill-hover)}
+  #page-cps6 .c6-weight-opts button.on{border-color:var(--accent);background:#eff6ff;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  /* 图表放大：占满宽度，更高的画布 */
+  #page-cps6 .hz-chart-wrap{position:relative;margin-top:2px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  #page-cps6 .hz-chart-wrap canvas{width:100%;height:auto;display:block;touch-action:none}
+  /* 图内信息面板：半透明白底，浮在图表右上角 */
+  #page-cps6 .c6-info-panel{position:absolute;top:14px;right:16px;z-index:3;
+    background:rgba(255,255,255,.86);backdrop-filter:blur(3px);border:1px solid rgba(148,163,184,.45);border-radius:9px;
+    padding:10px 12px;min-width:206px;box-shadow:0 3px 14px rgba(15,23,42,.08)}
+  #page-cps6 .c6-info-panel .ip-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:11px;line-height:1.7;color:var(--c-text-2);white-space:nowrap}
+  #page-cps6 .c6-info-panel .ip-row .k{color:var(--c-text-3)}
+  #page-cps6 .c6-info-panel .ip-row .v{font-variant-numeric:tabular-nums;font-weight:700;color:var(--txt)}
+  #page-cps6 .c6-info-panel .ip-cps .v{font-size:14px}
+  #page-cps6 .c6-info-panel .ip-cov{border-top:1px solid rgba(148,163,184,.35);border-bottom:1px solid rgba(148,163,184,.35);margin:5px 0;padding:5px 0}
+  #page-cps6 .c6-info-panel .ip-cov .k{font-weight:600}
+  #page-cps6 .c6-info-panel .ip-cov .v{font-size:20px;line-height:1.1;color:var(--accent)}
+  #page-cps6 .c6-info-panel .ip-hit,.c6-info-panel .ip-miss{cursor:pointer;border-radius:5px;padding:1px 4px;margin:0 -4px;transition:background .15s}
+  #page-cps6 .c6-info-panel .ip-hit:hover{background:rgba(26,147,111,.1)}
+  #page-cps6 .c6-info-panel .ip-miss:hover{background:rgba(217,119,6,.1)}
+  #page-cps6 .c6-info-panel .ip-hit .v{color:#1a936f}
+  #page-cps6 .c6-info-panel .ip-miss .v{color:#d97706}
+  /* 逐字查字弹窗：复用 hz-modal，作为抽屉式大弹窗 */
+  #page-cps6 #c6-lookup-modal .hz-modal-box{max-width:1100px;padding:16px 20px}
+  /* ===== 控制卡片：单一白框（去掉浅灰外套）+ 左右两栏 ===== */
+  #page-cps6 .c6-control-card{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:900;width:auto;max-width:calc(100vw - 28px);margin:0;
+    background:transparent;border:0;padding:0}
+  #page-cps6 .c6-control-inner{display:flex;align-items:stretch;gap:0;background:#fff;border:1px solid var(--c-border-strong);border-radius:12px;padding:9px 12px;box-shadow:0 10px 34px rgba(15,23,42,.18)}
+  #page-cps6 .c6-control-inner .ccol{flex:1 1 0;min-width:0;padding:0 6px}
+  #page-cps6 .c6-control-inner .ccol-cps{flex:0 0 34%;border-left:1px solid var(--line);padding-left:16px}
+  #page-cps6 .ccol-title{font-size:13px;font-weight:800;color:#0f172a;margin:0 0 8px;letter-spacing:-.1px;line-height:1.3;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  #page-cps6 .ccol-info{font-size:10px;color:#94a3b8;cursor:help;font-weight:600}
+  /* 覆盖率口径切换：⇄ 文字按钮，紧挨标题，切换字频/字数覆盖率（只影响图表展示） */
+  #page-cps6 .c6-covmode-toggle{display:inline-flex;align-items:center;gap:3px;border:0;background:transparent;color:var(--accent);font-size:11.5px;font-weight:700;cursor:pointer;padding:2px 6px;border-radius:6px;margin-left:6px;white-space:nowrap;transition:background .12s}
+  #page-cps6 .c6-covmode-toggle:hover{background:#eef4ff}
+  @media(max-width:760px){#page-cps6 .c6-control-inner{flex-direction:column;gap:8px}#page-cps6 .c6-control-inner .ccol-cps{border-left:0;border-top:1px solid var(--line);padding:8px 6px 0}}
+  /* 覆盖率：一段式白框（饼图图标 + 数字% + 竖线 + 蓝色滑杆） */
+  #page-cps6 .cov-ctrl{display:flex;align-items:center;box-sizing:border-box;width:100%;max-width:340px;height:36px;background:#fff;border:1px solid var(--c-border-strong);border-radius:8px;overflow:hidden;padding:0 10px 0 0;gap:0}
+  #page-cps6 .cov-ctrl:hover,#page-cps6 .cov-ctrl:focus-within{border-color:var(--c-border-strong)}
+  #page-cps6 .cov-box{display:flex;align-items:center;flex:0 0 auto;min-width:0;height:100%;background:transparent;border:0;border-radius:0;overflow:visible;transition:none}
+  #page-cps6 .cov-box .ico{display:inline-flex;align-items:center;justify-content:center;width:32px;align-self:stretch;flex-shrink:0;color:#475569;cursor:ew-resize;user-select:none;touch-action:none}
+  #page-cps6 .cov-box .ico:hover{color:var(--accent)}
+  #page-cps6 .cov-box .ico svg{width:17px;height:17px}
+  #page-cps6 .cov-box input{width:4.2ch;min-width:3.6ch;max-width:7ch;flex:0 0 auto;border:0;outline:0;background:transparent;text-align:left;padding:0;font-size:19px;font-weight:700;letter-spacing:-.3px;font-variant-numeric:tabular-nums;color:#0f172a}
+  #page-cps6 .cov-box input::selection{background:#3b82f6;color:#fff}
+  #page-cps6 .cov-vline{width:1px;height:20px;background:#cbd5e1;margin:0 12px 0 6px;flex-shrink:0}
+  #page-cps6 .cov-slider{flex:1;min-width:80px;display:flex;align-items:center}
+  #page-cps6 .cov-slider input[type=range]{width:100%;height:16px;padding:0;margin:0;accent-color:#2563eb;cursor:pointer}
+  /* 快捷输入：仅文字，蓝色 */
+  #page-cps6 .c6-control-card .quick-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:8px}
+  #page-cps6 .c6-control-card .quick-row .qr-label{font-size:10px;color:#94a3b8}
+  #page-cps6 .c6-control-card .quick-row button{border:0;background:transparent;color:#2563eb;padding:0;font-size:11px;font-weight:600;cursor:pointer;line-height:1.4}
+  #page-cps6 .c6-control-card .quick-row button:hover{color:#1d4ed8;text-decoration:underline}
+  /* 第一页视角框风格：白底圆角 + 左图标 + 大数字 + 右单位块 */
+  #page-cps6 .c6-cov-panel .derived-line{padding:0}
+  #page-cps6 .cps-viewcell{display:inline-flex;align-items:center;height:36px;background:#fff;border:1px solid var(--c-border-strong);border-radius:8px;overflow:hidden;max-width:100%;width:100%}
+  #page-cps6 .cps-viewcell:hover,#page-cps6 .cps-viewcell:focus-within{box-shadow:0 4px 16px rgba(30,50,90,.16)}
+  #page-cps6 .cps-viewcell.dragging{border-color:var(--accent);box-shadow:0 0 0 2px rgba(15,110,225,.14)}
+  #page-cps6 .cps-viewcell .ico{display:inline-flex;align-items:center;justify-content:center;width:32px;align-self:stretch;flex-shrink:0;color:#475569;cursor:ew-resize;user-select:none;touch-action:none}
+  #page-cps6 .cps-viewcell .ico:hover{color:var(--accent)}
+  #page-cps6 .cps-viewcell .ico svg{width:15px;height:15px;fill:currentColor;stroke:none}
+  #page-cps6 .cps-viewcell input{width:100%;min-width:0;flex:1 1 auto;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:#0f172a;padding-left:2px;height:100%}
+  #page-cps6 .cps-viewcell input::selection{background:#3b82f6;color:#fff}
+  #page-cps6 .cps-viewcell .cps-vline{width:1px;height:20px;background:#cbd5e1;margin:0 10px 0 6px;flex-shrink:0}
+  #page-cps6 .cps-viewcell .unit{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 11px 0 0;flex-shrink:0;font-size:12px;font-weight:600;color:#475569}
+  #page-cps6 .cps-viewcell .unit-caret{font-size:10px;color:#64748b;transform:translateY(-1px)}
+  /* 数字右侧上下步进箭头：两个输入框共用，hover 高亮 */
+  #page-cps6 .num-step{display:flex;flex-direction:column;flex-shrink:0;align-self:center;margin:0 2px 0 0;border-left:1px solid var(--line);opacity:0;transition:opacity .14s}
+  #page-cps6 .cov-box:hover .num-step,#page-cps6 .cov-box:focus-within .num-step,#page-cps6 .cps-viewcell:hover .num-step,#page-cps6 .cps-viewcell:focus-within .num-step{opacity:1}
+  #page-cps6 .num-step button{width:20px;height:18px;padding:0;border:0;background:transparent;color:#94a3b8;font-size:9px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  #page-cps6 .num-step button:hover{color:var(--accent);background:#dbe7ff}
+  #page-cps6 .num-step button:active{background:#c7d9ff}
+  /* 结果三卡：一目了然 */
+  #page-cps6 .c6-res-head{font-size:11px;font-weight:700;color:var(--txt);margin:2px 0 7px;display:flex;align-items:center;gap:8px}
+  #page-cps6 .c6-res-head .tag{font-size:10px;font-weight:400;color:var(--c-text-3)}
+  #page-cps6 .c6-res-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
+  #page-cps6 .c6-res-card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 13px;min-width:0}
+  #page-cps6 .c6-res-card.clickable{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  #page-cps6 .c6-res-card.clickable:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(15,23,42,.08)}
+  #page-cps6 .c6-res-card .rlab{font-size:10.5px;color:var(--c-text-2);font-weight:600}
+  #page-cps6 .c6-res-card .rnum{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;margin:2px 0}
+  #page-cps6 .c6-res-card.cov .rnum{color:var(--accent)}
+  #page-cps6 .c6-res-card.hit .rnum{color:#1a936f}
+  #page-cps6 .c6-res-card.miss .rnum{color:#d97706}
+  #page-cps6 .c6-res-card .rsub{font-size:10px;color:var(--c-text-3);line-height:1.45}
+  #page-cps6 .c6-res-card .rsub b{font-weight:700;color:var(--c-text-2)}
+  #page-cps6 .c6-res-card .rhint{font-size:9.5px;color:var(--c-text-3);margin-top:3px}
+  /* 具体字符气泡 */
+  #c6-char-pop{position:fixed;z-index:1200;display:none;width:380px;max-width:92vw;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 34px rgba(15,23,42,.20)}
+  #c6-char-pop.show{display:block}
+  #c6-char-pop .cp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  #c6-char-pop .cp-title{font-size:12px;font-weight:700;color:var(--txt)}
+  #c6-char-pop .cp-sub{font-size:10px;color:var(--c-text-3);margin-top:2px;line-height:1.5}
+  #c6-char-pop .cp-close{border:0;background:none;font-size:18px;color:var(--muted);cursor:pointer;line-height:1}
+  #c6-char-pop .cp-body{max-height:230px;overflow:auto;padding:9px 11px;display:flex;flex-wrap:wrap;gap:4px}
+  #c6-char-pop .cp-ch{font-size:16px;line-height:1;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:#f8fafc;color:var(--txt)}
+  #c6-char-pop .cp-ch.ok:hover{background:#e7f6ef;color:#15803d}
+  #c6-char-pop .cp-ch.no:hover{background:#fff4e5;color:#b45309}
+  #c6-char-pop .cp-foot{padding:7px 12px;border-top:1px solid var(--line);font-size:9.5px;color:var(--c-text-3)}
   @media (max-width:640px){
     #page-cps6 .vd-page{padding:0 12px 24px}
     #page-cps6 .c6-searchrow{flex-direction:column}
@@ -1176,23 +1396,36 @@
   .hz-note{font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:8px}
   .hz-note b{color:var(--txt)}
   /* 层级表：铺满全屏。数值列固定、预览列占满剩余宽度，字号真实放大（modularscale 风格） */
-  .sc-scale-head,.sc-row{display:grid;grid-template-columns:64px 74px 84px 78px 96px 96px 100px minmax(0,1fr);gap:9px;align-items:center}
+  .sc-scale-head,.sc-row{display:grid;grid-template-columns:64px 68px 60px 78px 96px 96px 100px minmax(0,1fr);gap:4px;align-items:center}
   /* 等比预览：多一列「人距当前设备距离」（插在「人距终端设备距离」之后）→ 9 列 */
-  #sc-scale.mode-angle .sc-row,#sc-scale-head.mode-angle{grid-template-columns:64px 74px 84px 96px 66px 96px 96px 100px minmax(0,1fr)}
+  #sc-scale.mode-angle .sc-row,#sc-scale-head.mode-angle{grid-template-columns:64px 68px 60px 96px 66px 96px 96px 100px minmax(0,1fr)}
   /* 印刷媒介：无 CSS px / DPR 概念，两列像素字号合并为单列物理 pt 字号 */
-  #sc-scale.mode-print .sc-row,#sc-scale-head.mode-print{grid-template-columns:64px 74px 84px 78px 96px 104px minmax(0,1fr)}
-  #sc-scale.mode-print.mode-angle .sc-row,#sc-scale-head.mode-print.mode-angle{grid-template-columns:64px 74px 84px 96px 66px 96px 104px minmax(0,1fr)}
-  /* 表头：默认白色圆角卡片 + 顶部留白；滚动吸顶后左右通栏 */
-  .sc-scale-head{position:sticky;top:0;z-index:40;background:#fff;padding:13px 14px 11px;font-size:10.5px;color:var(--muted);
-    border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 12px rgba(15,23,42,.06);margin:16px 0 4px;transition:margin .12s,border-radius .12s}
-  .sc-scale-head.pinned{margin:0 -26px;border-radius:0;border-left:0;border-right:0;padding-left:26px;padding-right:26px;box-shadow:0 4px 14px rgba(15,23,42,.1)}
+  #sc-scale.mode-print .sc-row,#sc-scale-head.mode-print{grid-template-columns:64px 68px 60px 78px 96px 104px minmax(0,1fr)}
+  #sc-scale.mode-print.mode-angle .sc-row,#sc-scale-head.mode-print.mode-angle{grid-template-columns:64px 68px 60px 96px 66px 96px 104px minmax(0,1fr)}
+  /* 表格统一外框：表头 + 数据行包在同一张白底圆角卡片内；列多时随表格一起横向滚动 */
+  .sc-scale-wrap{min-width:var(--sc-minw,100%);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 12px rgba(15,23,42,.06);margin:16px 0 4px}
+  /* 内部表头/末行补圆角，避免内部白色矩形盖住外框圆角变直角（吸顶时也保留圆角，与外框对齐不露馅） */
+  .sc-scale-wrap .sc-scale-head{border-radius:11px 11px 0 0}
+  #sc-scale .sc-row:last-child{border-radius:0 0 11px 11px}
+  /* 表头吸顶：整个页面（#page-viewdist）滚动时表头钉在容器顶部，数据行从下方滚过。
+     表格本身自然高度、不设内部滚动，所以 sticky 参照的是页面滚动容器，不会像内部滚动那样漏数据。 */
+  .sc-scale-head{--rowbg:#fff;position:sticky;top:0;z-index:40;background:#fff;padding:9px 12px 7px;font-size:10.5px;color:var(--muted)}
+  /* 吸顶后加一道下缘阴影，与滚过的数据行分层 */
+  .sc-scale-head.pinned{box-shadow:0 4px 12px rgba(15,23,42,.1)}
   .sc-scale-head small{font-size:9px;font-weight:500;color:var(--muted)}
   /* 表头格子文字定位到分组框之上 */
   .sc-scale-head>span,.sc-scale-head>.sc-grp-box{z-index:1}
   .sc-scale-head>span{position:relative}
-  /* 终端设备分组框：淡紫圆角框 + 内嵌左侧竖排标签（位置由 JS 按列边界计算） */
+  /* 设备组：每组第一列是独立的竖排「设备名标签列」，淡色框由 JS 按本组列边界定位，正好包住标签列+数据列 */
+  /* 标签竖排紫框撑满整组外框高度：负 margin 抵消表头上下 padding(9/7)，等量 padding 保持文字居中。
+     外框由 JS 定位为 top:3 / height:hr.height-8，即上下各内缩；标签框用 -6/-4 与之齐平。 */
+  .sc-scale-head .h-tag{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    align-self:stretch;margin-top:-6px;margin-bottom:-4px;padding-top:6px;padding-bottom:4px;
+    background:var(--tagbg,#e3e8ff);color:var(--tagfg,#4338ca);border-radius:7px 0 0 7px;
+    font-size:8px;font-weight:600;line-height:1.15;letter-spacing:0;white-space:nowrap;word-break:break-all;text-align:center}
+  .sc-row .tag-cell{background:var(--tagbg,transparent);align-self:stretch;border-radius:5px 0 0 5px}
+  /* 终端设备分组框：淡紫圆角框（位置由 JS 按本组列边界计算，正好包住本组列） */
   .sc-scale-head .sc-grp-box{position:absolute;z-index:0;pointer-events:none;border:1px solid #cbbdf0;border-radius:9px;background:#f7f4ff;overflow:hidden}
-  .sc-scale-head .sc-grp-box .tag{position:absolute;left:2px;top:0;bottom:0;min-width:26px;padding:0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--tagbg,#e3e8ff);color:var(--tagfg,#4338ca);border-radius:5px;font-size:9px;font-weight:600;line-height:1.2;letter-spacing:.3px;white-space:nowrap}
   /* 框内文字：深灰常规（与层级/比例/视角一致），不再蓝色粗体 */
   .sc-scale-head .hg-dev{color:#334155}
   .sc-scale-head .hg-dev small{color:#64748b}
@@ -1207,12 +1440,15 @@
   .prev-opt{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--txt);font:inherit;font-size:11px;padding:7px 9px;border-radius:6px;cursor:pointer;white-space:nowrap}
   .prev-opt:hover{background:#f1f5f9}
   .prev-opt.on{background:#e7defb;color:#4f46e5;font-weight:700}
-  /* 操作指示：深灰实心倒三角（默认无底无框，悬停随按钮显示圆角底） */
+  /* 操作指示：空心线性下拉箭头（全站图标统一） */
   .tri-box{display:inline-flex;align-items:center;justify-content:center;flex:none;transition:background .12s}
-  .tri-box i{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #4b5563;transform:translateY(1px)}
+  .tri-box .ic,.tri-box svg{width:12px;height:12px;display:block;color:#6b7280}
+  .sc-th-btn:hover .tri-box .ic,.prev-sel-btn:hover .tri-box .ic{color:var(--accent)}
   /* 单元格内小图标提示：常驻只显示图标，悬停显示说明 */
   .th-tip{position:relative;display:inline-flex;vertical-align:middle;margin-left:2px}
-  .th-tip .i{width:12px;height:12px;border-radius:50%;background:#c7d2e0;color:#fff;font-size:9px;font-weight:700;line-height:12px;text-align:center;cursor:help;display:inline-block;font-family:var(--font-sans)}
+  .th-tip .i{width:13px;height:13px;color:#9aa7b8;cursor:help;display:inline-flex;align-items:center;justify-content:center}
+  .th-tip .i .ic{width:13px;height:13px;display:block}
+  .th-tip:hover .i{color:var(--accent)}
   .th-tip .tb{display:none;position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);width:168px;background:#1f2937;color:#fff;border-radius:7px;padding:7px 9px;font-size:10.5px;line-height:1.5;z-index:96;white-space:normal;box-shadow:0 6px 16px rgba(15,23,42,.25);font-weight:400}
   .th-tip .tb::before{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:5px solid #1f2937}
   .th-tip:hover .tb,.th-tip:focus-within .tb{display:block}
@@ -1227,6 +1463,10 @@
   .sc-mode-pill.thin{padding:2px}
   .sc-mode-pill.thin .sm-btn{padding:3px 8px;font-size:10px}
   /* 人距终端设备距离浮层 */
+  .sc-empty-add{height:30px;padding:0 12px;border:1px dashed var(--accent);background:#eff6ff;color:var(--accent);border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+  .sc-empty-add .ic{width:13px;height:13px;display:block}
+  .sc-empty-add:hover{background:#dbeafe}
+  .h-emptygrp{display:flex;align-items:center;justify-content:flex-start}
   .sc-dist-pop{position:fixed;z-index:90;top:0;left:0;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:11px 13px;box-shadow:0 6px 20px rgba(15,23,42,.14);min-width:210px}
   .sc-dist-pop[hidden]{display:none}
   .sc-dist-pop-t{font-size:12px;font-weight:700;color:var(--txt);margin-bottom:7px}
@@ -1241,11 +1481,13 @@
   .sc-scale-head .h-devdist input:focus{border-color:var(--accent)}
   .sc-scale-head .h-devdist small{display:block;font-size:9px;color:var(--muted)}
   .sc-scale{display:flex;flex-direction:column}
-  .sc-row{padding:6px 12px;border-bottom:1px solid var(--line);min-height:52px}
-  .sc-row:hover{background:#f8fbff}
-  .sc-row.base{background:#eff6ff;border-left:3px solid var(--accent);padding-left:9px}
+  /* 斑马纹：奇行白、偶行浅灰，统一走 --rowbg（冻结列背景同变量，滚动时颜色一致）。
+     base/capped/hover 在下方覆盖该变量，保留浅蓝/浅黄/悬停底色。 */
+  .sc-row{--rowbg:#fff;padding:4px 12px;border-bottom:1px solid var(--line);min-height:42px;background:var(--rowbg)}
+  .sc-row:nth-child(even){--rowbg:#f8fafc}
   .sc-row .lv{font-size:12px;font-weight:700;color:var(--txt)}
-  .sc-row.base .lv::after{content:" 正文";font-size:10px;color:var(--accent);font-weight:700}
+  /* 基准行 ms(0) 用红色突出（不再追加"正文"标签） */
+  .sc-row.base .lv{color:#dc2626}
   .sc-row .mul,.sc-row .ang,.sc-row .dist,.sc-row .mm,.sc-row .px,.sc-row .rpx,.sc-row .pt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
   .sc-row .px b,.sc-row .rpx b,.sc-row .pt b{color:var(--txt);font-size:12px}
   .sc-row .ang b{color:var(--txt)}
@@ -1253,7 +1495,7 @@
   .sc-row .prev .gsq{flex:none;display:inline-block;border:1px solid #1f2937;box-sizing:border-box;background:transparent}
   .sc-row .prev .gsq.fill{background:#1f2937}
   .sc-row .prev .prev-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-  .sc-row.capped{background:#fffbeb;border-left:3px solid #b45309;padding-left:9px}
+  .sc-row.capped{border-left:3px solid #b45309;padding-left:9px}
   .sc-row.capped .lv::after{content:" 终端短边";font-size:10px;color:#b45309;font-weight:700}
   .sc-row.capped .prev::after{content:" · 最大字号";font-size:9px;color:#b45309}
   .sc-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:14px;max-width:960px}
@@ -1265,6 +1507,47 @@
   /* ===== 多设备组对比：动态列 / 分组框 / 设置面板 ===== */
   /* 行采用 JS 写入的 --sc-cols（按选中设备组数生成），!important 覆盖上面的 mode-angle/mode-print 固定列定义 */
   #sc-scale .sc-row{grid-template-columns:var(--sc-cols)!important}
+  /* 横向滚动：表格设最小宽度，列多时不再被压缩、改由 #page-viewdist 横向滚动。
+     表头与数据行 min-width/左右 padding 完全一致（未 pin=12、pin 时靠 -26 margin 抵消 38 padding），
+     保证吸顶切换时所有列起点恒定，左侧 sticky 列固定后仍逐列对齐。 */
+  #sc-scale-head,#sc-scale .sc-row{min-width:var(--sc-minw,100%)}
+  .sc-row.base{--rowbg:#eff6ff}
+  .sc-row.capped{--rowbg:#fffbeb}
+  .sc-row:hover{--rowbg:#f8fbff}
+  /* 固定列（表头 th 与数据行 td 同一套，Ant Design 同款：sticky + 不透明背景 + z-index 分层）。
+     --rowbg 决定背景：表头白、普通行页面灰、base/capped/hover 各自的底色，滑过内容被整块遮住。
+     只向左延伸 4px 盖住自己左侧的 grid 列间距（sticky 会把它钉回 left 值，文字位置不变）；
+     不向右延伸，否则会盖住右侧紧邻的「距离」列开头。 */
+  .sc-scale-head .h-lv,.sc-scale-head .h-mul,.sc-scale-head .h-ang,.sc-scale-head.mode-angle .h-devdist,
+  #sc-scale .sc-row .lv,#sc-scale .sc-row .mul,#sc-scale .sc-row .ang,#sc-scale.mode-angle .sc-row .devdist{
+    position:sticky;z-index:5;align-self:stretch;display:flex;align-items:center;
+    background:var(--rowbg,var(--bg));
+    margin-left:-4px;padding-left:4px
+  }
+  /* 表头固定列上下延伸到表头全高（抵消 9px/7px 内边距），把滚到下面的淡色框整块盖住，
+     否则框的上下缘会从冻结列上方/下方漏出；padding 补回使文字位置不变 */
+  .sc-scale-head .h-lv,.sc-scale-head .h-mul,.sc-scale-head .h-ang,.sc-scale-head.mode-angle .h-devdist{
+    margin-top:-9px;margin-bottom:-7px;padding-top:9px;padding-bottom:7px
+  }
+  /* left 相对 #page-viewdist 视口：列起点 38px（vd-page 26 + 单元格 12），依次累加列宽 64/68/60 与 4px gap */
+  .sc-scale-head .h-lv,#sc-scale .sc-row .lv{left:38px}
+  /* 冻结区最左列向左的补白阴影：仅横向滚动时显示（滚动后表头左移，0~38px 空档会漏出设备列残影）。
+     宽屏不滚动时不显示——否则 -40px 阴影会溢出到统一外框之外，形成一条条白/灰道并盖住左边框和圆角。 */
+  #page-viewdist.sc-xscroll .sc-scale-head .h-lv,#page-viewdist.sc-xscroll #sc-scale .sc-row .lv{box-shadow:-40px 0 0 var(--rowbg,var(--bg))}
+  /* 冻结列右缘阴影：横向滚动后右侧内容被冻结列遮住时，在冻结区右缘画一条从表头贯穿各行的连续柔和竖阴影，
+     提示"这边被遮住、可滑动"（同表头吸顶下缘阴影的做法）。仅滚动激活时显示。
+     数据行最右冻结列用负 margin 撑满整行（含 6px padding + 1px border），使逐行阴影首尾相接成一整条，
+     不出现按行断开的碎影；等比模式最右冻结列是 devdist。 */
+  /* 视角/等比设备距离冻结列：垂直延伸只到行分隔线上方，避免不透明背景盖住 .sc-row 的 border-bottom（下划线）。
+     原先 -6/-7 会把背景撑到行底线之下，导致这几列的下划线缺失；改为 -2/-4 后行分隔线完整露出。 */
+  #sc-scale .sc-row .ang,#sc-scale.mode-angle .sc-row .devdist{margin-top:-2px;margin-bottom:-4px;padding-top:2px;padding-bottom:4px}
+  #page-viewdist.sc-xscroll .sc-scale-head:not(.mode-angle) .h-ang,#page-viewdist.sc-xscroll #sc-scale:not(.mode-angle) .sc-row .ang,
+  #page-viewdist.sc-xscroll .sc-scale-head.mode-angle .h-devdist,#page-viewdist.sc-xscroll #sc-scale.mode-angle .sc-row .devdist{
+    box-shadow:9px 0 12px -6px rgba(15,23,42,.2)
+  }
+  .sc-scale-head .h-mul,#sc-scale .sc-row .mul{left:106px}
+  .sc-scale-head .h-ang,#sc-scale .sc-row .ang{left:178px}
+  .sc-scale-head.mode-angle .h-devdist,#sc-scale.mode-angle .sc-row .devdist{left:242px}
   /* 表头右端：预览下拉 + 设备设置齿轮 */
   .sc-head-right{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
   .sc-scale-head .h-set{display:flex;align-items:center;justify-content:flex-end}
@@ -1298,11 +1581,26 @@
   .ds-dist:focus{border-color:var(--accent)}
   .ds-unit{font-size:9px;color:var(--muted);flex:none}
   .ds-badge{font-size:9px;color:var(--muted);border:1px solid var(--bd);border-radius:999px;padding:1px 5px;flex:none}
-  .ds-del{border:0;background:transparent;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:1px 4px;border-radius:5px;flex:none}
+  .ds-col{border:1px solid var(--bd);background:#fff;color:var(--muted);cursor:pointer;font-size:9.5px;line-height:1;padding:3px 5px;border-radius:5px;flex:none}
+  .ds-col:hover{border-color:var(--accent);color:var(--accent)}
+  .ds-del{border:0;background:transparent;color:#94a3b8;cursor:pointer;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:2px;border-radius:5px;flex:none}
+  .ds-del .ic{width:13px;height:13px;display:block}
   .ds-del:hover{background:#fee2e2;color:#dc2626}
+  .ds-del:disabled{opacity:.28;cursor:not-allowed;background:transparent;color:#94a3b8}
+  /* 列显隐浮层 */
+  .sc-col-pop{position:fixed;z-index:99;top:0;left:0;width:150px;background:#fff;border:1px solid var(--bd);border-radius:9px;padding:9px 10px;box-shadow:0 8px 26px rgba(15,23,42,.18)}
+  .sc-col-pop[hidden]{display:none}
+  .sc-col-pop-t{font-size:11px;font-weight:700;color:var(--txt);margin-bottom:6px}
+  .sc-col-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--txt);padding:3px 0;cursor:pointer}
+  .sc-col-item input{accent-color:var(--accent);width:13px;height:13px;margin:0;cursor:pointer}
+  .sc-col-pop-note{font-size:9px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+  #da-restore{margin:2px 0 6px}
+  #da-restore button{width:100%;height:28px;border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:6px;font-size:11px;cursor:pointer}
+  #da-restore button:hover{background:#eff6ff}
   .sc-devset-add{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
   .sc-devset-add select{flex:1;min-width:0;height:29px;border:1px solid var(--bd);border-radius:6px;font-size:11px;padding:0 5px;background:#fff;color:var(--txt)}
-  .sc-devset-add button{height:29px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;padding:0 11px;font-size:11px;font-weight:600;cursor:pointer;flex:none}
+  .sc-devset-add button{height:29px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;padding:0 11px;font-size:11px;font-weight:600;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+  .sc-devset-add button .ic{width:13px;height:13px;display:block;filter:brightness(0) invert(1)}
   .sc-devset-add button:hover{filter:brightness(1.06)}
   .sc-devset-add button#sc-devset-add-btn{width:100%;height:31px}
   /* 添加设备二级弹窗 */
@@ -1436,7 +1734,7 @@
   /* 锁：默认隐藏，鼠标移到输入框才显示"开锁"；主动锁定后常显"闭锁"并高亮 */
   .cell .ulock{margin:0 4px 0 2px;padding:0 4px;flex-shrink:0;vertical-align:0;opacity:0;color:#94a3b8;display:inline-flex;align-items:center;transition:opacity .15s,color .15s}
   .cell:hover .ulock,.cell .ulock.on{opacity:1}
-  .cell .ulock svg{width:15px;height:15px;fill:currentColor;stroke:none;display:block}
+  .cell .ulock svg{width:15px;height:15px;display:block}
   .cell .ulock .ic-lock{display:none}
   .cell .ulock.on{color:#d97706}
   .cell .ulock.on .ic-unlock{display:none}
@@ -1696,50 +1994,45 @@
 <body>
 <div class="topnav">
   <div class="topnav-in">
-    <div class="brand"><img class="brand-logo" src="golden-mask.png" alt="金色面具 logo" role="img"><span class="brand-text">SEE</span></div>
+    <div class="brand"><img class="brand-logo" src="golden-mask.png" alt="金色面具 logo" role="img"><span class="brand-text">真实</span></div>
     <div class="tabs">
       <div class="tab active" data-page="page-demo">视角计算器</div>
       <div class="tab" data-page="page-show">感知尺寸模拟器</div>
-      <div class="tab" data-page="page-viewdist">第三页</div>
+      <div class="tab" data-page="page-viewdist">字阶生成器</div>
+      <div class="tab" data-page="page-read">字号尺寸预览</div>
+      <div class="tab" data-page="page-cps6">CPS生成</div>
       <div class="tab" data-page="page-cps">第四页</div>
-      <div class="tab" data-page="page-read">第五页</div>
-      <div class="tab" data-page="page-cps6">第六页</div>
     </div>
     <div class="topnav-global" id="global-entries">
       <div class="entry-wrap">
         <button type="button" class="entry-set nav-device-btn" data-bubble="bubble-viewer" title="设置观看者参数">
-          <svg class="dev-pencil" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg>
+          <svg class="dev-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
           <span>观看者参数</span>
         </button>
         <div class="pop-bubble" id="bubble-viewer">
-          <div class="vw-sub">视力/年龄参与推荐距离推算 · 身高用于人物比例</div>
-          <div class="vw-row">
-            <div class="vw-fld"><div class="sd-lab">性别</div>
-              <select id="sex-sel" class="vw-sel"><option value="male" selected>男</option><option value="female">女</option></select></div>
-            <div class="vw-fld"><div class="sd-lab">年龄</div>
-              <select id="viewer-age" class="vw-sel"></select></div>
+          <div class="vw-sub" style="margin-bottom:10px">点圆点选中一位观看者，全站按该观看者计算；点 ✎ 改参数。年龄与学历共同决定认知系数 u，视力与观看环境决定 MAR。</div>
+          <div class="vw-list" id="vw-list"></div>
+          <div class="vw-add"><button type="button" id="vw-add-btn">＋ 添加用户</button></div>
+          <!-- 全站共享的“当前观看者”镜像字段：由选中观看者驱动，保留 id 供各页读取，隐藏但必须存在 -->
+          <div style="display:none" aria-hidden="true">
+            <select id="sex-sel"><option value="male" selected>男</option><option value="female">女</option></select>
+            <select id="viewer-age"></select>
+            <input type="number" id="viewer-height" value="169.7" min="50" max="250" step="0.1">
+            <select id="viewer-vision" title="小数记录视力">
+              <option value="2.0">2.0</option><option value="1.6">1.6</option>
+              <option value="1.25">1.25</option><option value="1.0" selected>1.0</option>
+              <option value="0.8">0.8</option><option value="0.63">0.63</option>
+              <option value="0.5">0.5</option><option value="0.4">0.4</option>
+              <option value="0.32">0.32</option><option value="0.25">0.25</option>
+              <option value="0.2">0.2</option><option value="0.16">0.16</option>
+              <option value="0.125">0.125</option><option value="0.1">0.1</option>
+            </select>
           </div>
-          <div class="vw-fld vw-full"><div class="sd-lab">身高 <span style="color:var(--muted);font-weight:400">cm · 悬停图标可滑动</span></div>
-            <div class="hfield" id="hfield">
-              <span class="hdrag" id="hdrag" title="按住左右滑动调节"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 6h10M2 4L1 6l1 2M10 4l1 2-1 2"/></svg></span>
-              <span class="hrail"></span>
-              <input type="number" id="viewer-height" value="169.7" min="50" max="250" step="0.1">
-            </div></div>
-          <div class="vw-fld vw-full"><div class="sd-lab">视力（小数记录）</div>
-            <select id="viewer-vision" class="vw-sel" title="标准对数视力表测得的小数记录视力，5分记录=5+lg(小数)">
-              <option value="2.0">2.0（5分5.3）</option><option value="1.6">1.6（5.2）</option>
-              <option value="1.25">1.25（5.1）</option><option value="1.0" selected>1.0（正常 · 5.0）</option>
-              <option value="0.8">0.8（4.9）</option><option value="0.63">0.63（4.8）</option>
-              <option value="0.5">0.5（4.7）</option><option value="0.4">0.4（4.6）</option>
-              <option value="0.32">0.32（4.5）</option><option value="0.25">0.25（4.4）</option>
-              <option value="0.2">0.2（4.3）</option><option value="0.16">0.16（4.2）</option>
-              <option value="0.125">0.125（4.1）</option><option value="0.1">0.1（4.0）</option>
-            </select></div>
         </div>
       </div><!-- /entry-wrap viewer -->
       <div class="entry-wrap">
         <button type="button" class="entry-set nav-device-btn" data-bubble="bubble-device" title="设置显示设备信息">
-          <svg class="dev-pencil" viewBox="0 0 24 24" fill="currentColor"><path d="M14.06 3.94a1.5 1.5 0 0 1 2.12 0l3.88 3.88a1.5 1.5 0 0 1 0 2.12L8.5 21H3v-5.5L14.06 3.94z"/><circle cx="2.5" cy="22.4" r="1.1"/><circle cx="6" cy="22.4" r="1.1"/><circle cx="9.5" cy="22.4" r="1.1"/></svg>
+          <svg class="dev-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
           <span>当前设备</span>
         </button>
         <div class="pop-bubble" id="bubble-device">
@@ -1796,7 +2089,7 @@
 
       <div class="entry-wrap">
         <button type="button" class="entry-set nav-device-btn" data-bubble="bubble-app-medium" title="设置应用媒介信息（第二页图片、第三页文字共用）">
-          <svg class="dev-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3v17h15"/><path d="M9 20v-4M13 20v-6M17 20v-4"/></svg>
+          <svg class="dev-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 20h6M9 14v6"/><rect x="17" y="8" width="5" height="12" rx="1.5"/><path d="M19.5 17.5h.01"/></svg>
           <span>终端设备</span>
         </button>
         <div class="pop-bubble" id="bubble-app-medium">
@@ -2095,8 +2388,8 @@
               <div class="scrub-field" id="fit-scrub">
                 <span class="sf-drag" title="左右拖动调节占比">↔</span>
                 <input id="mf-input" type="number" min="1" max="100000" step="1" value="100">
-                <span class="sf-step"><button type="button" class="sf-up" title="增大">▲</button><button type="button" class="sf-down" title="减小">▼</button></span>
                 <span class="sf-unit">%</span>
+                <span class="sf-step"><button type="button" class="sf-up" title="增大">▲</button><button type="button" class="sf-down" title="减小">▼</button></span>
               </div>
             </div>
             <button class="mm-fit-action" id="mm-fit-action" title="图片缩放到完整适应窗口（100%）并居中">适应窗口</button>
@@ -2405,14 +2698,33 @@
       <div class="sc-dist-pop-rec" id="sc-dist-pop-rec">观看距离推荐 —</div>
     </div>
 
+    <!-- 人距设备组距离：由表头非终端组的「距离 ▾」列头点击弹出，与终端设备浮层同构、互斥 -->
+    <div class="sc-dist-pop" id="sc-dev-dist-pop" hidden>
+      <div class="sc-dist-pop-t" id="sc-dev-dist-pop-t">人距设备距离</div>
+      <div class="sc-dist-pop-row">
+        <input type="number" id="sc-dev-dist-val" value="40" min="5" step="1" title="人距该设备的距离（cm）">
+        <span class="sc-tb-unit">cm</span>
+      </div>
+      <div class="sc-dist-pop-rec" id="sc-dev-dist-pop-rec">可手动调整；设备名与屏幕参数请到设置面板修改</div>
+    </div>
+
     <!-- 表格设备组设置面板：由表头齿轮入口弹出，多选要在表格中对比的设备 -->
     <div class="sc-devset-pop" id="sc-devset-pop" hidden>
       <div class="sc-devset-h">表格设备组</div>
-      <div class="sc-devset-sub">勾选的设备各展开一组「距离 / 物理字高 / CSS 字号 / 实际字号」。按同一视角换算：视角相同，距离与屏幕不同，字号不同。终端设备为基准组，始终显示。</div>
+      <div class="sc-devset-sub">勾选的设备各展开一组「距离 / 物理字高 / CSS 字号 / 实际字号」。按同一视角换算：视角相同，距离与屏幕不同，字号不同。点每组右侧「列」可设置显示哪几列；× 可移除该组（当前设备不可移除）。</div>
       <div class="sc-devset-list" id="sc-devset-list"></div>
       <div class="sc-devset-add">
         <button type="button" id="sc-devset-add-btn">＋ 添加设备</button>
       </div>
+    </div>
+
+    <!-- 设备组列显隐浮层：由设置面板某行的「列 ▾」弹出，勾选该组在表格里显示哪些指标列 -->
+    <div class="sc-col-pop" id="sc-col-pop" hidden>
+      <div class="sc-col-pop-t">显示的列</div>
+      <label class="sc-col-item"><input type="checkbox" data-col="mm" checked> 物理字高</label>
+      <label class="sc-col-item"><input type="checkbox" data-col="px" checked> CSS 字号</label>
+      <label class="sc-col-item"><input type="checkbox" data-col="rpx"> 实际字号</label>
+      <div class="sc-col-pop-note">距离列始终显示</div>
     </div>
 
     <!-- 添加设备二级弹窗：预设选择 / 手动输入 两个 tab -->
@@ -2422,6 +2734,9 @@
       <div class="da-tabs">
         <button type="button" class="da-tab on" data-tab="preset">预设库</button>
         <button type="button" class="da-tab" data-tab="manual">手动输入</button>
+      </div>
+      <div id="da-restore" hidden>
+        <button type="button" id="da-restore-terminal">＋ 恢复终端设备（基准组）</button>
       </div>
       <div class="da-pane" data-pane="preset">
         <label class="da-field"><span>设备型号</span><select id="da-preset-sel" title="从预设库选一款设备"></select></label>
@@ -2449,8 +2764,10 @@
       </div>
     </div>
 
-    <div class="sc-scale-head" id="sc-scale-head"></div>
-    <div class="sc-scale" id="sc-scale"></div>
+    <div class="sc-scale-wrap" id="sc-scale-wrap">
+      <div class="sc-scale-head" id="sc-scale-head"></div>
+      <div class="sc-scale" id="sc-scale"></div>
+    </div>
 
     <div class="sc-note">
       表格下方的基准行 ms(0) ×1.000 即「正文初始视角」，默认固定为 24.2′（暂不联动第四页 CPS）；可在表格上方「正文初始视角」处直接改写，改写后整条层级按手动值铺开，点「↺ 跟随 CPS」可恢复与第四页 CPS 的联动。层级比例默认 5:4 大三度（1.25 倍）。第四页 CPS 面板按场景推算「达到临界阅读速度的最小字号」。视力取自医生用标准视力表测得的数值（国标 GB11533-2011，小数记录与5分记录可切换，两者关系 L=5+lgV），
@@ -2460,7 +2777,7 @@
       各系数均有文献依据：夜间弱光×1.6、低对比30%×1.5（对比度比目标亮度影响更大）、快速运动140°/s×1.6（静态1.2者降到0.2以下，>60°/s迅速下降）、单眼×1.41（双眼CS约为单眼√2倍）、显示<0.1s起阈值升高（Bloch 定律）。
       <b>CPS（达到最大阅读速度的最小字号）= ① 基础视角 × ② 字库倍率 × 认知系数 × ⑤ 视力储备</b>，其中认知系数 = 判读精度 × (1 − 饱和认知折扣)，折扣来自两条通道：<b>③ 字形熟悉度</b>（自下而上）与 <b>④ 语境预测</b>（自上而下）。五个因子点开气泡可调，全程"倍率链"，只有基础视角带角分单位。
       <b>① 基础视角</b> = 标准MAR × 场景修正系数。标准MAR = 1 / 小数视力（国标：视角倒数）；场景系数含调节能力、光照、对比度、显示时间、目标运动、单双眼、阅读方式，均有文献依据：夜间弱光×1.6、低对比30%×1.5（对比度比目标亮度影响更大）、快速运动140°/s×1.6（静态1.2者降到0.2以下，>60°/s迅速下降）、单眼×1.41（双眼CS约为单眼√2倍）、显示<0.1s起阈值升高（Bloch 定律）、连续阅读眼跳×1.1。
-      <b>② 字库倍率</b>：这是本工具的核心改进——不用 IOVS 文献的经验值，而是逐字实测"绝对看清需要多少倍视角"。<b>口径（v1.1）：倍率 = em 全宽 ÷ 最细重要细节 f* = 1000 ÷ (f*×1000)</b>——分子固定为字号的 em 全宽（1000 网格），分母是笔画或白缝中"重要"的最细者（如「一」f*=81.5 → 12.27×；「矗」白缝 f*=34.5 → 28.99×）。用它而非墨迹外接框作分子，倍率才只反映"细节相对字号的粗细"，便于按字号直接调节。<b>通用规范一级 3500 字</b>为逐字精测实测值（含白缝判定、重要性过滤、双检验）；3500 字以外沿用早期渲染估计值并标注为估计。在气泡里选字表（前1000/2000/3500字）和目标覆盖率（80~99%）即可反查物理倍率，例如"3500字·95%"→约 17.6×。这是<b>零认知基础</b>下"看清每个笔画与空隙"的绝对值。
+      <b>② 字库倍率</b>：这是本工具的核心改进——不用 IOVS 文献的经验值，而是逐字实测"绝对看清需要多少倍视角"。<b>口径（v1.1）：倍率 = em 全宽 ÷ 最细重要细节 f* = 1000 ÷ (f*×1000)</b>——分子固定为字号的 em 全宽（1000 网格），分母是笔画或白缝中"重要"的最细者（如「一」f*=81.5 → 12.27×；「矗」白缝 f*=34.5 → 28.99×）。用它而非墨迹外接框作分子，倍率才只反映"细节相对字号的粗细"，便于按字号直接调节。<b>通用规范一级 3500 字与扩展新增 4605 字（共 8105 字）</b>为逐字精测实测值（含白缝判定、重要性过滤、双检验）；8105 字以外沿用早期渲染估计值并标注为估计。在气泡里选字表（前1000/2000/3500字）和目标覆盖率（80~99%）即可反查物理倍率，例如"3500字·95%"→约 17.6×。这是<b>零认知基础</b>下"看清每个笔画与空隙"的绝对值。
       <b>③ 字形熟悉度 · 通道 A（自下而上）</b>：看不清细节时，靠字形轮廓、部件、空间留白仍能认出字——如远看「置」「输」数不清横画，却认得是哪个字。认知科学称正字法加工，核心是<b>字频效应</b>：高频字在心理词典中激活阈限更低，模糊也能认。折扣 dA = 识字量 α × 0.25；锚定依据为 Jun Da 现代汉语字频表（9900字）——一级3500字表平均熟悉度约 0.22（按 rank 对数映射），故成人满档折扣取 0.25。识字初期 α=0 → 无折扣、须逐笔看清。
       <b>④ 语境预测 · 通道 B（自上而下）</b>：靠上下文预判下一个字——读小说能猜、读陌生领域论文只能逐字读。折扣 dB = 文本可预测度 δ × 读者领域熟悉度 × 0.5，<b>文本与读者双输入</b>：同样的论文，专家 δ 高、外行 δ 低。δ 按文本类型（随机字串≈0、一般文章0.35、成语俗语≈0.5），领域熟悉度按陌生0.5/一般0.8/熟悉1.0。判读精度（扫读0.85/流畅1.0/校对1.2）独立相乘、不并入折扣。
       <b>⑤ 视力储备</b>（acuity reserve）：临界看清只是"刚能分辨"，舒适、快速、不疲劳的阅读需要更大字号。储备 = 舒适阅读字号 ÷ 临界阈值，低视力光学常用 <b>2–4×</b>；IOVS 中文实测临界储备约 <b>3.4±0.4</b>，Displays 2015 电脑阅读提出 2× rule。默认取 <b>4.0×</b>，可在气泡里按需求改为 1（纯临界）/2/3/5×。它放在连乘链最后，是纯粹的裕度放大，不含任何认知折扣。
@@ -2468,18 +2785,6 @@
       <b>两处口径说明</b>：MNREAD 体系中 RA 指"能读出的最小字号"，CPS 才是"达到最大阅读速度的最小字号"，本工具算的是后者；本页"基础视角"沿用了 RA 这个场景化名称，仅指动态最小分辨角。
       <b>默认参考值</b>：标准条件、视力1.0、成人读一般文章、倍率17.6×时：①1.00′ × ②17.6× × 认知系数(精度1.0×(1−饱和折扣0.356)=0.644) = 临界约 11′，再 ×⑤4.0 = <b>CPS 约 45 角分</b>；识字初期约 60′、陌生领域约 48′。所有系数均为预设默认值、可在各气泡里按实际场景修改。
       未单列的次要因素：瞳孔直径（由亮度间接决定、最佳约2.5mm）、视网膜偏心度、波长色差等——对正注视阅读影响较小，故不列入。字号上限按终端媒介短边：电子设备不超过屏幕短边像素数（如 2880×1800 → 1800px），印刷媒介不超过纸张物理短边，超过即截止。
-    </div>
-
-    <div class="panel">
-      <div class="sec-title">观看距离参数 <span class="tag2">按媒介尺寸 + 视力年龄推算的舒适视距</span></div>
-      <div class="vd-range">
-        <span class="val" id="vd-lo">—</span><span class="dash">–</span><span class="val" id="vd-hi">—</span><span class="unit">cm</span>
-      </div>
-      <div class="vd-bar"><div class="fill" id="vd-fill"></div><div class="mark" id="vd-mark"></div></div>
-      <div class="vd-rec"><span class="k">推荐默认观看距离</span><span class="v" id="vd-rec">—</span></div>
-      <div class="vd-detail" id="vd-detail">—</div>
-      <button class="btn primary vd-apply" id="vd-apply">采用推荐距离，重新计算视角</button>
-      <div class="note">距离 = 媒介对角线 × 品类系数 × 视力系数 × 年龄系数。视力越低（看不清）→ 越需靠近 → 推荐距离越小；系数按常见人因经验取值，区间为舒适范围。</div>
     </div>
 
     <footer>
@@ -2570,7 +2875,7 @@
           <button type="button" class="cps-factor-btn" id="hz-open" data-cf="cf-glyph">
             <span class="cps-factor-top"><span class="cps-fnum">2</span>汉字复杂度</span>
             <span class="cps-factor-val"><span id="cf-glyph-v">18.0</span><small>× 倍率</small></span>
-            <span class="cps-factor-sub" id="cf-glyph-sub">3500字 · 覆盖95%</span>
+            <span class="cps-factor-sub" id="cf-glyph-sub">一级3500字 · 覆盖95%</span>
             <svg class="cps-caret" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <input type="hidden" id="cps-glyph" value="17.6">
@@ -2595,7 +2900,7 @@
                   <option value="0">识字初期（~500字）</option>
                   <option value="0.35">小学中年级（~1000字）</option>
                   <option value="0.7">中学（~2500字）</option>
-                  <option value="1" selected>成人熟练（3500字+）</option>
+                  <option value="1" selected>成人熟练（8105字+）</option>
                 </select></label>
               </div>
               <div class="cps-hintline">字频效应：高频字识别阈限显著更低（心理词典激活阈限差异）。基于 Jun Da 现代汉语字频表（9900字），按识字量对目标字表的熟悉比例算折扣；成人熟练 α=1 → 系数 <b id="cps-cogshow">0.85</b>。</div>
@@ -2765,7 +3070,7 @@
         </select>
       </div>
       <div class="rd-btnwrap">
-        <button type="button" class="rd-toolbtn" data-bubble="bubble-rd-layout">版面 ⚙</button>
+        <button type="button" class="rd-toolbtn" data-bubble="bubble-rd-layout">版面</button>
         <div class="pop-bubble" id="bubble-rd-layout">
           <div class="panel">
             <div class="sec-title">版面设置 <span class="tag2">版面 = 真实尺寸；版心 = 版面 − 页边距</span></div>
@@ -2796,7 +3101,7 @@
         </div>
       </div>
       <div class="rd-btnwrap">
-        <button type="button" class="rd-toolbtn" data-bubble="bubble-rd-text">文字细节 ⚙</button>
+        <button type="button" class="rd-toolbtn" data-bubble="bubble-rd-text">文字细节</button>
         <div class="pop-bubble" id="bubble-rd-text">
           <div class="panel">
             <div class="sec-title">文字细节 <span class="tag2">只影响版心内的排版</span></div>
@@ -2884,129 +3189,96 @@
 
 <!-- ============ 页面6：CPS 查字（新数据包 u=0.88 / K=3.4） ============ -->
 <div id="page-cps6" class="page">
-  <div class="vd-page">
-
-    <!-- 顶部：设定目标 CPS 与读者参数（4 个输入，反推字表覆盖率） -->
-    <div class="cps-panel" id="cps6-panel">
-      <div class="cps-head">
-        <div class="cps-ttl">临界阅读最小字号 <span class="tag2">CPS · 设目标反推字表覆盖率</span></div>
-        <div class="cps-headnote">改下面任意参数 → 覆盖率实时更新</div>
-      </div>
-      <div class="c6-setgrid">
-        <!-- ① 目标 CPS 视角（用户输入，默认 24.2） -->
-        <div class="c6-set-card c6-set-target">
-          <div class="c6-set-top"><span class="cps-fnum">1</span>目标 CPS 视角</div>
-          <div class="c6-set-ctl"><input type="number" id="c6-target-cps" value="24.2" min="1" max="120" step="0.1" aria-label="目标CPS角分"><small>′ 角分</small></div>
-          <div class="c6-set-sub">你想把字缩到多小</div>
-        </div>
-        <!-- ② MAR 视力下限（标准视力 × 环境修正气泡） -->
-        <div class="cps-factor" id="cf6-mar">
-          <button type="button" class="cps-factor-btn" data-cf="cf6-mar">
-            <span class="cps-factor-top"><span class="cps-fnum">2</span>MAR 视力下限</span>
-            <span class="cps-factor-val"><span id="cf6-mar-v">1.00</span><small>′ 视角</small></span>
-            <span class="cps-factor-sub" id="cf6-mar-sub">视力1.0 · 环境×1.00</span>
-            <svg class="cps-caret" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="pop-bubble">
-            <div class="panel">
-              <div class="sec-title">② MAR 视力下限 <span class="tag2">标准视力 × 环境修正</span></div>
-              <div class="cps-grp">
-                <div class="cps-grp-t"><b>标准视力</b>：视力表测得值，<span>标准 MAR = 1 / 小数视力</span></div>
-                <div class="cps-va">
-                  <span class="cps-va-lab">记录法</span>
-                  <select id="c6-vscale">
-                    <option value="decimal" selected>小数记录（1.0 / 0.8…）</option>
-                    <option value="five">5分记录（5.0 / 4.9…）</option>
-                  </select>
-                  <span class="cps-va-lab">视力</span>
-                  <select id="c6-vision-dec">
-                    <option value="2">2.0</option><option value="1.6">1.6</option><option value="1.25">1.25</option>
-                    <option value="1" selected>1.0（正常）</option><option value="0.8">0.8</option><option value="0.63">0.63</option>
-                    <option value="0.5">0.5</option><option value="0.4">0.4</option><option value="0.32">0.32</option>
-                    <option value="0.25">0.25</option><option value="0.2">0.2</option><option value="0.16">0.16</option>
-                    <option value="0.125">0.125</option><option value="0.1">0.1</option>
-                  </select>
-                  <select id="c6-vision-five" hidden>
-                    <option value="2">5.3</option><option value="1.6">5.2</option><option value="1.25">5.1</option>
-                    <option value="1" selected>5.0（正常）</option><option value="0.8">4.9</option><option value="0.63">4.8</option>
-                    <option value="0.5">4.7</option><option value="0.4">4.6</option><option value="0.32">4.5</option>
-                    <option value="0.25">4.4</option><option value="0.2">4.3</option><option value="0.16">4.2</option>
-                    <option value="0.125">4.1</option><option value="0.1">4.0</option>
-                  </select>
-                  <span class="cps-va-mar">→ <b id="c6-mar-val">1.00</b>′</span>
-                </div>
-              </div>
-              <div class="cps-grp">
-                <div class="cps-grp-t"><b>阅读环境修正</b>：调节 / 光照 / 对比 / 时间 / 运动 / 用眼 / 阅读方式<span>标准环境全为 1.0</span></div>
-                <div class="cps-factors">
-                  <label>调节 <select id="c6-age"><option value="1">正常 1.0</option><option value="1.15">减弱 1.15</option><option value="1.4">老花 1.4</option></select></label>
-                  <span class="cps-op">×</span>
-                  <label>光照 <select id="c6-light"><option value="1">标准 1.0</option><option value="1.1">阴天 1.1</option><option value="1.2">室内 1.2</option><option value="1.35">傍晚 1.35</option><option value="1.6">夜间 1.6</option></select></label>
-                  <span class="cps-op">×</span>
-                  <label>对比 <select id="c6-contrast"><option value="1">高 1.0</option><option value="1.15">中 1.15</option><option value="1.35">低 1.35</option><option value="1.5">很低 1.5</option></select></label>
-                  <span class="cps-op">×</span>
-                  <label>时间 <select id="c6-time"><option value="1">充足 1.0</option><option value="1.15">短暂 1.15</option><option value="1.3">极短 1.3</option></select></label>
-                  <span class="cps-op">×</span>
-                  <label>运动 <select id="c6-motion"><option value="1">静止 1.0</option><option value="1.15">缓慢 1.15</option><option value="1.6">快速 1.6</option><option value="2">极快 2.0</option></select></label>
-                  <span class="cps-op">×</span>
-                  <label>用眼 <select id="c6-eye"><option value="1">双眼 1.0</option><option value="1.41">单眼 1.41</option></select></label>
-                  <span class="cps-op">×</span>
-                  <label>方式 <select id="c6-readmode"><option value="1" selected>静态 1.0</option><option value="1.1">连续阅读 1.1</option></select></label>
-                </div>
-              </div>
-              <div class="cps-hintline">标准 MAR <b id="c6-mar2">1.00</b>′ × 环境系数 <b id="c6-scene-k">1.00</b> = <b id="c6-scenemar">1.00</b>′，即本页 MAR 视力下限。此值联动下方「读者参数 · MAR」。</div>
+  <!-- 页面右上角全局工具栏：语境补偿 / 字体选择(含字重单选) / 逐字查字 -->
+  <div class="c6-toptools" id="c6-toptools">
+    <label class="c6-tt-comp" title="计入后：每字 CPS ×(c/0.88)，默认不计入"><input type="checkbox" id="c6-comp"><span>语境补偿</span></label>
+    <div class="c6-tt-font" id="c6-tt-font-wrap">
+      <button type="button" class="c6-tt-btn" id="c6-font-btn" data-bubble="bubble-c6-font" title="选择字体与字重">字体选择</button>
+      <div class="pop-bubble" id="bubble-c6-font">
+        <div class="panel">
+          <div class="sec-title">字体与字重 <span class="tag2">选一种字重，图表主展示随之切换</span></div>
+          <div class="c6-font-group">
+            <div class="c6-font-gl">字体</div>
+            <div class="c6-font-family">Noto Sans SC</div>
+          </div>
+          <div class="c6-font-group">
+            <div class="c6-font-gl">字重（单选）</div>
+            <div class="c6-weight-opts" id="c6-weight-opts">
+              <button type="button" data-w="400" class="on">Regular 400</button>
+              <button type="button" data-w="500">Medium 500</button>
+              <button type="button" data-w="700">Bold 700</button>
+              <button type="button" data-w="900">Black 900</button>
             </div>
           </div>
-        </div>
-        <!-- ③ u 知识利用率（人群下拉） -->
-        <div class="c6-set-card">
-          <div class="c6-set-top"><span class="cps-fnum">3</span>u 知识利用率</div>
-          <div class="c6-set-ctl"><select id="c6-u-select" aria-label="人群档位">
-            <option value="0.572">小学低年级</option>
-            <option value="0.704">小学高年级</option>
-            <option value="0.774">初中</option>
-            <option value="0.836">高中</option>
-            <option value="0.88" selected>成人</option>
-            <option value="0.85">中年</option>
-            <option value="0.80">老年</option>
-            <option value="0">完全无认知</option>
-            <option value="custom" hidden>自定义</option>
-          </select></div>
-          <div class="c6-set-sub" id="c6-u-sub">成人 · u=0.88</div>
-        </div>
-        <!-- ④ K 视力储备（固定，不可改） -->
-        <div class="c6-set-card">
-          <div class="c6-set-top"><span class="cps-fnum">4</span>视力储备 K</div>
-          <div class="c6-set-ctl c6-set-static">3.40<small>× 固定</small></div>
-          <div class="c6-set-sub">流畅阅读余量 · 不可改</div>
+          <!-- 数据载体：保留原 id 供既有逻辑读写，视觉由上面的单选按钮代理 -->
+          <select id="c6-font" aria-label="字体选择" hidden><option value="Noto Sans SC" selected>Noto Sans SC</option></select>
+          <select id="c6-weight-sel" aria-label="字重选择" hidden><option value="400" selected>Regular 400</option><option value="500">Medium 500</option><option value="700">Bold 700</option><option value="900">Black 900</option></select>
         </div>
       </div>
-      <div class="cps-hintline">把 3500 字逐字换算成「在当前 MAR 与 u 下所需 CPS」，统计有多少字的 CPS ≤ 目标值 → 得到下方字表覆盖率。K 固定 3.4。</div>
+    </div>
+    <button type="button" class="c6-tt-btn c6-tt-lookup" id="c6-lookup-open" title="逐字查询每个字的 CPS">逐字查字</button>
+  </div>
+  <div class="vd-page">
+
+    <!-- 想看清日常用字多少 / CPS 视角：整块控制卡片 -->
+    <div class="c6-cov-panel c6-control-card">
+      <div class="c6-control-inner">
+        <div class="ccol ccol-cov">
+          <div class="ccol-title">
+            <span id="c6-cov-mode-title">文字使用频率覆盖率</span>
+            <span class="ccol-info" title="按当前覆盖率口径反推 CPS 视角">&#9432;</span>
+            <button type="button" class="c6-covmode-toggle" id="c6-covmode-toggle" title="切换图表纵轴覆盖率的统计口径">&#8646; <span id="c6-covmode-toggle-label">切换字数覆盖率</span></button>
+          </div>
+          <div class="cov-ctrl">
+            <div class="cov-box">
+              <span class="ico" title="按住左右拖动可调百分比（按住 Shift 微调）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span>
+              <input type="text" id="c6-freqcov-input" value="44.0%" inputmode="decimal" autocomplete="off" aria-label="目标频率覆盖率输入">
+              <span class="num-step"><button type="button" class="ns-up" title="增大 0.1%（Shift 1%）">&#9650;</button><button type="button" class="ns-down" title="减小 0.1%（Shift 1%）">&#9660;</button></span>
+            </div>
+            <span class="cov-vline"></span>
+            <div class="cov-slider"><input type="range" id="c6-freqcov-range" min="0" max="99.978" step="0.1" value="44" aria-label="目标频率覆盖率滑杆"></div>
+          </div>
+          <div class="quick-row" id="c6-freqcov-quick"><span class="qr-label">快捷输入</span><button type="button" data-p="90">90%</button><button type="button" data-p="95">95%</button><button type="button" data-p="99">99%</button><button type="button" data-p="99.978">最大</button></div>
+        </div>
+        <div class="ccol ccol-cps">
+          <div class="ccol-title">CPS 视角</div>
+          <div class="derived-line">
+            <span class="cps-viewcell">
+              <span class="ico" title="可左右拖动调节"><svg viewBox="0 0 1024 1024"><path d="M820.736 171.4176l-175.2832 109.5424A407.8848 407.8848 0 0 1 716.8 512c0 85.6832-26.368 165.2736-71.3728 231.0144l175.2832 109.568-54.272 86.8352L82.6112 512 766.464 84.5824l54.272 86.8352zM275.7888 512l282.7008 176.6656A305.5616 305.5616 0 0 0 614.4256 512c0-65.792-20.6848-126.72-55.936-176.6912L275.7888 512z"/></svg></span>
+              <input type="text" id="c6-cps-val" value="24.2" inputmode="decimal" aria-label="所需CPS视角角分">
+              <span class="num-step"><button type="button" class="ns-up" title="增大 0.1&#8242;（Shift 1&#8242;）">&#9650;</button><button type="button" class="ns-down" title="减小 0.1&#8242;（Shift 1&#8242;）">&#9660;</button></span>
+              <span class="cps-vline"></span>
+              <span class="unit">角分<span class="unit-caret">&#9662;</span></span>
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- 字表覆盖率：常驻区块，按目标 CPS 反推（四个输入一变就更新） -->
+    <!-- 图表主展示区：曲线为核心，标题栏整合口径/字体/字重/查字入口 -->
     <div class="c6-cov" id="c6-cov-panel">
-      <div class="c6-cov-head">
-        <div>
-          <div class="c6-cov-ttl">目标 CPS 能覆盖多少字 <span class="tag2">按当前 MAR / u / K 逐字重算</span></div>
-          <div class="c6-cov-sub">口径：每个字在当前参数下所需 CPS = θ × MAR × [1−u(1−D)] × 3.4，统计 CPS ≤ 目标 <b id="c6-cov-target">24.2</b>′ 的字占比。勾选「计入语境补偿」后每字再 ×(c／0.88)（条件值口径）。</div>
-        </div>
-        <div class="c6-cov-tools">
-          <label>字表 <select id="c6-table-select"><option value="3500">通用规范一级 3500 字</option></select></label>
-          <label class="c6-comp-toggle" title="计入后：每字 CPS ×(c/0.88)，c 为逐字语境补偿系数（条件值）；默认不计入，保持主数值口径"><input type="checkbox" id="c6-comp"><span>计入语境补偿 <small>c／0.88</small></span></label>
-        </div>
-      </div>
-      <div class="hz-level-grid c6-single-card" id="c6-hz-level-cards"></div>
-      <div class="hz-section-title">CPS 阈值 → 字表覆盖率（四字重 · 基于 <span id="c6-chart-table">3500</span> 字）<small style="font-weight:400;color:var(--c-text-3);margin-left:8px">← 拖动图上红色竖线，实时改目标 CPS →</small></div>
+      <div class="c6-main-title"><span id="c6-chart-metric-name">文字使用频率覆盖率</span></div>
       <div class="c6-chart-legend" id="c6-chart-legend"></div>
-      <div class="hz-chart-wrap"><canvas id="c6-hz-chart" width="880" height="200" style="cursor:ew-resize"></canvas></div>
+      <div class="hz-chart-wrap">
+        <canvas id="c6-hz-chart" width="880" height="360"></canvas>
+        <div class="c6-info-panel" id="c6-hz-level-cards"></div>
+      </div>
       <div class="c6-cov-note" id="c6-cov-summary"></div>
+      <div id="c6-char-pop" role="dialog" aria-label="字符列表">
+        <div class="cp-head"><div><div class="cp-title" id="c6-char-pop-title"></div><div class="cp-sub" id="c6-char-pop-sub"></div></div><button type="button" class="cp-close" id="c6-char-pop-close" aria-label="关闭">&times;</button></div>
+        <div class="cp-body" id="c6-char-pop-body"></div>
+        <div class="cp-foot" id="c6-char-pop-foot"></div>
+      </div>
     </div>
 
+    <!-- 逐字查字弹窗 -->
+    <div class="hz-modal" id="c6-lookup-modal" role="dialog" aria-label="逐字查字">
+      <div class="hz-modal-box">
+        <div class="hz-modal-head"><h3>逐字查字 · 一个字要多大，才读得最快</h3><button type="button" class="hz-modal-close" id="c6-lookup-close" title="关闭">&times;</button></div>
     <!-- 主体：逐字查字（查字网页结构，融入本页风格） -->
     <div class="c6-app" id="c6-app">
       <div class="c6-title">一个字要多大，才能<span class="red">读得最快</span>？</div>
-      <p class="c6-lead">输入任意常用字，看它三个大小：<b>刚认得出</b>、<b>每个细节都看清</b>、<b>读得最快（CPS）</b>。数据为 Noto Sans SC、3500 常用字 × 四字重，单位角分（60′=1°）。</p>
+      <p class="c6-lead">输入任意常用字，看它三个大小：<b>刚认得出</b>、<b>每个细节都看清</b>、<b>读得最快（CPS）</b>。数据为 Noto Sans SC、8105 字（通用规范一级 3500 + 扩展新增 4605）× 四字重，单位角分（60′=1°）。</p>
 
       <div class="c6-searchrow">
         <div class="c6-searchbox">
@@ -3024,7 +3296,7 @@
       <div class="c6-notfound" id="c6-notfound"></div>
       <div class="c6-textstrip" id="c6-textstrip"><div class="tlab"></div><div class="tchips"></div></div>
 
-      <div class="c6-loading" id="c6-loading">正在载入 3500 字数据…</div>
+      <div class="c6-loading" id="c6-loading">正在载入 8105 字数据…</div>
 
       <div id="c6-content" hidden>
         <!-- 三档字形对比 -->
@@ -3072,7 +3344,7 @@
         <!-- 读者参数 -->
         <section class="c6-sec" aria-label="读者参数">
           <div class="c6-h2">换个读者试试</div>
-          <p class="c6-sub">字是同一个字，读者不同，需要的大小就不同。拖动下面参数，上面的 CPS 实时跟着变。MAR 同时受顶部「① MAR 视力下限」气泡控制。</p>
+          <p class="c6-sub">字是同一个字，读者不同，需要的大小就不同。拖动下面参数，这里的逐字 CPS 实时跟着变；顶部「观看者参数」里的 MAR／u／K 也参与计算。</p>
           <div class="c6-card">
             <div class="c6-controls">
               <div class="c6-ctl">
@@ -3138,11 +3410,12 @@
 
         <!-- 全字表（可排序 / 搜索 / 点行换字） -->
         <section class="c6-sec" aria-label="全字表">
-          <div class="c6-h2">3500 字全表<button type="button" class="c6-tbl-toggle" id="c6-tbl-toggle" aria-expanded="false">展开 ▾</button></div>
-          <p class="c6-sub">按当前字重和读者参数计算 CPS。点表头排序、点任意一行换字；默认显示 100 行。语境补偿 c 逐字不同，放在表里一起看。</p>
+          <div class="c6-h2">8105 字全表（一级 3500 + 扩展 4605）<button type="button" class="c6-tbl-toggle" id="c6-tbl-toggle" aria-expanded="false">展开 ▾</button></div>
+          <p class="c6-sub">表格只列上方滑杆选中的「频率前 N 字」，按当前字重和读者参数计算 CPS。点表头排序、点任意一行换字；默认显示 100 行。「频率排名 / 使用频率」来自字频校准表，「字表层级」标出哪些是一级 3500 字，也可勾选只看一级 3500。</p>
           <div class="c6-bigtable-wrap" id="c6-bigtable-wrap">
             <div class="c6-tbl-tools">
               <input type="text" id="c6-tbl-search" placeholder="搜字，如：赢 土士 未末" aria-label="搜索字">
+              <label class="c6-tier-filter"><input type="checkbox" id="c6-tier-only"> 只看一级 3500</label>
               <span class="cnt" id="c6-tbl-cnt"></span>
             </div>
             <div class="c6-tbl-scroll">
@@ -3171,11 +3444,13 @@
             <li><b>非 Regular 的 CPS 是条件值</b>：K = 3.4 只在 Regular 上有文献锚点，未随字重实测，其余字重暂借用同一 K。</li>
             <li><b>语境补偿与 c</b>：「土/士」这类靠横长短区分的字，文章里靠语义就能定，实际负担更小。逐字语境补偿系数 <b>c</b> 现已定版（含置信区间，见上方该字的 meta）；但 c 属条件值，默认<b>不计入</b>主数值 CPS，只在覆盖率区勾选「计入语境补偿」时按 c／0.88 折算，结果也标为条件值。</li>
             <li><b>人群档位</b>：u 成人标准档 = 0.88；老年档知识利用率同成人，差别走 MAR 倍率。自己实测了视力时，直接调 MAR 更准。</li>
-            <li><b>范围</b>：Noto Sans SC、3500 个常用字；查不到的字不在此字表内。</li>
+            <li><b>范围</b>：Noto Sans SC、8105 字（通用规范一级 3500 + 扩展新增 4605）；查不到的字不在此字表内。</li>
           </ul>
         </section>
 
         <div class="c6-foot" id="c6-foot"></div>
+      </div>
+    </div>
       </div>
     </div>
 
@@ -3216,6 +3491,29 @@ const RANGE={
 const NAME={distance:'观看距离',size:'物理尺寸',angle:'感知视角'};
 const LINK={distance:{lock:'size',out:'angle'},angle:{lock:'distance',out:'size'},size:{lock:'distance',out:'angle'}};
 const $=id=>document.getElementById(id);
+/* ===== 统一图标集：空心线性描边（Lucide 风格，stroke=currentColor，圆角端点）=====
+   全站符号统一使用这一套，避免实心方块/实心三角/emoji/文字符号混杂。 */
+const ICONS={
+  info:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  chev:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  gear:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  close:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  plus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+  lock:'<svg class="ic ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  unlock:'<svg class="ic ic-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>',
+  pencil:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4z"/></svg>'
+};
+// 静态 DOM 中的旧符号注入统一图标（这些元素不会被 render 重建）
+document.querySelectorAll('.cps-tip .q').forEach(el=>{el.innerHTML=ICONS.info;el.setAttribute('aria-label','什么是CPS视角');});
+document.querySelectorAll('.sc-tb-drop svg').forEach(el=>el.outerHTML=ICONS.chev);
+// 静态「＋ 添加设备 / 恢复终端」按钮：全角加号换成统一 plus 图标
+document.querySelectorAll('#sc-devset-add-btn,#da-restore-terminal').forEach(el=>{
+  const t=el.textContent.replace(/^＋\s*/,'');el.innerHTML=ICONS.plus+'<span>'+t+'</span>';
+});
+// 第2页工具条：给「版面 / 文字细节」补统一齿轮图标
+document.querySelectorAll('#page-read .rd-toolbtn[data-bubble="bubble-rd-layout"],#page-read .rd-toolbtn[data-bubble="bubble-rd-text"]').forEach(el=>{
+  el.insertAdjacentHTML('beforeend',ICONS.gear);
+});
 // 两份独立视角图：缩略图气泡(prefix '') + 调整面板(prefix '-r')，数据共享、互不搬移
 const triScopes=[{p:'',svg:document.getElementById('show-tri')},
                 {p:'-r',svg:document.getElementById('show-tri-r')}];
@@ -3543,14 +3841,15 @@ function dragInput(input,rate){
 ['pc-pw','pc-ph','pc-lw','pc-lh','pc-inch','pc-cw','pc-ch','pr-w','pr-h','pr-dpi'].forEach(id=>{
   const el=$(id);if(el)dragInput(el);
 });
-// 身高：按住左侧图标拖动
-dragNumber($('hdrag'),$('viewer-height'),v=>{
+// 身高：按住左侧图标拖动（身高字段已取消，隐藏镜像仍保留；无手柄时跳过）
+if($('hdrag')&&$('viewer-height'))dragNumber($('hdrag'),$('viewer-height'),v=>{
   HEIGHT[sex]=v/100;
   paintViz(VIZ.D||baseVals.distance,VIZ.S||baseVals.size,VIZ.A||baseVals.angle);
 });
 // 悬停图标显示滑动轨道样式
 (function(){
   const f=$('hfield'),h=$('hdrag');
+  if(!f||!h)return;
   h.addEventListener('mouseenter',()=>f.classList.add('dragging'));
   f.addEventListener('mouseleave',()=>{if(!h.matches(':active'))f.classList.remove('dragging');});
 })();
@@ -3629,10 +3928,7 @@ const LOCK_KEYS=['sd','im','sdh','imh','ang'];
 let lockWriting=false;   // 内部反推写回标志：抑制 writeDist/writeImh 触发的 input 再次进入 solveFrom
 const lockState={sd:true,im:false,sdh:false,imh:true,ang:false};
 const LOCK_INPUT={sd:'sd-dist',im:'im-dist',sdh:'mz-sd-h-in',imh:'mz-im-h-in',ang:'mz-ang-in'};
-const LOCK_ICON={
-  on:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V7a3 3 0 0 1 3-3z"/></svg>',
-  off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>'
-};
+const LOCK_ICON={on:ICONS.lock,off:ICONS.unlock};
 // 视角调整中被锁死（不可调）的条件
 function angLockedOut(){
   return (lockState.im&&lockState.imh)||(lockState.sd&&lockState.sdh);
@@ -4157,8 +4453,8 @@ KEYS.forEach(k=>{
   window.addEventListener('mouseup',()=>{dragging=false;moved=false;cell.classList.remove('sliding');document.body.classList.remove('dragging-range');});
 });
 // 注入锁图标：开锁（默认 hover 显示）/ 闭锁（主动锁定后常显）
-const SVG_UNLOCK='<svg class="ic-unlock" viewBox="0 0 1024 1024"><path d="M719.3 415.4V287c0-118.6-98.9-214.1-218.8-208.5C388.4 83.8 302 180.6 302 293v2.1c0 22.1 18 40.1 40.1 40.1s40.1-18 40.1-40.1v-3.5c0-68.2 51.4-128.1 119.6-132.6 74.8-5.1 137.2 54.4 137.2 128.1v128.4H302c-44.3 0-80.2 36-80.2 80.2v272.8c0 44.3 36 80.2 80.2 80.2h417.3c44.3 0 80.2-36 80.2-80.2V495.7c0.1-44.3-35.9-80.3-80.2-80.3zM510.7 696.3c-35.5 0-64.2-28.7-64.2-64.2s28.7-64.2 64.2-64.2 64.2 28.7 64.2 64.2c0 35.4-28.8 64.2-64.2 64.2z"/></svg>';
-const SVG_LOCK='<svg class="ic-lock" viewBox="0 0 1024 1024"><path d="M765.6 364.1l-42.3 0 0-84.5c0-116.7-94.7-211.3-211.3-211.3s-211.3 94.7-211.3 211.3l0 84.5-42.3 0c-46.7 0-84.5 37.8-84.5 84.5l0 422.7c0 46.7 37.8 84.5 84.5 84.5l507.2 0c46.7 0 84.5-37.8 84.5-84.5L850.1 448.6c0-46.7-37.8-84.5-84.5-84.5zM512 744.5c-46.7 0-84.5-37.8-84.5-84.5 0-46.7 37.8-84.5 84.5-84.5s84.5 37.8 84.5 84.5c0 46.7-37.8 84.5-84.5 84.5zM643 364.1L381 364.1l0-84.5c0-72.3 58.8-131 131-131s131 58.8 131 131l0 84.5z"/></svg>';
+const SVG_UNLOCK=ICONS.unlock;
+const SVG_LOCK=ICONS.lock;
 document.querySelectorAll('.ulock').forEach(btn=>{btn.innerHTML=SVG_UNLOCK+SVG_LOCK;});
 // 主动锁定按钮：最多锁一个，点已锁的则解锁
 document.querySelectorAll('.ulock').forEach(btn=>{
@@ -5158,6 +5454,8 @@ function viewDistData(){
   return {lo,hi,rec:(lo+hi)/2,diagIn,kLo,kHi,vCoef,aCoef,kind};
 }
 function renderViewDist(d){
+  // 第3页底部「观看距离参数」面板已移除；仍保留本函数供写回逻辑调用，无面板时直接返回
+  if(!$('vd-lo'))return;
   if(!d){['vd-lo','vd-hi','vd-rec','vd-detail'].forEach(id=>$(id).textContent='—');return;}
   const f=v=>fmt(v);
   $('vd-lo').textContent=f(d.lo);
@@ -5348,8 +5646,6 @@ $('pc-model').addEventListener('change',e=>loadModel(e.target.value));
 });
 // 观看者参数变化 → 重算推荐距离并写回
 ['viewer-vision','viewer-age'].forEach(id=>$(id).addEventListener('change',()=>refreshViewDist(true)));
-// 采用推荐距离按钮
-$('vd-apply').addEventListener('click',()=>refreshViewDist(true));
 $('u-distance').value='millimeters';$('u-size').value='millimeters';$('u-angle').value='arcminutes';
 $('in-distance').value=500;$('in-size').value=40;
 // 年龄下拉：具体岁数 3–100，默认 30 岁（成人基准）
@@ -5645,6 +5941,22 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const cpsMult=(lo+hi)/2;
     return {items,W,gamma,cpsMult,Pb,R,pAtCps:Pb(cpsMult)};
   }
+  // Canvas 按设备像素比设置真实分辨率：消除放大后的文字/线条糊边。
+  // 返回逻辑尺寸（CSS px），绘图代码仍按逻辑坐标写，拖动的坐标换算也用逻辑宽度。
+  window.fitCanvas=function fitCanvas(cv,cssH){
+    if(!cv||!cv.getContext)return null;
+    const rect=cv.getBoundingClientRect();
+    const cssW=Math.max(1,Math.round(rect.width||parseFloat(cv.dataset.cssw)||880));
+    const h=Math.max(1,Math.round(cssH||parseFloat(cv.dataset.cssh)||cv.height||200));
+    const dpr=Math.min(window.devicePixelRatio||1,3);
+    const bw=Math.max(1,Math.round(cssW*dpr)),bh=Math.max(1,Math.round(h*dpr));
+    if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh;}
+    cv.style.height=h+'px';
+    cv.dataset.cssw=String(cssW);cv.dataset.cssh=String(h);
+    const ctx=cv.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    return {ctx:ctx,W:cssW,H:h};
+  };
   // 绘制阅读识别曲线 + 更新 CPS 拐点数值
   function renderReadCurve(){
     const cv=$('rc-chart');if(!cv)return;
@@ -5670,7 +5982,8 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     set('rc-p',(rc.pAtCps*100).toFixed(0));
     set('rc-over',(cpsPx/16).toFixed(2)+'×');
 
-    const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+    const fit=fitCanvas(cv,230);if(!fit)return;
+    const ctx=fit.ctx,W=fit.W,H=fit.H;
     const L=44,R=12,T=14,B=34, pw=W-L-R, ph=H-T-B;
     const pxMin=8,pxMax=28;
     const X=px=>L+(px-pxMin)/(pxMax-pxMin)*pw;
@@ -5831,7 +6144,8 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   // 覆盖曲线绘制（四条：1000/2000/3500/全字库）
   function drawHzChart(levelStats,mult){
     const cv=$('hz-chart');if(!cv||!cv.getContext)return;
-    const ctx=cv.getContext('2d');const W=cv.width,H=cv.height;
+    const fit=fitCanvas(cv,200);if(!fit)return;
+    const ctx=fit.ctx,W=fit.W,H=fit.H;
     const L=44,R=12,T=14,B=28;
     ctx.clearRect(0,0,W,H);
     const x=v=>L+(v-5)/(35-5)*(W-L-R);
@@ -5984,34 +6298,49 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
      选中状态、距离手动值、自定义设备均持久化到 localStorage（静态托管无后端）。 */
   const DEV_COLORS=['#7c3aed','#0891b2','#ea580c','#16a34a','#db2777','#0f766e','#b45309','#4f46e5'];
   const LS_DEV='vac_sc_devices_v1';
-  const BUILTIN_TERMINAL={id:'terminal',name:'终端设备',presetKey:null,distManual:null,color:'#2563eb',builtin:'terminal',on:true};
-  const BUILTIN_CURRENT ={id:'current', name:'当前设备',presetKey:'current',distManual:null,color:'#dc2626',builtin:'current', on:true};
+  // 每组显示哪些指标列：距离列恒定；mm=物理字高、px=CSS字号(印刷为字号pt)、rpx=实际字号
+  // 默认不显示「实际字号」：程序/设计通常以 CSS 字号为准
+  function defaultCols(){return {mm:true,px:true,rpx:false};}
+  function normCols(c){return {mm:!c||c.mm!==false,px:!c||c.px!==false,rpx:!c||c.rpx!==false};}
+  const BUILTIN_TERMINAL={id:'terminal',name:'终端设备',presetKey:null,distManual:null,color:'#2563eb',builtin:'terminal',on:true,cols:defaultCols()};
+  const BUILTIN_CURRENT ={id:'current', name:'当前设备',presetKey:'current',distManual:null,color:'#dc2626',builtin:'current', on:true,cols:defaultCols()};
   let devGroups=[];
   function loadDevGroups(){
-    devGroups=[JSON.parse(JSON.stringify(BUILTIN_TERMINAL)),JSON.parse(JSON.stringify(BUILTIN_CURRENT))];
+    // 顺序：当前设备在上、终端设备在下
+    devGroups=[JSON.parse(JSON.stringify(BUILTIN_CURRENT)),JSON.parse(JSON.stringify(BUILTIN_TERMINAL))];
     let saved=null;
     try{saved=JSON.parse(localStorage.getItem(LS_DEV)||'null');}catch(e){}
     if(saved&&Array.isArray(saved.custom))saved.custom.forEach(s=>{
       if(!s||!s.id||!s.presetKey)return;
       if(devGroups.some(g=>g.id===s.id))return;
-      devGroups.push({id:s.id,name:String(s.name||'自定义设备'),presetKey:s.presetKey,
+      const nd={id:s.id,name:String(s.name||'自定义设备'),presetKey:s.presetKey,
         distManual:(isFinite(+s.distManual)&&+s.distManual>0)?+s.distManual:null,
-        color:s.color||'#7c3aed',builtin:null,on:s.on!==false,
-        screen:s.screen?JSON.parse(JSON.stringify(s.screen)):null});
+        color:s.color||'#7c3aed',builtin:null,on:s.on!==false,cols:normCols(s.cols),
+        screen:s.screen?JSON.parse(JSON.stringify(s.screen)):null};
+      const ti=devGroups.findIndex(g=>g.id==='terminal');
+      if(ti>=0)devGroups.splice(ti,0,nd);else devGroups.push(nd);
     });
-    // 内置组的勾选/距离手动值（用 id 覆盖）
+    // 内置组的勾选/距离/列配置（用 id 覆盖）；当前设备恒定显示，终端设备可被移除
     if(saved&&Array.isArray(saved.state))saved.state.forEach(s=>{
       const g=devGroups.find(x=>x.id===s.id);if(!g)return;
-      if(g.builtin==='terminal')g.on=true;                       // 终端基准组恒定显示
+      if(g.builtin==='current')g.on=true;                        // 当前设备是用户正在观看的设备，恒定显示、不可删
       else if(typeof s.on==='boolean')g.on=s.on;
       if(s.distManual!=null)g.distManual=(isFinite(+s.distManual)&&+s.distManual>0)?+s.distManual:null;
+      if(s.cols)g.cols=normCols(s.cols);
+      if(s.name)g.name=String(s.name);                       // 内置组自定义名称（终端/当前也可改名）
+    });
+    // 被删除的内置组（目前只有终端设备可删）：从列表移除，之后可从添加弹窗恢复
+    if(saved&&Array.isArray(saved.removed))saved.removed.forEach(id=>{
+      if(id==='terminal')devGroups=devGroups.filter(g=>g.id!=='terminal');
     });
   }
   function saveDevGroups(){
     try{
+      const builtinIds=devGroups.filter(g=>g.builtin).map(g=>g.id);
       localStorage.setItem(LS_DEV,JSON.stringify({
-        custom:devGroups.filter(g=>!g.builtin).map(g=>({id:g.id,name:g.name,presetKey:g.presetKey,distManual:g.distManual,color:g.color,on:g.on,screen:g.screen||null})),
-        state:devGroups.filter(g=>g.builtin&&g.builtin!=='terminal').map(g=>({id:g.id,on:g.on,distManual:g.distManual}))
+        custom:devGroups.filter(g=>!g.builtin).map(g=>({id:g.id,name:g.name,presetKey:g.presetKey,distManual:g.distManual,color:g.color,on:g.on,cols:g.cols,screen:g.screen||null})),
+        state:devGroups.filter(g=>g.builtin).map(g=>({id:g.id,name:g.name,on:g.on,distManual:g.distManual,cols:g.cols})),
+        removed:['terminal'].filter(id=>builtinIds.indexOf(id)<0)
       }));
     }catch(e){}
   }
@@ -6203,13 +6532,13 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
 
     // 表头：比例/实时预览就地可调；等比时「当前设备距离」插在视角之后
     const head=$('sc-scale-head');
-    const ratioBtn='<button type="button" class="sc-th-btn" data-role="ratio" title="点击调整层级比例（与底部悬浮条同步）">比例 <span class="tri-box"><i></i></span></button>';
+    const ratioBtn='<button type="button" class="sc-th-btn" data-role="ratio" title="点击调整层级比例（与底部悬浮条同步）">比例 <span class="tri-box">'+ICONS.chev+'</span></button>';
     const devdistHead='<span class="h-devdist" title="等比预览把字按此距离缩放">当前设备距离<br><input type="number" id="sc-dist" value="'+fmt(devDistCm)+'" min="5" step="1" aria-label="当前设备距离厘米"><small>cm · 可改</small></span>';
-    const pxTip='<span class="th-tip" tabindex="0"><span class="i">i</span><span class="tb">@1x 一倍图：CSS 逻辑像素 1:1 时的字号</span></span>';
-    const rpxTip='<span class="th-tip" tabindex="0"><span class="i">i</span><span class="tb">@DPR 物理像素：实际屏幕物理像素字号</span></span>';
+    const pxTip='<span class="th-tip" tabindex="0"><span class="i">'+ICONS.info+'</span><span class="tb">@1x 一倍图：CSS 逻辑像素 1:1 时的字号</span></span>';
+    const rpxTip='<span class="th-tip" tabindex="0"><span class="i">'+ICONS.info+'</span><span class="tb">@DPR 物理像素：实际屏幕物理像素字号</span></span>';
     const modeHead='<span class="h-prev hg-prev"><span class="prev-sel">'
       +'<button type="button" class="prev-sel-btn" data-role="prev" title="等尺寸预览=按 CSS 字号 1:1；等比预览=按当前设备距离缩放">'
-      +'<span class="prev-sel-label">'+(mode==='size'?'等尺寸预览':'等比预览')+'</span><span class="tri-box"><i></i></span></button>'
+      +'<span class="prev-sel-label">'+(mode==='size'?'等尺寸预览':'等比预览')+'</span><span class="tri-box">'+ICONS.chev+'</span></button>'
       +'<span class="prev-menu">'
       +'<button type="button" class="prev-opt'+(mode==='size'?' on':'')+'" data-mode="size">等尺寸预览</button>'
       +'<button type="button" class="prev-opt'+(mode==='angle'?' on':'')+'" data-mode="angle">等比预览</button>'
@@ -6218,66 +6547,95 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const setHead='<span class="h-set"><button type="button" class="sc-set-btn" data-role="devset" title="设置要对比的表格设备组" aria-label="设置表格设备组">'
       +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
       +'</button></span>';
-    // 每组的列头 + 分组框。终端组：竖排标签淡紫框、距离用浮层入口；其它组：胶囊标签淡色框、距离内联输入
+    // 每组可见列：距离恒定；按该组 cols 决定 mm/px(印刷pt)/rpx 是否显示
+    const visCols=(g)=>{
+      const c=g.cols||defaultCols(), out=['dist'];
+      if(c.mm!==false)out.push('mm');
+      if(isPrint){if(c.px!==false)out.push('pt');}
+      else{if(c.px!==false)out.push('px');if(c.rpx!==false)out.push('rpx');}
+      return out;
+    };
+    // 每组的列头 + 分组框
     let devHeads='',grpBoxes='';
     groups.forEach((G,i)=>{
-      const {g,scr,dist}=G;
+      const {g,dist}=G;
       const isTerm=g.presetKey==null, cls='g'+i;
       const distHead=isTerm
-        ? '<button type="button" class="sc-th-btn" data-role="dist" title="点击调整终端设备距离（当前 '+fmt(dist)+' cm）">距离 <span class="tri-box"><i></i></span></button>'
-        : '<span class="dist-inline"><input type="number" class="dev-dist-input" data-gid="'+g.id+'" value="'+fmt(dist)+'" min="5" step="1" title="'+esc(g.name)+'观看距离"><span class="dist-unit">cm</span></span>';
-      devHeads+='<span class="h-dist hg-dev '+cls+'">'+distHead+'</span>'
-        +'<span class="h-mm hg-dev '+cls+'">物理字高</span>'
-        +(isPrint
-          ? '<span class="h-pt hg-dev '+cls+'">字号'+pxTip+'</span>'
-          : '<span class="h-px hg-dev '+cls+'">CSS 字号'+pxTip+'</span><span class="h-rpx hg-dev '+cls+'">实际字号'+rpxTip+'</span>');
+        ? '<button type="button" class="sc-th-btn" data-role="dist" title="点击调整终端设备距离（当前 '+fmt(dist)+' cm）">距离 <span class="tri-box">'+ICONS.chev+'</span></button>'
+        : '<button type="button" class="sc-th-btn" data-role="dist-dev" data-gid="'+g.id+'" title="点击调整'+esc(g.name)+'距离（当前 '+fmt(dist)+' cm）">距离 <span class="tri-box">'+ICONS.chev+'</span></button>';
+      const hc={dist:'<span class="h-dist hg-dev '+cls+'">'+distHead+'</span>',
+        mm:'<span class="h-mm hg-dev '+cls+'">物理字高</span>',
+        pt:'<span class="h-pt hg-dev '+cls+'">字号'+pxTip+'</span>',
+        px:'<span class="h-px hg-dev '+cls+'">CSS 字号'+pxTip+'</span>',
+        rpx:'<span class="h-rpx hg-dev '+cls+'">实际字号'+rpxTip+'</span>'};
       const tl=tagLines(g);
+      // 标签独立成一列：竖排设备名占本组第一列，淡色框从这一列开始正好包住整组
+      const tagStyle=isTerm?'':'--tagbg:'+g.color+'1f;--tagfg:'+g.color+';';
+      devHeads+='<span class="h-tag hg-dev '+cls+'" data-tag="'+cls+'" style="'+tagStyle+'"><span>'+esc(tl[0])+'</span><span>'+esc(tl[1])+'</span></span>'
+        +visCols(g).map(k=>hc[k]).join('');
       grpBoxes+=isTerm
-        ? '<span class="sc-grp-box" data-cls="'+cls+'" data-term="1"><span class="tag"><span>'+tl[0]+'</span><span>'+tl[1]+'</span></span></span>'
-        : '<span class="sc-grp-box dev-grp" data-cls="'+cls+'" style="--gc:'+g.color+';--gbg:'+g.color+'14;--gbd:'+g.color+'55;--tagbg:'+g.color+'1f;--tagfg:'+g.color+'"><span class="tag"><span>'+esc(tl[0])+'</span><span>'+esc(tl[1])+'</span></span></span>';
+        ? '<span class="sc-grp-box" data-cls="'+cls+'" data-term="1"></span>'
+        : '<span class="sc-grp-box dev-grp" data-cls="'+cls+'" style="--gc:'+g.color+';--gbg:'+g.color+'14;--gbd:'+g.color+'55;--tagbg:'+g.color+'1f;--tagfg:'+g.color+'"></span>';
     });
-    if(head)head.innerHTML='<span class="h-lv">层级</span>'
+    // 空态：所有组被删光时，设备区放一个「添加设备」入口
+    const emptyAll=groups.length===0;
+    const emptyHead=emptyAll?'<span class="h-emptygrp"><button type="button" class="sc-empty-add" data-role="add-empty">'+ICONS.plus+'添加设备</button></span>':'';
+    if(head)head.innerHTML='<span class="h-lv">字阶</span>'
       +'<span class="h-mul">'+ratioBtn+'</span>'
       +'<span class="h-ang">视角</span>'
       +(mode==='angle'?devdistHead:'')
-      +devHeads+modeHead+setHead+grpBoxes;
+      +devHeads+emptyHead+modeHead+setHead+grpBoxes;
     const scaleEl=$('sc-scale');
     scaleEl.classList.toggle('mode-print',isPrint);
     scaleEl.classList.toggle('mode-angle',mode==='angle');
     if(head){head.classList.toggle('mode-print',isPrint);head.classList.toggle('mode-angle',mode==='angle');}
-    // 动态网格列：层级/比例/视角(3) + [等比:当前设备距离(1)] + 每组(印刷3列/电子4列) + 预览(1) + 设置齿轮(1)
-    const cols=['64px','74px','84px'];
+    // 动态网格列：层级/比例/视角(3) + [等比:当前设备距离(1)] + 每组可见列 + [空态:添加(1)] + 预览(1) + 设置齿轮(1)
+    const CW={dist:'64px',mm:'72px',pt:'92px',px:'72px',rpx:'88px'};
+    const TAG_W='16px'; // 每组设备名竖排标签列（收窄，减少空白浪费）
+    const PREV_MIN=420; // 预览列保底宽度：列多时表格横向滚动，而不是把预览文字压到截断
+    const cols=['64px','68px','60px'];
     if(mode==='angle')cols.push('96px');
-    groups.forEach(()=>{ if(isPrint)cols.push('78px','96px','104px'); else cols.push('78px','96px','96px','100px'); });
-    cols.push('minmax(180px,1fr)');
+    groups.forEach(G=>{cols.push(TAG_W);visCols(G.g).forEach(k=>cols.push(CW[k]));});
+    if(emptyAll)cols.push('minmax(150px,1fr)');
+    cols.push('minmax('+PREV_MIN+'px,1fr)');
     cols.push('30px');
     const gridCols=cols.join(' ');
+    // 表格最小宽度 = 各列最小宽之和 + gap + 左右 padding，保证列多时横向滚动而非压缩
+    let scMinw=24; // .sc-row 左右各 12px padding
+    cols.forEach(c=>{const m=c.match(/(\d+)px/);if(m)scMinw+=parseInt(m[1],10);});
+    scMinw+=(cols.length-1)*4; // gap
+    const scMinwStr=scMinw+'px';
+    if(head)head.style.setProperty('--sc-minw',scMinwStr);
+    scaleEl.style.setProperty('--sc-minw',scMinwStr);
+    const scaleWrap=document.getElementById('sc-scale-wrap');
+    if(scaleWrap)scaleWrap.style.setProperty('--sc-minw',scMinwStr);
     if(head)head.style.gridTemplateColumns=gridCols;
     scaleEl.style.setProperty('--sc-cols',gridCols);
     scaleEl.innerHTML=rows.map(x=>{
       const mul=x.mul;
-      const preview='正文示例 The quick brown fox';
+      const preview='示例 example';
       const gs=(x.h*previewScale/screenMmPx).toFixed(1)+'px';
       const physW=(x.h*previewScale).toFixed(2);
       const gsqTitle='屏幕物理宽度 '+physW+' mm = '+gs+' CSS px × '+screenMmPx.toFixed(4)+' mm/px'+
         (mode==='size'?'（与物理字高 1:1）':'（等比放大 '+(devDmm/appDmm).toFixed(2)+'×，保持视角）');
-      const gsq='<span class="gsq fill" style="width:'+gs+';height:'+gs+'" title="实心方块：'+gsqTitle+'"></span>'+
-                '<span class="gsq" style="width:'+gs+';height:'+gs+'" title="空心方块（1px 描边）：'+gsqTitle+'"></span>';
+      const gsq='<span class="gsq" style="width:'+gs+';height:'+gs+'" title="边长 '+gs+' = '+gsqTitle+'"></span>';
       let devCells='';
       groups.forEach(G=>{
         const m=groupMetrics(x,G);
-        devCells+= '<span class="dist">'+fmt(G.dist)+' cm</span>'+
-          '<span class="mm">'+m.h.toFixed(2)+' mm</span>'+
-          (isPrint
-            ? '<span class="pt"><b>'+(m.h*PT_PER_MM).toFixed(1)+' pt</b></span>'
-            : '<span class="px"><b>'+m.px.toFixed(1)+' px</b></span><span class="rpx"><b>'+m.rpx.toFixed(1)+' px</b></span>');
+        const tagCell='<span class="tag-cell"'+(G.presetKey==null?'':' style="--tagbg:'+G.color+'14"')+'></span>';
+        const cells={dist:'<span class="dist">'+fmt(G.dist)+' cm</span>',
+          mm:'<span class="mm">'+m.h.toFixed(2)+' mm</span>',
+          pt:'<span class="pt"><b>'+(m.h*PT_PER_MM).toFixed(1)+' pt</b></span>',
+          px:'<span class="px"><b>'+m.px.toFixed(1)+' px</b></span>',
+          rpx:'<span class="rpx"><b>'+m.rpx.toFixed(1)+' px</b></span>'};
+        devCells+=tagCell+visCols(G.g).map(k=>cells[k]).join('');
       });
       return '<div class="sc-row'+(x.n===0?' base':'')+(x.capped?' capped':'')+'">'+
         '<span class="lv">'+(x.capped?'上限':'ms('+x.n+')')+'</span>'+
         '<span class="mul">×'+mul.toFixed(3)+'</span>'+
         '<span class="ang"><b>'+x.ang.toFixed(1)+'′</b></span>'+
         (mode==='angle'?'<span class="devdist">'+fmt(devDistCm)+' cm</span>':'')+
-        devCells+
+        devCells+(emptyAll?'<span class="emptygrp-cell"></span>':'')+
         '<span class="prev">'+gsq+'<span class="prev-txt" style="font-size:'+gs+'">'+esc(preview)+'</span></span>'+
         '<span class="set-cell"></span>'+
       '</div>';
@@ -6300,24 +6658,29 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       box.style.display='';
       let minL=Infinity,maxR=-Infinity;
       cells.forEach(c=>{const r=c.getBoundingClientRect();minL=Math.min(minL,r.left);maxR=Math.max(maxR,r.right);});
-      const isTerm=box.getAttribute('data-term')==='1';
-      // 所有组左侧外扩 40px 放竖排标签；右侧统一内收 34px，给下一组的左扩标签让位、也远离预览列
-      const padL=40, padR=-34;
-      box.style.left=(minL-hr.left-padL)+'px';
-      box.style.width=(maxR-minL+padL+padR)+'px';
+      // 标签已是本组第一列，框正好包住从标签列到最后一列，无需左右外扩/内收
+      box.style.left=(minL-hr.left)+'px';
+      box.style.width=(maxR-minL)+'px';
       box.style.top='3px';
       box.style.height=Math.max(0,hr.height-8)+'px';
     });
   }
   // 表头吸顶检测：滚动后表头贴住容器顶部才切换通栏；首屏(scrollTop=0)保持留白圆角卡片
+  // pinned 会改变表头左右 padding/margin，分组框按格子坐标绝对定位，故切换瞬间需重算，否则设备框左移错位
+  let _lastPinned=null;
   function updateHeadPin(){
     const head=$('sc-scale-head'),vp=$('page-viewdist');if(!head||!vp)return;
     const scrolled=vp.scrollTop>2;
     const hr=head.getBoundingClientRect(),vr=vp.getBoundingClientRect();
-    head.classList.toggle('pinned',scrolled&&hr.top<=vr.top+2);
+    const pinned=scrolled&&hr.top<=vr.top+2;
+    head.classList.toggle('pinned',pinned);
+    if(pinned!==_lastPinned){_lastPinned=pinned;if(typeof placeGrpBox==='function')placeGrpBox();}
   }
-  // 滚动时更新吸顶态；窗口变化时重定位分组框
-  {const vp=$('page-viewdist');if(vp)vp.addEventListener('scroll',updateHeadPin,{passive:true});
+  // 滚动时更新吸顶态 + 横向滚动阴影；窗口变化时重定位分组框
+  {const vp=$('page-viewdist');if(vp)vp.addEventListener('scroll',()=>{
+      updateHeadPin();
+      if(vp)vp.classList.toggle('sc-xscroll',vp.scrollLeft>2);
+    },{passive:true});
    window.addEventListener('resize',()=>{placeGrpBox();updateHeadPin();});}
 
   // 事件：数值输入 + 比例输入框（实时同步列表高亮）
@@ -6451,6 +6814,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   // 表头四类弹层（比例气泡 / 距离浮层 / 预览下拉 / 设备设置面板）严格互斥：打开任一前先全关
   function closeHeadPops(){
     const dp=$('sc-dist-pop');if(dp)dp.hidden=true;
+    const dvp=$('sc-dev-dist-pop');if(dvp)dvp.hidden=true;
     const rp=$('bubble-scale-ratio');if(rp){
       rp.classList.remove('show');rp.classList.remove('anchored');
       rp.style.top='';rp.style.left='';rp.style.right='';rp.style.bottom='';rp.style.height='';
@@ -6458,6 +6822,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     closePrevMenu();
     const sp=$('sc-devset-pop');if(sp)sp.hidden=true;
     const dap=$('sc-devadd-pop');if(dap)dap.hidden=true;
+    closeColPop();
     document.querySelectorAll('.sc-set-btn[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));
   }
   function openRatioPop(anchor){
@@ -6475,10 +6840,32 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     pop.hidden=false;
     placePop(pop,anchor);
   }
+  // 表头非终端组「距离 ▾」入口：人距该设备组距离浮层（与终端设备浮层同构）
+  function openDevDistPop(anchor){
+    const pop=$('sc-dev-dist-pop');if(!pop)return;
+    closeAllBubbles();closeHeadPops();
+    const gid=anchor.getAttribute('data-gid');
+    const g=devGroups.find(x=>x.id===gid);
+    const ttl=$('sc-dev-dist-pop-t');
+    if(ttl)ttl.textContent=g?'人距'+g.name+'距离':'人距设备距离';
+    const inp=$('sc-dev-dist-val');
+    if(inp)inp.value=g?fmt(groupDistCm(g)):fmt(50);
+    inp.setAttribute('data-gid',gid||'');
+    // 预设/当前设备显示推荐距离说明
+    const rt=$('sc-dev-dist-pop-rec');
+    if(rt){
+      const mm=g?recDistForPreset(g.presetKey):null;
+      rt.textContent=(mm!=null?fmt(mm/10)+' cm 为预设推荐距离，手动修改后以你的值为准':'可手动调整；设备名与屏幕参数请到设置面板修改');
+    }
+    pop.hidden=false;
+    placePop(pop,anchor);
+  }
   // 点外部 / Esc 关闭表头浮层（比例气泡由全站 closeAllBubbles 关闭，这里只管距离浮层与其 anchored 标记）
   document.addEventListener('click',ev=>{
     const dp=$('sc-dist-pop');
     if(dp&&!dp.hidden&&!ev.target.closest('#sc-dist-pop,.sc-th-btn[data-role="dist"]'))dp.hidden=true;
+    const dvp=$('sc-dev-dist-pop');
+    if(dvp&&!dvp.hidden&&!ev.target.closest('#sc-dev-dist-pop,.sc-th-btn[data-role="dist-dev"]'))dvp.hidden=true;
     const rp=$('bubble-scale-ratio');
     if(rp&&rp.classList.contains('anchored')&&!ev.target.closest('#bubble-scale-ratio,.sc-th-btn[data-role="ratio"]')){
       rp.classList.remove('show');rp.classList.remove('anchored');
@@ -6488,6 +6875,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'){
       const dp=$('sc-dist-pop');if(dp)dp.hidden=true;
+      const dvp=$('sc-dev-dist-pop');if(dvp)dvp.hidden=true;
       const rp=$('bubble-scale-ratio');if(rp){rp.classList.remove('show');rp.classList.remove('anchored');}
       closePrevMenu();
     }
@@ -6501,15 +6889,11 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
 
   /* ===== 设备设置面板 ===== */
   function deviceName(g){
-    if(g.presetKey==null)return '终端设备';
-    if(g.presetKey==='current')return '当前设备';
-    return g.name;
+    return g.name||(g.presetKey==null?'终端设备':(g.presetKey==='current'?'当前设备':'自定义设备'));
   }
-  // 分组框左侧竖排标签的两行短文字：内置组固定「终端/设备」「当前/设备」；自定义取名称前几字拆两行
+  // 分组框左侧竖排标签：取该组名称前几字拆两行（内置组改名后标签同步变化）
   function tagLines(g){
-    if(g.presetKey==null)return ['终端','设备'];
-    if(g.presetKey==='current')return ['当前','设备'];
-    const n=String(g.name||'自定义设备').trim();
+    const n=String(deviceName(g)).trim();
     // 中文≤4字按前后各2字拆；含英文/长名则取前2个词或前4字符
     if(/^[\u4e00-\u9fa5]{1,4}$/.test(n))return [n.slice(0,2),n.slice(2)||'设备'];
     const parts=n.split(/[\s/·-]+/).filter(Boolean);
@@ -6519,20 +6903,36 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   function renderDevSetList(){
     const list=$('sc-devset-list');if(!list)return;
     list.innerHTML=devGroups.map((g,i)=>{
-      const fixed=g.builtin==='terminal';               // 终端基准组：恒定勾选、不可改名/删除，只显示
+      const noDel=g.builtin==='current';                 // 当前设备=用户正在观看的设备，绝对不可删
       const dist=fmt(groupDistCm(g));
       const badge=g.builtin==='terminal'?'基准':(g.builtin==='current'?'内置':'');
+      const colN=(g.cols?[g.cols.mm,g.cols.px,g.cols.rpx].filter(Boolean).length:3);
       return '<div class="ds-row" data-id="'+g.id+'">'
-        +'<input type="checkbox" data-act="on" '+((fixed||g.on)?'checked':'')+(fixed?' disabled':'')+' title="'+(fixed?'终端为基准组，始终显示':'在表格中显示这组')+'">'
+        +'<input type="checkbox" data-act="on" '+(g.on?'checked':'')+' title="在表格中显示这组">'
         +'<span class="ds-dot" style="background:'+g.color+'"></span>'
-        +'<span class="ds-name"><input type="text" value="'+esc(deviceName(g))+'" data-act="name" '+(g.presetKey!=null?'':'disabled')+' title="'+(g.presetKey!=null?'可重命名':'终端基准组')+'"></span>'
+        +'<span class="ds-name"><input type="text" value="'+esc(deviceName(g))+'" data-act="name" title="可重命名此设备（表头标签同步更新）"></span>'
         +'<input type="number" class="ds-dist" value="'+dist+'" min="5" step="1" data-act="dist" title="观看距离（cm）">'
         +'<span class="ds-unit">cm</span>'
         +(badge?'<span class="ds-badge">'+badge+'</span>':'')
-        +(!g.builtin?'<button type="button" class="ds-del" data-act="del" title="移除此设备">×</button>':'')
+        +'<button type="button" class="ds-col" data-act="col" title="设置该组在表格显示哪些列">列 '+colN+'/3 ▾</button>'
+        // 当前设备是用户正在观看的设备，绝对不可移除：干脆不渲染删除按钮（不留灰叉占位）
+        +(noDel?'':'<button type="button" class="ds-del" data-act="del" title="移除此设备">'+ICONS.close+'</button>')
         +'</div>';
     }).join('');
+    // 终端被删时，添加弹窗显示恢复入口
+    const rs=$('da-restore');if(rs)rs.hidden=devGroups.some(g=>g.id==='terminal');
   }
+  // 列显隐浮层：按 gid 打开并回填勾选
+  let colPopGid=null;
+  function openColPop(anchor,gid){
+    const pop=$('sc-col-pop');if(!pop)return;
+    const g=devGroups.find(x=>x.id===gid);if(!g)return;
+    colPopGid=gid;
+    pop.querySelectorAll('[data-col]').forEach(cb=>{cb.checked=g.cols?g.cols[cb.getAttribute('data-col')]!==false:true;});
+    pop.hidden=false;
+    placePop(pop,anchor);
+  }
+  function closeColPop(){const p=$('sc-col-pop');if(p)p.hidden=true;colPopGid=null;}
   function fillDevSetOptions(){
     const sel=$('da-preset-sel');if(!sel||sel.dataset.filled)return;
     const groups=(typeof CANVASES!=='undefined')?CANVASES.filter(gr=>gr.items.some(m=>m.c&&!m.m)):[];
@@ -6559,13 +6959,19 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   (function bindDevSetPanel(){
     const pop=$('sc-devset-pop');if(!pop)return;
     pop.addEventListener('click',e=>{
-      const act=e.target.getAttribute('data-act');
+      // data-act 挂在 button 上，点到的可能是内部 svg/path，用 closest 冒泡找到按钮本身
+      const ctl=e.target.closest('[data-act]');
+      const act=ctl?ctl.getAttribute('data-act'):null;
       const row=e.target.closest('.ds-row');
       if(act==='del'&&row){
         const id=row.getAttribute('data-id');
-        devGroups=devGroups.filter(g=>g.id!==id);
+        const g=devGroups.find(x=>x.id===id);
+        if(!g||g.builtin==='current')return;              // 当前设备绝对不可删
+        closeColPop();
+        devGroups=devGroups.filter(x=>x.id!==id);
         saveDevGroups();renderDevSetList();render();return;
       }
+      if(act==='col'&&row){e.stopPropagation();openColPop(ctl,row.getAttribute('data-id'));return;}
     });
     pop.addEventListener('change',e=>{
       const act=e.target.getAttribute('data-act');
@@ -6581,17 +6987,29 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     pop.addEventListener('input',e=>{
       if(e.target.getAttribute('data-act')!=='name')return;
       const row=e.target.closest('.ds-row');if(!row)return;
-      const g=devGroups.find(x=>x.id===row.getAttribute('data-id'));if(!g||g.presetKey==null)return;
+      const g=devGroups.find(x=>x.id===row.getAttribute('data-id'));if(!g)return;
       g.name=e.target.value;saveDevGroups();
-      // 名称改了 → 表头竖排标签即时更新，但不打断输入（不 render 整表，只改标签文字）
+      // 名称改了 → 表头竖排标签列即时更新，但不打断输入（不 render 整表，只改标签文字）
       const gi=devGroups.indexOf(g);
-      if(gi>0){const boxes=document.querySelectorAll('#sc-scale-head .sc-grp-box.dev-grp');const box=boxes[gi-1];if(box){const tag=box.querySelector('.tag');const lines=tagLines(g);if(tag&&lines){const sp=tag.querySelectorAll('span');if(sp[0])sp[0].textContent=lines[0];if(sp[1])sp[1].textContent=lines[1];}}}
+      const tag=document.querySelector('#sc-scale-head .h-tag[data-tag="g'+gi+'"]');
+      if(tag){const lines=tagLines(g);const sp=tag.querySelectorAll('span');if(sp[0])sp[0].textContent=lines[0];if(sp[1])sp[1].textContent=lines[1];}
     });
     const addBtn=$('sc-devset-add-btn');
     if(addBtn)addBtn.addEventListener('click',()=>openDevAddPop(addBtn));
-    // 点面板外部收起（与表头其它弹层一致；二级弹窗打开时 Its 归属面板，不误关）
+    // 列显隐勾选：更新该组 cols，实时重算表格
+    const colPop=$('sc-col-pop');
+    if(colPop)colPop.addEventListener('change',e=>{
+      const cb=e.target.closest('[data-col]');if(!cb||!colPopGid)return;
+      const g=devGroups.find(x=>x.id===colPopGid);if(!g)return;
+      g.cols=normCols(Object.assign({},g.cols,{[cb.getAttribute('data-col')]:cb.checked}));
+      saveDevGroups();render();renderDevSetList();
+      const row=pop.querySelector('.ds-row[data-id="'+colPopGid+'"] .ds-col');
+      if(row){const n=[g.cols.mm,g.cols.px,g.cols.rpx].filter(Boolean).length;row.textContent='列 '+n+'/3 ▾';}
+    });
+    // 点面板外部收起（与表头其它弹层一致；二级弹窗/列浮层打开时不误关）
     document.addEventListener('click',ev=>{
-      if(!pop.hidden&&!ev.target.closest('#sc-devset-pop,.sc-set-btn,#sc-devadd-pop')&&$('sc-devadd-pop').hidden)closeHeadPops();
+      if(colPop&&!colPop.hidden&&!ev.target.closest('#sc-col-pop,.ds-col'))closeColPop();
+      if(!pop.hidden&&!ev.target.closest('#sc-devset-pop,.sc-set-btn,#sc-devadd-pop,#sc-col-pop')&&$('sc-devadd-pop').hidden)closeHeadPops();
     });
   })();
 
@@ -6613,7 +7031,10 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   function newDevId(){return 'dev_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
   function pushDevice(name,presetKey,screen,distManual){
     const color=DEV_COLORS[devGroups.length%DEV_COLORS.length];
-    devGroups.push({id:newDevId(),name,presetKey,screen:screen||null,distManual:distManual,color,builtin:null,on:true});
+    const nd={id:newDevId(),name,presetKey,screen:screen||null,distManual:distManual,color,builtin:null,on:true,cols:defaultCols()};
+    // 终端设备始终垫底（当前设备在上、自定义居中、终端在下）
+    const ti=devGroups.findIndex(g=>g.id==='terminal');
+    if(ti>=0)devGroups.splice(ti,0,nd);else devGroups.push(nd);
     saveDevGroups();renderDevSetList();render();
   }
   (function bindDevAddPop(){
@@ -6652,6 +7073,15 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       }
       closeDevAddPop();
     });
+    // 恢复终端设备（基准组）：重新插到列表首位并勾选
+    const restore=$('da-restore-terminal');
+    if(restore)restore.addEventListener('click',()=>{
+      if(!devGroups.some(g=>g.id==='terminal')){
+        const t=JSON.parse(JSON.stringify(BUILTIN_TERMINAL));t.on=true;t.cols=defaultCols();
+        devGroups.push(t);saveDevGroups();renderDevSetList();render();
+      }
+      closeDevAddPop();
+    });
     // 点弹窗外部关闭
     document.addEventListener('click',ev=>{if(!p.hidden&&!ev.target.closest('#sc-devadd-pop,#sc-devset-add-btn'))closeDevAddPop();});
   })();
@@ -6665,6 +7095,9 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       // 距离列头：弹出人距终端设备距离浮层
       const db=e.target.closest('.sc-th-btn[data-role="dist"]');
       if(db){e.stopPropagation();openDistPop(db);return;}
+      // 非终端组距离列头：弹出该设备组距离浮层
+      const ddb=e.target.closest('.sc-th-btn[data-role="dist-dev"]');
+      if(ddb){e.stopPropagation();openDevDistPop(ddb);return;}
       // 预览下拉：点击触发块（文字或方块均可）展开/收起；打开前先关掉比例/距离浮层，保证严格互斥
       const pb=e.target.closest('.prev-sel-btn[data-role="prev"]');
       if(pb){
@@ -6680,6 +7113,9 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       // 预览选项：切换等尺寸/等比预览
       const po=e.target.closest('.prev-opt[data-mode]');
       if(po){e.stopPropagation();previewMode=po.getAttribute('data-mode');closePrevMenu();render();return;}
+      // 空态「添加设备」入口：所有组删光时表格里的大按钮
+      const ae=e.target.closest('.sc-empty-add[data-role="add-empty"]');
+      if(ae){e.stopPropagation();openDevAddPop(ae);return;}
       // 设备设置齿轮：弹出设备组勾选面板
       const setBtn=e.target.closest('.sc-set-btn[data-role="devset"]');
       if(setBtn){e.stopPropagation();toggleDevSetPop(setBtn);return;}
@@ -6726,6 +7162,21 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       }
     });
   }
+  // 设备组距离浮层输入（表头「距离 ▾」弹出）：改该组 distManual，实时重算；当前设备同步等比列
+  (function bindDevDistPop(){
+    const inp=$('sc-dev-dist-val');if(!inp)return;
+    const apply=()=>{
+      const gid=inp.getAttribute('data-gid');
+      const g=devGroups.find(x=>x.id===gid);if(!g)return;
+      const v=parseFloat(inp.value);
+      g.distManual=(isFinite(v)&&v>0)?v:null;
+      if(g.presetKey==='current')devDistManual=g.distManual;
+      saveDevGroups();
+      render();
+    };
+    inp.addEventListener('input',apply);
+    inp.addEventListener('change',apply);
+  })();
   // 说明：原「人距当前设备」输入框已改为等比模式下的表格列，不再有独立显隐框。
   // 初始化：CPS 视力下拉跟随导航栏，派生标准MAR；场景选标准阅读
   syncCpsVision($('viewer-vision').value);
@@ -7069,9 +7520,41 @@ loadArticle('story');setSizeMM(sizeMM,'init');
 (function(){
   const g6=id=>document.getElementById(id);
   const DB=window.CPS6_DATA||null;
+  // 按使用频率排序：前 N 字由滑杆/数字框控制，所有覆盖率与全表都基于这个子集
+  const RANKED=DB?Object.keys(DB).slice().sort((a,b)=>(DB[a].frank||99999)-(DB[b].frank||99999)):[];
+  const NMAX=RANKED.length;
+  // 累计使用频率前缀和：CUMFREQ[n]=频率前 n 字累计频率（分母=日常全部汉字100%）
+  const CUMFREQ=[0];
+  if(DB){let s=0;for(const c of RANKED){s+=(DB[c].freq||0);CUMFREQ.push(s);}}
+  const freqForN=n=>CUMFREQ[Math.max(0,Math.min(NMAX,n))]||0;
+  const nForFreq=target=>{
+    if(target<=CUMFREQ[1])return 1;
+    if(target>=CUMFREQ[NMAX])return NMAX;
+    let lo=1,hi=NMAX;
+    while(lo<hi){const m=(lo+hi)>>1;if(CUMFREQ[m]>=target)hi=m;else lo=m+1;}
+    return lo;
+  };
+  let NSEL=NMAX;   // 覆盖率区始终基于全部字（字库固定，不再手动取前 N 字）
+  const selectedKeys=()=>RANKED.slice(0,NSEL);
+  let COVW=400;    // 覆盖率区判定字重，独立于下方查字区的 S.w
+  let TARGET_CPS=24.2; // 当前目标 CPS：由「想看清的频率覆盖率」反推，也可由结果输入框或红线直接改
+  let _cpsEditing=false; // 结果输入框正在编辑中（防止 renderHz 回填覆盖正在输入的值）
+  let _freqEditing=false; // 频率覆盖率输入框正在编辑中
+  let CHARTMODE='freq'; // 图表纵轴口径：freq=字频覆盖率(默认) / count=字表覆盖率(字数占比)；只影响图表，不影响反推
+  // 反推：给定目标频率覆盖率（百分点，分母=日常全部汉字100%）与字重，
+  // 返回「CPS ≤ 该视角」的字频率之和刚好达到目标的最小 CPS。
+  function cpsForFreqCov(target,w){
+    const ca=cpsArray(w);
+    const pairs=ca.keys.map((k,i)=>({c:ca.arr[i],f:DB[k].freq||0}));
+    pairs.sort((a,b)=>a.c-b.c);
+    let s=0;
+    for(const p of pairs){s+=p.f;if(s>=target)return Math.ceil(p.c*100)/100;}
+    return XMAX;
+  }
+  const fmtPct=(v,d)=>(v||0).toFixed(d===undefined?2:d)+'%';
   const W=[400,500,700,900];
   const WN={400:'Regular',500:'Medium',700:'Bold',900:'Black'};
-  const K=3.4;
+  let K=3.4;   // 视力储备：由顶部观看者列表驱动（默认 3.4），每个观看者可独立设置
   const TG={
     convergent:'趋同型（越糊越像对方，靠一处长短/位置区分）',
     replacement:'替换型（部件不同，糊了之后难分）',
@@ -7080,7 +7563,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
   };
   const EX=['赢','寓','土','士','未','末','一','口'];
   const STORIES=[
-    {ch:'赢',head:'赢 <span>最难读</span>',body:'3500 字里成人 CPS 最大的字之一。笔画多、细节密，识别下限本身就高，缩不下去。'},
+    {ch:'赢',head:'赢 <span>难读字</span>',body:'8105 字里成人 CPS 较高的字之一。笔画多、细节密，识别下限本身就高，缩不下去。'},
     {ch:'寓',head:'寓 <span>Black 反常</span>',body:'切到 Black：θ 被挤细的白腔撑大，但识别下限几乎没变——难认程度没变，只是 D 被分母撑小。'},
     {ch:'土',head:'土 / 士 <span>识别下限相同</span>',body:'靠横的长短区分，单独认时下限完全相等；文章里靠语义就定了，语境补偿尚未计入 CPS。'},
     {ch:'一',head:'一 <span>下限最低</span>',body:'最简单的字，缩到很小还认得出，D 只有约 0.19；模糊只会删笔画，不会糊成「十」。'}
@@ -7109,8 +7592,8 @@ loadArticle('story');setSizeMM(sizeMM,'init');
   const realPx=(a)=>mm(a,S.dist)/c6MmPerCssPx();
   const rec=(ch,w)=>DB&&DB[ch]?DB[ch][String(w)]:null;
   const cpsOf=v=>v.theta*S.mar*(1-S.u*(1-v.D))*K;
-  const pct={};
-  if(DB)W.forEach(w=>{pct[w]=Object.keys(DB).map(c=>DB[c][String(w)].cps_adult).sort((a,b)=>a-b);});
+  // 百分位按当前频率前 N 字计算（滑杆变动时实时生效）
+  const pctVals=w=>DB?selectedKeys().map(c=>DB[c][String(w)].cps_adult).sort((a,b)=>a-b):[];
 
   // ---------- 顶部因子链 ----------
   let sceneK=1;          // 环境修正系数（来自基础视力气泡）
@@ -7147,19 +7630,17 @@ loadArticle('story');setSizeMM(sizeMM,'init');
   }
   function setTxt(id,v){const el=g6(id);if(el)el.textContent=v;}
 
-  // 顶部：只回显 MAR 气泡、u 人群标签；CPS 已是用户输入，不再是结果
+  // 顶部：回显 MAR / u（现由顶部观看者列表统一提供，卡片只读回显）
   function updateChain(){
     setTxt('cf6-mar-v',f(S.mar));
     setTxt('cf6-mar-sub','视力'+f(1/baseMarStd,1)+' · 环境×'+f(sceneK));
-    const uName=(g6('c6-u-select')&&g6('c6-u-select').selectedOptions[0])?g6('c6-u-select').selectedOptions[0].textContent:'';
-    setTxt('c6-u-sub',uName+' · u='+f(S.u,3));
+    const uSel=g6('c6-u-select');
+    if(uSel&&uSel.selectedOptions[0])setTxt('c6-u-sub',uSel.selectedOptions[0].textContent+' · u='+f(S.u,3));
+    else if(window.SEE_viewerSummary)setTxt('c6-u-sub',window.SEE_viewerSummary()+' · u='+f(S.u,3));
     setTxt('c6-cov-target',f(targetCPS(),1));
   }
-  // 目标 CPS（用户输入，默认 24.2）
-  function targetCPS(){
-    const el=g6('c6-target-cps');
-    return Math.max(0.1,parseFloat(el&&el.value)||24.2);
-  }
+  // 目标 CPS：由频率覆盖率反推得出（不再手输）
+  function targetCPS(){return TARGET_CPS;}
 
   // ---------- 主体：三档字形 / 公式 / 四字重 ----------
   function render(){
@@ -7194,10 +7675,12 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     g6('c6-mm-theta').textContent='字身高 '+f(mm(v.theta,S.dist))+' mm';
     g6('c6-mm-cps').textContent='字身高 '+f(mm(cps,S.dist))+' mm';
     // 百分位
-    let lo=0,hi=pct[S.w].length;
-    while(lo<hi){const m=(lo+hi)>>1;if(pct[S.w][m]<v.cps_adult)lo=m+1;else hi=m;}
-    const p=Math.round(lo/pct[S.w].length*100);
-    const pctText=p>=100?'是 3500 字中最难读的':'比 3500 字中 <b>'+p+'%</b> 的字更难读';
+    const pv=pctVals(S.w);
+    let lo=0,hi=pv.length;
+    while(lo<hi){const m=(lo+hi)>>1;if(pv[m]<v.cps_adult)lo=m+1;else hi=m;}
+    const p=Math.round(lo/(pv.length||1)*100);
+    const ALLN=NSEL;
+    const pctText=p>=100?'是 '+ALLN+' 字中最难读的':'比 '+ALLN+' 字中 <b>'+p+'%</b> 的字更难读';
     const nb=DB[S.ch].limit_neighbor,tp=TG[DB[S.ch].limit_type]||DB[S.ch].limit_type;
     let meta='<span>D = <b>'+f(v.D,3)+'</b>，即缩到完全看清大小的 <b>'+Math.round(v.D*100)+'%</b> 还认得出</span>'
       +'<span>成人标准档 CPS <b>'+f(v.cps_adult,1)+'′</b>，'+pctText+'</span>';
@@ -7215,9 +7698,9 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     g6('c6-formula').innerHTML=
       'CPS = θ <span class="num">'+f(v.theta)+'′</span> × MAR <span class="num">'+f(S.mar)+'</span>'
       +' × [1 − u <span class="num">'+f(S.u,3)+'</span> × (1 − D <span class="num">'+f(v.D,3)+'</span>)]'
-      +' × K <span class="num">3.4</span> = <span class="num">'+f(cps,1)+'′</span>，'
+      +' × K <span class="num">'+f(K,2)+'</span> = <span class="num">'+f(cps,1)+'′</span>，'
       +S.dist+' cm 处字身高 <span class="num">'+f(mm(cps,S.dist))+' mm</span>'
-      +'<span class="note">读法：从「每个细节都看清」出发，视力差/环境差要放大（MAR），越熟越能缩（u 与 D），最后乘 3.4 留出流畅阅读余量。</span>';
+      +'<span class="note">读法：从「每个细节都看清」出发，视力差/环境差要放大（MAR），越熟越能缩（u 与 D），最后乘 '+f(K,2)+' 留出流畅阅读余量（K 由当前观看者设定）。</span>';
     // 四字重对照
     g6('c6-wtitle').textContent='「'+S.ch+'」四个字重对照';
     const recs=W.map(w=>rec(S.ch,w));
@@ -7235,9 +7718,12 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     renderBigTable();
   }
 
-  // ---------- 3500 字全表：排序 / 搜索 / 点行换字 ----------
+  // ---------- 8105 字全表（一级3500+扩展4605）：排序 / 搜索 / 点行换字 ----------
   const TBL_COLS=[
     {k:'ch', label:'字', sortable:true},
+    {k:'frank', label:'频率<small>排名</small>', sortable:true},
+    {k:'freq', label:'使用频率<small>%</small>', sortable:true},
+    {k:'tier', label:'字表<small>层级</small>', sortable:true},
     {k:'theta', label:'θ<small>完全看清</small>', sortable:true},
     {k:'core', label:'识别下限<small>刚认得出</small>', sortable:true},
     {k:'D', label:'D<small>能缩比例</small>', sortable:true},
@@ -7249,6 +7735,9 @@ loadArticle('story');setSizeMM(sizeMM,'init');
   function tblVal(ch,k){
     const r=rec(ch,S.w);if(!r)return null;
     if(k==='ch')return ch;
+    if(k==='frank')return DB[ch]&&DB[ch].frank||99999;
+    if(k==='freq')return DB[ch]&&DB[ch].freq||0;
+    if(k==='tier')return (DB[ch]&&DB[ch].tier==='3500')?'一级3500':'扩展4605';
     if(k==='cps')return cpsOf(r);
     if(k==='theta'||k==='core'||k==='D')return r[k];
     if(k==='c')return (DB[ch]&&DB[ch].c)||0;
@@ -7265,8 +7754,11 @@ loadArticle('story');setSizeMM(sizeMM,'init');
       return '<th data-k="'+c.k+'"'+(c.sortable?'':' style="cursor:default"')+'>'+c.label+(c.sortable?'<span class="arr">'+arr+'</span>':'')+'</th>';
     }).join('');
     // 过滤 + 排序
+    const baseSet=new Set(selectedKeys());
     const qs=Array.from(tbl.q||'').filter(ch=>DB[ch]);
-    let keys=qs.length?qs:Object.keys(DB);
+    let keys=(qs.length?qs:Array.from(baseSet)).filter(c=>baseSet.has(c));
+    const tierOnly=g6('c6-tier-only');
+    if(tierOnly&&tierOnly.checked)keys=keys.filter(c=>DB[c].tier==='3500');
     const cmp=(a,b)=>{
       const va=tblVal(a,tbl.sort),vb=tblVal(b,tbl.sort);
       if(typeof va==='string'||typeof vb==='string')return String(va||'').localeCompare(String(vb||''),'zh')*tbl.dir;
@@ -7279,8 +7771,11 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     if(body)body.innerHTML=shown.map(ch=>{
       const r=rec(ch,S.w),cd=DB[ch],c=cpsOf(r);
       const nb=cd.limit_neighbor;
+      const base=cd.tier==='3500';
       return '<tr data-ch="'+ch+'" class="'+(ch===S.ch?'sel':'')+'">'
         +'<td><span class="chcell" style="font-weight:'+S.w+'">'+ch+'</span></td>'
+        +'<td>'+(cd.frank||'—')+'</td><td>'+(cd.freq?f(cd.freq,4):'—')+'</td>'
+        +'<td><span class="tier-tag '+(base?'base':'added')+'">'+(base?'一级3500':'扩展4605')+'</span></td>'
         +'<td>'+f(r.theta)+'′</td><td>'+f(r.core)+'′</td><td>'+f(r.D,3)+'</td>'
         +'<td><b>'+f(c,1)+'′</b></td>'
         +'<td>'+(cd.c>0?f(cd.c,3):'—')+'</td>'
@@ -7306,56 +7801,86 @@ loadArticle('story');setSizeMM(sizeMM,'init');
   }
 
   // ---------- 常驻覆盖率区：按目标 CPS 反推（每字 CPS ≤ 目标 的占比） ----------
-  // 字表选项卡：目前只有通用规范一级 3500 字，预留未来 8000+ 字扩展
-  const TABLES=[['通用规范一级 3500 字',3500]];
   const WCOLORS={400:'#14509e',500:'#1a936f',700:'#b26a00',900:'#7b3fa0'};
   const XMAX=60;   // 曲线横轴固定上限（数据最大 CPS 约 42.5，留余量；固定轴保证拖动时不漂移）
   let _chartGeom=null;
+  let _hoverX=null,_hoverY=null;  // 十字虚线跟随的鼠标位置（CSS 坐标）
+  // 覆盖率达标/未达标字列表（供气泡查看），以及覆盖率推荐档位
+  let _covHit=[],_covMiss=[],_popPinned=false;
+  const RATE_COVS=[70,80,90,95,99];
+  function covQuantile(sorted,p){
+    if(!sorted.length)return 0;
+    const i=Math.min(sorted.length-1,Math.max(0,Math.ceil(p*sorted.length)-1));
+    return Math.ceil(sorted[i]*10)/10;   // 向上取到 0.1′，保证该视角覆盖 ≥ p
+  }
   // 预缓存：每个字重的全部字按当前 MAR/u 换算后的 CPS（u、MAR 或语境补偿开关变时失效）
-  let _cpsCache={w:null,mar:null,u:null,comp:null,arr:null,keys:null};
+  let _cpsCache={w:null,mar:null,u:null,k:null,comp:null,arr:null,keys:null};
   function cpsArray(w){
     const comp=useComp();
-    if(_cpsCache.w===w&&_cpsCache.mar===S.mar&&_cpsCache.u===S.u&&_cpsCache.comp===comp)return _cpsCache;
-    const keys=Object.keys(DB);
+    if(_cpsCache.w===w&&_cpsCache.mar===S.mar&&_cpsCache.u===S.u&&_cpsCache.k===K&&_cpsCache.comp===comp)return _cpsCache;
+    const keys=RANKED;   // 与频率排名对齐：前 N 个即频率前 N 字
     const arr=keys.map(c=>{
       const r=DB[c][String(w)];
       let v=r.theta*S.mar*(1-S.u*(1-r.D))*K;
       if(comp&&DB[c].c>0)v*=DB[c].c/COMP_REF;   // 计入逐字语境补偿（条件值）
       return v;
     });
-    _cpsCache={w:w,mar:S.mar,u:S.u,comp:comp,arr:arr,keys:keys};
+    _cpsCache={w:w,mar:S.mar,u:S.u,k:K,comp:comp,arr:arr,keys:keys};
     return _cpsCache;
   }
-  // 覆盖率：前 n 个字中 CPS ≤ thr 的占比 + 命中数
-  function coverage(w,thr,n){
-    const c=cpsArray(w),keys=c.keys,arr=c.arr;
-    let cnt=0,tot=0;const lim=Math.min(n||keys.length,keys.length);
-    for(let i=0;i<lim;i++){tot++;if(arr[i]<=thr)cnt++;}
+  // 覆盖率：给定字集合中 CPS ≤ thr 的字数占比 + 命中数
+  function coverage(w,thr,keys){
+    const c=cpsArray(w),idx=new Map(c.keys.map((k,i)=>[k,i]));
+    let cnt=0;const tot=keys.length;
+    keys.forEach(k=>{const i=idx.get(k);if(i!==undefined&&c.arr[i]<=thr)cnt++;});
     return {pct:tot?cnt/tot:0,cnt:cnt,tot:tot};
   }
+  // 覆盖率显示：上限是所选字表频率总和 99.978%（100% 对应全部汉字），接近上限用三位小数，避免 99.978 被 toFixed(1) 进位成 100.0
+  const fmtCov=v=>{const c=Math.min(99.978,Math.max(0,v));return c>=99.9?c.toFixed(3):c.toFixed(1);};
   function renderHz(){
     if(!DB||!g6('c6-hz-level-cards'))return;
-    const w=S.w;                       // 当前字重由下方查字区字重按钮控制
+    const w=COVW;                      // 覆盖率区判定字重，独立于下方查字区
     const thr=targetCPS();
-    const tblSel=g6('c6-table-select');
-    const tblIdx=tblSel?tblSel.selectedIndex:0;
-    const [tlab,tn]=TABLES[tblIdx]||TABLES[0];
-    const N=Object.keys(DB).length;
-    const nTable=Math.min(tn,N);
+    const keys=selectedKeys(),nTable=keys.length,tlab='全部 '+nTable+' 字';
     setTxt('c6-cov-target',f(thr,1));
-    setTxt('c6-chart-table',String(nTable));
-    // 单张卡片：当前字表（3500）在当前字重下、CPS ≤ 目标 的覆盖率
-    const r=coverage(w,thr,nTable);
-    g6('c6-hz-level-cards').innerHTML='<div class="hz-lv-card"><div class="hz-lv-lab">'+tlab+' · '+WN[w]+' '+w+'</div>'
-      +'<div class="hz-lv-pct">'+(r.pct*100).toFixed(1)+'%</div>'
-      +'<div class="hz-lv-sub">CPS ≤ '+f(thr,1)+'′ 的字 '+r.cnt+' / '+r.tot+'（目标 CPS 越大覆盖越多）</div></div>';
+    // 字数覆盖 + 频率加权覆盖（频率分母=日常全部汉字100%，不在所选字内归一化）
+    const r=coverage(w,thr,keys);
+    const ca=cpsArray(w),idx=new Map(ca.keys.map((k,i)=>[k,i]));
+    let freqAll=0,freqCov=0;
+    keys.forEach(k=>{const fq=DB[k].freq||0;freqAll+=fq;if(ca.arr[idx.get(k)]<=thr)freqCov+=fq;});
+    const freqPct=freqAll?freqCov/freqAll*100:0;
+    // 达标 / 未达标字列表（按当前字重 CPS 与目标视角），供气泡查看 + 各自累计使用频率
+    const hit=[],miss=[];
+    let freqHit=0,freqMiss=0;
+    keys.forEach(k=>{
+      if(ca.arr[idx.get(k)]<=thr){hit.push(k);freqHit+=DB[k].freq||0;}
+      else{miss.push(k);freqMiss+=DB[k].freq||0;}
+    });
+    _covHit=hit;_covMiss=miss;
+    // 回填：目标 CPS 视角、实际达成的频率覆盖率（输入框与滑杆）
+    const cpsInput=g6('c6-cps-val');
+    if(cpsInput&&document.activeElement!==cpsInput&&!_cpsEditing)cpsInput.value=f(thr,1); // 用户正在输入时不覆盖
+    const fv=fmtCov(freqHit);
+    const fcInput=g6('c6-freqcov-input');
+    if(fcInput&&document.activeElement!==fcInput&&!_freqEditing)fcInput.value=fv+'%';
+    if(g6('c6-freqcov-range'))g6('c6-freqcov-range').value=String(Math.min(99.978,freqHit));
+    // 字重同步（全页唯一字重源）：隐藏 select + 右上角弹框里的单选按钮高亮
+    const wSel=g6('c6-weight-sel');if(wSel&&String(wSel.value)!==String(COVW))wSel.value=String(COVW);
+    document.querySelectorAll('#c6-weight-opts button').forEach(b=>b.classList.toggle('on',String(b.dataset.w)===String(COVW)));
+    g6('c6-hz-level-cards').innerHTML='<div class="ip-row ip-cps"><span class="k">当前CPS视角</span><span class="v">'+f(thr,1)+'′</span></div>'
+      +'<div class="ip-row ip-cov"><span class="k">日常用字覆盖率</span><span class="v">'+freqHit.toFixed(2)+'%</span></div>'
+      +'<div class="ip-row ip-hit clickable" data-pop="hit" role="button" tabindex="0" aria-label="查看CPS达标的字"><span class="k">CPS达标</span><span class="v">'+hit.length+' 字（共'+r.tot+'，占 '+(r.pct*100).toFixed(1)+'%）</span></div>'
+      +'<div class="ip-row ip-miss clickable" data-pop="miss" role="button" tabindex="0" aria-label="查看CPS不达标的字"><span class="k">CPS不达标</span><span class="v">'+miss.length+' 字（共'+r.tot+'，占 '+(miss.length/r.tot*100).toFixed(1)+'%）</span></div>';
     // 图例：四字重 + 目标视角
-    g6('c6-chart-legend').innerHTML=W.map(ww=>'<span><i class="sw" style="background:'+WCOLORS[ww]+';opacity:'+(ww===w?1:.4)+'"></i>'+WN[ww]+' '+ww+(ww===w?'（当前）':'')+'</span>').join('')
-      +'<span><i class="sw" style="background:#dc2626"></i>目标视角（可拖动）</span>';
-    // 曲线：四条字重线，固定 3500 字口径，横轴固定 XMAX（拖动不漂移）
+    g6('c6-chart-legend').innerHTML=W.map(ww=>'<span><i class="sw" style="background:'+WCOLORS[ww]+'"></i>'+WN[ww]+' '+ww+(ww===w?'（当前）':'')+'</span>').join('')
+      +'<span><i class="sw" style="background:#dc2626"></i>目标视角（可拖红线调整）</span>';
+    // 曲线：四条字重线，按当前字表口径，横轴固定 XMAX（拖动不漂移）
     const cv=g6('c6-hz-chart');
     if(cv&&cv.getContext){
-      const ctx=cv.getContext('2d'),Wd=cv.width,H=cv.height;
+      // 图表作为页面主展示：按视口高度自适应，尽量铺满可用空间
+      const chartH=Math.max(300,Math.min(470,window.innerHeight-300));
+      const fit=fitCanvas(cv,chartH);if(!fit)return;
+      const ctx=fit.ctx,Wd=fit.W,H=fit.H;
       ctx.clearRect(0,0,Wd,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,Wd,H);
       const pad={l:44,r:14,t:16,b:26};
       const px=t=>pad.l+t/XMAX*(Wd-pad.l-pad.r);
@@ -7364,44 +7889,92 @@ loadArticle('story');setSizeMM(sizeMM,'init');
       ctx.font='10px sans-serif';
       ctx.strokeStyle='#e2e8f0';ctx.fillStyle='#94a3b8';
       [0,0.25,0.5,0.75,1].forEach(gl=>{const y=py(gl);ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(Wd-pad.r,y);ctx.stroke();ctx.fillText((gl*100)+'%',6,y+3);});
-      // 四条字重线（各自预缓存 CPS 数组）
+      // 四条字重线：纵轴按 CHARTMODE —— freq=累计使用频率(占日常全部汉字) / count=字数占比
       const step=XMAX/90;
+      const countLEc=(arr,v)=>{let lo=0,hi=arr.length;while(lo<hi){const m=(lo+hi)>>1;if(arr[m]<=v)lo=m+1;else hi=m;}return lo;};
       W.forEach(ww=>{
-        const cur=ww===w;
-        ctx.beginPath();ctx.strokeStyle=WCOLORS[ww];ctx.lineWidth=cur?3:1.4;ctx.globalAlpha=cur?1:.35;
-        const arr=cpsArray(ww).arr;
-        for(let t=0;t<=XMAX;t+=step){let cnt=0;for(let i=0;i<nTable;i++)if(arr[i]<=t)cnt++;const X=px(t),Y=py(cnt/nTable);t===0?ctx.moveTo(X,Y):ctx.lineTo(X,Y);}
-        ctx.stroke();ctx.globalAlpha=1;
+        ctx.beginPath();ctx.strokeStyle=WCOLORS[ww];ctx.lineWidth=1;
+        const cc=cpsArray(ww),ii=new Map(cc.keys.map((k,i)=>[k,i]));
+        if(CHARTMODE==='count'){
+          const arr=keys.map(k=>cc.arr[ii.get(k)]).sort((a,b)=>a-b);
+          for(let t=0;t<=XMAX;t+=step){const X=px(t),Y=py(countLEc(arr,t)/nTable);t===0?ctx.moveTo(X,Y):ctx.lineTo(X,Y);}
+        }else{
+          const pairs=keys.map(k=>({v:cc.arr[ii.get(k)],f:DB[k].freq||0})).sort((a,b)=>a.v-b.v);
+          let cum=0,p=0;
+          for(let t=0;t<=XMAX;t+=step){
+            while(p<pairs.length&&pairs[p].v<=t){cum+=pairs[p].f;p++;}
+            const X=px(t),Y=py(cum/100);t===0?ctx.moveTo(X,Y):ctx.lineTo(X,Y);
+          }
+        }
+        ctx.stroke();
       });
-      // 80% 线
-      ctx.strokeStyle='#f59e0b';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(pad.l,py(0.8));ctx.lineTo(Wd-pad.r,py(0.8));ctx.stroke();ctx.setLineDash([]);
-      // 红色目标线：横向虚线到交点 + 竖线 + 圆点 + 数值标注
-      const pctNow=r.pct, tx=px(Math.min(thr,XMAX)), ty=py(pctNow);
+      // 红色目标线：横向虚线到交点 + 竖线 + 圆点 + 数值标注（纵轴随 CHARTMODE 切换）
+      const chartPct=CHARTMODE==='count'?r.pct*100:freqHit; // 百分数 0~100
+      const pctNow=chartPct/100, tx=px(Math.min(thr,XMAX)), ty=py(pctNow);
       ctx.strokeStyle='#dc2626';ctx.lineWidth=1.4;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(pad.l,ty);ctx.lineTo(tx,ty);ctx.stroke();ctx.setLineDash([]);
       ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(tx,pad.t);ctx.lineTo(tx,H-pad.b);ctx.stroke();
       ctx.fillStyle='#dc2626';ctx.beginPath();ctx.arc(tx,ty,5.5,0,Math.PI*2);ctx.fill();
-      const lab=f(thr,1)+'′ → '+r.cnt+' 字（'+(pctNow*100).toFixed(1)+'%）';
+      const lab=f(thr,1)+'′ → '+chartPct.toFixed(1)+'% '+(CHARTMODE==='count'?'字数覆盖':'频率覆盖')+'（'+r.cnt+' 字）';
       ctx.font='bold 11px sans-serif';
       const lx=tx>Wd-190?tx-10:tx+10, anchor=tx>Wd-190?'right':'left';
       ctx.textAlign=anchor;ctx.fillText(lab,lx,Math.max(pad.t+12,ty-10));ctx.textAlign='left';
       // x 轴刻度
       ctx.fillStyle='#94a3b8';ctx.font='10px sans-serif';
       for(let t=0;t<=XMAX;t+=10)ctx.fillText(t+'′',px(t)-6,H-3);
+      // 十字虚线：竖线跟鼠标 x（=CPS），横线落在竖线与当前字重曲线的交点（=该 CPS 的真实覆盖率），不跟鼠标 y
+      if(_hoverX!==null&&_hoverY!==null&&_hoverX>=pad.l&&_hoverX<=Wd-pad.r&&_hoverY>=pad.t&&_hoverY<=H-pad.b){
+        const hv=Math.min(XMAX,Math.max(0,(_hoverX-pad.l)/_chartGeom.pw*XMAX));       // 该处 CPS
+        // 当前字重在该 CPS 下的覆盖率（与曲线同一口径）
+        const hcc=cpsArray(COVW),hidx=new Map(hcc.keys.map((k,i)=>[k,i]));
+        let hcov=0;
+        if(CHARTMODE==='count'){
+          let c=0;keys.forEach(k=>{const ix=hidx.get(k);if(ix!==undefined&&hcc.arr[ix]<=hv)c++;});
+          hcov=nTable?c/nTable:0;
+        }else{
+          let s=0;keys.forEach(k=>{const ix=hidx.get(k);if(ix!==undefined&&hcc.arr[ix]<=hv)s+=(DB[k].freq||0);});
+          hcov=s/100;
+        }
+        const hy=py(Math.min(1,Math.max(0,hcov)));
+        const hpct=Math.min(100,Math.max(0,hcov*100));
+        ctx.save();
+        ctx.strokeStyle='rgba(100,116,139,.85)';ctx.lineWidth=1;ctx.setLineDash([3,3]);
+        ctx.beginPath();ctx.moveTo(_hoverX,pad.t);ctx.lineTo(_hoverX,H-pad.b);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(pad.l,hy);ctx.lineTo(Wd-pad.r,hy);ctx.stroke();
+        ctx.setLineDash([]);
+        // 交点白心圆：落在曲线交点，而非鼠标位置
+        ctx.fillStyle='#fff';ctx.strokeStyle=WCOLORS[COVW]||'#64748b';ctx.lineWidth=1.5;
+        ctx.beginPath();ctx.arc(_hoverX,hy,3.5,0,Math.PI*2);ctx.fill();ctx.stroke();
+        // 读数标签：显示该 CPS 的真实覆盖率，靠边自动翻转
+        const lab2=f(hv,1)+'′ / '+hpct.toFixed(1)+'%';
+        ctx.font='bold 10px sans-serif';ctx.fillStyle='#475569';
+        const tw=ctx.measureText(lab2).width;
+        let bx=_hoverX+8;if(bx+tw+6>Wd-pad.r)bx=_hoverX-tw-10;
+        let by=hy-8;if(by<pad.t+10)by=hy+16;
+        ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(bx-2,by-9,tw+4,13);
+        ctx.fillStyle='#475569';ctx.fillText(lab2,bx,by);
+        ctx.restore();
+      }
     }
     // 汇总说明
+    // 图表标题/纵轴说明随口径切换
+    setTxt('c6-chart-metric-name',CHARTMODE==='count'?'文字使用数量覆盖率':'文字使用频率覆盖率');
+    // 底部悬浮卡标题 + 切换按钮文案随口径联动
+    setTxt('c6-cov-mode-title',CHARTMODE==='count'?'文字使用数量覆盖率':'文字使用频率覆盖率');
+    setTxt('c6-covmode-toggle-label',CHARTMODE==='count'?'切换文字使用频率覆盖率':'切换字数覆盖率');
     const uname=(g6('c6-u-select')&&g6('c6-u-select').selectedOptions[0])?g6('c6-u-select').selectedOptions[0].textContent:'';
     const comp=useComp();
     setTxt('c6-cov-summary','');
-    g6('c6-cov-summary').innerHTML='当前：<b>'+uname+' u='+f(S.u,3)+'</b>、MAR <b>'+f(S.mar)+'′</b>、K <b>3.4</b>、字重 <b>'+WN[w]+' '+w+'</b>，'
-      +'目标 CPS <b>'+f(thr,1)+'′</b>。'+tlab+'中有 <b>'+r.cnt+' 字（'+(r.pct*100).toFixed(1)+'%）</b>在此字号下可流畅阅读；'
-      +'目标 CPS 越大（字越大），覆盖的字越多。四条曲线为四字重，字重由下方「一个字要多大」处的按钮切换。'
-      +(comp?'<br><span class="c6-badge">条件值</span> 已计入逐字语境补偿：每字 CPS ×(c／0.88)，c 为定版逐字系数，结果属条件口径（与主数值 22.9% 口径不同）。'
+    const axisDesc=CHARTMODE==='count'?'字表覆盖率（纵轴=命中字数占全表 8105 字）':'字频率覆盖率（纵轴=累计使用频率占日常全部汉字）';
+    g6('c6-cov-summary').innerHTML='当前：<b>'+uname+' u='+f(S.u,3)+'</b>、MAR <b>'+f(S.mar)+'′</b>、K <b>'+f(K,2)+'</b>、字重 <b>'+WN[w]+' '+w+'</b>，'
+      +'目标 CPS <b>'+f(thr,1)+'′</b>。'+tlab+'累计使用频率 <b>'+freqAll.toFixed(3)+'%</b>（占日常全部汉字）；其中 <b>'+r.cnt+' 字（'+(r.pct*100).toFixed(1)+'%）</b>在此字号下可流畅阅读，按使用频率加权覆盖 <b>'+freqPct.toFixed(1)+'%</b>；'
+      +'目标 CPS 越大（字越大），覆盖越多。四条曲线为四个字重的'+axisDesc+'，判定字重由上方字重按钮切换；图表上方可切换纵轴口径（字频／字表覆盖率），不影响上方反推。'
+      +(comp?'<br><span class="c6-badge">条件值</span> 已计入逐字语境补偿：每字 CPS ×(c／0.88)，c 为定版逐字系数，结果属条件口径（与未计入时口径不同）。'
              :'<br>语境补偿<b>未计入</b>（主数值口径）；勾选右上「计入语境补偿」可看逐字 c 定版后的条件结果。');
   }
 
   function setChar(ch,fromInput){
     if(!DB||!DB[ch]){
-      const nf=g6('c6-notfound');if(nf){nf.style.display='block';nf.textContent='「'+ch+'」不在当前 3500 个常用字数据里，换个字试试。';}
+      const nf=g6('c6-notfound');if(nf){nf.style.display='block';nf.textContent='「'+ch+'」不在当前 8105 字（一级3500+扩展4605）数据里，换个字试试。';}
       return false;
     }
     g6('c6-notfound').style.display='none';
@@ -7422,6 +7995,72 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     strip.querySelectorAll('.c6-tchip').forEach(b=>b.addEventListener('click',()=>{setChar(b.getAttribute('data-c'));renderTextStrip(g6('c6-q').value);}));
   }
   function updateAll(){render();renderHz();}
+  // 观看者列表驱动入口：选中/编辑观看者时由全局观看者模块调用，统一改 S.mar/S.u
+  window.SEE_applyViewer=function(mar,u,vision,scene,k){
+    S.mar=Math.min(3,Math.max(0.5,(+mar)||1));
+    S.u=Math.min(1,Math.max(0,(+u)||0));
+    if(vision>0)baseMarStd=1/vision;
+    if(typeof scene==='number')sceneK=scene;
+    if(typeof k==='number'&&k>0)K=Math.min(8,Math.max(1,k));   // 观看者视力储备，默认 3.4
+    _cpsCache.arr=null;
+    const ms=g6('c6-mar');if(ms)ms.value=S.mar;
+    const us=g6('c6-u');if(us)us.value=S.u;
+    updateChain();updateAll();
+  };
+
+  // ---------- 达标/未达标 字符气泡 ----------
+  function closeCharPop(){const p=g6('c6-char-pop');if(p)p.classList.remove('show');}
+  function showCharPop(kind,anchor){
+    const pop=g6('c6-char-pop');if(!pop)return;
+    const list=kind==='hit'?_covHit:_covMiss;
+    const ok=kind==='hit';
+    g6('c6-char-pop-title').textContent=(ok?'达到':'达不到')+'目标 CPS 视角的字 · '+list.length+' 个';
+    const listFreq=list.reduce((a,c)=>a+(DB[c].freq||0),0);
+    g6('c6-char-pop-sub').textContent='目标 '+f(targetCPS(),1)+'′ · 频率前 '+NSEL+' 字 · '+WN[S.w]+' '+S.w+' · 累计使用频率 '+listFreq.toFixed(3)+'%（占日常全部汉字）· 字越小越靠前';
+    g6('c6-char-pop-body').innerHTML=list.length
+      ? list.map(c=>'<span class="cp-ch '+kind+'" title="'+c+'">'+c+'</span>').join('')
+      : '<span style="font-size:11px;color:var(--c-text-3)">（无）</span>';
+    g6('c6-char-pop-foot').textContent=ok?'这些字在当前字号下可流畅阅读':'这些字在当前字号下还不够大，需要更大字号或更高 CPS';
+    // 定位到计数块下方，靠右不溢出
+    const r=anchor.getBoundingClientRect();
+    const pw=380;
+    let left=Math.min(r.left,window.innerWidth-pw-12);if(left<8)left=8;
+    let top=r.bottom+8;
+    if(top+300>window.innerHeight)top=Math.max(8,r.top-260);
+    pop.style.left=left+'px';pop.style.top=top+'px';
+    pop.classList.add('show');
+  }
+  function bindCharPop(){
+    const cards=g6('c6-hz-level-cards');if(!cards)return;
+    let hideT=null;
+    cards.addEventListener('mouseover',e=>{
+      const b=e.target.closest('.c6-info-panel .clickable');if(!b)return;
+      if(hideT){clearTimeout(hideT);hideT=null;}
+      showCharPop(b.getAttribute('data-pop'),b);
+    });
+    cards.addEventListener('mouseout',e=>{
+      if(_popPinned)return;
+      const b=e.target.closest('.c6-info-panel .clickable');if(!b)return;
+      hideT=setTimeout(()=>{
+        const pop=g6('c6-char-pop');
+        if(pop&&pop.matches(':hover'))return;
+        closeCharPop();
+      },120);
+    });
+    cards.addEventListener('click',e=>{
+      const b=e.target.closest('.c6-info-panel .clickable');if(b){_popPinned=!_popPinned;showCharPop(b.getAttribute('data-pop'),b);return;}
+    });
+    const pop=g6('c6-char-pop');
+    if(pop){
+      pop.addEventListener('mouseenter',()=>{if(hideT){clearTimeout(hideT);hideT=null;}});
+      pop.addEventListener('mouseleave',()=>{if(!_popPinned)closeCharPop();});
+      const cl=g6('c6-char-pop-close');
+      if(cl)cl.addEventListener('click',()=>{_popPinned=false;closeCharPop();});
+    }
+    document.addEventListener('click',e=>{
+      if(_popPinned&&!e.target.closest('.c6-info-panel .clickable')&&!e.target.closest('#c6-char-pop')){_popPinned=false;closeCharPop();}
+    });
+  }
 
   // ---------- 事件绑定 ----------
   function bind(){
@@ -7434,8 +8073,6 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     ['c6-vision-dec','c6-vision-five','c6-age','c6-light','c6-contrast','c6-time','c6-motion','c6-eye','c6-readmode'].forEach(id=>{
       const el=g6(id);if(el){el.addEventListener('input',marFromBubble);el.addEventListener('change',marFromBubble);}
     });
-    // 顶部 4 个输入：目标 CPS
-    if(g6('c6-target-cps'))g6('c6-target-cps').addEventListener('input',()=>{updateChain();renderHz();});
     // 顶部 u 人群下拉：设 S.u，同步下方 u 滑杆
     if(g6('c6-u-select'))g6('c6-u-select').addEventListener('change',e=>{
       if(e.target.value==='custom')return;
@@ -7508,6 +8145,16 @@ loadArticle('story');setSizeMM(sizeMM,'init');
       if(note)note.style.display=scaleMode==='real'?'block':'none';
       render();
     }));
+    // 逐字查字弹窗开关（查字区移入弹窗；打开时按弹窗宽度重算字形字号）
+    (function(){
+      const lm=g6('c6-lookup-modal');if(!lm)return;
+      const openBtn=g6('c6-lookup-open'),closeBtn=g6('c6-lookup-close');
+      if(openBtn)openBtn.addEventListener('click',()=>{lm.classList.add('show');setTimeout(()=>{render();renderHz();},0);});
+      const close=()=>lm.classList.remove('show');
+      if(closeBtn)closeBtn.addEventListener('click',close);
+      lm.addEventListener('click',e=>{if(e.target===lm)close();});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lm.classList.contains('show'))close();});
+    })();
     // 全屏 1:1 预览开关
     (function(){
       const ov=g6('c6-fs-overlay');if(!ov)return;
@@ -7534,34 +8181,215 @@ loadArticle('story');setSizeMM(sizeMM,'init');
       if(search)search.addEventListener('input',()=>{
         tbl.q=search.value.trim();tbl.limit=100;renderBigTable();
       });
+      const tierOnly=g6('c6-tier-only');
+      if(tierOnly)tierOnly.addEventListener('change',()=>{tbl.limit=100;renderBigTable();});
     })();
-    // 字表选项卡（目前仅 3500，预留未来 8000+ 字扩展）
-    if(g6('c6-table-select'))g6('c6-table-select').addEventListener('change',()=>renderHz());
+    // 核心联动：拖「频率覆盖率」或点快捷档 → 反推刚好达标的最小 CPS
+    const applyFreqCov=p=>{
+      const pp=Math.min(99.978,Math.max(0,parseFloat(p)||0));
+      TARGET_CPS=cpsForFreqCov(pp,COVW);_popPinned=false;closeCharPop();
+      updateChain();renderHz();
+    };
+    const freqRng=g6('c6-freqcov-range');
+    if(freqRng)freqRng.addEventListener('input',()=>applyFreqCov(freqRng.value));
+    // 频率覆盖率输入框：可手输，与滑杆双向同步
+    const freqIn=g6('c6-freqcov-input');
+    if(freqIn){
+      // 整段（数字+%）一起选中：focus 后延迟 select，避免浏览器把光标落到点击位置后取消选区
+      const selectAll=()=>{try{freqIn.focus({preventScroll:true});freqIn.select();}catch(_){}};
+      freqIn.addEventListener('focus',()=>{
+        _freqEditing=true;
+        selectAll();setTimeout(selectAll,0);
+      });
+      freqIn.addEventListener('mousedown',e=>{e.preventDefault();selectAll();});
+      // 输入时剥离 %/非数字字符，实时联动；失焦后回填带 % 的达成值
+      const numOf=v=>{const m=String(v).replace(/[，,\s]/g,'').match(/-?\d*\.?\d*/);return m?parseFloat(m[0]):NaN;};
+      freqIn.addEventListener('input',()=>applyFreqCov(numOf(freqIn.value)));
+      const commit=()=>{
+        _freqEditing=false;
+        const n=numOf(freqIn.value);
+        freqIn.value=fmtCov(isFinite(n)?n:0)+'%';
+        applyFreqCov(freqIn.value);
+      };
+      freqIn.addEventListener('blur',commit);
+      freqIn.addEventListener('keydown',e=>{
+        if(e.key==='Enter'){freqIn.blur();return;}
+        if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+          e.preventDefault();
+          const step=e.shiftKey?1:0.1;
+          const cur=numOf(freqIn.value);const base=isFinite(cur)?cur:0;
+          applyFreqCov(base+(e.key==='ArrowUp'?step:-step));
+          freqIn.value=fmtCov(base+(e.key==='ArrowUp'?step:-step))+'%';
+          selectAll();
+        }
+      });
+      // 上下步进按钮
+      const box=freqIn.closest('.cov-box');
+      if(box){
+        const stepBy=d=>{
+          const cur=numOf(freqIn.value);const base=isFinite(cur)?cur:0;
+          const v=Math.min(99.978,Math.max(0,Math.round((base+d)*10)/10));
+          freqIn.value=fmtCov(v)+'%';freqRng&&(freqRng.value=String(v));applyFreqCov(v);
+        };
+        const up=box.querySelector('.ns-up'),down=box.querySelector('.ns-down');
+        if(up)up.addEventListener('mousedown',e=>{e.preventDefault();stepBy(e.shiftKey?1:0.1);});
+        if(down)down.addEventListener('mousedown',e=>{e.preventDefault();stepBy(e.shiftKey?-1:-0.1);});
+      }
+    }
+    // 左侧图标 = 百分比 scrub 把手：按住左右拖动改百分比，与右侧滑杆完全联动
+    (function(){
+      const box=freqIn?freqIn.closest('.cov-box'):null;
+      const ico=box?box.querySelector('.ico'):null;
+      if(!ico||!freqIn)return;
+      let dragging=false,startX=0,startVal=0;
+      ico.addEventListener('mousedown',e=>{
+        e.preventDefault();
+        dragging=true;startX=e.clientX;startVal=parseFloat(freqIn.value)||0;
+        _freqEditing=true;box.classList.add('dragging');
+      });
+      window.addEventListener('mousemove',e=>{
+        if(!dragging)return;
+        const scale=e.shiftKey?0.01:0.1;      // 每像素 0.1%，Shift 精调 0.01%
+        const v=Math.min(99.978,Math.max(0,Math.round((startVal+(e.clientX-startX)*scale)*100)/100));
+        freqIn.value=fmtCov(v)+'%';          // 拖动中直接显示目标百分比（含 %）
+        if(freqRng)freqRng.value=String(v);
+        applyFreqCov(v);
+      });
+      const end=()=>{
+        if(!dragging)return;
+        dragging=false;_freqEditing=false;box.classList.remove('dragging');
+        applyFreqCov(freqIn.value);
+      };
+      window.addEventListener('mouseup',end);
+    })();
+    document.querySelectorAll('#c6-freqcov-quick button').forEach(b=>b.addEventListener('click',()=>applyFreqCov(b.dataset.p)));
+    // 字重（全页唯一字重源）：右上角「字体选择」弹框里的单选按钮驱动隐藏 select，复用同一套反推逻辑
+    const wSel=g6('c6-weight-sel');
+    if(wSel)wSel.addEventListener('change',()=>{
+      COVW=parseInt(wSel.value,10)||400;
+      applyFreqCov(g6('c6-freqcov-input')?g6('c6-freqcov-input').value:g6('c6-freqcov-range').value);
+    });
+    // 字重单选按钮：点击→同步隐藏 select→触发 change→按新字重反推；高亮由 renderHz 统一维护
+    document.querySelectorAll('#c6-weight-opts button').forEach(b=>b.addEventListener('click',()=>{
+      if(!wSel)return;
+      wSel.value=b.dataset.w;
+      wSel.dispatchEvent(new Event('change'));
+    }));
+    // 「字体选择」弹框开合：复用全局互斥 closeAllBubbles，点外部/点其他气泡自动收起
+    const fontBtn=g6('c6-font-btn'),fontBub=g6('bubble-c6-font');
+    if(fontBtn&&fontBub)fontBtn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const willOpen=!fontBub.classList.contains('show');
+      closeAllBubbles();
+      if(willOpen){fontBub.classList.add('show');fontBtn.classList.add('open');fontBtn.setAttribute('aria-expanded','true');}
+      else{fontBtn.classList.remove('open');fontBtn.setAttribute('aria-expanded','false');}
+    });
+    // 底部悬浮卡口径切换：点击在字频覆盖率/字表(字数)覆盖率之间翻转，只改图表展示口径，不动反推
+    const covToggle=g6('c6-covmode-toggle');
+    if(covToggle)covToggle.addEventListener('click',()=>{
+      CHARTMODE=CHARTMODE==='count'?'freq':'count';
+      renderHz();
+    });
     // 覆盖率区：计入语境补偿开关（只影响覆盖率区，不改下方单字 CPS）
     if(g6('c6-comp'))g6('c6-comp').addEventListener('change',()=>renderHz());
-    // 红色目标线拖动：在曲线上按住并左右拖动，实时改目标 CPS
+    // 结果输入框：直接改 CPS → 反向回填频率覆盖率（与滑杆反推互为逆操作）
+    const cpsEl=g6('c6-cps-val');
+    const applyCpsDirect=v=>{
+      let c=parseFloat(v);
+      if(!isFinite(c))c=TARGET_CPS;
+      TARGET_CPS=Math.min(120,Math.max(1,Math.round(c*10)/10));
+      _popPinned=false;closeCharPop();
+      updateChain();renderHz();
+    };
+    if(cpsEl){
+      cpsEl.addEventListener('focus',()=>{_cpsEditing=true;});
+      cpsEl.addEventListener('blur',()=>{_cpsEditing=false;applyCpsDirect(cpsEl.value);});
+      cpsEl.addEventListener('input',()=>applyCpsDirect(cpsEl.value));
+      cpsEl.addEventListener('keydown',e=>{
+        if(e.key==='Enter'){cpsEl.blur();return;}
+        if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+          e.preventDefault();
+          const step=e.shiftKey?1:0.1;
+          const cur=parseFloat(cpsEl.value);const base=isFinite(cur)?cur:TARGET_CPS;
+          const v=Math.round((base+(e.key==='ArrowUp'?step:-step))*10)/10;
+          cpsEl.value=String(v);applyCpsDirect(cpsEl.value);
+        }
+      });
+      // 上下步进按钮
+      const cell=cpsEl.closest('.cps-viewcell');
+      if(cell){
+        const stepBy=d=>{
+          const cur=parseFloat(cpsEl.value);const base=isFinite(cur)?cur:TARGET_CPS;
+          const v=Math.round((base+d)*10)/10;
+          cpsEl.value=String(v);applyCpsDirect(cpsEl.value);
+        };
+        const up=cell.querySelector('.ns-up'),down=cell.querySelector('.ns-down');
+        if(up)up.addEventListener('mousedown',e=>{e.preventDefault();stepBy(e.shiftKey?1:0.1);});
+        if(down)down.addEventListener('mousedown',e=>{e.preventDefault();stepBy(e.shiftKey?-1:-0.1);});
+      }
+      // 左侧图标 = CPS scrub 把手：左右拖动改 CPS，每像素 0.1′，Shift 精调 0.01′
+      (function(){
+        const cell=cpsEl.closest('.cps-viewcell'),ico=cell?cell.querySelector('.ico'):null;
+        if(!ico)return;
+        let dragging=false,startX=0,startVal=0;
+        ico.addEventListener('mousedown',e=>{
+          e.preventDefault();dragging=true;startX=e.clientX;
+          startVal=parseFloat(cpsEl.value)||TARGET_CPS;
+          _cpsEditing=true;cell.classList.add('dragging');
+        });
+        window.addEventListener('mousemove',e=>{
+          if(!dragging)return;
+          const scale=e.shiftKey?0.01:0.1;
+          const v=Math.min(120,Math.max(1,Math.round((startVal+(e.clientX-startX)*scale)*100)/100));
+          cpsEl.value=v.toFixed(1);applyCpsDirect(cpsEl.value);
+        });
+        const end=()=>{
+          if(!dragging)return;
+          dragging=false;_cpsEditing=false;cell.classList.remove('dragging');
+          applyCpsDirect(cpsEl.value);
+        };
+        window.addEventListener('mouseup',end);
+      })();
+    }
+    // 图表交互：十字虚线读数 + 点击图内任意位置直接跳转红线（改 CPS）
     (function(){
       const cv=g6('c6-hz-chart');if(!cv)return;
-      let dragging=false;
-      const setFromEvent=e=>{
+      cv.style.cursor='crosshair';
+      const toVx=e=>{const rect=cv.getBoundingClientRect();return (e.clientX-rect.left)/rect.width*_chartGeom.W;};
+      const setFromX=vx=>{
         if(!_chartGeom)return;
-        const rect=cv.getBoundingClientRect();
-        const vx=(e.clientX-rect.left)/rect.width*_chartGeom.W;
-        let v=(vx-_chartGeom.L)/_chartGeom.pw*_chartGeom.xmax;
-        v=Math.round(Math.min(Math.max(v,1),XMAX)*10)/10;   // clamp 1~60，保留 1 位小数
-        g6('c6-target-cps').value=v;
-        updateChain();renderHz();
+        let c=(vx-_chartGeom.L)/_chartGeom.pw*_chartGeom.xmax;
+        c=Math.round(Math.min(XMAX,Math.max(1,c))*10)/10;
+        if(c!==TARGET_CPS){
+          TARGET_CPS=c;_popPinned=false;closeCharPop();
+          updateChain();renderHz();
+        }
       };
-      cv.addEventListener('pointerdown',e=>{dragging=true;cv.setPointerCapture(e.pointerId);setFromEvent(e);});
-      cv.addEventListener('pointermove',e=>{if(dragging)setFromEvent(e);});
-      cv.addEventListener('pointerup',()=>{dragging=false;});
-      cv.addEventListener('pointercancel',()=>{dragging=false;});
+      // 按下即跳到该处 CPS；按住横向移动可持续调整（但不再需要凑到红线上）
+      let pressing=false;
+      cv.addEventListener('pointerdown',e=>{
+        if(!_chartGeom)return;
+        pressing=true;
+        try{if(cv.setPointerCapture)cv.setPointerCapture(e.pointerId);}catch(_){}
+        setFromX(toVx(e));e.preventDefault();
+      });
+      cv.addEventListener('pointermove',e=>{
+        if(!_chartGeom)return;
+        const vx=toVx(e);
+        const vy=(e.clientY-cv.getBoundingClientRect().top)/cv.getBoundingClientRect().height*_chartGeom.H;
+        if(pressing){setFromX(vx);}
+        _hoverX=vx;_hoverY=vy;renderHz();
+      });
+      const endPress=()=>{pressing=false;};
+      cv.addEventListener('pointerup',endPress);
+      cv.addEventListener('pointercancel',endPress);
+      cv.addEventListener('pointerleave',()=>{if(!pressing){_hoverX=_hoverY=null;renderHz();}});
     })();
     // 切到第6页时重绘（尺寸依赖）
     document.querySelectorAll('.topnav .tab').forEach(tab=>{
       tab.addEventListener('click',()=>{if(tab.dataset.page==='page-cps6')setTimeout(()=>{render();renderHz();},0);});
     });
-    window.addEventListener('resize',()=>{if(g6('page-cps6').classList.contains('active')){render();}});
+    window.addEventListener('resize',()=>{if(g6('page-cps6').classList.contains('active')){render();renderHz();}});
   }
 
   // ---------- 初始化 ----------
@@ -7569,14 +8397,286 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     if(!DB){setTxt('c6-loading','数据载入失败（cps6-data.js 未加载）。');return;}
     g6('c6-chips').innerHTML=EX.map(c=>'<button type="button" class="c6-chip">'+c+'</button>').join(' ');
     g6('c6-stories').innerHTML=STORIES.map(s=>'<button type="button" class="c6-story" data-c="'+s.ch+'"><div class="big">'+s.head+'</div><p>'+s.body+'</p></button>').join('');
-    g6('c6-foot').textContent='数据：Noto Sans SC，3500 字 × 4 字重，版本 '+window.CPS6_META.version+'。公式 CPS = θ × MAR × [1 − u(1 − D)] × 3.4（u=0.88、K=3.4）。';
+    g6('c6-foot').textContent='数据：Noto Sans SC，'+(window.CPS6_META.chars||Object.keys(DB).length)+' 字（通用规范一级 3500 + 扩展新增 '+(Object.keys(DB).length-3500)+'）× 4 字重，版本 '+window.CPS6_META.version+'；字频校准版：日常全部汉字频率=100%，8105 字合计约 99.978%，剩余约 0.022% 为表外字。公式 CPS = θ × MAR × [1 − u(1 − D)] × K（u、MAR、K 均由当前观看者参数决定，K 默认 3.4）。';
     bind();
-    marFromBubble();
+    bindCharPop();
+    renderHz();
+    // MAR/u 现由顶部观看者列表统一提供：初始化由观看者模块回调驱动（SEE_applyViewer）
+    if(window.SEE_initViewers)window.SEE_initViewers();
     g6('c6-loading').hidden=true;
     g6('c6-content').hidden=false;
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
   else init();
+})();
+</script>
+
+
+
+
+</div>
+
+
+<!-- ============ 编辑观看者浮层（列表行 ✎ 触发） ============ -->
+<div class="vw-edit-pop" id="vw-edit-pop" hidden role="dialog" aria-label="编辑观看者参数">
+  <div class="vw-edit-head">
+    <div class="vw-edit-title" id="ve-title">编辑观看者</div>
+    <button type="button" class="vw-edit-close" id="ve-close" aria-label="关闭">&times;</button>
+  </div>
+  <div class="vw-field"><span>姓名</span><input type="text" id="ve-name" maxlength="16" placeholder="如：观看者1"></div>
+  <div class="vw-edit-row">
+    <div class="vw-field"><span>性别</span><select id="ve-sex"><option value="male">男</option><option value="female">女</option></select></div>
+    <div class="vw-field"><span>年龄</span><select id="ve-age"></select></div>
+  </div>
+  <div class="vw-field"><span>学历（年级）</span><select id="ve-edu"></select></div>
+  <div class="vw-field"><span>视力（小数记录）</span><select id="ve-vision">
+    <option value="2.0">2.0</option><option value="1.6">1.6</option><option value="1.25">1.25</option>
+    <option value="1.0" selected>1.0（正常）</option><option value="0.8">0.8</option><option value="0.63">0.63</option>
+    <option value="0.5">0.5</option><option value="0.4">0.4</option><option value="0.32">0.32</option>
+    <option value="0.25">0.25</option><option value="0.2">0.2</option><option value="0.16">0.16</option>
+    <option value="0.125">0.125</option><option value="0.1">0.1</option>
+  </select></div>
+  <div class="vw-field"><span>视力储备 K <em style="font-weight:400;color:var(--muted);font-style:normal;font-size:11px">· 流畅阅读余量，默认 3.4</em></span><input type="number" id="ve-k" min="1" max="8" step="0.1" value="3.4"></div>
+  <div class="vw-uinfo" id="ve-uinfo"></div>
+  <button type="button" class="vw-more-toggle" id="ve-more-toggle">＋ 需调整更多参数（观看环境）</button>
+  <div class="vw-more" id="ve-more">
+    <div class="vw-more-grid">
+      <label>调节 <select id="ve-accom"><option value="1">正常 1.0</option><option value="1.15">减弱 1.15</option><option value="1.4">老花 1.4</option></select></label>
+      <label>光照 <select id="ve-light"><option value="1">标准 1.0</option><option value="1.1">阴天 1.1</option><option value="1.2">室内 1.2</option><option value="1.35">傍晚 1.35</option><option value="1.6">夜间 1.6</option></select></label>
+      <label>对比 <select id="ve-contrast"><option value="1">高 1.0</option><option value="1.15">中 1.15</option><option value="1.35">低 1.35</option><option value="1.5">很低 1.5</option></select></label>
+      <label>时间 <select id="ve-time"><option value="1">充足 1.0</option><option value="1.15">短暂 1.15</option><option value="1.3">极短 1.3</option></select></label>
+      <label>运动 <select id="ve-motion"><option value="1">静止 1.0</option><option value="1.15">缓慢 1.15</option><option value="1.6">快速 1.6</option><option value="2">极快 2.0</option></select></label>
+      <label>用眼 <select id="ve-eye"><option value="1">双眼 1.0</option><option value="1.41">单眼 1.41</option></select></label>
+      <label>方式 <select id="ve-readmode"><option value="1">静态 1.0</option><option value="1.1">连续阅读 1.1</option></select></label>
+    </div>
+  </div>
+  <div class="vw-edit-foot"><button type="button" class="vw-cancel" id="ve-cancel">取消</button><button type="button" class="vw-save" id="ve-save">保存</button></div>
+
+<script>
+/* =========================================================================
+   观看者列表模块（顶部「观看者参数」气泡）
+   - 单选观看者；行内显示小数视力 + MAR；可添加/删除(至少留一个)/编辑
+   - u = U学历 × k年龄（学历为主、年龄为次；无学历时 u=0）
+   - MAR = (1 / 小数视力) × 观看环境系数(调节/光照/对比/时间/运动/用眼/方式)
+   - 选中观看者写入全站镜像字段并驱动第6页 S.mar/S.u
+   ========================================================================= */
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // 本脚本块拿不到第4页 IIFE 内的 ICONS，这里内联一份线性图标
+  const IP='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+  const ICON_PENCIL=IP+'<path d="m15 5 4 4M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4z"/></svg>';
+  const ICON_CLOSE=IP+'<path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+  // 学历档位（细分年级）+ 基准 U学历。大学=0.88 保证默认成人不跳变。
+  const EDU=[
+    {k:'none', label:'无正规教育', u:0},
+    {k:'pre',  label:'学龄前',     u:0.20},
+    {k:'g1',   label:'小学一年级', u:0.30},
+    {k:'g2',   label:'小学二年级', u:0.36},
+    {k:'g3',   label:'小学三年级', u:0.42},
+    {k:'g4',   label:'小学四年级', u:0.48},
+    {k:'g5',   label:'小学五年级', u:0.54},
+    {k:'g6',   label:'小学六年级', u:0.60},
+    {k:'j1',   label:'初一',       u:0.66},
+    {k:'j2',   label:'初二',       u:0.70},
+    {k:'j3',   label:'初三',       u:0.74},
+    {k:'hs',   label:'高中/中专',  u:0.80},
+    {k:'uni',  label:'大学',       u:0.88},
+    {k:'ms',   label:'硕士',       u:0.90},
+    {k:'phd',  label:'博士',       u:0.91}
+  ];
+  const eduU=k=>{const e=EDU.find(x=>x.k===k);return e?e.u:0;};
+  const eduLabel=k=>{const e=EDU.find(x=>x.k===k);return e?e.label:'大学';};
+  // k年龄：学龄前0.70、儿童0.72、少年0.85、成人/中年/老年1.00
+  const ageStage=a=>a<6?'学龄前':a<=11?'儿童':a<=17?'少年':a<60?'成人':a<75?'中年':'老年';
+  const ageK=a=>a<6?0.70:a<=11?0.72:a<=17?0.85:1.00;
+  // 年龄→典型学历（选年龄自动定位年级）与合法学历范围
+  function typicalEdu(a){
+    if(a<6)return 'pre';
+    if(a<=11)return 'g'+(a-5);          // 6→g1 … 11→g6
+    if(a<=14)return 'j'+(a-11);         // 12→j1 … 14→j3
+    if(a<=17)return 'hs';               // 15–17→高中
+    return 'uni';                       // 成人+默认大学
+  }
+  function legalEdu(a){
+    if(a<6)return ['none','pre'];
+    if(a<=11)return ['none','g1','g2','g3','g4','g5','g6'];
+    if(a<=14)return ['none','g1','g2','g3','g4','g5','g6','j1','j2','j3'];
+    if(a<=17)return ['none','g1','g2','g3','g4','g5','g6','j1','j2','j3','hs'];
+    // 成人：九年义务教育普及，最低高中起步；中年/老年同
+    return ['none','hs','uni','ms','phd'];
+  }
+  const ENV_KEYS=['accom','light','contrast','time','motion','eye','readmode'];
+  const defaultEnv=()=>({accom:1,light:1,contrast:1,time:1,motion:1,eye:1,readmode:1});
+  function envK(v){let k=1;ENV_KEYS.forEach(x=>k*=+(v.env&&v.env[x]||1));return k;}
+  function uOf(v){return eduU(v.edu)*ageK(v.age);}
+  function marOf(v){const vision=Math.max(0.1,+v.vision||1);return (1/vision)*envK(v);}
+
+  let seq=1;
+  const newViewer=(over)=>{const n=seq++;return Object.assign({
+    id:'vw'+n, name:'观看者'+n, sex:'male', age:30,
+    edu:'uni', vision:1.0, k:3.4, env:defaultEnv()
+  },over||{});};
+  const VIEWERS=[newViewer()];
+  let activeId=VIEWERS[0].id;
+  const active=()=>VIEWERS.find(v=>v.id===activeId)||VIEWERS[0];
+  const byId=id=>VIEWERS.find(v=>v.id===id);
+  window.SEE_viewerSummary=()=>{const v=active();return eduLabel(v.edu)+' · '+ageStage(v.age);};
+
+  // 镜像字段：写“当前观看者”到全站共享字段并派发 change，触发推荐距离/第4页/剪影等联动
+  function syncMirror(v){
+    const set=(id,val)=>{const el=$(id);if(el&&String(el.value)!==String(val)){el.value=val;el.dispatchEvent(new Event('change',{bubbles:true}));}};
+    set('sex-sel',v.sex);
+    set('viewer-age',v.age);
+    // 视力用数值匹配 option 的真实 value（"1" 与 "1.0" 需对齐，避免下拉变空）
+    const vv=$('viewer-vision');
+    if(vv){
+      const hit=[].slice.call(vv.options).find(o=>Math.abs(parseFloat(o.value)-(+v.vision))<1e-6);
+      const val=hit?hit.value:String(v.vision);
+      if(vv.value!==val){vv.value=val;vv.dispatchEvent(new Event('change',{bubbles:true}));}
+    }
+    // 身高不随观看者变化（已取消该字段），保留默认
+  }
+  // 应用当前观看者到全站（第6页 + 镜像 + 列表回显）
+  function applyActive(){
+    const v=active();
+    syncMirror(v);
+    if(window.SEE_applyViewer)window.SEE_applyViewer(marOf(v),uOf(v),+v.vision,envK(v),+v.k||3.4);
+    renderList();
+  }
+  window.SEE_initViewers=applyActive;
+
+  function renderList(){
+    const box=$('vw-list');if(!box)return;
+    box.innerHTML=VIEWERS.map(v=>{
+      const on=v.id===activeId;
+      const vm=marOf(v).toFixed(2);   // 最终 MAR = 标准MAR × 环境系数
+      const canDel=VIEWERS.length>1;
+      return '<div class="vw-item'+(on?' active':'')+'" data-id="'+v.id+'">'
+        +'<button type="button" class="vw-pick" data-act="pick" title="选为当前观看者" aria-label="选为当前观看者"></button>'
+        +'<span class="vw-nm">'+esc(v.name)+'</span>'
+        +'<span class="vw-val">'+Number(v.vision).toFixed(2)+' <small>视力</small></span>'
+        +'<span class="vw-val">'+vm+'′ <small>MAR</small></span>'
+        +'<button type="button" class="vw-op" data-act="edit" title="编辑参数">'+ICON_PENCIL+'</button>'
+        +'<button type="button" class="vw-op vw-del" data-act="del" title="删除观看者" '+(canDel?'':'disabled')+'>'+ICON_CLOSE+'</button>'
+        +'</div>';
+    }).join('');
+  }
+
+  // ---------- 编辑浮层 ----------
+  let editingId=null;
+  const pop=$('vw-edit-pop');
+  function openEdit(id){
+    const v=byId(id);if(!v||!pop)return;
+    editingId=id;
+    $('ve-title').textContent='编辑 · '+v.name;
+    $('ve-name').value=v.name;
+    $('ve-sex').value=v.sex;
+    buildAge(v.age);
+    $('ve-age').value=String(v.age);
+    // 视力用数值匹配 option（"1" 与 "1.0" 对齐）
+    const vs=$('ve-vision');
+    if(vs){const hit=[].slice.call(vs.options).find(o=>Math.abs(parseFloat(o.value)-(+v.vision))<1e-6);vs.value=hit?hit.value:String(v.vision);}
+    const vk=$('ve-k');if(vk)vk.value=String(v.k||3.4);
+    ENV_KEYS.forEach(k=>{const el=$('ve-'+k);if(el)el.value=String(v.env[k]);});
+    buildEdu(v.age,v.edu);
+    $('ve-more').classList.remove('on');
+    pop.hidden=false;
+    positionPop();
+    updateEditInfo();
+  }
+  function positionPop(){
+    if(!pop)return;
+    const btn=$('vw-add-btn');const r=btn?btn.getBoundingClientRect():{left:24,top:80,width:0};
+    const w=pop.offsetWidth||360,h=pop.offsetHeight||480;
+    let left=Math.min(window.innerWidth-w-12,Math.max(12,r.left-40));
+    let top=Math.min(window.innerHeight-h-12,Math.max(12,r.top-h-10));
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function closeEdit(){if(pop)pop.hidden=true;editingId=null;}
+  function buildAge(cur){
+    const sel=$('ve-age');if(!sel)return;
+    let html='';for(let a=3;a<=100;a++)html+='<option value="'+a+'">'+a+' 岁 · '+ageStage(a)+'</option>';
+    sel.innerHTML=html;if(cur)sel.value=String(cur);
+  }
+  function buildEdu(age,cur){
+    const sel=$('ve-edu');if(!sel)return;
+    const legal=legalEdu(age);
+    sel.innerHTML=EDU.filter(e=>legal.indexOf(e.k)>=0).map(e=>'<option value="'+e.k+'">'+e.label+'</option>').join('');
+    // 当前学历若不合法，自动落到该年龄的典型年级
+    sel.value=(cur&&legal.indexOf(cur)>=0)?cur:typicalEdu(age);
+  }
+  function readEdit(){
+    const age=parseInt($('ve-age').value,10)||30;
+    const env=defaultEnv();ENV_KEYS.forEach(k=>{const el=$('ve-'+k);if(el)env[k]=parseFloat(el.value)||1;});
+    return {
+      name:($('ve-name').value||'').trim()||'观看者',
+      sex:$('ve-sex').value, age:age, edu:$('ve-edu').value,
+      vision:parseFloat($('ve-vision').value)||1,
+      k:Math.min(8,Math.max(1,parseFloat(($('ve-k')&&$('ve-k').value))||3.4)),
+      env:env
+    };
+  }
+  function updateEditInfo(){
+    const d=readEdit();
+    const u=uOf(d),mar=marOf(d);
+    const el=$('ve-uinfo');if(!el)return;
+    el.innerHTML='认知系数 <b>u = '+u.toFixed(3)+'</b>（'+eduLabel(d.edu)+' '+eduU(d.edu).toFixed(2)+' × '+ageStage(d.age)+' '+ageK(d.age).toFixed(2)+'）<br>'
+      +'标准 MAR <b>'+(1/Math.max(0.1,d.vision)).toFixed(2)+'′</b> × 环境 <b>'+envK(d).toFixed(2)+'</b> = 最终 <b>'+mar.toFixed(2)+'′</b><br>'
+      +'视力储备 <b>K = '+d.k.toFixed(2)+'</b>（流畅阅读余量，CPS 公式最后乘以此值）';
+  }
+
+  // ---------- 事件 ----------
+  function bind(){
+    const list=$('vw-list');
+    if(list)list.addEventListener('click',e=>{
+      const row=e.target.closest('.vw-item');if(!row)return;
+      const id=row.getAttribute('data-id');
+      const act=e.target.closest('[data-act]');const a=act&&act.getAttribute('data-act');
+      if(a==='pick'){activeId=id;applyActive();}
+      else if(a==='edit'){openEdit(id);}
+      else if(a==='del'){
+        if(VIEWERS.length<=1)return;
+        const i=VIEWERS.findIndex(v=>v.id===id);if(i<0)return;
+        VIEWERS.splice(i,1);
+        if(activeId===id)activeId=VIEWERS[Math.max(0,i-1)].id;
+        applyActive();
+      }
+    });
+    const add=$('vw-add-btn');if(add)add.addEventListener('click',()=>{
+      const v=newViewer();VIEWERS.push(v);activeId=v.id;applyActive();openEdit(v.id);
+    });
+    if($('ve-close'))$('ve-close').addEventListener('click',closeEdit);
+    if($('ve-cancel'))$('ve-cancel').addEventListener('click',closeEdit);
+    if($('ve-more-toggle'))$('ve-more-toggle').addEventListener('click',()=>{
+      const m=$('ve-more');m.classList.toggle('on');
+      $('ve-more-toggle').textContent=m.classList.contains('on')?'− 收起更多参数（观看环境）':'＋ 需调整更多参数（观看环境）';
+      positionPop();
+    });
+    if($('ve-age'))$('ve-age').addEventListener('change',e=>{
+      buildEdu(parseInt(e.target.value,10)||30,null);updateEditInfo();
+    });
+    ['ve-edu','ve-vision','ve-sex','ve-name','ve-k'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',updateEditInfo);if(el)el.addEventListener('change',updateEditInfo);});
+    ENV_KEYS.forEach(k=>{const el=$('ve-'+k);if(el)el.addEventListener('change',updateEditInfo);});
+    if($('ve-save'))$('ve-save').addEventListener('click',()=>{
+      const v=byId(editingId);if(!v)return;
+      const d=readEdit();Object.assign(v,d);
+      const wasActive=v.id===activeId;
+      closeEdit();renderList();
+      if(wasActive)applyActive();
+    });
+    // 点浮层外部关闭；浮层内部不关
+    document.addEventListener('mousedown',e=>{
+      if(pop&&!pop.hidden&&!e.target.closest('#vw-edit-pop')&&!e.target.closest('#vw-add-btn')&&!e.target.closest('.vw-item'))closeEdit();
+    });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop&&!pop.hidden)closeEdit();});
+  }
+
+  // 初始化：编辑浮层 HTML 已在本脚本之前，DOM 就绪，直接绑定
+  let booted=false;
+  function boot(){if(booted)return;booted=true;bind();renderList();applyActive();}
+  boot();
 })();
 </script>
 </body>
