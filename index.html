@@ -1242,10 +1242,10 @@
   #page-cps6 .c6-control-card .quick-row button{border:0;background:transparent;color:#2563eb;padding:0;font-size:11px;font-weight:600;cursor:pointer;line-height:1.4}
   #page-cps6 .c6-control-card .quick-row button:hover{color:#1d4ed8;text-decoration:underline}
   /* 推荐四档：只是可调起点，角度随当前字重/补偿/读者参数实时反推，不写死 */
-  #page-cps6 .c6-control-card .quick-row.rec-tiers{gap:6px}
-  #page-cps6 .c6-control-card .quick-row.rec-tiers button{border:1px solid #bfdbfe;background:#eff6ff;border-radius:999px;padding:3px 9px;color:#1d4ed8}
-  #page-cps6 .c6-control-card .quick-row.rec-tiers button:hover{background:#dbeafe;text-decoration:none}
-  #page-cps6 .c6-control-card .quick-row.rec-tiers button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+  #page-cps6 .c6-control-card .quick-row.rec-tiers{gap:14px}
+  #page-cps6 .c6-control-card .quick-row.rec-tiers button{border:none;background:none;padding:1px 0;color:#64748b;font-size:11px;cursor:pointer}
+  #page-cps6 .c6-control-card .quick-row.rec-tiers button::after{content:"↗";font-size:9px;margin-left:2px;opacity:.6}
+  #page-cps6 .c6-control-card .quick-row.rec-tiers button:hover,#page-cps6 .c6-control-card .quick-row.rec-tiers button:active{color:#2563eb;text-decoration:underline;text-underline-offset:2px}
   #page-cps6 .c6-control-card .quick-row.rec-tiers .tier-angle{font-variant-numeric:tabular-nums;opacity:.85}
   #page-cps6 .rec-tier-note{font-size:10.5px;color:#94a3b8;line-height:1.5;margin-top:5px}
   /* 第一页视角框风格：白底圆角 + 左图标 + 大数字 + 右单位块 */
@@ -1497,10 +1497,10 @@
   .sc-row .mul,.sc-row .ang,.sc-row .dist,.sc-row .mm,.sc-row .px,.sc-row .rpx,.sc-row .pt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
   .sc-row .px b,.sc-row .rpx b,.sc-row .pt b{color:var(--txt);font-size:12px}
   .sc-row .ang b{color:var(--txt)}
-  .sc-row .prev{font-size:12px;color:#1f2937;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15;display:flex;align-items:center;gap:5px}
+  .sc-row .prev{font-size:12px;color:#1f2937;white-space:nowrap;overflow:visible;line-height:1.15;display:flex;align-items:center;gap:5px}
   .sc-row .prev .gsq{flex:none;display:inline-block;border:1px solid #1f2937;box-sizing:border-box;background:transparent}
   .sc-row .prev .gsq.fill{background:#1f2937}
-  .sc-row .prev .prev-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .sc-row .prev .prev-txt{white-space:nowrap;min-width:0}
   .sc-row.capped{border-left:3px solid #b45309;padding-left:9px}
   .sc-row.capped .lv::after{content:" 终端短边";font-size:10px;color:#b45309;font-weight:700}
   .sc-row.capped .prev::after{content:" · 最大字号";font-size:9px;color:#b45309}
@@ -1787,8 +1787,8 @@
   /* 操作态：沿用悬停阴影，并叠加蓝色描边 */
   .left .cell.sliding{--cell-bd:var(--accent);--cell-shadow:0 4px 16px rgba(30,50,90,.16)}
   .left .cell{position:relative}
-  .left .cell .field-ico{display:inline-flex;align-items:center;justify-content:center;width:30px;align-self:stretch;height:100%;flex-shrink:0;color:#94a3b8;cursor:ew-resize}
-  .left .cell .field-ico svg{width:15px;height:15px;fill:currentColor;stroke:none}
+  .left .cell .field-ico{display:inline-flex;align-items:center;justify-content:center;width:40px;align-self:stretch;height:100%;flex-shrink:0;color:#94a3b8;cursor:ew-resize}
+  .left .cell .field-ico svg{width:20px;height:20px;fill:currentColor;stroke:none}
   /* 文字区：与全局输入框样式彻底隔离——hover/focus 都不出现灰底或边框，
      只有真正框选数字时才显示浏览器原生 selection 高亮。光标：滑入普通箭头，点击聚焦变文本 */
   .left .cell input[type=number]{
@@ -2979,7 +2979,7 @@
             <span class="cov-vline"></span>
             <div class="cov-slider"><input type="range" id="c6-freqcov-range" min="0" max="99.95" step="0.1" value="44" aria-label="目标频率覆盖率滑杆"></div>
           </div>
-          <div class="quick-row rec-tiers" id="c6-freqcov-quick" aria-label="日常推荐档位（可调起点）"><span class="qr-label">推荐起点</span><button type="button" data-p="90" title="最小：90% 日常频率覆盖，未达标字多在悬崖边差一点；点选后仍可自由调整">最小 90% <span class="tier-angle" data-tier-angle="90"></span></button><button type="button" data-p="95" title="默认：95% 日常频率覆盖，边际收益拐点；点选后仍可自由调整">默认 95% <span class="tier-angle" data-tier-angle="95"></span></button><button type="button" data-p="99" title="舒适：99% 日常频率覆盖；点选后仍可自由调整">舒适 99% <span class="tier-angle" data-tier-angle="99"></span></button><button type="button" data-p="99.9" title="最大：99.9% 日常频率覆盖，再往上为最后 0.1% 付费；点选后仍可自由调整">最大 99.9% <span class="tier-angle" data-tier-angle="99.9"></span></button></div>
+          <div class="quick-row rec-tiers" id="c6-freqcov-quick" aria-label="日常推荐档位（可调起点）"><button type="button" data-p="90" title="最小：90% 日常频率覆盖，未达标字多在悬崖边差一点；点选后仍可自由调整">最小 90% <span class="tier-angle" data-tier-angle="90"></span></button><button type="button" data-p="95" title="默认：95% 日常频率覆盖，边际收益拐点；点选后仍可自由调整">默认 95% <span class="tier-angle" data-tier-angle="95"></span></button><button type="button" data-p="99" title="舒适：99% 日常频率覆盖；点选后仍可自由调整">舒适 99% <span class="tier-angle" data-tier-angle="99"></span></button><button type="button" data-p="99.9" title="最大：99.9% 日常频率覆盖，再往上为最后 0.1% 付费；点选后仍可自由调整">最大 99.9% <span class="tier-angle" data-tier-angle="99.9"></span></button></div>
           <div class="rec-tier-note" id="c6-rec-tier-note">推荐档只是起点：角度按当前字重、语境补偿开关和读者参数实时算，不写死；点选后拖滑杆、改覆盖率或改 CPS 视角都可自由调整。</div>
         </div>
         <div class="ccol ccol-cps">
@@ -5820,6 +5820,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     // 上限：电子媒介按终端设备逻辑分辨率短边（shortPx，如 MacBook Pro 2017 的 1800px），
     //       实际字号 @DPR 物理像素不得超过它；印刷媒介无像素概念，按纸张物理短边(shortMM)截止。
     const dpr=dev.dpr||1;
+    const CAP_RATIO=0.9; // 上限行 = 终端设备短边 × 90%（原为 100% 即 shortPx）
     const rows=[];
     // 齐奏 1:1（r=1）时字高不随层级变化，只输出基准行（否则会生成 300 行相同的行）
     if(r<=1.0001){
@@ -5831,10 +5832,12 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const ang=2*Math.atan(h/(2*appDmm))/radPerArcmin;   // 终端设备距离处的张角
       const px=h/dev.mmPerCssPx;                          // CSS 字号 = @1x 一倍图
       const rpx=px*dpr;                                   // 实际字号 = 物理像素
-      const over=isPrint ? h>dev.shortMM : (dev.shortPx>0 ? rpx>dev.shortPx : h>dev.shortMM);
+      const capLimit=dev.shortPx*CAP_RATIO; // 终端设备短边的 90%（@DPR 物理像素）
+      const capMM=dev.shortMM*CAP_RATIO;    // 纸张短边的 90%（印刷媒介 / 无逻辑分辨率时的回退）
+      const over=isPrint ? h>capMM : (dev.shortPx>0 ? rpx>capLimit : h>capMM);
       if(over && n>0){
-        // 追加「上限行」：字号恰好等于终端短边（最大字号），作为表格最后一行
-        const capH=isPrint ? dev.shortMM : (dev.shortPx>0 ? dev.shortPx*dev.mmPerCssPx/dpr : dev.shortMM);
+        // 追加「上限行」：字号恰好等于短边的 90%（电子=终端短边 / 印刷=纸张短边），作为表格最后一行
+        const capH=isPrint ? capMM : (dev.shortPx>0 ? capLimit*dev.mmPerCssPx/dpr : capMM);
         const capPx=capH/dev.mmPerCssPx,capRpx=capPx*dpr;
         const capAng=2*Math.atan(capH/(2*appDmm))/radPerArcmin;
         rows.push({n,h:capH,ang:capAng,px:capPx,rpx:capRpx,mul:capH/hApp,capped:true});
@@ -5963,6 +5966,35 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         '<span class="set-cell"></span>'+
       '</div>';
     }).join('');
+    // 预览列按最大字号那行文字的真实宽度撑开：去掉省略号后完整显示，表格横向滚动看全。
+    // 用离屏测量（不依赖页面是否可见），方块边长 gs 即行内字号，二者都正比于 gs，最大行决定列宽。
+    (function fitPrevCol(){
+      if(!rows.length)return;
+      const t0=scaleEl.querySelector('.sc-row .prev-txt');if(!t0)return;
+      const cs=getComputedStyle(t0);
+      let maxGs=0;rows.forEach(x=>{const g=x.h*previewScale/screenMmPx;if(g>maxGs)maxGs=g;});
+      const fs=maxGs.toFixed(1);
+      function tw(txt,size,weight){
+        const s=document.createElement('span');
+        s.textContent=txt;
+        s.style.cssText='position:absolute;left:-99999px;top:0;visibility:hidden;white-space:nowrap;font-family:'+cs.fontFamily+';font-size:'+size+'px;font-weight:'+(weight||cs.fontWeight)+';';
+        document.body.appendChild(s);const w=s.getBoundingClientRect().width;document.body.removeChild(s);return w;
+      }
+      const textW=tw(t0.textContent,fs);           // 示例文字在最大字号下的宽度
+      const suffixW=tw(' · 最大字号','9','700');    // capped 行的后缀（9px 粗体）
+      const contentW=parseFloat(fs)+5+textW+suffixW; // 方块 + gap + 文字 + 后缀
+      const need=Math.ceil(contentW)+24+8;           // 左右 padding 24 + 余量
+      if(need<=PREV_MIN)return;
+      cols[cols.length-2]=need+'px';                // 预览列=倒数第二项（最后是 30px 齿轮列）
+      const gc=cols.join(' ');
+      let mw=24;cols.forEach(c=>{const m=c.match(/(\d+)px/);if(m)mw+=parseInt(m[1],10);});
+      mw+=(cols.length-1)*4;
+      const mws=mw+'px';
+      if(head){head.style.setProperty('--sc-minw',mws);head.style.gridTemplateColumns=gc;}
+      scaleEl.style.setProperty('--sc-minw',mws);
+      scaleEl.style.setProperty('--sc-cols',gc);
+      const sw=document.getElementById('sc-scale-wrap');if(sw)sw.style.setProperty('--sc-minw',mws);
+    })();
     syncRatioUI();
     placeGrpBox();       // 各设备组淡色框按列边界定位
     updateHeadPin();     // 表头吸顶状态（通栏切换）
@@ -6806,8 +6838,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
       const p=parseFloat(b.dataset.p),a=angles[p];
       const el=b.querySelector('[data-tier-angle]');
       if(el&&isFinite(a))el.textContent='≈'+f(a,1)+'′';
-      const on=isFinite(a)&&Math.abs(thr-a)<=0.05;
-      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+      /* 推荐档只是起点：不持续高亮当前档，仅 hover/按下时变蓝，松开/移出恢复默认 */
     });
     const note=g6('c6-rec-tier-note');
     if(note)note.textContent='推荐档只是起点：当前 '+WN[COVW]+' '+COVW+'、语境补偿'+(useComp()?'开':'关')+'，角度实时反推不写死；点选后拖滑杆、改覆盖率或改 CPS 视角都可自由调整。';
