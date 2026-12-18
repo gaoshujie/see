@@ -63,7 +63,7 @@
   .show-main .show-empty{pointer-events:auto}
   /* --- 初始态：居中上传入口 --- */
   .show-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
-  .big-ph{width:150px;height:150px;fill:#b8bec8}
+  .big-ph{width:200px;height:auto;display:block}
   .big-up-btn{background:#1257f5;color:#fff;border:0;border-radius:8px;cursor:pointer;font-weight:600;transition:filter .15s}
   .big-up-btn{padding:12px 46px;font-size:18px}
   .big-up-btn:hover{filter:brightness(1.1)}
@@ -1242,10 +1242,10 @@
   #page-cps6 .c6-control-card .quick-row button{border:0;background:transparent;color:#2563eb;padding:0;font-size:11px;font-weight:600;cursor:pointer;line-height:1.4}
   #page-cps6 .c6-control-card .quick-row button:hover{color:#1d4ed8;text-decoration:underline}
   /* 推荐四档：只是可调起点，角度随当前字重/补偿/读者参数实时反推，不写死 */
-  #page-cps6 .c6-control-card .quick-row.rec-tiers{gap:14px}
-  #page-cps6 .c6-control-card .quick-row.rec-tiers button{border:none;background:none;padding:1px 0;color:#64748b;font-size:11px;cursor:pointer}
-  #page-cps6 .c6-control-card .quick-row.rec-tiers button::after{content:"↗";font-size:9px;margin-left:2px;opacity:.6}
-  #page-cps6 .c6-control-card .quick-row.rec-tiers button:hover,#page-cps6 .c6-control-card .quick-row.rec-tiers button:active{color:#2563eb;text-decoration:underline;text-underline-offset:2px}
+  #page-cps6 .c6-control-card .quick-row.rec-tiers{gap:6px}
+  #page-cps6 .c6-control-card .quick-row.rec-tiers button{border:1px solid #bfdbfe;background:#eff6ff;border-radius:999px;padding:3px 9px;color:#1d4ed8}
+  #page-cps6 .c6-control-card .quick-row.rec-tiers button:hover{background:#dbeafe;text-decoration:none}
+  #page-cps6 .c6-control-card .quick-row.rec-tiers button.on{background:#2563eb;border-color:#2563eb;color:#fff}
   #page-cps6 .c6-control-card .quick-row.rec-tiers .tier-angle{font-variant-numeric:tabular-nums;opacity:.85}
   #page-cps6 .rec-tier-note{font-size:10.5px;color:#94a3b8;line-height:1.5;margin-top:5px}
   /* 第一页视角框风格：白底圆角 + 左图标 + 大数字 + 右单位块 */
@@ -1497,10 +1497,10 @@
   .sc-row .mul,.sc-row .ang,.sc-row .dist,.sc-row .mm,.sc-row .px,.sc-row .rpx,.sc-row .pt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
   .sc-row .px b,.sc-row .rpx b,.sc-row .pt b{color:var(--txt);font-size:12px}
   .sc-row .ang b{color:var(--txt)}
-  .sc-row .prev{font-size:12px;color:#1f2937;white-space:nowrap;overflow:visible;line-height:1.15;display:flex;align-items:center;gap:5px}
+  .sc-row .prev{font-size:12px;color:#1f2937;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15;display:flex;align-items:center;gap:5px}
   .sc-row .prev .gsq{flex:none;display:inline-block;border:1px solid #1f2937;box-sizing:border-box;background:transparent}
   .sc-row .prev .gsq.fill{background:#1f2937}
-  .sc-row .prev .prev-txt{white-space:nowrap;min-width:0}
+  .sc-row .prev .prev-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   .sc-row.capped{border-left:3px solid #b45309;padding-left:9px}
   .sc-row.capped .lv::after{content:" 终端短边";font-size:10px;color:#b45309;font-weight:700}
   .sc-row.capped .prev::after{content:" · 最大字号";font-size:9px;color:#b45309}
@@ -1787,8 +1787,8 @@
   /* 操作态：沿用悬停阴影，并叠加蓝色描边 */
   .left .cell.sliding{--cell-bd:var(--accent);--cell-shadow:0 4px 16px rgba(30,50,90,.16)}
   .left .cell{position:relative}
-  .left .cell .field-ico{display:inline-flex;align-items:center;justify-content:center;width:40px;align-self:stretch;height:100%;flex-shrink:0;color:#94a3b8;cursor:ew-resize}
-  .left .cell .field-ico svg{width:20px;height:20px;fill:currentColor;stroke:none}
+  .left .cell .field-ico{display:inline-flex;align-items:center;justify-content:center;width:30px;align-self:stretch;height:100%;flex-shrink:0;color:#94a3b8;cursor:ew-resize}
+  .left .cell .field-ico svg{width:15px;height:15px;fill:currentColor;stroke:none}
   /* 文字区：与全局输入框样式彻底隔离——hover/focus 都不出现灰底或边框，
      只有真正框选数字时才显示浏览器原生 selection 高亮。光标：滑入普通箭头，点击聚焦变文本 */
   .left .cell input[type=number]{
@@ -2011,7 +2011,7 @@
     <div class="topnav-global" id="global-entries">
       <div class="entry-wrap">
         <button type="button" class="entry-set nav-device-btn" data-bubble="bubble-viewer" title="设置观看者参数">
-          <svg class="dev-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+          <svg class="dev-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M87a4401080a44000-80"/><pathd="M621v-2a440014-4h4a4400144v2"/></svg>
           <span>观看者参数</span>
         </button>
         <div class="pop-bubble" id="bubble-viewer">
@@ -2037,7 +2037,7 @@
       </div><!-- /entry-wrap viewer -->
       <div class="entry-wrap">
         <button type="button" class="entry-set nav-device-btn" data-bubble="bubble-device" title="设置显示设备信息">
-          <svg class="dev-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <svg class="dev-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M35a110011-1h16a1100111v10a11001-11h-16a11001-1-1v-10"/><pathd="M720h10"/><pathd="M916v4"/><pathd="M1516v4"/></svg>
           <span>当前设备</span>
         </button>
         <div class="pop-bubble" id="bubble-device">
@@ -2065,8 +2065,8 @@
       <div class="sd-grp">
         <div class="sd-lab">屏幕尺寸（对角线）</div>
         <div class="sd-wh">
-          <label class="uni-field"><span class="uf-ico sd-drag" data-sd="sd-inch" title="左右拖动调节"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2l3 0 0 1.4L3.8 3.4 6.4 6 5.4 7 2.8 4.4 2.8 5 1.4 5zM14 14l-3 0 0-1.4 1.2 0L9.6 10l1-1 2.6 2.6 0-.6 1.4 0z"/></svg></span><input type="number" id="sd-inch" value="13.3" min="0.1" step="0.1"><select id="u-sd-inch" class="sd-inline-sel" title="屏幕尺寸单位"><option value="inches" selected>英寸</option><option value="centimeters">cm</option><option value="millimeters">mm</option></select></label>
-          <button type="button" class="dim-toggle" id="sd-dim-toggle" title="展开/收起物理宽高"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6V3.5A1.5 1.5 0 0 1 3.5 2H6M10 2h2.5A1.5 1.5 0 0 1 14 3.5V6M14 10v2.5a1.5 1.5 0 0 1-1.5 1.5H10M6 14H3.5A1.5 1.5 0 0 1 2 12.5V10"/></svg></button>
+          <label class="uni-field"><span class="uf-ico sd-drag" data-sd="sd-inch" title="左右拖动调节"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M78l-44l44"/><pathd="M178l44l-44"/><pathd="M312l180"/></svg></span><input type="number" id="sd-inch" value="13.3" min="0.1" step="0.1"><select id="u-sd-inch" class="sd-inline-sel" title="屏幕尺寸单位"><option value="inches" selected>英寸</option><option value="centimeters">cm</option><option value="millimeters">mm</option></select></label>
+          <button type="button" class="dim-toggle" id="sd-dim-toggle" title="展开/收起物理宽高"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M48v-2a220012-2h2"/><pathd="M416v2a2200022h2"/><pathd="M164h2a2200122v2"/><pathd="M1620h2a220002-2v-2"/></svg></button>
         </div>
         <div class="dim-extra" id="sd-dim-extra">
           <div class="glab">物理宽高 <span class="lockpill">按分辨率宽高比联动</span></div>
@@ -2094,7 +2094,7 @@
 
       <div class="entry-wrap">
         <button type="button" class="entry-set nav-device-btn" data-bubble="bubble-app-medium" title="设置应用媒介信息（第二页图片、第三页文字共用）">
-          <svg class="dev-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 20h6M9 14v6"/><rect x="17" y="8" width="5" height="12" rx="1.5"/><path d="M19.5 17.5h.01"/></svg>
+          <svg class="dev-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M139a110011-1h6a1100111v10a11001-11h-6a11001-1-1v-10"/><pathd="M188v-3a11000-1-1h-13a11000-11v12a1100011h9"/><pathd="M169h2"/></svg>
           <span>终端设备</span>
         </button>
         <div class="pop-bubble" id="bubble-app-medium">
@@ -2128,7 +2128,7 @@
                 <div class="sd-lab">屏幕尺寸（对角线）</div>
                 <div class="sd-wh">
                   <label class="uni-field"><span class="uf-ico sd-drag" data-sd="im-dev-inch" title="左右拖动调节">↔</span><input type="number" id="im-dev-inch" value="13.3" min="0.1" step="0.1"><span class="sd-inline-sel im-dev-u">英寸</span></label>
-                  <button type="button" class="dim-toggle" id="im-dim-toggle" title="展开/收起物理宽高"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6V3.5A1.5 1.5 0 0 1 3.5 2H6M10 2h2.5A1.5 1.5 0 0 1 14 3.5V6M14 10v2.5a1.5 1.5 0 0 1-1.5 1.5H10M6 14H3.5A1.5 1.5 0 0 1 2 12.5V10"/></svg></button>
+                  <button type="button" class="dim-toggle" id="im-dim-toggle" title="展开/收起物理宽高"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M48v-2a220012-2h2"/><pathd="M416v2a2200022h2"/><pathd="M164h2a2200122v2"/><pathd="M1620h2a220002-2v-2"/></svg></button>
                 </div>
                 <div class="dim-extra" id="im-dim-extra">
                   <div class="glab">物理宽高 <span class="lockpill">按分辨率宽高比联动</span></div>
@@ -2179,7 +2179,7 @@
         <div class="ctrl" data-k="angle">
           <div class="field-label" data-drag="angle">视角</div>
           <div class="cell" id="cell-angle" title="点数字直接输入；按住左侧图标左右拖动调节视角">
-            <span class="field-ico"><svg viewBox="0 0 1024 1024"><path d="M820.736 171.4176l-175.2832 109.5424A407.8848 407.8848 0 0 1 716.8 512c0 85.6832-26.368 165.2736-71.3728 231.0144l175.2832 109.568-54.272 86.8352L82.6112 512 766.464 84.5824l54.272 86.8352zM275.7888 512l282.7008 176.6656A305.5616 305.5616 0 0 0 614.4256 512c0-65.792-20.6848-126.72-55.936-176.6912L275.7888 512z"/></svg></span>
+            <span class="field-ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M2119h-18l9-15"/><pathd="M20.61515.171h.015"/><pathd="M19.51511.771h.015"/><pathd="M17.7158.671h.015"/><pathd="M15.4155.971h.015"/></svg></span>
             <input type="number" id="in-angle" step="1">
             <button class="ulock" data-k="angle" title="锁定此量（最多锁一个）"></button>
             <span class="unit-wrap"><select id="u-angle"><optgroup label="角度"><option value="degrees">度 °</option><option value="radians">弧度 rad</option><option value="arcminutes">角分 ′</option><option value="arcseconds">角秒 ″</option></optgroup><optgroup label="参考单位"><option value="refpixels">参考像素 px</option><option value="dmm">dmm (1mm@1m)</option></optgroup></select><span class="unit-face" id="face-angle">角分</span></span>
@@ -2188,7 +2188,7 @@
         <div class="ctrl" data-k="distance">
           <div class="field-label" data-drag="distance">距离</div>
           <div class="cell" id="cell-distance" title="点数字直接输入；按住左侧图标左右拖动调节距离">
-            <span class="field-ico"><svg viewBox="0 0 1024 1024"><path d="M993.9968 512l-240.9984 240.9984-72.3968-72.3968L798.0032 563.2H225.9968l117.4016 117.4016-72.3968 72.3968L30.0032 512l240.9984-240.9984 72.3968 72.3968L225.9968 460.8h572.0064l-117.4016-117.4016 72.3968-72.3968L993.9968 512z"/></svg></span>
+            <span class="field-ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M78l-44l44"/><pathd="M178l44l-44"/><pathd="M312l180"/></svg></span>
             <input type="number" id="in-distance" step="1">
             <button class="ulock" data-k="distance" title="锁定此量（最多锁一个）"></button>
             <span class="unit-wrap"><select id="u-distance"><optgroup label="长度 · 公制"><option value="millimeters">毫米 mm</option><option value="centimeters">厘米 cm</option><option value="meters">米 m</option><option value="kilometers">千米 km</option></optgroup><optgroup label="长度 · 英制/印刷"><option value="inches">英寸 in</option><option value="feet">英尺 ft</option><option value="yards">码 yd</option><option value="miles">英里 mi</option><option value="points">点 pt</option><option value="picas">皮卡 pc</option><option value="lightyears">光年 ly</option></optgroup></select><span class="unit-face" id="face-distance">mm</span></span>
@@ -2197,7 +2197,7 @@
         <div class="ctrl" data-k="size">
           <div class="field-label" data-drag="size">高度</div>
           <div class="cell" id="cell-size" title="点数字直接输入；按住左侧图标左右拖动调节高度">
-            <span class="field-ico"><svg viewBox="0 0 1024 1024"><path d="M558.7968 128H563.2v4.4032l189.7984 189.7984-72.3968 72.3968L563.2 277.1968v469.6064l117.4016-117.4016 72.3968 72.3968L563.2 891.5968V896h-4.4032L512 942.7968 465.2032 896H460.8v-4.4032l-189.7984-189.7984 72.3968-72.3968L460.8 746.8032V277.1968l-117.4016 117.4016-72.3968-72.3968L460.8 132.4032V128h4.4032L512 81.2032 558.7968 128z"/></svg></span>
+            <span class="field-ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M87l4-4l44"/><pathd="M817l44l4-4"/><pathd="M123l018"/></svg></span>
             <input type="number" id="in-size" step="1">
             <button class="ulock" data-k="size" title="锁定此量（最多锁一个）"></button>
             <span class="unit-wrap"><select id="u-size" title="像素随当前设备逻辑像素尺寸变化，切换设备后自动重算"><optgroup label="长度 · 公制"><option value="millimeters">毫米 mm</option><option value="centimeters">厘米 cm</option><option value="meters">米 m</option><option value="kilometers">千米 km</option></optgroup><optgroup label="长度 · 英制/印刷"><option value="inches">英寸 in</option><option value="feet">英尺 ft</option><option value="yards">码 yd</option><option value="miles">英里 mi</option><option value="points">点 pt</option><option value="picas">皮卡 pc</option><option value="lightyears">光年 ly</option></optgroup><optgroup label="当前设备"><option value="pixels">像素 px（逻辑）</option></optgroup></select><span class="unit-face" id="face-size">mm</span></span>
@@ -2282,12 +2282,12 @@
           <div class="glab">屏幕尺寸</div>
           <div class="pcinp">
             <label class="uni-field">
-              <span class="uf-ico sd-drag" data-sd="pc-inch" title="左右拖动调节"><svg viewBox="0 0 1024 1024"><path d="M558.7968 128H563.2v4.4032l189.7984 189.7984-72.3968 72.3968L563.2 277.1968v469.6064l117.4016-117.4016 72.3968 72.3968L563.2 891.5968V896h-4.4032L512 942.7968 465.2032 896H460.8v-4.4032l-189.7984-189.7984 72.3968-72.3968L460.8 746.8032V277.1968l-117.4016 117.4016-72.3968-72.3968L460.8 132.4032V128h4.4032L512 81.2032 558.7968 128z"/></svg></span>
+              <span class="uf-ico sd-drag" data-sd="pc-inch" title="左右拖动调节"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M78l-44l44"/><pathd="M178l44l-44"/><pathd="M312l180"/></svg></span>
               <input type="number" id="pc-inch" value="13.3" min="1" step="0.1" title="屏幕对角线">
               <select id="u-pc-inch" title="屏幕尺寸单位"><option value="inches" selected>英寸</option><option value="centimeters">cm</option><option value="millimeters">mm</option></select>
             </label>
             <button type="button" class="dim-toggle" id="dim-toggle" title="展开/收起物理宽高" aria-label="展开物理宽高">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6V3.5A1.5 1.5 0 0 1 3.5 2H6M10 2h2.5A1.5 1.5 0 0 1 14 3.5V6M14 10v2.5a1.5 1.5 0 0 1-1.5 1.5H10M6 14H3.5A1.5 1.5 0 0 1 2 12.5V10"/></svg>
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M48v-2a220012-2h2"/><pathd="M416v2a2200022h2"/><pathd="M164h2a2200122v2"/><pathd="M1620h2a220002-2v-2"/></svg>
             </button>
           </div>
           <div class="dim-extra" id="dim-extra">
@@ -2363,17 +2363,17 @@
   <div class="ro-hl" id="ro-hl"><span class="ro-hl-tag" id="ro-hl-tag"></span></div>
   <div class="bottom-zoom-dock" id="bottom-zoom-dock" hidden>
     <button class="bzd-eq" id="bzd-eq" title="等尺寸展示：倍率调为 1:1">等尺寸展示</button>
-    <button class="mm-zoom" id="mm-zoom" title="缩放比例"><span id="mm-zoom-val">1:1</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-    <button class="bzd-eye active" id="mm-eye" title="显示/隐藏视角图"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button class="mm-zoom" id="mm-zoom" title="缩放比例"><span id="mm-zoom-val">1:1</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M69l66l6-6"/></svg></button>
+    <button class="bzd-eye active" id="mm-eye" title="显示/隐藏视角图"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M1012a2201040a22000-40"/><pathd="M2112c-2.44-5.46-96c-3.60-6.6-2-9-6c2.4-45.4-69-6c3.606.6296"/></svg></button>
   </div>
   <div class="img-minimap" id="img-minimap">
     <div class="mm-panel">
       <div class="mm-top">
         <button class="mm-ico" id="mm-settings" title="缩略图设置">
-          <svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M10.3254.317c.426-1.7562.924-1.7563.350a1.7241.7240002.5731.066c1.543-.943.31.8262.372.37a1.7241.7240001.0652.572c1.756.4261.7562.92403.35a1.7241.724000-1.0662.573c.941.543-.8263.31-2.372.37a1.7241.724000-2.5721.065c-.4261.756-2.9241.756-3.350a1.7241.724000-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.7241.724000-1.065-2.572c-1.756-.426-1.756-2.9240-3.35a1.7241.7240001.066-2.573c-.94-1.543.826-3.312.37-2.37c1.6082.296.072.572-1.065"/><pathd="M912a3301060a33000-60"/></svg>
         </button>
         <button class="mm-ico" id="mm-close" title="关闭缩略图">
-          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M186l-1212"/><pathd="M66l1212"/></svg>
         </button>
       </div>
       <div class="mm-stage" id="mm-stage"><img id="mm-img" alt="缩略导航"><div class="mm-view" id="mm-view"></div></div>
@@ -2404,8 +2404,8 @@
       <div class="mm-zoom-wrap">
         <div class="mm-zoom-pop" id="mm-zoom-pop">
           <div class="mt-top">
-            <button class="mm-ico" id="mt-settings" title="视角图设置"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg></button>
-            <button class="mm-ico" id="mt-close" title="关闭视角图"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button class="mm-ico" id="mt-settings" title="视角图设置"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M10.3254.317c.426-1.7562.924-1.7563.350a1.7241.7240002.5731.066c1.543-.943.31.8262.372.37a1.7241.7240001.0652.572c1.756.4261.7562.92403.35a1.7241.724000-1.0662.573c.941.543-.8263.31-2.372.37a1.7241.724000-2.5721.065c-.4261.756-2.9241.756-3.350a1.7241.724000-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.7241.724000-1.065-2.572c-1.756-.426-1.756-2.9240-3.35a1.7241.7240001.066-2.573c-.94-1.543.826-3.312.37-2.37c1.6082.296.072.572-1.065"/><pathd="M912a3301060a33000-60"/></svg></button>
+            <button class="mm-ico" id="mt-close" title="关闭视角图"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M186l-1212"/><pathd="M66l1212"/></svg></button>
           </div>
           <div class="mt-setting-pop" id="mt-setting-pop" hidden>
             <label>视角图短边 <input type="range" id="mt-short" min="120" max="260" value="164"><span id="mt-short-val">164</span></label>
@@ -2467,7 +2467,7 @@
         <div class="mm-zoom-pop mm-ratio-pop" id="mm-ratio-pop" hidden>
           <div class="mt-top">
             <span class="mr-title">调整面板</span>
-            <button class="mm-ico" id="mr-close" title="关闭调整面板"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button class="mm-ico" id="mr-close" title="关闭调整面板"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M186l-1212"/><pathd="M66l1212"/></svg></button>
           </div>
           <div class="show-tri-bar">
             <svg id="show-tri-r" viewBox="0 0 900 200" preserveAspectRatio="none">
@@ -2564,7 +2564,7 @@
         </div>
       </div>
       <button class="mm-tbtn active" id="mm-toggle" title="显示/隐藏缩略图">
-        <svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M319a9900190a9900190"/><pathd="M36a9900190a9900190"/><pathd="M36l013"/><pathd="M126l013"/><pathd="M216l013"/></svg>
       </button>
     </div>
   </div>
@@ -2572,10 +2572,10 @@
   <div class="entry-wrap" id="img-entry" hidden>
     <div class="img-actions">
       <label class="img-act img-act-reup" for="img-upload" title="重新上传图片">
-        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>重新上传</span>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M2011a8.18.1000-15.5-2m-.5-4v4h4"/><pathd="M413a8.18.100015.52m.54v-4h-4"/></svg><span>重新上传</span>
       </label>
       <button type="button" class="img-act img-act-setting entry-set" data-bubble="bubble-image" title="图片尺寸设置">
-        <svg viewBox="0 0 24 24"><path d="M5 3v17h15"/><path d="M9 20v-4M13 20v-6M17 20v-4"/></svg><span>图片尺寸设置</span>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M313a110011-1h4a1100111v6a11001-11h-4a11001-1-1l0-6"/><pathd="M159a110011-1h4a1100111v10a11001-11h-4a11001-1-1l0-10"/><pathd="M95a110011-1h4a1100111v14a11001-11h-4a11001-1-1l0-14"/><pathd="M420h14"/></svg><span>图片尺寸设置</span>
       </button>
     </div>
     <input type="file" id="img-upload" accept="image/*" hidden>
@@ -2602,7 +2602,7 @@
     <div class="show-main">
       <!-- 初始态：居中上传入口 -->
       <div class="show-empty" id="show-empty">
-        <svg class="big-ph" viewBox="0 0 1024 1024"><path d="M149.3 128h725.3c33.6 0 61.3 27.7 61.3 61.3v645.3c0 33.6-27.7 61.3-61.3 61.3H149.3c-33.6 0-61.3-27.7-61.3-61.3V189.3C88 155.7 115.7 128 149.3 128zm36.8 72.5l238.9 246.1 134.6-138.7 236.1 262.7V200.5H186.1zm-36.8 577.5h682.7l-196.3-218.7-134.8 138.9L330.6 576 149.3 778zM716.8 320a51.2 51.2 0 1 0 0 102.4 51.2 51.2 0 0 0 0-102.4z"/></svg>
+        <img class="big-ph" src="upload-empty.svg" alt="">
         <label class="big-up-btn" for="img-upload">上传图片</label>
       </div>
 
@@ -2633,7 +2633,7 @@
         <input type="number" id="sc-ratio-custom" value="1.25" min="1" max="4" step="0.001" title="比例值，可直接输入">
         <span class="sc-tb-unit">: 1</span>
         <button type="button" class="sc-tb-drop entry-set" data-bubble="bubble-scale-ratio" title="选择预设比例">
-          <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M69l66l6-6"/></svg>
         </button>
         <div class="pop-bubble ratio-pop" id="bubble-scale-ratio">
           <div class="ratio-top">
@@ -2871,7 +2871,7 @@
               <div class="rd-lab"><span>字号</span><b id="rd-size-mm2" hidden>—</b></div>
               <div class="rd-size-row">
                 <div class="rd-size-field" title="拖动左侧图标微调，或直接输入数值">
-                  <span class="rd-size-ico" id="rd-size2-ico" title="按住左右拖动调节字号"><svg viewBox="0 0 16 16"><path d="M3 12.5L8 3l5 9.5M5.2 9h5.6"/></svg></span>
+                  <span class="rd-size-ico" id="rd-size2-ico" title="按住左右拖动调节字号"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M420l30"/><pathd="M1420l70"/><pathd="M6.915l6.90"/><pathd="M10.26.3l5.813.7"/><pathd="M520l6-16l20l716"/></svg></span>
                   <input type="number" id="rd-size2" value="4.2" min="0.1" step="0.1" title="物理字号（可直接输入任意值）">
                   <select id="u-rd-size2" title="字号单位"><option value="millimeters" selected>mm</option><option value="centimeters">cm</option><option value="points">pt</option><option value="inches">in</option></select>
                 </div>
@@ -2902,9 +2902,9 @@
             <div class="rd-field">
               <div class="rd-lab"><span>对齐</span></div>
               <div class="rd-pills rd-pills-icons" id="rd-align">
-                <button type="button" class="rd-pill on" data-a="left" title="左对齐"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 10h11M3 15h18M3 20h11"/></svg></button>
-                <button type="button" class="rd-pill" data-a="center" title="居中"><svg viewBox="0 0 24 24"><path d="M3 5h18M7 10h10M3 15h18M7 20h10"/></svg></button>
-                <button type="button" class="rd-pill" data-a="justify" title="两端对齐"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 10h18M3 15h18M3 20h18"/></svg></button>
+                <button type="button" class="rd-pill on" data-a="left" title="左对齐"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M46l160"/><pathd="M412l100"/><pathd="M418l140"/></svg></button>
+                <button type="button" class="rd-pill" data-a="center" title="居中"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M46l160"/><pathd="M812l80"/><pathd="M618l120"/></svg></button>
+                <button type="button" class="rd-pill" data-a="justify" title="两端对齐"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M46l160"/><pathd="M412l160"/><pathd="M418l100"/></svg></button>
               </div>
             </div>
           </div>
@@ -2972,21 +2972,21 @@
           </div>
           <div class="cov-ctrl">
             <div class="cov-box">
-              <span class="ico" title="按住左右拖动可调百分比（按住 Shift 微调）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span>
+              <span class="ico" title="按住左右拖动可调百分比（按住 Shift 微调）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M103.2a9901010.810.8a11000-1-1h-6.8a22001-2-2v-7a.9.9000-1-.8"/><pathd="M153.5a990015.55.5h-4.5a11001-1-1v-4.5"/></svg></span>
               <input type="text" id="c6-freqcov-input" value="44.0%" inputmode="decimal" autocomplete="off" aria-label="目标频率覆盖率输入">
               <span class="num-step"><button type="button" class="ns-up" title="增大 0.1%（Shift 1%）">&#9650;</button><button type="button" class="ns-down" title="减小 0.1%（Shift 1%）">&#9660;</button></span>
             </div>
             <span class="cov-vline"></span>
             <div class="cov-slider"><input type="range" id="c6-freqcov-range" min="0" max="99.95" step="0.1" value="44" aria-label="目标频率覆盖率滑杆"></div>
           </div>
-          <div class="quick-row rec-tiers" id="c6-freqcov-quick" aria-label="日常推荐档位（可调起点）"><button type="button" data-p="90" title="最小：90% 日常频率覆盖，未达标字多在悬崖边差一点；点选后仍可自由调整">最小 90% <span class="tier-angle" data-tier-angle="90"></span></button><button type="button" data-p="95" title="默认：95% 日常频率覆盖，边际收益拐点；点选后仍可自由调整">默认 95% <span class="tier-angle" data-tier-angle="95"></span></button><button type="button" data-p="99" title="舒适：99% 日常频率覆盖；点选后仍可自由调整">舒适 99% <span class="tier-angle" data-tier-angle="99"></span></button><button type="button" data-p="99.9" title="最大：99.9% 日常频率覆盖，再往上为最后 0.1% 付费；点选后仍可自由调整">最大 99.9% <span class="tier-angle" data-tier-angle="99.9"></span></button></div>
+          <div class="quick-row rec-tiers" id="c6-freqcov-quick" aria-label="日常推荐档位（可调起点）"><span class="qr-label">推荐起点</span><button type="button" data-p="90" title="最小：90% 日常频率覆盖，未达标字多在悬崖边差一点；点选后仍可自由调整">最小 90% <span class="tier-angle" data-tier-angle="90"></span></button><button type="button" data-p="95" title="默认：95% 日常频率覆盖，边际收益拐点；点选后仍可自由调整">默认 95% <span class="tier-angle" data-tier-angle="95"></span></button><button type="button" data-p="99" title="舒适：99% 日常频率覆盖；点选后仍可自由调整">舒适 99% <span class="tier-angle" data-tier-angle="99"></span></button><button type="button" data-p="99.9" title="最大：99.9% 日常频率覆盖，再往上为最后 0.1% 付费；点选后仍可自由调整">最大 99.9% <span class="tier-angle" data-tier-angle="99.9"></span></button></div>
           <div class="rec-tier-note" id="c6-rec-tier-note">推荐档只是起点：角度按当前字重、语境补偿开关和读者参数实时算，不写死；点选后拖滑杆、改覆盖率或改 CPS 视角都可自由调整。</div>
         </div>
         <div class="ccol ccol-cps">
           <div class="ccol-title">CPS 视角</div>
           <div class="derived-line">
             <span class="cps-viewcell">
-              <span class="ico" title="可左右拖动调节"><svg viewBox="0 0 1024 1024"><path d="M820.736 171.4176l-175.2832 109.5424A407.8848 407.8848 0 0 1 716.8 512c0 85.6832-26.368 165.2736-71.3728 231.0144l175.2832 109.568-54.272 86.8352L82.6112 512 766.464 84.5824l54.272 86.8352zM275.7888 512l282.7008 176.6656A305.5616 305.5616 0 0 0 614.4256 512c0-65.792-20.6848-126.72-55.936-176.6912L275.7888 512z"/></svg></span>
+              <span class="ico" title="可左右拖动调节"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M78l-44l44"/><pathd="M178l44l-44"/><pathd="M312l180"/></svg></span>
               <input type="text" id="c6-cps-val" value="24.2" inputmode="decimal" aria-label="所需CPS视角角分">
               <span class="num-step"><button type="button" class="ns-up" title="增大 0.1&#8242;（Shift 1&#8242;）">&#9650;</button><button type="button" class="ns-down" title="减小 0.1&#8242;（Shift 1&#8242;）">&#9660;</button></span>
               <span class="cps-vline"></span>
@@ -3233,14 +3233,14 @@ const $=id=>document.getElementById(id);
 /* ===== 统一图标集：空心线性描边（Lucide 风格，stroke=currentColor，圆角端点）=====
    全站符号统一使用这一套，避免实心方块/实心三角/emoji/文字符号混杂。 */
 const ICONS={
-  info:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
-  chev:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
-  gear:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-  close:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
-  plus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
-  lock:'<svg class="ic ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
-  unlock:'<svg class="ic ic-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>',
-  pencil:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4z"/></svg>'
+  info:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M312a99010180a99000-180"/><pathd="M129h.01"/><pathd="M1112h1v4h1"/></svg>',
+  chev:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M69l66l6-6"/></svg>',
+  gear:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M10.3254.317c.426-1.7562.924-1.7563.350a1.7241.7240002.5731.066c1.543-.943.31.8262.372.37a1.7241.7240001.0652.572c1.756.4261.7562.92403.35a1.7241.724000-1.0662.573c.941.543-.8263.31-2.372.37a1.7241.724000-2.5721.065c-.4261.756-2.9241.756-3.350a1.7241.724000-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.7241.724000-1.065-2.572c-1.756-.426-1.756-2.9240-3.35a1.7241.7240001.066-2.573c-.94-1.543.826-3.312.37-2.37c1.6082.296.072.572-1.065"/><pathd="M912a3301060a33000-60"/></svg>',
+  close:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M186l-1212"/><pathd="M66l1212"/></svg>',
+  plus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M125l014"/><pathd="M512l140"/></svg>',
+  lock:'<svg class="ic ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M513a220012-2h10a2200122v6a22001-22h-10a22001-2-2v-6"/><pathd="M1116a1101020a11000-20"/><pathd="M811v-4a4401180v4"/></svg>',
+  unlock:'<svg class="ic ic-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M513a220012-2h10a2200122v6a22001-22h-10a22001-2-2l0-6"/><pathd="M1116a1101020a11010-20"/><pathd="M811v-5a4400180"/></svg>',
+  pencil:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><pathd="M420h4l10.5-10.5a2.8282.828010-4-4l-10.510.5v4"/><pathd="M13.56.5l44"/></svg>'
 };
 // 静态 DOM 中的旧符号注入统一图标（这些元素不会被 render 重建）
 document.querySelectorAll('.cps-tip .q').forEach(el=>{el.innerHTML=ICONS.info;el.setAttribute('aria-label','什么是CPS视角');});
@@ -5820,7 +5820,6 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     // 上限：电子媒介按终端设备逻辑分辨率短边（shortPx，如 MacBook Pro 2017 的 1800px），
     //       实际字号 @DPR 物理像素不得超过它；印刷媒介无像素概念，按纸张物理短边(shortMM)截止。
     const dpr=dev.dpr||1;
-    const CAP_RATIO=0.9; // 上限行 = 终端设备短边 × 90%（原为 100% 即 shortPx）
     const rows=[];
     // 齐奏 1:1（r=1）时字高不随层级变化，只输出基准行（否则会生成 300 行相同的行）
     if(r<=1.0001){
@@ -5832,12 +5831,10 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const ang=2*Math.atan(h/(2*appDmm))/radPerArcmin;   // 终端设备距离处的张角
       const px=h/dev.mmPerCssPx;                          // CSS 字号 = @1x 一倍图
       const rpx=px*dpr;                                   // 实际字号 = 物理像素
-      const capLimit=dev.shortPx*CAP_RATIO; // 终端设备短边的 90%（@DPR 物理像素）
-      const capMM=dev.shortMM*CAP_RATIO;    // 纸张短边的 90%（印刷媒介 / 无逻辑分辨率时的回退）
-      const over=isPrint ? h>capMM : (dev.shortPx>0 ? rpx>capLimit : h>capMM);
+      const over=isPrint ? h>dev.shortMM : (dev.shortPx>0 ? rpx>dev.shortPx : h>dev.shortMM);
       if(over && n>0){
-        // 追加「上限行」：字号恰好等于短边的 90%（电子=终端短边 / 印刷=纸张短边），作为表格最后一行
-        const capH=isPrint ? capMM : (dev.shortPx>0 ? capLimit*dev.mmPerCssPx/dpr : capMM);
+        // 追加「上限行」：字号恰好等于终端短边（最大字号），作为表格最后一行
+        const capH=isPrint ? dev.shortMM : (dev.shortPx>0 ? dev.shortPx*dev.mmPerCssPx/dpr : dev.shortMM);
         const capPx=capH/dev.mmPerCssPx,capRpx=capPx*dpr;
         const capAng=2*Math.atan(capH/(2*appDmm))/radPerArcmin;
         rows.push({n,h:capH,ang:capAng,px:capPx,rpx:capRpx,mul:capH/hApp,capped:true});
@@ -5966,35 +5963,6 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         '<span class="set-cell"></span>'+
       '</div>';
     }).join('');
-    // 预览列按最大字号那行文字的真实宽度撑开：去掉省略号后完整显示，表格横向滚动看全。
-    // 用离屏测量（不依赖页面是否可见），方块边长 gs 即行内字号，二者都正比于 gs，最大行决定列宽。
-    (function fitPrevCol(){
-      if(!rows.length)return;
-      const t0=scaleEl.querySelector('.sc-row .prev-txt');if(!t0)return;
-      const cs=getComputedStyle(t0);
-      let maxGs=0;rows.forEach(x=>{const g=x.h*previewScale/screenMmPx;if(g>maxGs)maxGs=g;});
-      const fs=maxGs.toFixed(1);
-      function tw(txt,size,weight){
-        const s=document.createElement('span');
-        s.textContent=txt;
-        s.style.cssText='position:absolute;left:-99999px;top:0;visibility:hidden;white-space:nowrap;font-family:'+cs.fontFamily+';font-size:'+size+'px;font-weight:'+(weight||cs.fontWeight)+';';
-        document.body.appendChild(s);const w=s.getBoundingClientRect().width;document.body.removeChild(s);return w;
-      }
-      const textW=tw(t0.textContent,fs);           // 示例文字在最大字号下的宽度
-      const suffixW=tw(' · 最大字号','9','700');    // capped 行的后缀（9px 粗体）
-      const contentW=parseFloat(fs)+5+textW+suffixW; // 方块 + gap + 文字 + 后缀
-      const need=Math.ceil(contentW)+24+8;           // 左右 padding 24 + 余量
-      if(need<=PREV_MIN)return;
-      cols[cols.length-2]=need+'px';                // 预览列=倒数第二项（最后是 30px 齿轮列）
-      const gc=cols.join(' ');
-      let mw=24;cols.forEach(c=>{const m=c.match(/(\d+)px/);if(m)mw+=parseInt(m[1],10);});
-      mw+=(cols.length-1)*4;
-      const mws=mw+'px';
-      if(head){head.style.setProperty('--sc-minw',mws);head.style.gridTemplateColumns=gc;}
-      scaleEl.style.setProperty('--sc-minw',mws);
-      scaleEl.style.setProperty('--sc-cols',gc);
-      const sw=document.getElementById('sc-scale-wrap');if(sw)sw.style.setProperty('--sc-minw',mws);
-    })();
     syncRatioUI();
     placeGrpBox();       // 各设备组淡色框按列边界定位
     updateHeadPin();     // 表头吸顶状态（通栏切换）
@@ -6838,7 +6806,8 @@ loadArticle('story');setSizeMM(sizeMM,'init');
       const p=parseFloat(b.dataset.p),a=angles[p];
       const el=b.querySelector('[data-tier-angle]');
       if(el&&isFinite(a))el.textContent='≈'+f(a,1)+'′';
-      /* 推荐档只是起点：不持续高亮当前档，仅 hover/按下时变蓝，松开/移出恢复默认 */
+      const on=isFinite(a)&&Math.abs(thr-a)<=0.05;
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
     });
     const note=g6('c6-rec-tier-note');
     if(note)note.textContent='推荐档只是起点：当前 '+WN[COVW]+' '+COVW+'、语境补偿'+(useComp()?'开':'关')+'，角度实时反推不写死；点选后拖滑杆、改覆盖率或改 CPS 视角都可自由调整。';
