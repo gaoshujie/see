@@ -1245,8 +1245,7 @@
   #page-cps6 .c6-control-card .quick-row.rec-tiers{gap:14px}
   #page-cps6 .c6-control-card .quick-row.rec-tiers button{border:none;background:none;padding:1px 0;color:#64748b;font-size:11px;cursor:pointer}
   #page-cps6 .c6-control-card .quick-row.rec-tiers button::after{content:"↗";font-size:9px;margin-left:2px;opacity:.6}
-  #page-cps6 .c6-control-card .quick-row.rec-tiers button:hover{color:#2563eb;text-decoration:underline;text-underline-offset:2px}
-  #page-cps6 .c6-control-card .quick-row.rec-tiers button.on{color:#2563eb;font-weight:600}
+  #page-cps6 .c6-control-card .quick-row.rec-tiers button:hover,#page-cps6 .c6-control-card .quick-row.rec-tiers button:active{color:#2563eb;text-decoration:underline;text-underline-offset:2px}
   #page-cps6 .c6-control-card .quick-row.rec-tiers .tier-angle{font-variant-numeric:tabular-nums;opacity:.85}
   #page-cps6 .rec-tier-note{font-size:10.5px;color:#94a3b8;line-height:1.5;margin-top:5px}
   /* 第一页视角框风格：白底圆角 + 左图标 + 大数字 + 右单位块 */
@@ -6839,8 +6838,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
       const p=parseFloat(b.dataset.p),a=angles[p];
       const el=b.querySelector('[data-tier-angle]');
       if(el&&isFinite(a))el.textContent='≈'+f(a,1)+'′';
-      const on=isFinite(a)&&Math.abs(thr-a)<=0.05;
-      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+      /* 推荐档只是起点：不持续高亮当前档，仅 hover/按下时变蓝，松开/移出恢复默认 */
     });
     const note=g6('c6-rec-tier-note');
     if(note)note.textContent='推荐档只是起点：当前 '+WN[COVW]+' '+COVW+'、语境补偿'+(useComp()?'开':'关')+'，角度实时反推不写死；点选后拖滑杆、改覆盖率或改 CPS 视角都可自由调整。';
