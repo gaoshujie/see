@@ -63,7 +63,7 @@
   .show-main .show-empty{pointer-events:auto}
   /* --- 初始态：居中上传入口 --- */
   .show-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
-  .big-ph{width:150px;height:150px;fill:#b8bec8}
+  .big-ph{width:200px;height:auto;display:block}
   .big-up-btn{background:#1257f5;color:#fff;border:0;border-radius:8px;cursor:pointer;font-weight:600;transition:filter .15s}
   .big-up-btn{padding:12px 46px;font-size:18px}
   .big-up-btn:hover{filter:brightness(1.1)}
@@ -2602,7 +2602,7 @@
     <div class="show-main">
       <!-- 初始态：居中上传入口 -->
       <div class="show-empty" id="show-empty">
-        <svg class="big-ph" viewBox="0 0 1024 1024"><path d="M149.3 128h725.3c33.6 0 61.3 27.7 61.3 61.3v645.3c0 33.6-27.7 61.3-61.3 61.3H149.3c-33.6 0-61.3-27.7-61.3-61.3V189.3C88 155.7 115.7 128 149.3 128zm36.8 72.5l238.9 246.1 134.6-138.7 236.1 262.7V200.5H186.1zm-36.8 577.5h682.7l-196.3-218.7-134.8 138.9L330.6 576 149.3 778zM716.8 320a51.2 51.2 0 1 0 0 102.4 51.2 51.2 0 0 0 0-102.4z"/></svg>
+        <img class="big-ph" src="upload-empty.svg" alt="">
         <label class="big-up-btn" for="img-upload">上传图片</label>
       </div>
 
