@@ -2065,7 +2065,7 @@
       <div class="sd-grp">
         <div class="sd-lab">屏幕尺寸（对角线）</div>
         <div class="sd-wh">
-          <label class="uni-field"><span class="uf-ico sd-drag" data-sd="sd-inch" title="左右拖动调节"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4l4 4" /> <path d="M17 8l4 4l-4 4" /> <path d="M3 12l18 0" /></svg></span><input type="number" id="sd-inch" value="13.3" min="0.1" step="0.1"><select id="u-sd-inch" class="sd-inline-sel" title="屏幕尺寸单位"><option value="inches" selected>英寸</option><option value="centimeters">cm</option><option value="millimeters">mm</option></select></label>
+          <label class="uni-field"><span class="uf-ico sd-drag" data-sd="sd-inch" title="左右拖动调节"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2l3 0 0 1.4L3.8 3.4 6.4 6 5.4 7 2.8 4.4 2.8 5 1.4 5zM14 14l-3 0 0-1.4 1.2 0L9.6 10l1-1 2.6 2.6 0-.6 1.4 0z"/></svg></span><input type="number" id="sd-inch" value="13.3" min="0.1" step="0.1"><select id="u-sd-inch" class="sd-inline-sel" title="屏幕尺寸单位"><option value="inches" selected>英寸</option><option value="centimeters">cm</option><option value="millimeters">mm</option></select></label>
           <button type="button" class="dim-toggle" id="sd-dim-toggle" title="展开/收起物理宽高"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8v-2a2 2 0 0 1 2 -2h2" /> <path d="M4 16v2a2 2 0 0 0 2 2h2" /> <path d="M16 4h2a2 2 0 0 1 2 2v2" /> <path d="M16 20h2a2 2 0 0 0 2 -2v-2" /></svg></button>
         </div>
         <div class="dim-extra" id="sd-dim-extra">
@@ -2179,7 +2179,7 @@
         <div class="ctrl" data-k="angle">
           <div class="field-label" data-drag="angle">视角</div>
           <div class="cell" id="cell-angle" title="点数字直接输入；按住左侧图标左右拖动调节视角">
-            <span class="field-ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 19h-18l9 -15" /> <path d="M20.615 15.171h.015" /> <path d="M19.515 11.771h.015" /> <path d="M17.715 8.671h.015" /> <path d="M15.415 5.971h.015" /></svg></span>
+            <span class="field-ico"><svg viewBox="0 0 1024 1024"><path d="M820.736 171.4176l-175.2832 109.5424A407.8848 407.8848 0 0 1 716.8 512c0 85.6832-26.368 165.2736-71.3728 231.0144l175.2832 109.568-54.272 86.8352L82.6112 512 766.464 84.5824l54.272 86.8352zM275.7888 512l282.7008 176.6656A305.5616 305.5616 0 0 0 614.4256 512c0-65.792-20.6848-126.72-55.936-176.6912L275.7888 512z"/></svg></span>
             <input type="number" id="in-angle" step="1">
             <button class="ulock" data-k="angle" title="锁定此量（最多锁一个）"></button>
             <span class="unit-wrap"><select id="u-angle"><optgroup label="角度"><option value="degrees">度 °</option><option value="radians">弧度 rad</option><option value="arcminutes">角分 ′</option><option value="arcseconds">角秒 ″</option></optgroup><optgroup label="参考单位"><option value="refpixels">参考像素 px</option><option value="dmm">dmm (1mm@1m)</option></optgroup></select><span class="unit-face" id="face-angle">角分</span></span>
@@ -2188,7 +2188,7 @@
         <div class="ctrl" data-k="distance">
           <div class="field-label" data-drag="distance">距离</div>
           <div class="cell" id="cell-distance" title="点数字直接输入；按住左侧图标左右拖动调节距离">
-            <span class="field-ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4l4 4" /> <path d="M17 8l4 4l-4 4" /> <path d="M3 12l18 0" /></svg></span>
+            <span class="field-ico"><svg viewBox="0 0 1024 1024"><path d="M993.9968 512l-240.9984 240.9984-72.3968-72.3968L798.0032 563.2H225.9968l117.4016 117.4016-72.3968 72.3968L30.0032 512l240.9984-240.9984 72.3968 72.3968L225.9968 460.8h572.0064l-117.4016-117.4016 72.3968-72.3968L993.9968 512z"/></svg></span>
             <input type="number" id="in-distance" step="1">
             <button class="ulock" data-k="distance" title="锁定此量（最多锁一个）"></button>
             <span class="unit-wrap"><select id="u-distance"><optgroup label="长度 · 公制"><option value="millimeters">毫米 mm</option><option value="centimeters">厘米 cm</option><option value="meters">米 m</option><option value="kilometers">千米 km</option></optgroup><optgroup label="长度 · 英制/印刷"><option value="inches">英寸 in</option><option value="feet">英尺 ft</option><option value="yards">码 yd</option><option value="miles">英里 mi</option><option value="points">点 pt</option><option value="picas">皮卡 pc</option><option value="lightyears">光年 ly</option></optgroup></select><span class="unit-face" id="face-distance">mm</span></span>
@@ -2197,7 +2197,7 @@
         <div class="ctrl" data-k="size">
           <div class="field-label" data-drag="size">高度</div>
           <div class="cell" id="cell-size" title="点数字直接输入；按住左侧图标左右拖动调节高度">
-            <span class="field-ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l4 -4l4 4" /> <path d="M8 17l4 4l4 -4" /> <path d="M12 3l0 18" /></svg></span>
+            <span class="field-ico"><svg viewBox="0 0 1024 1024"><path d="M558.7968 128H563.2v4.4032l189.7984 189.7984-72.3968 72.3968L563.2 277.1968v469.6064l117.4016-117.4016 72.3968 72.3968L563.2 891.5968V896h-4.4032L512 942.7968 465.2032 896H460.8v-4.4032l-189.7984-189.7984 72.3968-72.3968L460.8 746.8032V277.1968l-117.4016 117.4016-72.3968-72.3968L460.8 132.4032V128h4.4032L512 81.2032 558.7968 128z"/></svg></span>
             <input type="number" id="in-size" step="1">
             <button class="ulock" data-k="size" title="锁定此量（最多锁一个）"></button>
             <span class="unit-wrap"><select id="u-size" title="像素随当前设备逻辑像素尺寸变化，切换设备后自动重算"><optgroup label="长度 · 公制"><option value="millimeters">毫米 mm</option><option value="centimeters">厘米 cm</option><option value="meters">米 m</option><option value="kilometers">千米 km</option></optgroup><optgroup label="长度 · 英制/印刷"><option value="inches">英寸 in</option><option value="feet">英尺 ft</option><option value="yards">码 yd</option><option value="miles">英里 mi</option><option value="points">点 pt</option><option value="picas">皮卡 pc</option><option value="lightyears">光年 ly</option></optgroup><optgroup label="当前设备"><option value="pixels">像素 px（逻辑）</option></optgroup></select><span class="unit-face" id="face-size">mm</span></span>
@@ -2282,7 +2282,7 @@
           <div class="glab">屏幕尺寸</div>
           <div class="pcinp">
             <label class="uni-field">
-              <span class="uf-ico sd-drag" data-sd="pc-inch" title="左右拖动调节"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4l4 4" /> <path d="M17 8l4 4l-4 4" /> <path d="M3 12l18 0" /></svg></span>
+              <span class="uf-ico sd-drag" data-sd="pc-inch" title="左右拖动调节"><svg viewBox="0 0 1024 1024"><path d="M558.7968 128H563.2v4.4032l189.7984 189.7984-72.3968 72.3968L563.2 277.1968v469.6064l117.4016-117.4016 72.3968 72.3968L563.2 891.5968V896h-4.4032L512 942.7968 465.2032 896H460.8v-4.4032l-189.7984-189.7984 72.3968-72.3968L460.8 746.8032V277.1968l-117.4016 117.4016-72.3968-72.3968L460.8 132.4032V128h4.4032L512 81.2032 558.7968 128z"/></svg></span>
               <input type="number" id="pc-inch" value="13.3" min="1" step="0.1" title="屏幕对角线">
               <select id="u-pc-inch" title="屏幕尺寸单位"><option value="inches" selected>英寸</option><option value="centimeters">cm</option><option value="millimeters">mm</option></select>
             </label>
@@ -2986,7 +2986,7 @@
           <div class="ccol-title">CPS 视角</div>
           <div class="derived-line">
             <span class="cps-viewcell">
-              <span class="ico" title="可左右拖动调节"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4l4 4" /> <path d="M17 8l4 4l-4 4" /> <path d="M3 12l18 0" /></svg></span>
+              <span class="ico" title="可左右拖动调节"><svg viewBox="0 0 1024 1024"><path d="M820.736 171.4176l-175.2832 109.5424A407.8848 407.8848 0 0 1 716.8 512c0 85.6832-26.368 165.2736-71.3728 231.0144l175.2832 109.568-54.272 86.8352L82.6112 512 766.464 84.5824l54.272 86.8352zM275.7888 512l282.7008 176.6656A305.5616 305.5616 0 0 0 614.4256 512c0-65.792-20.6848-126.72-55.936-176.6912L275.7888 512z"/></svg></span>
               <input type="text" id="c6-cps-val" value="24.2" inputmode="decimal" aria-label="所需CPS视角角分">
               <span class="num-step"><button type="button" class="ns-up" title="增大 0.1&#8242;（Shift 1&#8242;）">&#9650;</button><button type="button" class="ns-down" title="减小 0.1&#8242;（Shift 1&#8242;）">&#9660;</button></span>
               <span class="cps-vline"></span>
