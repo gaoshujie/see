@@ -2925,7 +2925,7 @@
 <div id="page-cps6" class="page">
   <!-- 页面右上角全局工具栏：语境补偿 / 字体选择(含字重单选) / 逐字查字 -->
   <div class="c6-toptools" id="c6-toptools">
-    <label class="c6-tt-comp" title="计入后：每字 CPS ×(c/0.88)，默认不计入"><input type="checkbox" id="c6-comp"><span>语境补偿</span></label>
+    <label class="c6-tt-comp" title="日常文章上下文补偿：选中后每字 CPS ×(1-补偿%/100)，条件值；默认关，不选不生效"><input type="checkbox" id="c6-comp"><span>语境补偿（日常文章）</span></label>
     <div class="c6-tt-font" id="c6-tt-font-wrap">
       <button type="button" class="c6-tt-btn" id="c6-font-btn" data-bubble="bubble-c6-font" title="选择字体与字重">字体选择</button>
       <div class="pop-bubble" id="bubble-c6-font">
@@ -3176,7 +3176,7 @@
             <li><b>D（能缩多小还认得出的比例）</b> = 识别下限 ÷ θ。D 大不一定难认；判断难不难，要看识别下限的绝对值。</li>
             <li><b>MAR 来自顶部基础视力气泡</b>：标准视力 × 阅读环境修正（调节/光照/对比/时间/运动/用眼/方式），比直接选一个标准视力更贴近真实阅读。</li>
             <li><b>非 Regular 的 CPS 是条件值</b>：K = 3.4 只在 Regular 上有文献锚点，未随字重实测，其余字重暂借用同一 K。</li>
-            <li><b>语境补偿与 c</b>：「土/士」这类靠横长短区分的字，文章里靠语义就能定，实际负担更小。逐字语境补偿系数 <b>c</b> 现已定版（含置信区间，见上方该字的 meta）；但 c 属条件值，默认<b>不计入</b>主数值 CPS，只在覆盖率区勾选「计入语境补偿」时按 c／0.88 折算，结果也标为条件值。</li>
+            <li><b>语境补偿（日常文章）</b>：每字有自己的日常文章补偿百分比（如赢 Regular 19.1%、般 23.5%、一 2.2%），带不确定带，属条件值（系数约定值、无真人锚）。开关<b>默认关</b>：不选时完全不生效，显示孤立 CPS 主值；只有在本页选中「语境补偿」时才按 CPS×(1−补偿%/100) 生效。</li>
             <li><b>人群档位</b>：u 成人标准档 = 0.88；老年档知识利用率同成人，差别走 MAR 倍率。自己实测了视力时，直接调 MAR 更准。</li>
             <li><b>范围</b>：Noto Sans SC、8105 字（通用规范一级 3500 + 扩展新增 4605）；查不到的字不在此字表内。</li>
           </ul>
@@ -6740,6 +6740,8 @@ loadArticle('story');setSizeMM(sizeMM,'init');
 (function(){
   const g6=id=>document.getElementById(id);
   const DB=window.CPS6_DATA||null;
+  // 合并日常文章语境补偿百分比（条件值+不确定带）：CPS6_CTX[字]=四字重[补偿%,下界%,上界%]；仅开关选中时生效
+  if(DB&&window.CPS6_CTX){const _W=['400','500','700','900'];for(const _ch in DB){const _c=window.CPS6_CTX[_ch];if(!_c)continue;_W.forEach((w,i)=>{if(DB[_ch][w]&&_c[i]){DB[_ch][w].ctxPct=_c[i][0];DB[_ch][w].ctxPctLo=_c[i][1];DB[_ch][w].ctxPctHi=_c[i][2];}});}}
   // 按使用频率排序：前 N 字由滑杆/数字框控制，所有覆盖率与全表都基于这个子集
   const RANKED=DB?Object.keys(DB).slice().sort((a,b)=>(DB[a].frank||99999)-(DB[b].frank||99999)):[];
   const NMAX=RANKED.length;
@@ -6790,7 +6792,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
   ];
   const S={ch:'赢',w:400,mar:1,u:0.88,dist:40};
   let scaleMode='relative';   // 字形显示方式：relative（相对比例对比） | real（真实 1:1 大小）
-  const COMP_REF=0.88;   // 语境补偿折算基准：计入时每字 CPS ×(c/0.88)
+  // 日常文章语境补偿：仅用户选中开关时生效（默认关）；生效时每字 CPS ×(1-ctxPct/100)，ctxPct 为逐字日常补偿百分比（条件值+不确定带）
   const useComp=()=>!!(g6('c6-comp')&&g6('c6-comp').checked);
   const f=(x,d)=>(+x).toFixed(d==null?2:d);
   const mm=(a,cm)=>cm*10*Math.tan(a/60*Math.PI/180);
@@ -6811,7 +6813,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
   // 视角 a 在真实 1:1 下的 CSS 字号（px）：字身毫米 ÷ 每 CSS px 毫米
   const realPx=(a)=>mm(a,S.dist)/c6MmPerCssPx();
   const rec=(ch,w)=>DB&&DB[ch]?DB[ch][String(w)]:null;
-  const cpsOf=v=>v.theta*S.mar*(1-S.u*(1-v.D))*K;
+  const cpsOf=v=>{const base=v.theta*S.mar*(1-S.u*(1-v.D))*K;return (useComp()&&v.ctxPct>0)?base*(1-v.ctxPct/100):base;};
   // 百分位按当前频率前 N 字计算（滑杆变动时实时生效）
   const pctVals=w=>DB?selectedKeys().map(c=>DB[c][String(w)].cps_adult).sort((a,b)=>a-b):[];
 
@@ -6905,7 +6907,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     let meta='<span>D = <b>'+f(v.D,3)+'</b>，即缩到完全看清大小的 <b>'+Math.round(v.D*100)+'%</b> 还认得出</span>'
       +'<span>成人标准档 CPS <b>'+f(v.cps_adult,1)+'′</b>，'+pctText+'</span>';
     const cd=DB[S.ch];
-    if(cd&&cd.c>0)meta+='<span title="逐字语境补偿系数 c（含置信区间）；计入覆盖率时按 c／0.88 折算，属条件值">语境补偿系数 c <b>'+f(cd.c,4)+'</b><span style="color:var(--c-text-3)">（'+f(cd.cLo,4)+'–'+f(cd.cHi,4)+'）</span></span>';
+    if(v.ctxPct>0)meta+='<span title="日常文章上下文补偿百分比（条件值+不确定带）；开关默认关，选中才生效">日常语境补偿 <b>'+f(v.ctxPct,1)+'%</b><span style="color:var(--c-text-3)">（'+f(v.ctxPctLo,1)+'–'+f(v.ctxPctHi,1)+'%）</span>'+(useComp()?' <span class="c6-badge">已生效</span>':'（未生效）')+'</span>';
     meta+=nb?'<span>最易混淆：<b style="font-size:1.15rem">'+nb+'</b>（'+tp+'）</span>':'<span>'+tp+'</span>';
     if(S.w!==400)meta+='<span class="c6-badge">条件值</span><span style="color:var(--c-text-3)">K 未随字重实测，此 CPS 借用 Regular 的 K</span>';
     g6('c6-herometa').innerHTML=meta;
@@ -6918,7 +6920,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     g6('c6-formula').innerHTML=
       'CPS = θ <span class="num">'+f(v.theta)+'′</span> × MAR <span class="num">'+f(S.mar)+'</span>'
       +' × [1 − u <span class="num">'+f(S.u,3)+'</span> × (1 − D <span class="num">'+f(v.D,3)+'</span>)]'
-      +' × K <span class="num">'+f(K,2)+'</span> = <span class="num">'+f(cps,1)+'′</span>，'
+      +' × K <span class="num">'+f(K,2)+'</span>'+(useComp()&&v.ctxPct>0?' × (1 − 日常语境补偿 <span class="num">'+f(v.ctxPct,1)+'%</span>)':'')+' = <span class="num">'+f(cps,1)+'′</span>，'
       +S.dist+' cm 处字身高 <span class="num">'+f(mm(cps,S.dist))+' mm</span>'
       +'<span class="note">读法：从「每个细节都看清」出发，视力差/环境差要放大（MAR），越熟越能缩（u 与 D），最后乘 '+f(K,2)+' 留出流畅阅读余量（K 由当前观看者设定）。</span>';
     // 四字重对照
@@ -6948,7 +6950,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     {k:'core', label:'识别下限<small>刚认得出</small>', sortable:true},
     {k:'D', label:'D<small>能缩比例</small>', sortable:true},
     {k:'cps', label:'你的 CPS<small>当前参数</small>', sortable:true},
-    {k:'c', label:'语境 c<small>补偿系数</small>', sortable:true},
+    {k:'c', label:'日常补偿<small>% 条件值</small>', sortable:true},
     {k:'nb', label:'最易混淆', sortable:false}
   ];
   const tbl={sort:'cps',dir:-1,limit:100,q:''};   // 默认按 CPS 降序：先看最难读的字
@@ -6960,7 +6962,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     if(k==='tier')return (DB[ch]&&DB[ch].tier==='3500')?'一级3500':'扩展4605';
     if(k==='cps')return cpsOf(r);
     if(k==='theta'||k==='core'||k==='D')return r[k];
-    if(k==='c')return (DB[ch]&&DB[ch].c)||0;
+    if(k==='c')return r.ctxPct||0;
     if(k==='nb')return DB[ch]&&DB[ch].limit_neighbor||'';
     return null;
   }
@@ -6998,7 +7000,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
         +'<td><span class="tier-tag '+(base?'base':'added')+'">'+(base?'一级3500':'扩展4605')+'</span></td>'
         +'<td>'+f(r.theta)+'′</td><td>'+f(r.core)+'′</td><td>'+f(r.D,3)+'</td>'
         +'<td><b>'+f(c,1)+'′</b></td>'
-        +'<td>'+(cd.c>0?f(cd.c,3):'—')+'</td>'
+        +'<td>'+(r.ctxPct>0?f(r.ctxPct,1)+'%':'—')+'</td>'
         +'<td>'+(nb||'—')+'</td></tr>';
     }).join('');
     const cnt=g6('c6-tbl-cnt');
@@ -7042,7 +7044,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     const arr=keys.map(c=>{
       const r=DB[c][String(w)];
       let v=r.theta*S.mar*(1-S.u*(1-r.D))*K;
-      if(comp&&DB[c].c>0)v*=DB[c].c/COMP_REF;   // 计入逐字语境补偿（条件值）
+      if(comp&&r.ctxPct>0)v*=(1-r.ctxPct/100);   // 选中才计入日常文章逐字补偿百分比（条件值）；默认关不生效
       return v;
     });
     _cpsCache={w:w,mar:S.mar,u:S.u,k:K,comp:comp,arr:arr,keys:keys};
@@ -7188,8 +7190,8 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     g6('c6-cov-summary').innerHTML='当前：<b>'+uname+' u='+f(S.u,3)+'</b>、MAR <b>'+f(S.mar)+'′</b>、K <b>'+f(K,2)+'</b>、字重 <b>'+WN[w]+' '+w+'</b>，'
       +'目标 CPS <b>'+f(thr,1)+'′</b>。'+tlab+'累计使用频率 <b>'+freqAll.toFixed(3)+'%</b>（占日常全部汉字）；其中 <b>'+r.cnt+' 字（'+(r.pct*100).toFixed(1)+'%）</b>在此字号下可流畅阅读，按使用频率加权覆盖 <b>'+freqPct.toFixed(1)+'%</b>；'
       +'目标 CPS 越大（字越大），覆盖越多。四条曲线为四个字重的'+axisDesc+'，判定字重由上方字重按钮切换；图表上方可切换纵轴口径（字频／字表覆盖率），不影响上方反推。'
-      +(comp?'<br><span class="c6-badge">条件值</span> 已计入逐字语境补偿：每字 CPS ×(c／0.88)，c 为定版逐字系数，结果属条件口径（与未计入时口径不同）。'
-             :'<br>语境补偿<b>未计入</b>（主数值口径）；勾选右上「计入语境补偿」可看逐字 c 定版后的条件结果。');
+      +(comp?'<br><span class="c6-badge">条件值</span> 已计入日常文章逐字语境补偿：每字 CPS ×(1−补偿%/100)，补偿%为条件值带不确定带（如赢 Regular 19.1%），结果属条件口径。'
+             :'<br>语境补偿<b>未计入</b>（孤立 CPS 主数值口径）；勾选右上「语境补偿」才生效，可看日常文章逐字补偿百分比的条件结果。');
   }
 
   function setChar(ch,fromInput){
@@ -7510,8 +7512,8 @@ loadArticle('story');setSizeMM(sizeMM,'init');
       CHARTMODE=CHARTMODE==='count'?'freq':'count';
       renderHz();
     });
-    // 覆盖率区：计入语境补偿开关（只影响覆盖率区，不改下方单字 CPS）
-    if(g6('c6-comp'))g6('c6-comp').addEventListener('change',()=>renderHz());
+    // 语境补偿开关（默认关）：选中才在本页生效（单字/四字重/全表/覆盖率），不选完全不生效
+    if(g6('c6-comp'))g6('c6-comp').addEventListener('change',()=>{render();renderHz();});
     // 结果输入框：直接改 CPS → 反向回填频率覆盖率（与滑杆反推互为逆操作）
     const cpsEl=g6('c6-cps-val');
     const applyCpsDirect=v=>{
