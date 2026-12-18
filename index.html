@@ -1241,6 +1241,13 @@
   #page-cps6 .c6-control-card .quick-row .qr-label{font-size:10px;color:#94a3b8}
   #page-cps6 .c6-control-card .quick-row button{border:0;background:transparent;color:#2563eb;padding:0;font-size:11px;font-weight:600;cursor:pointer;line-height:1.4}
   #page-cps6 .c6-control-card .quick-row button:hover{color:#1d4ed8;text-decoration:underline}
+  /* 推荐四档：只是可调起点，角度随当前字重/补偿/读者参数实时反推，不写死 */
+  #page-cps6 .c6-control-card .quick-row.rec-tiers{gap:6px}
+  #page-cps6 .c6-control-card .quick-row.rec-tiers button{border:1px solid #bfdbfe;background:#eff6ff;border-radius:999px;padding:3px 9px;color:#1d4ed8}
+  #page-cps6 .c6-control-card .quick-row.rec-tiers button:hover{background:#dbeafe;text-decoration:none}
+  #page-cps6 .c6-control-card .quick-row.rec-tiers button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+  #page-cps6 .c6-control-card .quick-row.rec-tiers .tier-angle{font-variant-numeric:tabular-nums;opacity:.85}
+  #page-cps6 .rec-tier-note{font-size:10.5px;color:#94a3b8;line-height:1.5;margin-top:5px}
   /* 第一页视角框风格：白底圆角 + 左图标 + 大数字 + 右单位块 */
   #page-cps6 .c6-cov-panel .derived-line{padding:0}
   #page-cps6 .cps-viewcell{display:inline-flex;align-items:center;height:36px;background:#fff;border:1px solid var(--c-border-strong);border-radius:8px;overflow:hidden;max-width:100%;width:100%}
@@ -2925,7 +2932,7 @@
 <div id="page-cps6" class="page">
   <!-- 页面右上角全局工具栏：语境补偿 / 字体选择(含字重单选) / 逐字查字 -->
   <div class="c6-toptools" id="c6-toptools">
-    <label class="c6-tt-comp" title="日常文章上下文补偿：选中后每字 CPS ×(1-补偿%/100)，条件值；默认关，不选不生效"><input type="checkbox" id="c6-comp"><span>语境补偿（日常文章）</span></label>
+    <label class="c6-tt-comp" title="日常文章上下文补偿：默认选中，每字 CPS ×(1-补偿%/100)，条件值；取消选中则不生效"><input type="checkbox" id="c6-comp" checked><span>语境补偿（日常文章）</span></label>
     <div class="c6-tt-font" id="c6-tt-font-wrap">
       <button type="button" class="c6-tt-btn" id="c6-font-btn" data-bubble="bubble-c6-font" title="选择字体与字重">字体选择</button>
       <div class="pop-bubble" id="bubble-c6-font">
@@ -2972,7 +2979,8 @@
             <span class="cov-vline"></span>
             <div class="cov-slider"><input type="range" id="c6-freqcov-range" min="0" max="99.95" step="0.1" value="44" aria-label="目标频率覆盖率滑杆"></div>
           </div>
-          <div class="quick-row" id="c6-freqcov-quick"><span class="qr-label">快捷输入</span><button type="button" data-p="90">90%</button><button type="button" data-p="95">95%</button><button type="button" data-p="99">99%</button><button type="button" data-p="99.95">最大</button></div>
+          <div class="quick-row rec-tiers" id="c6-freqcov-quick" aria-label="日常推荐档位（可调起点）"><span class="qr-label">推荐起点</span><button type="button" data-p="90" title="最小：90% 日常频率覆盖，未达标字多在悬崖边差一点；点选后仍可自由调整">最小 90% <span class="tier-angle" data-tier-angle="90"></span></button><button type="button" data-p="95" title="默认：95% 日常频率覆盖，边际收益拐点；点选后仍可自由调整">默认 95% <span class="tier-angle" data-tier-angle="95"></span></button><button type="button" data-p="99" title="舒适：99% 日常频率覆盖；点选后仍可自由调整">舒适 99% <span class="tier-angle" data-tier-angle="99"></span></button><button type="button" data-p="99.9" title="最大：99.9% 日常频率覆盖，再往上为最后 0.1% 付费；点选后仍可自由调整">最大 99.9% <span class="tier-angle" data-tier-angle="99.9"></span></button></div>
+          <div class="rec-tier-note" id="c6-rec-tier-note">推荐档只是起点：角度按当前字重、语境补偿开关和读者参数实时算，不写死；点选后拖滑杆、改覆盖率或改 CPS 视角都可自由调整。</div>
         </div>
         <div class="ccol ccol-cps">
           <div class="ccol-title">CPS 视角</div>
@@ -3176,7 +3184,7 @@
             <li><b>D（能缩多小还认得出的比例）</b> = 识别下限 ÷ θ。D 大不一定难认；判断难不难，要看识别下限的绝对值。</li>
             <li><b>MAR 来自顶部基础视力气泡</b>：标准视力 × 阅读环境修正（调节/光照/对比/时间/运动/用眼/方式），比直接选一个标准视力更贴近真实阅读。</li>
             <li><b>非 Regular 的 CPS 是条件值</b>：K = 3.4 只在 Regular 上有文献锚点，未随字重实测，其余字重暂借用同一 K。</li>
-            <li><b>语境补偿（日常文章）</b>：每字有自己的日常文章补偿百分比（如赢 Regular 19.1%、般 23.5%、一 2.2%），带不确定带，属条件值（系数约定值、无真人锚）。开关<b>默认关</b>：不选时完全不生效，显示孤立 CPS 主值；只有在本页选中「语境补偿」时才按 CPS×(1−补偿%/100) 生效。</li>
+            <li><b>语境补偿（日常文章）</b>：每字有自己的日常文章补偿百分比（如赢 Regular 19.1%、般 23.5%、一 2.2%），带不确定带，属条件值（系数约定值、无真人锚）。开关<b>默认选中</b>：初始即按 CPS×(1−补偿%/100) 生效；取消选中则完全不生效，显示孤立 CPS 主值。</li>
             <li><b>人群档位</b>：u 成人标准档 = 0.88；老年档知识利用率同成人，差别走 MAR 倍率。自己实测了视力时，直接调 MAR 更准。</li>
             <li><b>范围</b>：Noto Sans SC、8105 字（通用规范一级 3500 + 扩展新增 4605）；查不到的字不在此字表内。</li>
           </ul>
@@ -6773,6 +6781,37 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     for(const p of pairs){s+=p.f;if(s>=target)return Math.ceil(p.c*100)/100;}
     return XMAX;
   }
+  // 推荐四档（最小/默认/舒适/最大）：只定覆盖率起点，角度按当前字重分别反推；
+  // 随语境补偿开关、MAR/u/K 变化实时更新，用户点选后仍可用滑杆/输入框/红线自由调整。
+  const REC_TIERS=[90,95,99,99.9];
+  let _tierCache={key:null,angles:null};
+  function recTierAngles(w){
+    const key=[w,S.mar,S.u,K,useComp()?1:0].join('|');
+    if(_tierCache.key===key)return _tierCache.angles;
+    const ca=cpsArray(w);
+    const pairs=ca.keys.map((k,i)=>({c:ca.arr[i],f:DB[k].freq||0})).sort((a,b)=>a.c-b.c);
+    const angles={};let s=0,ti=0;
+    for(const pr of pairs){
+      s+=pr.f;
+      while(ti<REC_TIERS.length&&s>=REC_TIERS[ti]){angles[REC_TIERS[ti]]=Math.ceil(pr.c*100)/100;ti++;}
+      if(ti>=REC_TIERS.length)break;
+    }
+    while(ti<REC_TIERS.length){angles[REC_TIERS[ti]]=XMAX;ti++;}
+    _tierCache={key:key,angles:angles};
+    return angles;
+  }
+  function renderRecTiers(thr){
+    const angles=recTierAngles(COVW);
+    document.querySelectorAll('#c6-freqcov-quick button[data-p]').forEach(b=>{
+      const p=parseFloat(b.dataset.p),a=angles[p];
+      const el=b.querySelector('[data-tier-angle]');
+      if(el&&isFinite(a))el.textContent='≈'+f(a,1)+'′';
+      const on=isFinite(a)&&Math.abs(thr-a)<=0.05;
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    const note=g6('c6-rec-tier-note');
+    if(note)note.textContent='推荐档只是起点：当前 '+WN[COVW]+' '+COVW+'、语境补偿'+(useComp()?'开':'关')+'，角度实时反推不写死；点选后拖滑杆、改覆盖率或改 CPS 视角都可自由调整。';
+  }
   const fmtPct=(v,d)=>(v||0).toFixed(d===undefined?2:d)+'%';
   const W=[400,500,700,900];
   const WN={400:'Regular',500:'Medium',700:'Bold',900:'Black'};
@@ -6792,7 +6831,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
   ];
   const S={ch:'赢',w:400,mar:1,u:0.88,dist:40};
   let scaleMode='relative';   // 字形显示方式：relative（相对比例对比） | real（真实 1:1 大小）
-  // 日常文章语境补偿：仅用户选中开关时生效（默认关）；生效时每字 CPS ×(1-ctxPct/100)，ctxPct 为逐字日常补偿百分比（条件值+不确定带）
+  // 日常文章语境补偿：开关默认选中、初始生效，用户可取消；生效时每字 CPS ×(1-ctxPct/100)，ctxPct 为逐字日常补偿百分比（条件值+不确定带）
   const useComp=()=>!!(g6('c6-comp')&&g6('c6-comp').checked);
   const f=(x,d)=>(+x).toFixed(d==null?2:d);
   const mm=(a,cm)=>cm*10*Math.tan(a/60*Math.PI/180);
@@ -6907,7 +6946,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     let meta='<span>D = <b>'+f(v.D,3)+'</b>，即缩到完全看清大小的 <b>'+Math.round(v.D*100)+'%</b> 还认得出</span>'
       +'<span>成人标准档 CPS <b>'+f(v.cps_adult,1)+'′</b>，'+pctText+'</span>';
     const cd=DB[S.ch];
-    if(v.ctxPct>0)meta+='<span title="日常文章上下文补偿百分比（条件值+不确定带）；开关默认关，选中才生效">日常语境补偿 <b>'+f(v.ctxPct,1)+'%</b><span style="color:var(--c-text-3)">（'+f(v.ctxPctLo,1)+'–'+f(v.ctxPctHi,1)+'%）</span>'+(useComp()?' <span class="c6-badge">已生效</span>':'（未生效）')+'</span>';
+    if(v.ctxPct>0)meta+='<span title="日常文章上下文补偿百分比（条件值+不确定带）；开关默认选中，取消则不生效">日常语境补偿 <b>'+f(v.ctxPct,1)+'%</b><span style="color:var(--c-text-3)">（'+f(v.ctxPctLo,1)+'–'+f(v.ctxPctHi,1)+'%）</span>'+(useComp()?' <span class="c6-badge">已生效</span>':'（未生效）')+'</span>';
     meta+=nb?'<span>最易混淆：<b style="font-size:1.15rem">'+nb+'</b>（'+tp+'）</span>':'<span>'+tp+'</span>';
     if(S.w!==400)meta+='<span class="c6-badge">条件值</span><span style="color:var(--c-text-3)">K 未随字重实测，此 CPS 借用 Regular 的 K</span>';
     g6('c6-herometa').innerHTML=meta;
@@ -7044,7 +7083,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     const arr=keys.map(c=>{
       const r=DB[c][String(w)];
       let v=r.theta*S.mar*(1-S.u*(1-r.D))*K;
-      if(comp&&r.ctxPct>0)v*=(1-r.ctxPct/100);   // 选中才计入日常文章逐字补偿百分比（条件值）；默认关不生效
+      if(comp&&r.ctxPct>0)v*=(1-r.ctxPct/100);   // 选中才计入日常文章逐字补偿百分比（条件值）；开关默认选中，取消不生效
       return v;
     });
     _cpsCache={w:w,mar:S.mar,u:S.u,k:K,comp:comp,arr:arr,keys:keys};
@@ -7086,6 +7125,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     const fcInput=g6('c6-freqcov-input');
     if(fcInput&&document.activeElement!==fcInput&&!_freqEditing)fcInput.value=fv+'%';
     if(g6('c6-freqcov-range'))g6('c6-freqcov-range').value=String(Math.min(99.95,freqHit));
+    renderRecTiers(thr);   // 四档角度随当前字重/补偿/读者参数刷新；高亮仅表示当前正落在该起点
     // 字重同步（全页唯一字重源）：隐藏 select + 右上角弹框里的单选按钮高亮
     const wSel=g6('c6-weight-sel');if(wSel&&String(wSel.value)!==String(COVW))wSel.value=String(COVW);
     document.querySelectorAll('#c6-weight-opts button').forEach(b=>b.classList.toggle('on',String(b.dataset.w)===String(COVW)));
@@ -7512,7 +7552,7 @@ loadArticle('story');setSizeMM(sizeMM,'init');
       CHARTMODE=CHARTMODE==='count'?'freq':'count';
       renderHz();
     });
-    // 语境补偿开关（默认关）：选中才在本页生效（单字/四字重/全表/覆盖率），不选完全不生效
+    // 语境补偿开关（默认选中）：初始在本页生效（单字/四字重/全表/覆盖率），取消则完全不生效
     if(g6('c6-comp'))g6('c6-comp').addEventListener('change',()=>{render();renderHz();});
     // 结果输入框：直接改 CPS → 反向回填频率覆盖率（与滑杆反推互为逆操作）
     const cpsEl=g6('c6-cps-val');
@@ -7625,6 +7665,8 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     renderHz();
     // MAR/u 现由顶部观看者列表统一提供：初始化由观看者模块回调驱动（SEE_applyViewer）
     if(window.SEE_initViewers)window.SEE_initViewers();
+    // 起点落在推荐「默认 95%」：按当前观看者与字重反推角度（不写死），之后以调整为主
+    TARGET_CPS=cpsForFreqCov(95,COVW);renderHz();
     g6('c6-loading').hidden=true;
     g6('c6-content').hidden=false;
   }
