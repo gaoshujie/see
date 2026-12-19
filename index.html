@@ -2248,7 +2248,7 @@
             <span class="field-ico"><svg viewBox="0 0 1024 1024"><path d="M820.736 171.4176l-175.2832 109.5424A407.8848 407.8848 0 0 1 716.8 512c0 85.6832-26.368 165.2736-71.3728 231.0144l175.2832 109.568-54.272 86.8352L82.6112 512 766.464 84.5824l54.272 86.8352zM275.7888 512l282.7008 176.6656A305.5616 305.5616 0 0 0 614.4256 512c0-65.792-20.6848-126.72-55.936-176.6912L275.7888 512z"/></svg></span>
             <input type="number" id="in-angle" step="1">
             
-            <span class="unit-wrap"><select id="u-angle"><optgroup label="角度"><option value="degrees">度 °</option><option value="radians">弧度 rad</option><option value="arcminutes">角分 ′</option><option value="arcseconds">角秒 ″</option></optgroup><optgroup label="参考单位"><option value="refpixels">参考像素 px</option><option value="dmm">dmm (1mm@1m)</option></optgroup></select><span class="unit-face" id="face-angle">角分</span></span>
+            <span class="unit-wrap"><select id="u-angle"><optgroup label="角度"><option value="arcseconds">角秒 ″</option><option value="arcminutes">角分 ′</option><option value="degrees">度 °</option><option value="radians">弧度 rad</option></optgroup><optgroup label="参考单位"><option value="refpixels">参考像素 px</option><option value="dmm">dmm (1mm@1m)</option></optgroup></select><span class="unit-face" id="face-angle">角分</span></span>
           </div>
         </div>
         <div class="ctrl" data-k="distance">
@@ -2257,7 +2257,7 @@
             <span class="field-ico"><svg viewBox="0 0 1024 1024"><path d="M993.9968 512l-240.9984 240.9984-72.3968-72.3968L798.0032 563.2H225.9968l117.4016 117.4016-72.3968 72.3968L30.0032 512l240.9984-240.9984 72.3968 72.3968L225.9968 460.8h572.0064l-117.4016-117.4016 72.3968-72.3968L993.9968 512z"/></svg></span>
             <input type="number" id="in-distance" step="1">
             
-            <span class="unit-wrap"><select id="u-distance"><optgroup label="长度 · 公制"><option value="millimeters">毫米 mm</option><option value="centimeters">厘米 cm</option><option value="meters">米 m</option><option value="kilometers">千米 km</option></optgroup><optgroup label="长度 · 英制/印刷"><option value="inches">英寸 in</option><option value="feet">英尺 ft</option><option value="yards">码 yd</option><option value="miles">英里 mi</option><option value="points">点 pt</option><option value="picas">皮卡 pc</option><option value="lightyears">光年 ly</option></optgroup></select><span class="unit-face" id="face-distance">mm</span></span>
+            <span class="unit-wrap"><select id="u-distance"><optgroup label="长度"><option value="points">点 pt</option><option value="millimeters">毫米 mm</option><option value="picas">皮卡 pc</option><option value="centimeters">厘米 cm</option><option value="inches">英寸 in</option><option value="feet">英尺 ft</option><option value="yards">码 yd</option><option value="meters">米 m</option><option value="kilometers">千米 km</option><option value="miles">英里 mi</option></optgroup></select><span class="unit-face" id="face-distance">mm</span></span>
           </div>
         </div>
         <div class="ctrl" data-k="size">
@@ -2266,7 +2266,7 @@
             <span class="field-ico"><svg viewBox="0 0 1024 1024"><path d="M558.7968 128H563.2v4.4032l189.7984 189.7984-72.3968 72.3968L563.2 277.1968v469.6064l117.4016-117.4016 72.3968 72.3968L563.2 891.5968V896h-4.4032L512 942.7968 465.2032 896H460.8v-4.4032l-189.7984-189.7984 72.3968-72.3968L460.8 746.8032V277.1968l-117.4016 117.4016-72.3968-72.3968L460.8 132.4032V128h4.4032L512 81.2032 558.7968 128z"/></svg></span>
             <input type="number" id="in-size" step="1">
             
-            <span class="unit-wrap"><select id="u-size" title="像素随当前设备逻辑像素尺寸变化，切换设备后自动重算"><optgroup label="长度 · 公制"><option value="millimeters">毫米 mm</option><option value="centimeters">厘米 cm</option><option value="meters">米 m</option><option value="kilometers">千米 km</option></optgroup><optgroup label="长度 · 英制/印刷"><option value="inches">英寸 in</option><option value="feet">英尺 ft</option><option value="yards">码 yd</option><option value="miles">英里 mi</option><option value="points">点 pt</option><option value="picas">皮卡 pc</option><option value="lightyears">光年 ly</option></optgroup><optgroup label="当前设备"><option value="pixels">像素 px（逻辑）</option></optgroup></select><span class="unit-face" id="face-size">mm</span></span>
+            <span class="unit-wrap"><select id="u-size" title="像素随当前设备逻辑像素尺寸变化，切换设备后自动重算"><optgroup label="长度"><option value="points">点 pt</option><option value="millimeters">毫米 mm</option><option value="picas">皮卡 pc</option><option value="centimeters">厘米 cm</option><option value="inches">英寸 in</option><option value="feet">英尺 ft</option><option value="yards">码 yd</option><option value="meters">米 m</option><option value="kilometers">千米 km</option><option value="miles">英里 mi</option></optgroup><optgroup label="当前设备"><option value="pixels">像素 px（逻辑）</option></optgroup></select><span class="unit-face" id="face-size">mm</span></span>
           </div>
         </div>
       </div>
@@ -3282,9 +3282,9 @@
 <script>
 (function(){
 'use strict';
-const LEN={millimeters:.001,centimeters:.01,meters:1,kilometers:1000,inches:.0254,feet:.3048,yards:.9144,miles:1609.344,lightyears:9.4607e15,points:.0254/72,picas:.0254/6};
+const LEN={points:.0254/72,millimeters:.001,picas:.0254/6,centimeters:.01,inches:.0254,feet:.3048,yards:.9144,meters:1,kilometers:1000,miles:1609.344};
 const ANG={arcseconds:Math.PI/648000,arcminutes:Math.PI/10800,degrees:Math.PI/180,radians:1,dmm:.001,refpixels:.000372};
-const LL={millimeters:'毫米 mm',centimeters:'厘米 cm',meters:'米 m',kilometers:'千米 km',inches:'英寸 in',feet:'英尺 ft',yards:'码 yd',miles:'英里 mi',lightyears:'光年 ly',points:'点 pt',picas:'皮卡 pc',pixels:'逻辑像素 px'};
+const LL={points:'点 pt',millimeters:'毫米 mm',picas:'皮卡 pc',centimeters:'厘米 cm',inches:'英寸 in',feet:'英尺 ft',yards:'码 yd',meters:'米 m',kilometers:'千米 km',miles:'英里 mi',pixels:'逻辑像素 px'};
 const AL={arcseconds:'角秒 ″',arcminutes:'角分 ′',degrees:'度 °',radians:'弧度 rad',dmm:'dmm (1mm@1m)',refpixels:'参考像素'};
 const KEYS=['distance','size','angle'];
 // 物理区间（内部基础单位：距离/高度=米，视角=弧度）
@@ -4198,8 +4198,8 @@ function drawShowTri(sc, ang, sdDistM, imDistM, imgHmm, dispHmm){
 
 // 单位下拉收起时显示的数学符号（展开列表仍用中文 option 文字）
 const UNIT_FACE={degrees:'°',radians:'rad',arcminutes:'′',arcseconds:'″',refpixels:'px',dmm:'dmm',
-  millimeters:'mm',centimeters:'cm',meters:'m',kilometers:'km',inches:'in',feet:'ft',yards:'yd',
-  miles:'mi',points:'pt',picas:'pc',lightyears:'ly',pixels:'px'};
+  points:'pt',millimeters:'mm',picas:'pc',centimeters:'cm',inches:'in',feet:'ft',yards:'yd',
+  meters:'m',kilometers:'km',miles:'mi',pixels:'px'};
 // 视角单位收起时显示中文文字（距离/高度仍用符号）；展开列表保持原中文 option 不变
 const UNIT_FACE_CN={degrees:'度',radians:'弧度',arcminutes:'角分',arcseconds:'角秒',refpixels:'参考像素',dmm:'dmm'};
 function syncUnitFace(k){
