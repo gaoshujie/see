@@ -2109,6 +2109,9 @@
   #page-read #bubble-rd-text .rd-stepper button:hover span{background:#e5e7eb}
 
   #page-read #bubble-rd-text select{padding-right:18px;background-position:right 5px center}
+
+  #page-read #bubble-rd-text .rd-stepper button{height:13px}
+  #page-read #bubble-rd-text .rd-stepper button span{height:8px;display:block}
 </style>
 </head>
 <body>
@@ -8129,7 +8132,7 @@ document.querySelectorAll('.rd-ico-drag').forEach(function(el){
 document.querySelectorAll('#bubble-rd-text .rd-numwrap input').forEach(function(inp){
   if(inp.type==='range')return;
   var st=document.createElement('span');st.className='rd-stepper';
-  st.innerHTML='<button type="button" class="up"><span><svg width="10" height="8" viewBox="0 0 10 8"><path d="M2 5.5L5 2L8 5.5H2Z" fill="currentColor"/></svg></span></button><button type="button" class="down"><span><svg width="10" height="8" viewBox="0 0 10 8" style="transform:scaleY(-1)"><path d="M2 5.5L5 2L8 5.5H2Z" fill="currentColor"/></svg></span></button>';
+  st.innerHTML='<button type="button" class="up"><span><svg width="12" height="8" viewBox="0 0 12 8"><path d="M3 5.5L6 2L9 5.5H3Z" fill="currentColor"/></svg></span></button><button type="button" class="down"><span><svg width="12" height="8" viewBox="0 0 12 8" style="transform:scaleY(-1)"><path d="M3 5.5L6 2L9 5.5H3Z" fill="currentColor"/></svg></span></button>';
   inp.after(st);
   st.querySelector('.up').onclick=function(){inp.value=(parseFloat(inp.value)||0)+1;inp.dispatchEvent(new Event('input',{bubbles:true}));};
   st.querySelector('.down').onclick=function(){inp.value=(parseFloat(inp.value)||0)-1;inp.dispatchEvent(new Event('input',{bubbles:true}));};
