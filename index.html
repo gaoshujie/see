@@ -1995,6 +1995,17 @@
   :where(.topnav .tab){font-weight:600}
   :where(.topnav .tab.active){color:var(--ws-accent)}
 
+
+  /* 样板：锁常驻标签旁（纯线框无背景）+ 锁定整框灰底 */
+  .left .label-row{display:flex;align-items:center;justify-content:center;gap:8px}
+  .left .label-row .ulock{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #c3cad6;border-radius:6px;background:transparent;color:#94a3b8;cursor:pointer;padding:0;opacity:1}
+  .left .label-row .ulock:hover{border-color:#94a3b8;color:#4b5563;background:transparent}
+  .left .label-row .ulock.on{background:#1257f5;border-color:#1257f5;color:#fff}
+  .left .label-row .ulock svg{width:16px;height:16px;display:block}
+  .left .label-row .ulock .ic-lock{display:none}
+  .left .label-row .ulock.on .ic-unlock{display:none}
+  .left .label-row .ulock.on .ic-lock{display:block}
+  .left .cell.is-locked{--cell-bg:#eef0f3;--cell-bd:#d7dbe2;border-width:1px}
 </style>
 </head>
 <body>
@@ -2177,29 +2188,29 @@
     <div class="panel vizpanel">
       <div class="ctrlrow">
         <div class="ctrl" data-k="angle">
-          <div class="field-label" data-drag="angle">视角</div>
+          <div class="label-row"><div class="field-label">视角</div><button class="ulock" data-k="angle" title="锁定此量（最多锁一个）"></button></div>
           <div class="cell" id="cell-angle" title="点数字直接输入；按住左侧图标左右拖动调节视角">
             <span class="field-ico"><svg viewBox="0 0 1024 1024"><path d="M820.736 171.4176l-175.2832 109.5424A407.8848 407.8848 0 0 1 716.8 512c0 85.6832-26.368 165.2736-71.3728 231.0144l175.2832 109.568-54.272 86.8352L82.6112 512 766.464 84.5824l54.272 86.8352zM275.7888 512l282.7008 176.6656A305.5616 305.5616 0 0 0 614.4256 512c0-65.792-20.6848-126.72-55.936-176.6912L275.7888 512z"/></svg></span>
             <input type="number" id="in-angle" step="1">
-            <button class="ulock" data-k="angle" title="锁定此量（最多锁一个）"></button>
+            
             <span class="unit-wrap"><select id="u-angle"><optgroup label="角度"><option value="degrees">度 °</option><option value="radians">弧度 rad</option><option value="arcminutes">角分 ′</option><option value="arcseconds">角秒 ″</option></optgroup><optgroup label="参考单位"><option value="refpixels">参考像素 px</option><option value="dmm">dmm (1mm@1m)</option></optgroup></select><span class="unit-face" id="face-angle">角分</span></span>
           </div>
         </div>
         <div class="ctrl" data-k="distance">
-          <div class="field-label" data-drag="distance">距离</div>
+          <div class="label-row"><div class="field-label">距离</div><button class="ulock" data-k="distance" title="锁定此量（最多锁一个）"></button></div>
           <div class="cell" id="cell-distance" title="点数字直接输入；按住左侧图标左右拖动调节距离">
             <span class="field-ico"><svg viewBox="0 0 1024 1024"><path d="M993.9968 512l-240.9984 240.9984-72.3968-72.3968L798.0032 563.2H225.9968l117.4016 117.4016-72.3968 72.3968L30.0032 512l240.9984-240.9984 72.3968 72.3968L225.9968 460.8h572.0064l-117.4016-117.4016 72.3968-72.3968L993.9968 512z"/></svg></span>
             <input type="number" id="in-distance" step="1">
-            <button class="ulock" data-k="distance" title="锁定此量（最多锁一个）"></button>
+            
             <span class="unit-wrap"><select id="u-distance"><optgroup label="长度 · 公制"><option value="millimeters">毫米 mm</option><option value="centimeters">厘米 cm</option><option value="meters">米 m</option><option value="kilometers">千米 km</option></optgroup><optgroup label="长度 · 英制/印刷"><option value="inches">英寸 in</option><option value="feet">英尺 ft</option><option value="yards">码 yd</option><option value="miles">英里 mi</option><option value="points">点 pt</option><option value="picas">皮卡 pc</option><option value="lightyears">光年 ly</option></optgroup></select><span class="unit-face" id="face-distance">mm</span></span>
           </div>
         </div>
         <div class="ctrl" data-k="size">
-          <div class="field-label" data-drag="size">高度</div>
+          <div class="label-row"><div class="field-label">高度</div><button class="ulock" data-k="size" title="锁定此量（最多锁一个）"></button></div>
           <div class="cell" id="cell-size" title="点数字直接输入；按住左侧图标左右拖动调节高度">
             <span class="field-ico"><svg viewBox="0 0 1024 1024"><path d="M558.7968 128H563.2v4.4032l189.7984 189.7984-72.3968 72.3968L563.2 277.1968v469.6064l117.4016-117.4016 72.3968 72.3968L563.2 891.5968V896h-4.4032L512 942.7968 465.2032 896H460.8v-4.4032l-189.7984-189.7984 72.3968-72.3968L460.8 746.8032V277.1968l-117.4016 117.4016-72.3968-72.3968L460.8 132.4032V128h4.4032L512 81.2032 558.7968 128z"/></svg></span>
             <input type="number" id="in-size" step="1">
-            <button class="ulock" data-k="size" title="锁定此量（最多锁一个）"></button>
+            
             <span class="unit-wrap"><select id="u-size" title="像素随当前设备逻辑像素尺寸变化，切换设备后自动重算"><optgroup label="长度 · 公制"><option value="millimeters">毫米 mm</option><option value="centimeters">厘米 cm</option><option value="meters">米 m</option><option value="kilometers">千米 km</option></optgroup><optgroup label="长度 · 英制/印刷"><option value="inches">英寸 in</option><option value="feet">英尺 ft</option><option value="yards">码 yd</option><option value="miles">英里 mi</option><option value="points">点 pt</option><option value="picas">皮卡 pc</option><option value="lightyears">光年 ly</option></optgroup><optgroup label="当前设备"><option value="pixels">像素 px（逻辑）</option></optgroup></select><span class="unit-face" id="face-size">mm</span></span>
           </div>
         </div>
