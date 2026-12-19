@@ -2057,6 +2057,9 @@
   #page-read #bubble-rd-text .rd-sel{width:100%}
   #page-read #bubble-rd-text .rd-numwrap{width:100%}
   #page-read #bubble-rd-text .rd-pills-icons{width:50%}
+
+  #page-read #bubble-rd-text .rd-preset-btn{height:26px}
+  #page-read #bubble-rd-text .rd-unit-pct{color:#94a3b8;font-size:12px;padding-right:8px}
 </style>
 </head>
 <body>
@@ -2947,19 +2950,19 @@
             <div class="rd-group">段落</div>
             <div class="rd-row2"><div class="rd-field">
               <div class="rd-lab"><span>行高</span><b id="rd-lh-val" hidden>1.6</b></div>
-              <div class="rd-numwrap"><input type="range" id="rd-lh" min="1" max="3" step="0.05" value="1.6"><span class="rd-ico-drag" data-target="rd-lh-num" title="按住左右拖动调节">A↕</span><input type="number" id="rd-lh-num" value="1.6" min="1" max="3" step="0.05"></div>
+              <div class="rd-numwrap"><input type="range" id="rd-lh" min="1" max="3" step="0.05" value="1.6"><span class="rd-ico-drag" data-target="rd-lh-num" title="按住左右拖动调节">A↕</span><input type="number" id="rd-lh-num" value="1.6" min="1" max="3" step="0.05"><span class="rd-unit-pct">%</span></div>
             </div>
             <div class="rd-field">
               <div class="rd-lab"><span>字间距</span><b id="rd-ls-val" hidden>0</b></div>
-              <div class="rd-numwrap"><input type="range" id="rd-ls" min="-0.1" max="0.5" step="0.01" value="0"><span class="rd-ico-drag" data-target="rd-ls-num" title="按住左右拖动调节">|A|</span><input type="number" id="rd-ls-num" value="0" min="-0.1" max="0.5" step="0.01"></div>
+              <div class="rd-numwrap"><input type="range" id="rd-ls" min="-0.1" max="0.5" step="0.01" value="0"><span class="rd-ico-drag" data-target="rd-ls-num" title="按住左右拖动调节">|A|</span><input type="number" id="rd-ls-num" value="0" min="-0.1" max="0.5" step="0.01"><span class="rd-unit-pct">%</span></div>
             </div>
             </div><div class="rd-row2"><div class="rd-field">
               <div class="rd-lab"><span>段间距</span><b id="rd-para-val" hidden>0.8</b></div>
-              <div class="rd-numwrap"><input type="range" id="rd-para" min="0" max="3" step="0.1" value="0.8"><span class="rd-ico-drag" data-target="rd-para-num" title="按住左右拖动调节">¶</span><input type="number" id="rd-para-num" value="0.8" min="0" max="3" step="0.1"></div>
+              <div class="rd-numwrap"><input type="range" id="rd-para" min="0" max="3" step="0.1" value="0.8"><span class="rd-ico-drag" data-target="rd-para-num" title="按住左右拖动调节">¶</span><input type="number" id="rd-para-num" value="0.8" min="0" max="3" step="0.1"><select id="rd-para-unit" title="段间距单位"><option value="%">%</option><option value="mm">mm</option><option value="px">px</option></select></div>
             </div>
             <div class="rd-field">
               <div class="rd-lab"><span>首行缩进</span><b id="rd-indent-val" hidden>0</b></div>
-              <div class="rd-numwrap"><input type="range" id="rd-indent" min="0" max="4" step="0.1" value="0"><span class="rd-ico-drag" data-target="rd-indent-num" title="按住左右拖动调节">→|</span><input type="number" id="rd-indent-num" value="0" min="0" max="4" step="0.1"></div>
+              <div class="rd-numwrap"><input type="range" id="rd-indent" min="0" max="4" step="0.1" value="0"><span class="rd-ico-drag" data-target="rd-indent-num" title="按住左右拖动调节">→|</span><input type="number" id="rd-indent-num" value="0" min="0" max="4" step="0.1"><span class="rd-unit-pct">%</span></div>
             </div>
             </div><div class="rd-field">
               <div class="rd-lab"><span>对齐</span></div>
@@ -8050,7 +8053,7 @@ document.querySelectorAll('.rd-ico-drag').forEach(function(el){
   el.addEventListener('pointerdown',function(e){
     var inp=document.getElementById(el.dataset.target);if(!inp)return;
     var x0=e.clientX,v0=parseFloat(inp.value)||0;
-    function mv(ev){inp.value=Math.round(v0+(ev.clientX-x0));inp.dispatchEvent(new Event('input',{bubbles:true}));}
+    function mv(ev){var nv=Math.round(v0+(ev.clientX-x0));if(inp.min!=='')nv=Math.max(parseFloat(inp.min),nv);if(inp.max!=='')nv=Math.min(parseFloat(inp.max),nv);inp.value=nv;inp.dispatchEvent(new Event('input',{bubbles:true}));}
     function up(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);}
     addEventListener('pointermove',mv);addEventListener('pointerup',up);
   });
