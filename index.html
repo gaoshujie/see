@@ -6763,8 +6763,16 @@ function bindPair(rid,nid){
   r.addEventListener('input',e=>upd(e.target.value));
   n.addEventListener('input',e=>upd(e.target.value));
 }
-bindPair('rd-lh','rd-lh-num');bindPair('rd-ls','rd-ls-num');
-bindPair('rd-para','rd-para-num');bindPair('rd-indent','rd-indent-num');
+// 百分比显示：行高/字距/段间距/首行缩进数字框显示 %（值=倍数×100），内部仍用倍数
+function bindPercent(rid,nid){
+  const r=$(rid),n=$(nid);
+  n.min=r.min*100;n.max=r.max*100;n.step=r.step*100;n.value=Math.round(r.value*100);
+  n.title='百分比（字号的百分之几）';
+  r.addEventListener('input',e=>{n.value=Math.round(e.target.value*100);render();});
+  n.addEventListener('input',e=>{r.value=e.target.value/100;render();});
+}
+bindPercent('rd-lh','rd-lh-num');bindPercent('rd-ls','rd-ls-num');
+bindPercent('rd-para','rd-para-num');bindPercent('rd-indent','rd-indent-num');
 // 字重 / 对齐 pill
 function bindPills(boxId,attr,stateKey){
   const box=$(boxId);if(!box)return;
