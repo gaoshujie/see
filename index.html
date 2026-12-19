@@ -2047,6 +2047,10 @@
 
   #page-read #bubble-rd-text .rd-row2{display:flex;gap:12px}
   #page-read #bubble-rd-text .rd-row2 .rd-field{flex:1;min-width:0}
+
+  #page-read #bubble-rd-text .rd-numwrap{background:#f3f4f6;border-radius:4px;height:26px;align-items:center;padding-left:6px}
+  #page-read #bubble-rd-text .rd-numwrap input[type=number]{background:transparent;height:26px}
+  #page-read #bubble-rd-text .rd-ico-drag{color:#64748b;cursor:ew-resize;user-select:none;width:30px;text-align:center;font-size:12px;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -2900,7 +2904,7 @@
             <div class="sec-title">文字细节 <span class="tag2">只影响版心内的排版</span></div>
             <!-- 字符 -->
             <div class="rd-group">字符</div>
-            <div class="rd-field">
+            <div class="rd-row2"><div class="rd-field">
               <div class="rd-lab"><span>字体</span></div>
               <select class="rd-sel" id="rd-font">
                 <option value="'Noto Sans SC',sans-serif">Noto Sans SC（黑体）</option>
@@ -2919,7 +2923,7 @@
                 <option value="700">粗</option>
               </select>
             </div>
-            <div class="rd-field">
+            </div><div class="rd-field">
               <div class="rd-lab"><span>字号</span><b id="rd-size-mm2" hidden>—</b></div>
               <div class="rd-size-row">
                 <div class="rd-size-field" title="拖动左侧图标微调，或直接输入数值">
@@ -2937,19 +2941,19 @@
             <div class="rd-group">段落</div>
             <div class="rd-row2"><div class="rd-field">
               <div class="rd-lab"><span>行高</span><b id="rd-lh-val" hidden>1.6</b></div>
-              <div class="rd-numwrap"><input type="range" id="rd-lh" min="1" max="3" step="0.05" value="1.6"><input type="number" id="rd-lh-num" value="1.6" min="1" max="3" step="0.05"></div>
+              <div class="rd-numwrap"><input type="range" id="rd-lh" min="1" max="3" step="0.05" value="1.6"><span class="rd-ico-drag" data-target="rd-lh-num" title="按住左右拖动调节">A↕</span><input type="number" id="rd-lh-num" value="1.6" min="1" max="3" step="0.05"></div>
             </div>
             <div class="rd-field">
               <div class="rd-lab"><span>字间距</span><b id="rd-ls-val" hidden>0</b></div>
-              <div class="rd-numwrap"><input type="range" id="rd-ls" min="-0.1" max="0.5" step="0.01" value="0"><input type="number" id="rd-ls-num" value="0" min="-0.1" max="0.5" step="0.01"></div>
+              <div class="rd-numwrap"><input type="range" id="rd-ls" min="-0.1" max="0.5" step="0.01" value="0"><span class="rd-ico-drag" data-target="rd-ls-num" title="按住左右拖动调节">|A|</span><input type="number" id="rd-ls-num" value="0" min="-0.1" max="0.5" step="0.01"></div>
             </div>
             </div><div class="rd-row2"><div class="rd-field">
               <div class="rd-lab"><span>段间距</span><b id="rd-para-val" hidden>0.8</b></div>
-              <div class="rd-numwrap"><input type="range" id="rd-para" min="0" max="3" step="0.1" value="0.8"><input type="number" id="rd-para-num" value="0.8" min="0" max="3" step="0.1"></div>
+              <div class="rd-numwrap"><input type="range" id="rd-para" min="0" max="3" step="0.1" value="0.8"><span class="rd-ico-drag" data-target="rd-para-num" title="按住左右拖动调节">¶</span><input type="number" id="rd-para-num" value="0.8" min="0" max="3" step="0.1"></div>
             </div>
             <div class="rd-field">
               <div class="rd-lab"><span>首行缩进</span><b id="rd-indent-val" hidden>0</b></div>
-              <div class="rd-numwrap"><input type="range" id="rd-indent" min="0" max="4" step="0.1" value="0"><input type="number" id="rd-indent-num" value="0" min="0" max="4" step="0.1"></div>
+              <div class="rd-numwrap"><input type="range" id="rd-indent" min="0" max="4" step="0.1" value="0"><span class="rd-ico-drag" data-target="rd-indent-num" title="按住左右拖动调节">→|</span><input type="number" id="rd-indent-num" value="0" min="0" max="4" step="0.1"></div>
             </div>
             </div><div class="rd-field">
               <div class="rd-lab"><span>对齐</span></div>
@@ -8033,6 +8037,18 @@ loadArticle('story');setSizeMM(sizeMM,'init');
   function boot(){if(booted)return;booted=true;bind();renderList();applyActive();}
   boot();
 })();
+</script>
+
+<script>
+document.querySelectorAll('.rd-ico-drag').forEach(function(el){
+  el.addEventListener('pointerdown',function(e){
+    var inp=document.getElementById(el.dataset.target);if(!inp)return;
+    var x0=e.clientX,v0=parseFloat(inp.value)||0;
+    function mv(ev){inp.value=Math.round(v0+(ev.clientX-x0));inp.dispatchEvent(new Event('input',{bubbles:true}));}
+    function up(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);}
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);
+  });
+});
 </script>
 </body>
 </html>
