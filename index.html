@@ -2061,6 +2061,7 @@
   #page-read #bubble-rd-text .rd-preset-btn{height:26px}
   #page-read #bubble-rd-text .rd-unit-pct{color:#94a3b8;font-size:12px;padding-right:8px}
 </style>
+<link rel="stylesheet" href="component-library/see-ui.css">
 </head>
 <body>
 <div class="topnav">
@@ -2240,7 +2241,7 @@
 <div class="stage">
   <div class="left">
     <div class="panel vizpanel">
-      <div class="ctrlrow">
+      <div class="ctrlrow see-ui">
         <div class="ctrl" data-k="angle">
           <div class="label-row"><div class="field-label">视角</div><button class="ulock" data-k="angle" title="锁定此量（最多锁一个）"></button></div>
           <div class="cell" id="cell-angle" title="点数字直接输入；按住左侧图标左右拖动调节视角">
@@ -8059,5 +8060,6 @@ document.querySelectorAll('.rd-ico-drag').forEach(function(el){
   });
 });
 </script>
+<script src="component-library/see-ui.js"></script>
 </body>
 </html>
