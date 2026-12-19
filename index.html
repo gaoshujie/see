@@ -2051,6 +2051,12 @@
   #page-read #bubble-rd-text .rd-numwrap{background:#f3f4f6;border-radius:4px;height:26px;align-items:center;padding-left:6px}
   #page-read #bubble-rd-text .rd-numwrap input[type=number]{background:transparent;height:26px}
   #page-read #bubble-rd-text .rd-ico-drag{color:#64748b;cursor:ew-resize;user-select:none;width:30px;text-align:center;font-size:12px;flex-shrink:0}
+
+  /* 面板对齐修正：两列等宽，控件满宽，对齐行占一半 */
+  #page-read #bubble-rd-text .rd-row2 .rd-field{flex:1 1 0}
+  #page-read #bubble-rd-text .rd-sel{width:100%}
+  #page-read #bubble-rd-text .rd-numwrap{width:100%}
+  #page-read #bubble-rd-text .rd-pills-icons{width:50%}
 </style>
 </head>
 <body>
@@ -3268,7 +3274,7 @@
   </div>
 </div>
 
-<script src="cps6-data.js?v=20261219-v431"></script>
+<script src="cps6-data.js?v=20261219-v425"></script>
 <script>
 (function(){
 'use strict';
