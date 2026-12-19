@@ -1734,6 +1734,22 @@ document.querySelectorAll('.field').forEach(field=>{
     const inp=cell.querySelector('input[type=number]');
     if(!ico||!inp||ico.dataset.seeDrag)return;
     ico.dataset.seeDrag='1';
+    /* 步进：与组件库首页面型一致的自定义上下箭头（原生 spin 已隐藏），±1 派发 input */
+    if(!cell.querySelector('.see-stepper')){
+      const st=document.createElement('span');st.className='see-stepper';
+      st.innerHTML='<button type="button" class="up" aria-label="增加"><span class="ic"><svg viewBox="0 0 12 8"><path d="M3 5.5L6 2L9 5.5H3Z" fill="currentColor"/></svg></span></button>'
+        +'<button type="button" class="down" aria-label="减少"><span class="ic"><svg viewBox="0 0 12 8"><path d="M3 2.5L6 6L9 2.5H3Z" fill="currentColor"/></svg></span></button>';
+      const wrap=cell.querySelector('.unit-wrap');
+      if(wrap)cell.insertBefore(st,wrap);else cell.appendChild(st);
+      st.querySelector('.up').addEventListener('click',()=>{if(cell.classList.contains('is-locked'))return;inp.value=String(parseFloat(((parseFloat(inp.value)||0)+1).toFixed(3)));inp.dispatchEvent(new Event('input',{bubbles:true}));});
+      st.querySelector('.down').addEventListener('click',()=>{if(cell.classList.contains('is-locked'))return;inp.value=String(parseFloat(Math.max(0,(parseFloat(inp.value)||0)-1).toFixed(3)));inp.dispatchEvent(new Event('input',{bubbles:true}));});
+    }
+    /* 单位盒宽度=文字宽+左12+距箭头4+箭头16+右10，与组件库 unit-box 一致 */
+    const sel=cell.querySelector('.unit-wrap select'),face=cell.querySelector('.unit-face');
+    if(sel&&face){
+      const syncW=()=>{const c=document.createElement('canvas').getContext('2d');c.font='15px system-ui';sel.style.width=Math.ceil(c.measureText(face.textContent).width+42)+'px';sel.style.minWidth=sel.style.width;sel.style.maxWidth=sel.style.width;};
+      sel.addEventListener('change',()=>setTimeout(syncW,0));syncW();
+    }
     ico.addEventListener('pointerdown',e=>{
       if(e.button!==0||cell.classList.contains('is-locked'))return;
       e.preventDefault();e.stopPropagation();
