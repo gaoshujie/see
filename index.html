@@ -8135,5 +8135,22 @@ document.querySelectorAll('#bubble-rd-text .rd-numwrap input').forEach(function(
   st.querySelector('.down').onclick=function(){inp.value=(parseFloat(inp.value)||0)-1;inp.dispatchEvent(new Event('input',{bubbles:true}));};
 });
 </script>
+
+<script>
+// 段间距单位换算：% / mm / px(本屏实际像素)，切换保持实际间距
+(function(){
+  var unit=document.getElementById('rd-para-unit'),inp=document.getElementById('rd-para-num'),rng=document.getElementById('rd-para');
+  if(!unit||!inp)return;
+  var prev='%';
+  unit.addEventListener('change',function(){
+    var pct=parseFloat(rng.value)*100;
+    var sizeMM=parseFloat(document.getElementById('rd-size2').value)||4.2;
+    if(unit.value==='%')inp.value=Math.round(pct);
+    else if(unit.value==='mm')inp.value=(pct/100*sizeMM).toFixed(2);
+    else inp.value=Math.round(pct/100*sizeMM*96/25.4);
+    prev=unit.value;
+  });
+})();
+</script>
 </body>
 </html>
