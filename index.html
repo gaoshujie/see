@@ -341,8 +341,9 @@
   /* 第三页：文字层级表铺满整个窗口（modularscale 风格） */
   #page-viewdist,#page-read,#page-cps6{height:calc(100vh - 52px);overflow-y:auto}
   /* 层级表列多时允许横向滚动（纵向仍由本容器滚动），左侧标识列用 sticky 固定 */
-  #page-viewdist{overflow:auto}
+  #page-viewdist{--card-r:12px;overflow-y:auto;overflow-x:hidden}
   #page-viewdist .vd-page,#page-read .vd-page{width:100%;max-width:none;margin:0;padding:0 26px 30px}
+  #page-viewdist .vd-page{padding-bottom:96px}
   #page-viewdist .vd-page .panel,#page-read .vd-page .panel{margin-bottom:14px;max-width:720px;margin-left:auto;margin-right:auto}
   #page-viewdist .vd-page footer,#page-read .vd-page footer{font-size:12px;padding:10px 0;max-width:none}
 
@@ -813,8 +814,15 @@
   /* 表头控制条：距离与比例直接驱动表格，放在表格最上方随手可调 */
   /* 底部悬浮控制条：CPS视角 + 层级比例，固定在屏幕底部正中间 */
   /* 用 left/right+margin 居中而非 transform；且不用 backdrop-filter——两者都会创建 containing block 困住 fixed 气泡(比例) */
-  .sc-table-bar{position:fixed;left:0;right:0;bottom:18px;width:max-content;max-width:calc(100vw - 24px);margin-inline:auto;z-index:70;display:flex;flex-wrap:nowrap;align-items:center;gap:22px;padding:10px 16px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(15,23,42,.16)}
+  .sc-table-bar-slot{display:flex;justify-content:flex-start;margin:16px 0 0;min-height:54px}
+  .sc-table-bar{width:100%;max-width:100%;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:22px;padding:10px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--card-r,12px);box-shadow:0 2px 12px rgba(15,23,42,.06)}
+  .sc-table-bar.floating{position:fixed;left:0;right:0;bottom:26px;width:max-content;max-width:calc(100vw - 24px);margin-inline:auto;z-index:70;background:#f8fafc;box-shadow:0 8px 28px rgba(15,23,42,.16)}
   /* 比例气泡相对悬浮条向上弹出 */
+  /* 表格横向滚动条：固定在视口底部，与卡片内部 scrollLeft 双向同步 */
+  .sc-xbar{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);width:min(680px,calc(100vw - 64px));height:8px;z-index:65;display:none;touch-action:none;cursor:pointer}
+  .sc-xbar.on{display:block}
+  .sc-xbar-thumb{position:absolute;top:0;left:0;height:100%;min-width:36px;border-radius:999px;background:rgba(15,23,42,.28);transition:background .12s;pointer-events:none}
+  .sc-xbar:hover .sc-xbar-thumb{background:rgba(15,23,42,.46)}
   .sc-table-bar .sc-tb-ratio .pop-bubble{top:auto;bottom:calc(100% + 10px);left:0}
   .sc-table-bar .sc-tb-ratio .pop-bubble::before{top:auto;bottom:-8px;border-top:8px solid #fff;border-bottom:0}
   .sc-tb-item{display:flex;align-items:center;gap:8px}
@@ -1409,7 +1417,8 @@
   #sc-scale.mode-print .sc-row,#sc-scale-head.mode-print{grid-template-columns:64px 68px 60px 78px 96px 104px minmax(0,1fr)}
   #sc-scale.mode-print.mode-angle .sc-row,#sc-scale-head.mode-print.mode-angle{grid-template-columns:64px 68px 60px 96px 66px 96px 104px minmax(0,1fr)}
   /* 表格统一外框：表头 + 数据行包在同一张白底圆角卡片内；列多时随表格一起横向滚动 */
-  .sc-scale-wrap{min-width:var(--sc-minw,100%);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 12px rgba(15,23,42,.06);margin:16px 0 4px}
+  .sc-scale-wrap{position:relative;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:clip;overscroll-behavior-x:contain;scrollbar-width:none;background:#fff;border:1px solid var(--line);border-radius:var(--card-r,12px);box-shadow:0 2px 12px rgba(15,23,42,.06);margin:16px 0 4px}
+  .sc-scale-wrap::-webkit-scrollbar{display:none}
   /* 内部表头/末行补圆角，避免内部白色矩形盖住外框圆角变直角（吸顶时也保留圆角，与外框对齐不露馅） */
   .sc-scale-wrap .sc-scale-head{border-radius:11px 11px 0 0}
   #sc-scale .sc-row:last-child{border-radius:0 0 11px 11px}
@@ -1489,7 +1498,8 @@
   .sc-scale{display:flex;flex-direction:column}
   /* 斑马纹：奇行白、偶行浅灰，统一走 --rowbg（冻结列背景同变量，滚动时颜色一致）。
      base/capped/hover 在下方覆盖该变量，保留浅蓝/浅黄/悬停底色。 */
-  .sc-row{--rowbg:#fff;padding:4px 12px;border-bottom:1px solid var(--line);min-height:42px;background:var(--rowbg)}
+  .sc-row{--rowbg:#fff;position:relative;padding:4px 12px;min-height:42px;background:var(--rowbg)}
+  .sc-row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);z-index:6;pointer-events:none}
   .sc-row:nth-child(even){--rowbg:#f8fafc}
   .sc-row .lv{font-size:12px;font-weight:700;color:var(--txt)}
   /* 基准行 ms(0) 用红色突出（不再追加"正文"标签） */
@@ -1506,9 +1516,7 @@
   .sc-row.capped .prev::after{content:" · 最大字号";font-size:9px;color:#b45309}
   .sc-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:14px;max-width:960px}
   .sc-note b{color:var(--txt)}
-  @media(max-width:980px){.sc-scale-head,.sc-row{grid-template-columns:56px 66px 76px 70px 80px 84px minmax(0,1fr)}#sc-scale.mode-print .sc-row,#sc-scale-head.mode-print{grid-template-columns:56px 66px 76px 70px 80px minmax(0,1fr)}#sc-scale.mode-angle .sc-row,#sc-scale-head.mode-angle{grid-template-columns:56px 66px 76px 70px 80px 84px minmax(0,1fr)}#sc-scale.mode-print.mode-angle .sc-row,#sc-scale-head.mode-print.mode-angle{grid-template-columns:56px 66px 76px 70px 80px minmax(0,1fr)}.sc-row .dist,.sc-scale-head .h-dist,.sc-row .devdist,.sc-scale-head .h-devdist{display:none}}
-  @media(max-width:760px){.sc-scale-head,.sc-row{grid-template-columns:56px 66px 82px minmax(0,1fr)}#sc-scale.mode-print .sc-row,#sc-scale-head.mode-print{grid-template-columns:56px 66px 82px minmax(0,1fr)}#sc-scale.mode-angle .sc-row,#sc-scale-head.mode-angle{grid-template-columns:56px 66px 82px minmax(0,1fr)}#sc-scale.mode-print.mode-angle .sc-row,#sc-scale-head.mode-print.mode-angle{grid-template-columns:56px 66px 82px minmax(0,1fr)}.sc-row .mm,.sc-row .px,.sc-row .rpx,.sc-row .pt,.sc-row .dist,.sc-scale-head .h-mm,.sc-scale-head .h-px,.sc-scale-head .h-rpx,.sc-scale-head .h-pt,.sc-scale-head .h-dist,.sc-row .devdist,.sc-scale-head .h-devdist{display:none}}
-  @media(max-width:520px){.sc-scale-head{display:none}.sc-row{grid-template-columns:52px minmax(0,1fr)}#sc-scale.mode-angle .sc-row{grid-template-columns:52px minmax(0,1fr)}.sc-row .mul,.sc-row .ang,.sc-row .devdist{display:none}.sc-topbar{gap:12px}.sc-entry{padding:7px 10px;font-size:12px}}
+  @media(max-width:520px){.sc-topbar{gap:12px}.sc-entry{padding:7px 10px;font-size:12px}}
 
   /* ===== 多设备组对比：动态列 / 分组框 / 设置面板 ===== */
   /* 行采用 JS 写入的 --sc-cols（按选中设备组数生成），!important 覆盖上面的 mode-angle/mode-print 固定列定义 */
@@ -1520,43 +1528,29 @@
   .sc-row.base{--rowbg:#eff6ff}
   .sc-row.capped{--rowbg:#fffbeb}
   .sc-row:hover{--rowbg:#f8fbff}
-  /* 固定列（表头 th 与数据行 td 同一套，Ant Design 同款：sticky + 不透明背景 + z-index 分层）。
-     --rowbg 决定背景：表头白、普通行页面灰、base/capped/hover 各自的底色，滑过内容被整块遮住。
-     只向左延伸 4px 盖住自己左侧的 grid 列间距（sticky 会把它钉回 left 值，文字位置不变）；
-     不向右延伸，否则会盖住右侧紧邻的「距离」列开头。 */
   .sc-scale-head .h-lv,.sc-scale-head .h-mul,.sc-scale-head .h-ang,.sc-scale-head.mode-angle .h-devdist,
   #sc-scale .sc-row .lv,#sc-scale .sc-row .mul,#sc-scale .sc-row .ang,#sc-scale.mode-angle .sc-row .devdist{
     position:sticky;z-index:5;align-self:stretch;display:flex;align-items:center;
     background:var(--rowbg,var(--bg));
-    margin-left:-4px;padding-left:4px
+    margin-left:-4px;margin-right:-4px;padding-left:4px;padding-right:4px
   }
-  /* 表头固定列上下延伸到表头全高（抵消 9px/7px 内边距），把滚到下面的淡色框整块盖住，
-     否则框的上下缘会从冻结列上方/下方漏出；padding 补回使文字位置不变 */
   .sc-scale-head .h-lv,.sc-scale-head .h-mul,.sc-scale-head .h-ang,.sc-scale-head.mode-angle .h-devdist{
     margin-top:-9px;margin-bottom:-7px;padding-top:9px;padding-bottom:7px
   }
-  /* left 相对 #page-viewdist 视口：列起点 38px（vd-page 26 + 单元格 12），依次累加列宽 64/68/60 与 4px gap */
-  .sc-scale-head .h-lv,#sc-scale .sc-row .lv{left:38px}
-  /* 冻结区最左列向左的补白阴影：仅横向滚动时显示（滚动后表头左移，0~38px 空档会漏出设备列残影）。
-     宽屏不滚动时不显示——否则 -40px 阴影会溢出到统一外框之外，形成一条条白/灰道并盖住左边框和圆角。 */
-  #page-viewdist.sc-xscroll .sc-scale-head .h-lv,#page-viewdist.sc-xscroll #sc-scale .sc-row .lv{box-shadow:-40px 0 0 var(--rowbg,var(--bg))}
-  /* 冻结列右缘阴影：横向滚动后右侧内容被冻结列遮住时，在冻结区右缘画一条从表头贯穿各行的连续柔和竖阴影，
-     提示"这边被遮住、可滑动"（同表头吸顶下缘阴影的做法）。仅滚动激活时显示。
-     数据行最右冻结列用负 margin 撑满整行（含 6px padding + 1px border），使逐行阴影首尾相接成一整条，
-     不出现按行断开的碎影；等比模式最右冻结列是 devdist。 */
-  /* 视角/等比设备距离冻结列：垂直延伸只到行分隔线上方，避免不透明背景盖住 .sc-row 的 border-bottom（下划线）。
-     原先 -6/-7 会把背景撑到行底线之下，导致这几列的下划线缺失；改为 -2/-4 后行分隔线完整露出。 */
-  #sc-scale .sc-row .ang,#sc-scale.mode-angle .sc-row .devdist{margin-top:-2px;margin-bottom:-4px;padding-top:2px;padding-bottom:4px}
-  #page-viewdist.sc-xscroll .sc-scale-head:not(.mode-angle) .h-ang,#page-viewdist.sc-xscroll #sc-scale:not(.mode-angle) .sc-row .ang,
-  #page-viewdist.sc-xscroll .sc-scale-head.mode-angle .h-devdist,#page-viewdist.sc-xscroll #sc-scale.mode-angle .sc-row .devdist{
+  .sc-scale-head .h-lv,#sc-scale .sc-row .lv{margin-left:-12px;padding-left:12px}
+  .sc-scale-head .h-lv,#sc-scale .sc-row .lv{left:0}
+  #sc-scale .sc-row .ang,#sc-scale.mode-angle .sc-row .devdist{margin-top:-4px;margin-bottom:-4px;padding-top:4px;padding-bottom:4px}
+  #page-viewdist.sc-xscroll:not(.sc-xend) .sc-scale-head:not(.mode-angle) .h-ang,#page-viewdist.sc-xscroll:not(.sc-xend) #sc-scale:not(.mode-angle) .sc-row .ang,
+  #page-viewdist.sc-xscroll:not(.sc-xend) .sc-scale-head.mode-angle .h-devdist,#page-viewdist.sc-xscroll:not(.sc-xend) #sc-scale.mode-angle .sc-row .devdist{
     box-shadow:9px 0 12px -6px rgba(15,23,42,.2)
   }
-  .sc-scale-head .h-mul,#sc-scale .sc-row .mul{left:106px}
-  .sc-scale-head .h-ang,#sc-scale .sc-row .ang{left:178px}
-  .sc-scale-head.mode-angle .h-devdist,#sc-scale.mode-angle .sc-row .devdist{left:242px}
+  .sc-scale-head .h-mul,#sc-scale .sc-row .mul{left:76px}
+  .sc-scale-head .h-ang,#sc-scale .sc-row .ang{left:148px}
+  .sc-scale-head.mode-angle .h-devdist,#sc-scale.mode-angle .sc-row .devdist{left:212px}
   /* 表头右端：预览下拉 + 设备设置齿轮 */
   .sc-head-right{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
-  .sc-scale-head .h-set{display:flex;align-items:center;justify-content:flex-end}
+  .sc-scale-head .h-set{position:sticky;right:12px;z-index:7;align-self:stretch;display:flex;align-items:center;justify-content:flex-end;background:#fff;margin-top:-9px;margin-bottom:-7px;padding-top:9px;padding-bottom:7px}
+  .sc-row .set-cell{position:sticky;right:12px;z-index:5;align-self:stretch;background:var(--rowbg);margin-top:-4px;margin-bottom:-4px;padding-top:4px;padding-bottom:4px}
   .sc-set-btn{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border:1px solid var(--bd);border-radius:6px;background:#fff;color:var(--muted);cursor:pointer;flex:none;transition:background .12s,color .12s,border-color .12s}
   .sc-set-btn:hover,.sc-set-btn[aria-expanded=true]{background:#eef1f5;color:var(--accent);border-color:#c7d2e0}
   .sc-set-btn svg{width:13px;height:13px;display:block}
@@ -2687,6 +2681,7 @@
   <div class="vd-page">
 
     <!-- 表头控制条：CPS视角与层级比例，底部悬浮居中 -->
+    <div class="sc-table-bar-slot" id="sc-table-bar-slot">
     <div class="sc-table-bar">
       <div class="sc-tb-item sc-tb-angle" id="sc-tb-angle" title="CPS视角：表格 ms(0) 基准行的视角。默认固定为 24.2′；可直接改写，改写后表格按手动值铺开层级。">
         <span class="sc-tb-lab">CPS视角<span class="cps-tip" tabindex="0"><span class="q" aria-label="什么是CPS视角">!</span><span class="tipbox"><b>CPS：Critical Print Size，临界印刷尺寸。</b><br>用户保持最快阅读速度 MRS 对应的最小视角。</span></span></span>
@@ -2758,6 +2753,7 @@
       </div>
     </div>
 
+    </div>
     <!-- 人距终端设备距离：由表头「距离」列头点击弹出；默认继承终端设备的观看距离推荐 -->
     <div class="sc-dist-pop" id="sc-dist-pop" hidden>
       <div class="sc-dist-pop-t">人距终端设备距离</div>
@@ -2838,6 +2834,7 @@
       <div class="sc-scale-head" id="sc-scale-head"></div>
       <div class="sc-scale" id="sc-scale"></div>
     </div>
+    <div class="sc-xbar" id="sc-xbar" aria-hidden="true"><div class="sc-xbar-thumb"></div></div>
 
     <div class="sc-note">
       表格下方的基准行 ms(0) ×1.000 即「正文初始视角」，默认固定为 24.2′；可在表格上方「CPS视角」处直接改写，改写后整条层级按手动值铺开。层级比例默认 5:4 大三度（1.25 倍）。逐字 CPS（流畅阅读所需视角）请到「CPS生成」页按新公式 θ × MAR × [1 − u(1 − D)] × K 计算。
@@ -5989,7 +5986,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     groups.forEach(G=>{cols.push(TAG_W);visCols(G.g).forEach(k=>cols.push(CW[k]));});
     if(emptyAll)cols.push('minmax(150px,1fr)');
     cols.push('minmax('+PREV_MIN+'px,1fr)');
-    cols.push('30px');
+    cols.push('42px');
     const gridCols=cols.join(' ');
     // 表格最小宽度 = 各列最小宽之和 + gap + 左右 padding，保证列多时横向滚动而非压缩
     let scMinw=24; // .sc-row 左右各 12px padding
@@ -6085,20 +6082,81 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   }
   // 表头吸顶检测：滚动后表头贴住容器顶部才切换通栏；首屏(scrollTop=0)保持留白圆角卡片
   // pinned 会改变表头左右 padding/margin，分组框按格子坐标绝对定位，故切换瞬间需重算，否则设备框左移错位
+  // 检测浏览器是否支持「单轴滚动容器」（overflow-x:auto + overflow-y:clip 时 sticky 仍跟随页面纵向滚动）。
+  // Chrome 156+ 原生支持；Safari/Firefox 暂不支持，走下方 JS 兜底把表头钉在视口顶部。
+  const _perAxisSticky=(function(){
+    try{
+      const outer=document.createElement('div');
+      outer.style.cssText='position:absolute;left:-9999px;top:0;width:200px;height:100px;overflow:auto;';
+      const wr=document.createElement('div');
+      wr.style.cssText='width:100px;overflow-x:auto;overflow-y:clip;';
+      const inner=document.createElement('div');inner.style.cssText='width:300px;height:300px;';
+      const hd=document.createElement('div');hd.style.cssText='position:sticky;top:0;height:20px;width:20px;';
+      wr.appendChild(hd);wr.appendChild(inner);outer.appendChild(wr);document.body.appendChild(outer);
+      outer.scrollTop=40;
+      const ok=hd.getBoundingClientRect().top>=outer.getBoundingClientRect().top-1;
+      document.body.removeChild(outer);return ok;
+    }catch(e){return false;}
+  })();
   let _lastPinned=null;
   function updateHeadPin(){
-    const head=$('sc-scale-head'),vp=$('page-viewdist');if(!head||!vp)return;
-    const scrolled=vp.scrollTop>2;
-    const hr=head.getBoundingClientRect(),vr=vp.getBoundingClientRect();
-    const pinned=scrolled&&hr.top<=vr.top+2;
+    const head=$('sc-scale-head'),vp=$('page-viewdist'),wrap=$('sc-scale-wrap');if(!head||!vp||!wrap)return;
+    const vr=vp.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+    const pinned=vp.scrollTop>2&&wr.top<vr.top-1;
     head.classList.toggle('pinned',pinned);
+    if(!_perAxisSticky){
+      // 兜底：表头在卡片内部（横向滚动容器），用 top 偏移让它视觉上贴在视口顶部
+      head.style.top=pinned?Math.round(vr.top-wr.top-1)+'px':'';
+    }
     if(pinned!==_lastPinned){_lastPinned=pinned;if(typeof placeGrpBox==='function')placeGrpBox();}
+    const sl=wrap.scrollLeft,max=wrap.scrollWidth-wrap.clientWidth;
+    vp.classList.toggle('sc-xscroll',sl>2);
+    vp.classList.toggle('sc-xend',max>2&&sl>=max-2);
+    updateXBar();updateBarFloat();
   }
-  // 滚动时更新吸顶态 + 横向滚动阴影；窗口变化时重定位分组框
-  {const vp=$('page-viewdist');if(vp)vp.addEventListener('scroll',()=>{
-      updateHeadPin();
-      if(vp)vp.classList.toggle('sc-xscroll',vp.scrollLeft>2);
-    },{passive:true});
+  // 底部横向滚动条：位置/宽度与卡片内部滚动同步，支持拖动滑块与点击轨道
+  function updateXBar(){
+    const wrap=$('sc-scale-wrap'),bar=$('sc-xbar'),thumb=bar?bar.querySelector('.sc-xbar-thumb'):null;
+    if(!wrap||!bar||!thumb)return;
+    const sw=wrap.scrollWidth,cw=wrap.clientWidth;
+    const on=sw>cw+2&&wrap.getBoundingClientRect().width>0;
+    bar.classList.toggle('on',on);if(!on)return;
+    const bw=bar.clientWidth,tw=Math.max(36,Math.round(bw*cw/sw));
+    const left=Math.round((bw-tw)*(wrap.scrollLeft/Math.max(1,sw-cw)));
+    thumb.style.width=tw+'px';thumb.style.transform='translateX('+left+'px)';
+  }
+  (function(){
+    const wrap=$('sc-scale-wrap'),bar=$('sc-xbar'),thumb=bar?bar.querySelector('.sc-xbar-thumb'):null;
+    if(!wrap||!bar||!thumb)return;
+    let drag=null;
+    function moveTo(x){
+      const bw=bar.clientWidth,tw=thumb.offsetWidth,max=wrap.scrollWidth-wrap.clientWidth,span=bw-tw;
+      const left=Math.max(0,Math.min(span,x));
+      wrap.scrollLeft=span>0?left*(max/span):0;
+    }
+    bar.addEventListener('pointerdown',e=>{
+      if(!bar.classList.contains('on'))return;e.preventDefault();
+      const br=bar.getBoundingClientRect(),tr=thumb.getBoundingClientRect();
+      if(e.clientX>=tr.left&&e.clientX<=tr.right){drag={sx:e.clientX,sl:tr.left-br.left};}
+      else{const t=Math.max(0,Math.min(br.width-tr.width,e.clientX-br.left-tr.width/2));moveTo(t);drag={sx:e.clientX,sl:t};}
+      try{if(bar.setPointerCapture)bar.setPointerCapture(e.pointerId);}catch(err){}
+    });
+    bar.addEventListener('pointermove',e=>{if(drag)moveTo(drag.sl+e.clientX-drag.sx);});
+    const end=()=>{drag=null;};
+    bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+  })();
+  // 顶部控制条滚出视野后切为底部浮窗（始终可见）；页面不可见/未渲染时跳过
+  function updateBarFloat(){
+    const slot=$('sc-table-bar-slot'),bar=slot?slot.querySelector('.sc-table-bar'):null,vp=$('page-viewdist');
+    if(!slot||!bar||!vp)return;
+    const sr=slot.getBoundingClientRect(),vr=vp.getBoundingClientRect();
+    if(sr.width===0)return;
+    bar.classList.toggle('floating',sr.bottom<=vr.top+4);
+  }
+  // 纵向滚动由页面容器承担、横向滚动由卡片承担；窗口变化时重定位分组框与滚动条
+  {const vp=$('page-viewdist'),wrap=$('sc-scale-wrap');
+   if(vp)vp.addEventListener('scroll',updateHeadPin,{passive:true});
+   if(wrap)wrap.addEventListener('scroll',updateHeadPin,{passive:true});
    window.addEventListener('resize',()=>{placeGrpBox();updateHeadPin();});}
 
   // 事件：数值输入 + 比例输入框（实时同步列表高亮）
@@ -6441,7 +6499,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       }
       // 预览选项：切换等尺寸/等比预览
       const po=e.target.closest('.prev-opt[data-mode]');
-      if(po){e.stopPropagation();previewMode=po.getAttribute('data-mode');closePrevMenu();render();return;}
+      if(po){e.stopPropagation();previewMode=po.getAttribute('data-mode');if(previewMode==='angle'){const cg=devGroups.find(x=>x.presetKey==='current');if(cg&&!cg.on){cg.on=true;saveDevGroups();renderDevSetList();}}closePrevMenu();render();return;}
       // 空态「添加设备」入口：所有组删光时表格里的大按钮
       const ae=e.target.closest('.sc-empty-add[data-role="add-empty"]');
       if(ae){e.stopPropagation();openDevAddPop(ae);return;}
