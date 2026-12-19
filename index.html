@@ -2088,6 +2088,8 @@
 
   /* 下拉箭头图标区16x10，距右5 */
   #page-read #bubble-rd-text select{background-position:right 5px center;padding-right:23px}
+
+  #page-read #bubble-rd-text .rd-unit-pct{display:none}
 </style>
 </head>
 <body>
@@ -8085,6 +8087,16 @@ document.querySelectorAll('.rd-ico-drag').forEach(function(el){
     function up(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);}
     addEventListener('pointermove',mv);addEventListener('pointerup',up);
   });
+});
+</script>
+
+<script>
+// 百分比单位紧贴数字：显示 160%，输入 80 后自动变 80%
+['rd-lh-num','rd-ls-num','rd-indent-num'].forEach(function(id){
+  var inp=document.getElementById(id);if(!inp)return;
+  inp.type='text';inp.value=inp.value+'%';
+  inp.addEventListener('blur',function(){if(!inp.value.endsWith('%'))inp.value=inp.value+'%';});
+  inp.addEventListener('focus',function(){inp.value=inp.value.replace('%','');});
 });
 </script>
 </body>
