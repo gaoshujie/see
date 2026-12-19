@@ -2044,6 +2044,9 @@
   #page-read #bubble-rd-text .rd-sel{height:26px;font-size:13px;border-radius:4px}
   #page-read #bubble-rd-text .rd-size-field{height:26px;border-radius:4px}
   #page-read #bubble-rd-text .rd-pills{height:26px}
+
+  #page-read #bubble-rd-text .rd-row2{display:flex;gap:12px}
+  #page-read #bubble-rd-text .rd-row2 .rd-field{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -2909,12 +2912,12 @@
             </div>
             <div class="rd-field">
               <div class="rd-lab"><span>字重</span></div>
-              <div class="rd-pills" id="rd-weight">
-                <button type="button" class="rd-pill" data-w="300">细</button>
-                <button type="button" class="rd-pill on" data-w="400">常规</button>
-                <button type="button" class="rd-pill" data-w="500">中</button>
-                <button type="button" class="rd-pill" data-w="700">粗</button>
-              </div>
+              <select class="rd-sel" id="rd-weight-sel">
+                <option value="300">细</option>
+                <option value="400" selected>常规</option>
+                <option value="500">中</option>
+                <option value="700">粗</option>
+              </select>
             </div>
             <div class="rd-field">
               <div class="rd-lab"><span>字号</span><b id="rd-size-mm2" hidden>—</b></div>
@@ -2932,15 +2935,15 @@
             </div>
             <!-- 段落 -->
             <div class="rd-group">段落</div>
-            <div class="rd-field">
-              <div class="rd-lab"><span>行间距</span><b id="rd-lh-val" hidden>1.6</b></div>
+            <div class="rd-row2"><div class="rd-field">
+              <div class="rd-lab"><span>行高</span><b id="rd-lh-val" hidden>1.6</b></div>
               <div class="rd-numwrap"><input type="range" id="rd-lh" min="1" max="3" step="0.05" value="1.6"><input type="number" id="rd-lh-num" value="1.6" min="1" max="3" step="0.05"></div>
             </div>
             <div class="rd-field">
               <div class="rd-lab"><span>字间距</span><b id="rd-ls-val" hidden>0</b></div>
               <div class="rd-numwrap"><input type="range" id="rd-ls" min="-0.1" max="0.5" step="0.01" value="0"><input type="number" id="rd-ls-num" value="0" min="-0.1" max="0.5" step="0.01"></div>
             </div>
-            <div class="rd-field">
+            </div><div class="rd-row2"><div class="rd-field">
               <div class="rd-lab"><span>段间距</span><b id="rd-para-val" hidden>0.8</b></div>
               <div class="rd-numwrap"><input type="range" id="rd-para" min="0" max="3" step="0.1" value="0.8"><input type="number" id="rd-para-num" value="0.8" min="0" max="3" step="0.1"></div>
             </div>
@@ -2948,7 +2951,7 @@
               <div class="rd-lab"><span>首行缩进</span><b id="rd-indent-val" hidden>0</b></div>
               <div class="rd-numwrap"><input type="range" id="rd-indent" min="0" max="4" step="0.1" value="0"><input type="number" id="rd-indent-num" value="0" min="0" max="4" step="0.1"></div>
             </div>
-            <div class="rd-field">
+            </div><div class="rd-field">
               <div class="rd-lab"><span>对齐</span></div>
               <div class="rd-pills rd-pills-icons" id="rd-align">
                 <button type="button" class="rd-pill on" data-a="left" title="左对齐"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l16 0" /> <path d="M4 12l10 0" /> <path d="M4 18l14 0" /></svg></button>
@@ -6790,7 +6793,7 @@ function bindPills(boxId,attr,stateKey){
     state[stateKey]=b.dataset[attr];render();
   });
 }
-bindPills('rd-weight','w','weight');bindPills('rd-align','a','align');
+const _ws=document.getElementById('rd-weight-sel');if(_ws)_ws.addEventListener('change',e=>{state.weight=e.target.value;render();});bindPills('rd-align','a','align');
 $('rd-font').addEventListener('change',render);
 // 右上角弹层：复用 .pop-bubble.show，互斥展开、点外部关闭
 document.querySelectorAll('#page-read [data-bubble]').forEach(btn=>{
