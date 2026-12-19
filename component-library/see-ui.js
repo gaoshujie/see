@@ -1720,4 +1720,78 @@ document.querySelectorAll('.field').forEach(field=>{
  });
 })();
 
+/* ---- 宿主适配：主网页第一页 .cell .field-ico ----
+   根源：共享脚本此前只绑组件库自己的 .field .drag；主网页三字段是旧结构
+   .cell>.field-ico+input，仍走宿主旧 mousedown/clientX 拖动（无指针锁定），
+   所以只套了样式、光标拖完停在拖到的位置。此适配在 pointerdown 捕获阶段
+   接管图标拖动（preventDefault 抑制旧 mousedown），调值公式与旧逻辑一致
+   （每像素起始值 0.4%），派发 input 事件复用宿主联动；拖动用 Pointer Lock，
+   仿真光标随累计 movementX/Y 移动，松手退出锁定真光标回按下处。
+   锁定被拒（预览 iframe 等）则中止并恢复原值，不做普通拖动兜底。 */
+(function(){
+  document.querySelectorAll('.see-ui .cell').forEach(cell=>{
+    const ico=cell.querySelector('.field-ico');
+    const inp=cell.querySelector('input[type=number]');
+    if(!ico||!inp||ico.dataset.seeDrag)return;
+    ico.dataset.seeDrag='1';
+    ico.addEventListener('pointerdown',e=>{
+      if(e.button!==0||cell.classList.contains('is-locked'))return;
+      e.preventDefault();e.stopPropagation();
+      const startX=e.clientX,startY=e.clientY;
+      const v0=parseFloat(inp.value),startVal=(isFinite(v0)&&v0>0)?v0:0;
+      let delta=0,curDX=0,curDY=0,lastX=startX,locked=false,ended=false,failed=false,moved=false;
+      let fake=document.querySelector('.see-fake-cursor');
+      if(!fake){
+        fake=document.createElement('div');fake.className='see-fake-cursor';
+        fake.setAttribute('aria-hidden','true');
+        fake.style.cssText='position:fixed;left:0;top:0;z-index:9999;pointer-events:none;display:none;transform:translate(-50%,-50%)';
+        fake.innerHTML='<svg width="22" height="14" viewBox="0 0 24 16" style="display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))"><path d="M2 8 L7 3 V6 H17 V3 L22 8 L17 13 V10 H7 V13 Z" fill="#000" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+        document.body.appendChild(fake);
+      }
+      const showFake=()=>{fake.style.left=(startX+curDX)+'px';fake.style.top=(startY+curDY)+'px';fake.style.display='block';};
+      const apply=()=>{
+        if(!moved&&Math.abs(delta)>4){moved=true;window.getSelection().removeAllRanges();cell.classList.add('sliding');document.body.classList.add('dragging-range');}
+        if(!moved)return;
+        const nv=Math.max(0,startVal*(1+0.004*delta));
+        inp.value=String(parseFloat(nv.toFixed(3)));
+        inp.dispatchEvent(new Event('input',{bubbles:true}));
+      };
+      const mv=ev=>{
+        if(failed)return;
+        if(locked){delta+=ev.movementX||0;curDX+=ev.movementX||0;curDY+=ev.movementY||0;showFake();}
+        else{delta+=ev.clientX-lastX;lastX=ev.clientX;curDX=ev.clientX-startX;curDY=ev.clientY-startY;}
+        apply();
+      };
+      const cleanup=()=>{
+        fake.style.display='none';cell.classList.remove('sliding');document.body.classList.remove('dragging-range');
+        removeEventListener('pointermove',mv);removeEventListener('pointerup',end);
+        document.removeEventListener('pointerlockchange',lockChange);
+        document.removeEventListener('pointerlockerror',lockError);
+      };
+      const end=()=>{if(ended)return;ended=true;cleanup();
+        if(document.pointerLockElement===ico)document.exitPointerLock();};
+      const lockChange=()=>{
+        locked=document.pointerLockElement===ico;
+        if(locked&&ended){document.exitPointerLock();return;}
+        if(locked)showFake();else if(!ended)end();
+      };
+      const lockError=()=>{
+        if(ended||locked)return;failed=true;
+        inp.value=isFinite(v0)?String(v0):inp.value;
+        inp.dispatchEvent(new Event('input',{bubbles:true}));
+        console.warn('[see-ui] 指针锁定被浏览器拒绝（预览 iframe 不允许 pointer-lock，或刚退出锁定需稍等约1秒）；本次拖动已取消，请在浏览器标签页直接打开页面再试');
+        end();
+      };
+      addEventListener('pointermove',mv);addEventListener('pointerup',end);
+      document.addEventListener('pointerlockchange',lockChange);
+      document.addEventListener('pointerlockerror',lockError);
+      if(!ico.requestPointerLock){lockError();return;}
+      const tryPlain=()=>{if(ended||locked)return;
+        try{const p=ico.requestPointerLock();if(p&&p.catch)p.catch(lockError);}catch(_){lockError();}};
+      try{const p=ico.requestPointerLock({unadjustedMovement:true});
+        if(p&&p.catch)p.catch(tryPlain);}catch(_){tryPlain();}
+    },true);
+  });
+})();
+
 window.SEE_UI.iconSVG=iconSVG;
