@@ -2090,6 +2090,13 @@
   #page-read #bubble-rd-text select{background-position:right 5px center;padding-right:23px}
 
   #page-read #bubble-rd-text .rd-unit-pct{display:none}
+
+  /* 上下调节：符号16x10，可操作区19x13上下各半，hover变灰 */
+  #page-read #bubble-rd-text .rd-stepper{position:relative;width:19px;height:26px;flex-shrink:0}
+  #page-read #bubble-rd-text .rd-stepper button{position:absolute;right:0;width:19px;height:13px;border:0;background:transparent;cursor:pointer;padding:0;color:#64748b;font-size:8px;line-height:13px}
+  #page-read #bubble-rd-text .rd-stepper button:hover{background:#e5e7eb}
+  #page-read #bubble-rd-text .rd-stepper .up{top:0}
+  #page-read #bubble-rd-text .rd-stepper .down{bottom:0}
 </style>
 </head>
 <body>
@@ -8103,6 +8110,17 @@ document.querySelectorAll('.rd-ico-drag').forEach(function(el){
   inp.type='text';inp.value=inp.value+'%';
   inp.addEventListener('blur',function(){if(!inp.value.endsWith('%'))inp.value=inp.value+'%';});
   inp.addEventListener('focus',function(){inp.value=inp.value.replace('%','');});
+});
+</script>
+
+<script>
+document.querySelectorAll('#bubble-rd-text .rd-numwrap input').forEach(function(inp){
+  if(inp.type==='range')return;
+  var st=document.createElement('span');st.className='rd-stepper';
+  st.innerHTML='<button type="button" class="up">▲</button><button type="button" class="down">▼</button>';
+  inp.after(st);
+  st.querySelector('.up').onclick=function(){inp.value=(parseFloat(inp.value)||0)+1;inp.dispatchEvent(new Event('input',{bubbles:true}));};
+  st.querySelector('.down').onclick=function(){inp.value=(parseFloat(inp.value)||0)-1;inp.dispatchEvent(new Event('input',{bubbles:true}));};
 });
 </script>
 </body>
