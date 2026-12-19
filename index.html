@@ -6776,16 +6776,22 @@ $('rd-size2').addEventListener('input',e=>{
 // 预设弹层：填充传统字号列表；点选后写入中央状态并关闭
 (function(){
   const pop=$('rd-preset-pop'),btn=$('rd-preset-btn');if(!pop||!btn)return;
-  let html='<div class="pg">传统字号 · 点击填入（1 pt ≈ 0.353 mm）</div>';
-  SIZE_PRESETS.forEach(([name,pt])=>{
-    const mm=pt*25.4/72;
-    html+='<button type="button" data-mm="'+mm.toFixed(4)+'"><span>'+name+'</span><small>'+mm.toFixed(2)+' mm</small></button>';
-  });
-  pop.innerHTML=html;
+  function renderPresets(){
+    const u=($('u-rd-size2')||{}).value||'millimeters';
+    const conv={millimeters:[25.4/72,'mm',2],centimeters:[2.54/72,'cm',3],points:[1,'pt',0],inches:[1/72,'in',3],pixels:[96/72,'px',1]};
+    const [f,label,dec]=conv[u]||conv.millimeters;
+    let html='<div class="pg">传统字号 · 点击填入</div>';
+    SIZE_PRESETS.forEach(([name,pt])=>{
+      const mm=pt*25.4/72;
+      html+='<button type="button" data-mm="'+mm.toFixed(4)+'"><span>'+name+'</span><small>'+(pt*f).toFixed(dec)+' '+label+'</small></button>';
+    });
+    pop.innerHTML=html;
+  }
+  renderPresets();
   btn.addEventListener('click',e=>{
     e.stopPropagation();
     // 只切换预设弹层自身，不调用 closeAllBubbles——否则会连父气泡（文字细节）一起关掉
-    pop.classList.toggle('show');
+    renderPresets();pop.classList.toggle('show');
     btn.classList.toggle('open');
   });
   pop.addEventListener('click',e=>{
