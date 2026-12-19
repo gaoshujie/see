@@ -2101,6 +2101,12 @@
   #page-read #bubble-rd-text .rd-numwrap input{border:0!important;outline:none!important;box-shadow:none!important;background:transparent!important}
 
   #rd-para-unit{background:transparent;border:0;border-left:1px solid #e5e7eb;height:26px}
+
+  /* stepper hover只亮图标小块，距右5 */
+  #page-read #bubble-rd-text .rd-stepper{margin-right:5px}
+  #page-read #bubble-rd-text .rd-stepper button:hover{background:transparent}
+  #page-read #bubble-rd-text .rd-stepper button span{display:inline-block;width:10px;height:8px;border-radius:2px}
+  #page-read #bubble-rd-text .rd-stepper button:hover span{background:#e5e7eb}
 </style>
 </head>
 <body>
@@ -8121,7 +8127,7 @@ document.querySelectorAll('.rd-ico-drag').forEach(function(el){
 document.querySelectorAll('#bubble-rd-text .rd-numwrap input').forEach(function(inp){
   if(inp.type==='range')return;
   var st=document.createElement('span');st.className='rd-stepper';
-  st.innerHTML='<button type="button" class="up">▲</button><button type="button" class="down">▼</button>';
+  st.innerHTML='<button type="button" class="up"><span>▲</span></button><button type="button" class="down"><span>▼</span></button>';
   inp.after(st);
   st.querySelector('.up').onclick=function(){inp.value=(parseFloat(inp.value)||0)+1;inp.dispatchEvent(new Event('input',{bubbles:true}));};
   st.querySelector('.down').onclick=function(){inp.value=(parseFloat(inp.value)||0)-1;inp.dispatchEvent(new Event('input',{bubbles:true}));};
