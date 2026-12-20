@@ -1,11 +1,36 @@
-# SEE 组件库
+# SEE UI 组件库 v2.0.3
 
-这是 SEE 网页的附属组件库项目，入口为 `index.html`。
+商用版结构：**单一真源**，演示与发布文件全部由构建脚本生成，禁止手改生成物。
+演示站为成熟文档布局：一组件一页（何时使用/代码演示/API/无障碍/上下页），左目录、右本页目录，顶栏全局样式/尺寸/主题（样式只改组件本身，页面框架固定）。
 
-- 统一规格：小 26 / 中 32 / 大 40，圆角 4 / 6 / 8。
-- 包含输入框、选择框、按钮、表格、图表、图标及其他常用组件，灰底与白底各一份。
-- 图标为线框与实心两种风格，描边粗细按汉字「十」的笔画和字重对应。
+## 目录
+- `src/tokens.css` — 设计令牌（颜色/尺寸/层级唯一真源，改样式先改这里）
+- `src/see-ui.css` — 组件样式，`@scope (.see-ui)` 内生效，不污染宿主
+- `src/see-ui.js` — 核心行为（图标/字段/选择/拖动），宿主只引这个
+- `src/demo.js` / `src/demo.css` — 演示页专用脚本与样式（文档布局/工具条/搜索），宿主不要引入
+- `demo/body.html` — 演示页标记源；`demo/index.html` 由构建生成
+- `dist/` — 发布文件（构建生成）：`see-ui.css`（令牌+组件合并）、`see-ui-compat.css`（旧浏览器降级版）、`see-ui.js`、`demo-single.html` 单文件预览
+- `tests/run.mjs` — 自动测试；`docs/API.md` — 用法与状态契约；`CHANGELOG.md` — 版本记录
 
-## 与主网页的关系
+## 宿主用法
+```html
+<link rel="stylesheet" href="dist/see-ui.css">
+<div class="see-ui"> …组件… </div>
+<script src="dist/see-ui.js"></script>
+```
+换肤：覆盖任意 `--see-*` 令牌变量即可，不改组件 CSS。
+暗色：在 `.see-ui` 上加 `data-theme="dark"`；`data-theme="auto"` 跟随系统；默认浅色不自动变。
+动态字段：新增后 `SeeUI.init(root)` 绑定，移除 DOM 前 `SeeUI.destroy(root)` 解绑全部监听（可重新 init）。
 
-目前这是组件的样板与规范库。主网页只有在明确引用这里拆出的共享样式或脚本后，修改这里才会自动影响主网页；仅修改本目录的演示页，不会自动改动根目录 `index.html`。后续接入时应把共享部分拆为独立 CSS/JS 文件，再由主网页引用，避免复制粘贴后两边不一致。
+## 开发
+```bash
+npm run build   # 重新生成 demo 与 dist
+npm test        # 构建 + 自动测试（几何/令牌/对比度/完整性）
+```
+改任何东西只改 `src/` 或 `demo/body.html`，然后跑 `npm test`。旧副本（input-kit、see-library-src 等）已弃用，见 AUDIT.md。
+
+动态新增字段后调用 `SeeUI.init(root)` 绑定行为（幂等，可重复调用）；静态页面 DOM 就绪后自动初始化。
+
+浏览器：现代版需 `@scope`、`:has()`、`color-mix()`（Chrome/Edge ≥118、Safari ≥17.4、Firefox ≥128）。
+更旧浏览器用 `dist/see-ui-compat.css`（去 @scope 前缀化、color-mix 展开 rgba、:has 降级；
+取舍：compat 暗色下半透明展开处为浅色 rgba，非像素等价）。
