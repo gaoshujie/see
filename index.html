@@ -798,8 +798,6 @@
   .sc-xbar.on{display:block}
   .sc-xbar-thumb{position:absolute;top:0;left:0;height:100%;min-width:36px;border-radius:999px;background:rgba(15,23,42,.28);transition:background .12s;pointer-events:none}
   .sc-xbar:hover .sc-xbar-thumb{background:rgba(15,23,42,.46)}
-  .sc-table-bar .sc-tb-ratio .pop-bubble{top:auto;bottom:calc(100% + 10px);left:0}
-  .sc-table-bar .sc-tb-ratio .pop-bubble::before{top:auto;bottom:-8px;border-top:8px solid #fff;border-bottom:0}
   .sc-tb-item{display:flex;align-items:center;gap:8px}
   .sc-tb-lab{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
   /* 控制条输入调用库 .addon 中号（前置图标拖动）；非法整框红、手动整框橙 */
@@ -826,20 +824,14 @@
   .sc-tb-drop{width:28px;height:32px;border:1px solid var(--bd);border-radius:7px;background:#fff;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
   .sc-tb-drop:hover{border-color:var(--accent);color:var(--accent)}
   .sc-tb-drop svg{width:12px;height:12px}
-  .sc-tb-ratio .pop-bubble{top:calc(100% + 8px);right:auto;left:0}
-  .sc-tb-ratio .pop-bubble::before{left:100px;right:auto}
   @media(max-width:620px){.sc-table-bar{gap:12px}}
   /* 等比/等尺寸切换：表头内嵌控件，只影响实时预览列 */
   .sc-mode-pill{display:flex;gap:0;background:#fff;border:1px solid var(--bd);border-radius:9px;padding:3px;flex-shrink:0}
   .sc-mode-pill .sm-btn{padding:6px 13px;font-size:12px}
   .sc-mode-pill .sm-btn.active{background:var(--accent);color:#fff}
   .sc-tb-preview{gap:9px}
-  /* 层级比例气泡：仿 modularscale 的下拉列表（顶部输入框 + 深蓝选项列） */
-  .pop-bubble.ratio-pop{width:296px;padding:4px;overflow:visible}
-  .pop-bubble.ratio-pop::before{right:26px}
-  /* 从表头「倍率」入口触发时，临时锚定到固定坐标 */
-  .pop-bubble.ratio-pop.anchored{position:fixed;top:auto;left:auto;right:auto;bottom:auto;height:auto}
-  .pop-bubble.ratio-pop.anchored::before{display:none}
+  /* 层级比例气泡调用库 .pop.menu：默认向下，控制条悬浮底部时 .up 向上，
+     表头入口 .anchored fixed 锚定；无尖角、无页面自写定位。 */
   .ratio-top{padding:8px 6px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
   /* 比例菜单调用库 .menu/.menu-item/.menu-lab/.menu-val（浅色、分组、选中蓝、悬停灰），页面不另写一套 */
   /* 气泡内字段（复用 .pop-bubble 统一风格） */
@@ -2958,7 +2950,7 @@ a.btn{text-decoration:none}
 .pop-wrap{position:relative;display:inline-flex}
 .pop{position:absolute;top:calc(100% + 8px);left:0;z-index:var(--see-z-popover);width:240px;background:var(--see-surface);
   border:1px solid var(--see-line);border-radius:8px;box-shadow:0 10px 28px color-mix(in srgb,var(--see-shadow) 14%,transparent);padding:12px;display:none}
-.pop.open{display:block}.pop h4{margin:0 0 6px;font-size:13px}.pop p{margin:0;font-size:13px;color:var(--see-muted);line-height:1.6}
+.pop.open{display:block}.pop.up{top:auto;bottom:calc(100% + 8px)}.pop.anchored{position:fixed}.pop.menu{width:296px;padding:4px}.pop h4{margin:0 0 6px;font-size:13px}.pop p{margin:0;font-size:13px;color:var(--see-muted);line-height:1.6}
 .stat{background:var(--see-surface);border-radius:8px;box-shadow:inset 0 0 0 1px var(--see-line);padding:14px 16px}
 .white-ctx .stat{background:var(--see-surface-subtle)}
 .stat .lab{font-size:12px;color:var(--see-muted)}.stat .val{font-size:24px;font-weight:700;margin-top:4px}
@@ -3781,7 +3773,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div class="sd-grp">
         <div class="sd-lab">观看距离推荐 <span class="sd-rec-tag">按设备品类</span></div>
         <div class="sd-wh">
-          <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-rec-dist" title="左右拖动调节"><span data-see-icon="length" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-rec-dist" value="500" min="1" step="10" title="当前设备品类的推荐观看距离（毫米），切换设备时自动填入"><span class="post">毫米</span></div>
+          <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-rec-dist" title="左右拖动调节"><span data-see-icon="length" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="sd-rec-dist" value="500毫米" data-attached-unit="毫米" min="1" step="10" title="当前设备品类的推荐观看距离（毫米），切换设备时自动填入"></div>
         </div>
       </div>
     </div>
@@ -3843,7 +3835,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
               <div class="sd-grp">
                 <div class="sd-lab">观看距离推荐 <span class="sd-rec-tag">按设备品类</span></div>
                 <div class="sd-wh">
-                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-rec-dist" title="左右拖动调节"><span data-see-icon="length" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-rec-dist" value="500" min="1" step="10" title="该设备品类的推荐观看距离（毫米），切换设备时自动填入"><span class="post">毫米</span></div>
+                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-rec-dist" title="左右拖动调节"><span data-see-icon="length" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="im-rec-dist" value="500毫米" data-attached-unit="毫米" min="1" step="10" title="该设备品类的推荐观看距离（毫米），切换设备时自动填入"></div>
                 </div>
               </div>
             </div>
@@ -4319,17 +4311,17 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     <div class="sc-table-bar see-ui">
       <div class="sc-tb-item sc-tb-angle" id="sc-tb-angle" title="CPS视角：表格 ms(0) 基准行的视角。默认固定为 24.2′；可直接改写，改写后表格按手动值铺开层级。">
         <span class="sc-tb-lab">CPS视角<span class="cps-tip" tabindex="0"><span class="q" aria-label="什么是CPS视角">!</span><span class="tipbox"><b>CPS：Critical Print Size，临界印刷尺寸。</b><br>用户保持最快阅读速度 MRS 对应的最小视角。</span></span></span>
-        <span class="addon" data-size="medium" style="width:118px"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="angle" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="base-angle" value="24.2" min="0.1" max="180" step="0.1" aria-label="CPS视角（角分）" title="正文 ms(0) 的初始视角（角分），可直接输入调节"><span class="post">′</span></span>
+        <span class="addon" data-size="medium" style="width:118px"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="angle" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="base-angle" value="24.2′" data-attached-unit="′" min="0.1" max="180" step="0.1" aria-label="CPS视角（角分）" title="正文 ms(0) 的初始视角（角分），可直接输入调节"></span>
         <span class="sc-tb-src" id="base-angle-src">固定默认 24.2′</span>
         <button type="button" class="sc-angle-reset" id="base-angle-reset">恢复 24.2′</button>
       </div>
       <div class="sc-tb-item sc-tb-ratio entry-wrap">
         <span class="sc-tb-lab">层级比例</span>
-        <span class="addon" data-size="medium" style="width:124px"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="percent" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sc-ratio-custom" value="1.25" min="1" max="4" step="0.001" aria-label="层级比例" title="比例值，可直接输入"><span class="post">: 1</span></span>
+        <span class="addon" data-size="medium" style="width:124px"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="percent" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="sc-ratio-custom" value="1.25:1" data-ratio min="0.1" max="4" step="0.001" aria-label="层级比例" title="比例值，可直接输入（如 1.2 或 1.25:0.9，完成自动归一）"></span>
         <button type="button" class="sc-tb-drop entry-set" data-bubble="bubble-scale-ratio" title="选择预设比例">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6 -6" /></svg>
         </button>
-        <div class="pop-bubble ratio-pop menu" id="bubble-scale-ratio">
+        <div class="pop menu" id="bubble-scale-ratio">
           <div class="ratio-top">
             <select id="sc-ratio" hidden>
               <option value="1">1</option><option value="1.0666667">1.067</option>
@@ -4346,7 +4338,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
               <option value="1.2589254">1.259</option><option value="1.5848932">1.585</option>
               <option value="custom">自定义</option>
             </select>
-            <span class="addon" data-size="medium" style="flex:1;min-width:0"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="percent" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sc-ratio-mirror" value="1.25" min="1" max="4" step="0.001" title="比例值（与表头同步）"><span class="post">: 1</span></span>
+            <span class="addon" data-size="medium" style="flex:1;min-width:0"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="percent" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="sc-ratio-mirror" value="1.25:1" data-ratio min="0.1" max="4" step="0.001" title="比例值（与表头同步）"></span>
           </div>
           <div class="ratio-list menu-scroll" id="ratio-list" role="listbox" aria-label="预设比例">
             <div class="ratio-grp menu-lab">音乐音程</div>
@@ -5925,26 +5917,58 @@ function setupIconDrag(field,input,drag,ctx,showValue){
    （缺省 1），守 min/max，小数位随步长，派发 input/change 让宿主联动照常。
    前置图标拖动由宿主把手（.sd-drag/data-drag）承接其比例逻辑，核心只给光标/hover。 */
 function setupAddon(field,ctx){
-  const input=field.querySelector('.adv-input[type=number]');
+  const input=field.querySelector('.adv-input[type=number],.adv-input[data-attached-unit],.adv-input[data-ratio]');
   if(!input||input.readOnly||input.disabled) return;
+  /* 单单位贴数字（data-attached-unit="′"）与比例合一（data-ratio，1.25:1）：
+     同库 v4.15.0，拖拽/步进只调前数，完成才格式化/归一。 */
+  const attached=input.dataset.attachedUnit||'', isRatio=input.hasAttribute('data-ratio');
+  const attrNum=n=>parseFloat(input.getAttribute(n));
+  const parseVal=v=>{ if(isRatio){ const m=String(v).split(':'); const a=parseFloat(m[0]),b=m.length>1?parseFloat(m[1]):1;
+      return (isFinite(a)&&isFinite(b)&&b!==0)?a/b:NaN; } return parseFloat(v); };
+  const trimNum=(v,dec)=>{ let t=v.toFixed(Math.max(dec,isRatio?4:dec));
+    if(t.includes('.'))t=t.replace(/0+$/,'').replace(/\.$/,''); return t; };
+  const formatVal=(v,dec)=> isRatio?trimNum(v,dec)+':1' : attached?trimNum(v,dec)+attached
+    : (dec?v.toFixed(dec):String(Math.round(v)));
+  const normalize=()=>{ if(!attached&&!isRatio) return;
+    const v=parseVal(input.value); if(!isFinite(v)) return;
+    const step=attrNum('step')>0?attrNum('step'):1;
+    const dec=(String(step).split('.')[1]||'').length;
+    const nv=formatVal(v,dec);
+    if(nv!==input.value){ input.value=nv;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      input.dispatchEvent(new Event('change',{bubbles:true})); } };
+  if(attached||isRatio){
+    listen(ctx,input,'blur',normalize);
+    listen(ctx,input,'keydown',e=>{
+      if(input.disabled||input.readOnly) return;
+      if(e.key==='Enter'){ e.preventDefault(); normalize(); input.blur(); }
+      else if(e.key==='ArrowUp'||e.key==='ArrowDown'){ e.preventDefault();
+        const step=attrNum('step')>0?attrNum('step'):1;
+        let v=stepSnap(parseVal(input.value)||0,e.key==='ArrowUp'?1:-1,step);
+        const min=attrNum('min'),max=attrNum('max');
+        if(isFinite(min))v=Math.max(min,v); if(isFinite(max))v=Math.min(max,v);
+        input.value=formatVal(v,(String(step).split('.')[1]||'').length);
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        input.dispatchEvent(new Event('change',{bubbles:true})); } });
+  }
   const dragHandle=field.querySelector('.pre[data-drag]');
   if(dragHandle&&!dragHandle.dataset.seeDrag){
     dragHandle.dataset.seeDrag='1';
     const dragStepOf=()=>parseFloat(dragHandle.dataset.dragStep)>0?parseFloat(dragHandle.dataset.dragStep)
-      :(parseFloat(input.step)>0?parseFloat(input.step):1); /* 单位切换会改 step，拖动时现读 */
+      :(attrNum('step')>0?attrNum('step'):1); /* 单位切换会改 step，拖动时现读 */
     setupIconDrag(field,input,dragHandle,ctx,v=>{
       const base=parseFloat(input.dataset.seeDragBase)||0;
       const dragStep=dragStepOf();
       let nv=base+(v-base)*dragStep;
-      const min=parseFloat(input.min),max=parseFloat(input.max);
+      const min=attrNum('min'),max=attrNum('max');
       if(isFinite(min))nv=Math.max(min,nv);
       if(isFinite(max))nv=Math.min(max,nv);
       const dec=(String(dragStep).split('.')[1]||'').length;
-      input.value=dec?nv.toFixed(dec):String(Math.round(nv));
+      input.value=formatVal(nv,dec);
       input.dispatchEvent(new Event('input',{bubbles:true}));
       input.dispatchEvent(new Event('change',{bubbles:true}));
     });
-    dragHandle.addEventListener('pointerdown',()=>{input.dataset.seeDragBase=input.value;},true);
+    dragHandle.addEventListener('pointerdown',()=>{ if(attached||isRatio){const v=parseVal(input.value); if(isFinite(v))input.value=formatVal(v,3);} input.dataset.seeDragBase=String(parseVal(input.value)||0); },true);
   }
   /* 单位盒：.addon 内 button.unit-box[data-unit-groups] 可切换单位。
      选项 {value,label,face,factor,step,decimals}，factor=折合基准单位倍数；
@@ -6037,13 +6061,13 @@ function setupAddon(field,ctx){
   ctx.cleanups.push(()=>{ stepper.remove&&stepper.remove(); });
   const stepBy=(dir,e)=>{
     if(input.disabled||input.readOnly) return;
-    const step=parseFloat(input.step)>0?parseFloat(input.step):1;
-    let v=stepSnap(parseFloat(input.value)||0,dir,step);
-    const min=parseFloat(input.min),max=parseFloat(input.max);
+    const step=attrNum('step')>0?attrNum('step'):1;
+    let v=stepSnap(parseVal(input.value)||0,dir,step);
+    const min=attrNum('min'),max=attrNum('max');
     if(isFinite(min))v=Math.max(min,v);
     if(isFinite(max))v=Math.min(max,v);
     const dec=(String(step).split('.')[1]||'').length;
-    input.value=dec?v.toFixed(dec):String(Math.round(v));
+    input.value=formatVal(v,dec);
     input.dispatchEvent(new Event('input',{bubbles:true}));
     input.dispatchEvent(new Event('change',{bubbles:true}));
     if(e.detail>0) releaseFieldFocus(field);
@@ -7895,7 +7919,7 @@ function recDistForPreset(key){
 function applyRecDist(recId,distId,unitId,key){
   const mm=recDistForPreset(key);
   if(mm==null)return;
-  const rec=$(recId);if(rec)rec.value=mm;
+  const rec=$(recId);if(rec)rec.value=mm+'毫米';
   const d=$(distId),u=$(unitId);
   if(d&&u){const dec=u.value==='meters'?3:(u.value==='centimeters'?1:0);
     d.value=(mm/1000/LEN[u.value]).toFixed(dec);d.dispatchEvent(new Event('input',{bubbles:true}));}
@@ -8932,9 +8956,9 @@ $('viewer-height').value=(HEIGHT[sex]*100).toFixed(1);
 // 点在气泡内部或触发按钮/区域上时跳过关闭，避免误关自己。
 window.closeAllBubbles=function(ev){
   if(ev&&ev.target&&ev.target.closest){
-    if(ev.target.closest('.pop-bubble,.entry-set,.cps-factor-btn,.cps-factor,[data-bubble],.rd-preset-wrap'))return;
+    if(ev.target.closest('.pop-bubble,#bubble-scale-ratio,.entry-set,.cps-factor-btn,.cps-factor,[data-bubble],.rd-preset-wrap'))return;
   }
-  document.querySelectorAll('.pop-bubble').forEach(b=>b.classList.remove('show'));
+  document.querySelectorAll('.pop-bubble').forEach(b=>b.classList.remove('show'));const _rp=document.getElementById('bubble-scale-ratio');if(_rp)_rp.classList.remove('open');
   document.querySelectorAll('[data-bubble][aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'));
   const pp=document.getElementById('rd-preset-pop');if(pp)pp.classList.remove('show');
   document.querySelectorAll('.cps-factor,[data-bubble],.rd-preset-btn').forEach(b=>b.classList.remove('open'));
@@ -8946,7 +8970,7 @@ window.closeAllBubbles=function(ev){
   btns.forEach(btn=>btn.addEventListener('click',e=>{
     e.stopPropagation();
     const target=document.getElementById(btn.dataset.bubble);
-    let willOpen=target&&!target.classList.contains('show');
+    let willOpen=target&&!target.classList.contains(target.id==='bubble-scale-ratio'?'open':'show');
     // 比例气泡两入口共用：若当前由表头入口(anchored)打开着，点悬浮条入口应切换到悬浮条上方而非关闭。
     if(target&&target.id==='bubble-scale-ratio'&&target.classList.contains('anchored'))willOpen=true;
     closeAllBubbles();
@@ -8957,9 +8981,10 @@ window.closeAllBubbles=function(ev){
     // 值仍与表头共用同一状态，天然联动。
     if(willOpen&&target&&target.id==='bubble-scale-ratio'){
       target.classList.remove('anchored');
+      target.classList.toggle('up',!!document.querySelector('.sc-table-bar.floating'));
       target.style.top='';target.style.left='';target.style.right='';target.style.bottom='';target.style.height='';
     }
-    if(willOpen){target.classList.add('show');btn.setAttribute('aria-expanded','true');}
+    if(willOpen){target.classList.add(target.id==='bubble-scale-ratio'?'open':'show');btn.setAttribute('aria-expanded','true');}
   }));
   bubs.forEach(b=>b.addEventListener('click',e=>e.stopPropagation()));
   document.addEventListener('click',ev=>closeAllBubbles(ev));
@@ -9307,9 +9332,13 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   }
 
   let lastValidRatio=1.25;
+  const parseRatio=v=>{const m=String(v).split(':');const a=parseFloat(m[0]),b=m.length>1?parseFloat(m[1]):1;
+    return (isFinite(a)&&isFinite(b)&&b!==0)?a/b:NaN;};
+  const fmtRatio=v=>{let t=v.toFixed(4);if(t.includes('.'))t=t.replace(/0+$/,'').replace(/\.$/,'');return t+':1';};
+  const fmtArcmin=v=>String(Math.round(v*10)/10)+'′';
   function ratioValue(){
-    const v=parseFloat($('sc-ratio-custom').value);
-    if(isFinite(v)&&v>=1&&v<=4)lastValidRatio=v;
+    const v=parseRatio($('sc-ratio-custom').value);
+    if(isFinite(v)&&v>=0.1&&v<=4)lastValidRatio=v;
     return lastValidRatio;
   }
   // 正文初始视角：默认固定 24.2′（null=未改写，不显示橙色）；数字=手动覆盖（角分）
@@ -9323,7 +9352,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const sel=$('sc-ratio');
     const hit=[...sel.options].find(o=>Math.abs(parseFloat(o.value)-r)<0.0005 && o.value!=='custom');
     sel.value=hit?hit.value:'custom';
-    const mirror=$('sc-ratio-mirror');if(mirror&&document.activeElement!==mirror)mirror.value=r.toFixed(3);
+    const mirror=$('sc-ratio-mirror');if(mirror&&document.activeElement!==mirror)mirror.value=fmtRatio(r);
   }
 
   function render(){
@@ -9344,7 +9373,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const cpsArcmin=(baseAngleManual!==null?baseAngleManual:24.2);
     const theta=cpsArcmin*radPerArcmin;
     const baEl=$('base-angle'), baBox=$('sc-tb-angle'), baSrc=$('base-angle-src');
-    if(baEl && document.activeElement!==baEl) baEl.value=cpsArcmin.toFixed(1);
+    if(baEl && document.activeElement!==baEl) baEl.value=fmtArcmin(cpsArcmin);
     if(baBox)baBox.classList.toggle('manual',baseAngleManual!==null);
     if(baSrc)baSrc.textContent=(Math.abs(cpsArcmin-24.2)<0.05?'固定默认 24.2′':'手动覆盖');
     const hApp=2*appDmm*Math.tan(theta/2);       // 表格基准字高（不随预览模式变化）
@@ -9615,6 +9644,8 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const sr=slot.getBoundingClientRect(),vr=vp.getBoundingClientRect();
     if(sr.width===0)return;
     bar.classList.toggle('floating',sr.bottom<=vr.top+4);
+    const rp=$('bubble-scale-ratio');
+    if(rp&&rp.classList.contains('open')&&!rp.classList.contains('anchored'))rp.classList.toggle('up',bar.classList.contains('floating'));
   }
   // 纵向滚动由页面容器承担、横向滚动由卡片承担；窗口变化时重定位分组框与滚动条
   {const vp=$('page-viewdist'),wrap=$('sc-scale-wrap');
@@ -9632,32 +9663,32 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   });
   $('base-angle').addEventListener('blur',()=>{
     const el=$('base-angle');el.setAttribute('aria-invalid','false');
-    el.value=(baseAngleManual!==null?baseAngleManual:24.2).toFixed(1);render();
+    el.value=fmtArcmin(baseAngleManual!==null?baseAngleManual:24.2);render();
   });
-  {const rb=$('base-angle-reset');if(rb)rb.addEventListener('click',()=>{baseAngleManual=null;$('base-angle').value='24.2';render();});}
+  {const rb=$('base-angle-reset');if(rb)rb.addEventListener('click',()=>{baseAngleManual=null;$('base-angle').value='24.2′';render();});}
   // 「跟随 CPS」按钮已移除：CPS视角为纯手填值，默认 24.2′
   $('sc-ratio-custom').addEventListener('input',()=>{
-    const el=$('sc-ratio-custom'),v=parseFloat(el.value);
-    const ok=isFinite(v)&&v>=1&&v<=4;
+    const el=$('sc-ratio-custom'),v=parseRatio(el.value);
+    const ok=isFinite(v)&&v>=0.1&&v<=4;
     el.setAttribute('aria-invalid',ok?'false':'true');
     if(ok){syncRatioUI();render();}
   });
   $('sc-ratio-custom').addEventListener('blur',()=>{
     const el=$('sc-ratio-custom');el.setAttribute('aria-invalid','false');
-    el.value=String(ratioValue());syncRatioUI();render();
+    el.value=fmtRatio(ratioValue());syncRatioUI();render();
   });
   // 气泡内镜像输入框 → 反向同步表头比例
   $('sc-ratio-mirror').addEventListener('input',()=>{
-    const v=parseFloat($('sc-ratio-mirror').value);
-    $('sc-ratio-mirror').setAttribute('aria-invalid',(isFinite(v)&&v>=1&&v<=4)?'false':'true');
-    if(isFinite(v)&&v>=1&&v<=4){$('sc-ratio-custom').value=$('sc-ratio-mirror').value;syncRatioUI();render();}
+    const v=parseRatio($('sc-ratio-mirror').value);
+    $('sc-ratio-mirror').setAttribute('aria-invalid',(isFinite(v)&&v>=0.1&&v<=4)?'false':'true');
+    if(isFinite(v)&&v>=0.1&&v<=4){$('sc-ratio-custom').value=fmtRatio(v);syncRatioUI();render();}
   });
   // 比例列表项点击：填入输入框、关气泡、重渲染（参考 modularscale 的列选择交互）
   document.querySelectorAll('#ratio-list .ratio-item').forEach(it=>{
     it.addEventListener('click',()=>{
-      $('sc-ratio-custom').value=parseFloat(it.dataset.val).toFixed(6).replace(/0+$/,'').replace(/\.$/,'');
+      $('sc-ratio-custom').value=fmtRatio(parseFloat(it.dataset.val));
       syncRatioUI();render();
-      $('bubble-scale-ratio').classList.remove('show');
+      $('bubble-scale-ratio').classList.remove('open');
     });
   });
   // 人距当前设备距离改用推荐值：移入表头等比列后，通过列头旁的隐藏按钮/委托触发
@@ -9682,7 +9713,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const dp=$('sc-dist-pop');if(dp)dp.hidden=true;
     const dvp=$('sc-dev-dist-pop');if(dvp)dvp.hidden=true;
     const rp=$('bubble-scale-ratio');if(rp){
-      rp.classList.remove('show');rp.classList.remove('anchored');
+      rp.classList.remove('open');rp.classList.remove('anchored');rp.classList.remove('up');
       rp.style.top='';rp.style.left='';rp.style.right='';rp.style.bottom='';rp.style.height='';
     }
     closePrevMenu();
@@ -9693,10 +9724,10 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   }
   function openRatioPop(anchor){
     const pop=$('bubble-scale-ratio');if(!pop)return;
-    const wasOpen=pop.classList.contains('anchored')&&pop.classList.contains('show');
+    const wasOpen=pop.classList.contains('anchored')&&pop.classList.contains('open');
     closeAllBubbles();closeHeadPops();
     if(wasOpen)return; // 二次点击关闭，与预览/齿轮一致
-    pop.classList.add('anchored');pop.classList.add('show');
+    pop.classList.remove('up');pop.classList.add('anchored');pop.classList.add('open');
     if(anchor)anchor.setAttribute('aria-expanded','true');
     placePop(pop,anchor);
   }
@@ -9734,7 +9765,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(dvp&&!dvp.hidden&&!ev.target.closest('#sc-dev-dist-pop,.sc-th-btn[data-role="dist-dev"]')){dvp.hidden=true;document.querySelectorAll('.sc-th-btn[data-role="dist-dev"][aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));}
     const rp=$('bubble-scale-ratio');
     if(rp&&rp.classList.contains('anchored')&&!ev.target.closest('#bubble-scale-ratio,.sc-th-btn[data-role="ratio"]')){
-      rp.classList.remove('show');rp.classList.remove('anchored');
+      rp.classList.remove('open');rp.classList.remove('anchored');rp.classList.remove('up');
       document.querySelectorAll('.sc-th-btn[data-role="ratio"][aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));
     }
     if(!ev.target.closest('.prev-sel'))closePrevMenu();
@@ -9743,7 +9774,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(e.key==='Escape'){
       const dp=$('sc-dist-pop');if(dp)dp.hidden=true;
       const dvp=$('sc-dev-dist-pop');if(dvp)dvp.hidden=true;
-      const rp=$('bubble-scale-ratio');if(rp){rp.classList.remove('show');rp.classList.remove('anchored');}
+      const rp=$('bubble-scale-ratio');if(rp){rp.classList.remove('open');rp.classList.remove('anchored');rp.classList.remove('up');}
       document.querySelectorAll('.sc-th-btn[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));
       closePrevMenu();
     }
