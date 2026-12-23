@@ -323,8 +323,12 @@
   .rd-content{position:absolute;overflow:hidden}
   .rd-article{color:#111;margin:0;font-family:var(--rd-font,'Noto Sans SC',sans-serif);overflow-wrap:break-word}
   .rd-article p{margin:0}
-  .rd-article .rd-para{margin-bottom:var(--rd-para,0.8em)}
+  .rd-article .rd-para{margin-bottom:calc(var(--rd-para,0.8)*1em)}
   .rd-article .rd-para:last-child{margin-bottom:0}
+  /* 标题/作者：标题字号=正文×--rd-title-scale（文字细节「标题字号」可调，默认100%即与正文同大同字重（400）、仅居中）；
+     与正文的间距跟段间距走（--rd-para，绝对值=段间距×正文字号），段间距0即贴合，无写死间距 */
+  .rd-article .rd-title{text-align:center;font-weight:inherit;font-size:calc(var(--rd-title-scale,1)*1em);margin-bottom:calc(var(--rd-para,0.8)/var(--rd-title-scale,1)*1em)}
+  .rd-article .rd-author{text-align:center;font-size:.62em;color:#777;margin-bottom:calc(var(--rd-para,0.8)/.62*1em)}
   /* 顶部工具栏：浮在画布上，只放文章选择 + 两个设置按钮，整体靠右上角 */
   .rd-toolbar{position:absolute;top:12px;left:16px;right:16px;z-index:8;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;pointer-events:none}
   .rd-toolbar>*{pointer-events:auto}
@@ -352,13 +356,7 @@
   .rd-field:last-child{margin-bottom:0}
   .rd-lab{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px}
   .rd-lab b{color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
-  .rd-numwrap{display:flex;align-items:center;gap:6px}
-  .rd-numwrap input[type=number]{flex:0 0 88px;min-width:0;height:30px;border:1px solid var(--bd);border-radius:7px;padding:0 8px;font-size:13px;color:var(--txt);background:#fff;font-variant-numeric:tabular-nums}
-  .rd-numwrap select{height:30px;border:1px solid var(--bd);border-radius:7px;padding:0 6px;font-size:12px;color:var(--txt);background:#fff}
   /* 字号预设：输入框后的小按钮 + 点开的选择弹层 */
-  .rd-size-row{display:flex;align-items:center;gap:6px}
-  .rd-size-row input[type=number]{flex:0 0 76px;min-width:0;height:30px;border:1px solid var(--bd);border-radius:7px;padding:0 6px;font-size:13px;color:var(--txt);background:#fff;font-variant-numeric:tabular-nums}
-  .rd-size-row select{height:30px;border:1px solid var(--bd);border-radius:7px;padding:0 4px;font-size:12px;color:var(--txt);background:#fff}
   .rd-preset-wrap{position:relative}
   .rd-preset-btn{height:30px;padding:0 9px;border:1px solid var(--bd);border-radius:7px;background:#fff;color:var(--muted);font-size:12px;cursor:pointer;white-space:nowrap}
   .rd-preset-btn:hover,.rd-preset-btn.open{background:var(--fill-hover);color:var(--accent);border-color:var(--accent)}
@@ -368,11 +366,12 @@
   .rd-preset-pop button{display:flex;align-items:center;justify-content:space-between;width:100%;height:27px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--txt);font-size:12px;cursor:pointer}
   .rd-preset-pop button:hover{background:var(--fill-hover)}
   .rd-preset-pop button small{color:var(--muted);font-size:10.5px;font-variant-numeric:tabular-nums}
-  .rd-pills{display:flex;gap:4px;flex-wrap:wrap}
-  .rd-pill{flex:1;min-width:0;height:28px;border:1px solid var(--bd);border-radius:7px;background:#fff;color:var(--muted);font-size:11px;cursor:pointer;white-space:nowrap}
-  .rd-pill:hover{background:var(--fill-hover)}
-  .rd-pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  .rd-sel{width:100%;height:32px;border:1px solid var(--bd);border-radius:7px;padding:0 8px;font-size:12px;color:var(--txt);background:#fff}
+  /* 底部字号条的预设：与文字细节同一列表，弹层向上开（条在画面底部） */
+  .rd-sizebar .rd-preset-btn{height:40px;padding:0 12px;border-radius:9px;font-size:13px}
+  .rd-sizebar .rd-preset-pop{top:auto;bottom:calc(100% + 10px);width:210px;max-height:340px}
+  /* 版面读数：同第二tab左上角两行小字（11px 分类标签：值，不加粗） */
+  .rd-readout{font-size:11px;line-height:1.65;color:#94a3b8;font-variant-numeric:tabular-nums}
+  .rd-readout span{font-weight:400;color:#64748b}
 
   /* ===== 文字细节面板：Figma / Sketch / PS 式属性面板 =====
      · 属性名左、控件右的两列网格，一行一个属性
@@ -393,72 +392,6 @@
     justify-content:flex-start;font-size:11.5px;color:#64748b;margin-bottom:0;
   }
   /* 细滑杆：灰轨道 + 白心蓝点，hover/拖动才强调 */
-  #bubble-rd-text .rd-numwrap{gap:8px}
-  #bubble-rd-text .rd-numwrap input[type=range]{
-    -webkit-appearance:none;appearance:none;flex:1;min-width:0;
-    height:18px;background:transparent;cursor:pointer;margin:0;
-  }
-  #bubble-rd-text .rd-numwrap input[type=range]::-webkit-slider-runnable-track{
-    height:4px;border-radius:3px;background:#e3e8ef;
-  }
-  #bubble-rd-text .rd-numwrap input[type=range]::-webkit-slider-thumb{
-    -webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;
-    background:#fff;border:2px solid var(--accent);box-shadow:0 1px 3px rgba(30,50,90,.18);
-    margin-top:-4.5px;cursor:ew-resize;
-  }
-  #bubble-rd-text .rd-numwrap input[type=range]::-moz-range-track{
-    height:4px;border-radius:3px;background:#e3e8ef;
-  }
-  #bubble-rd-text .rd-numwrap input[type=range]::-moz-range-thumb{
-    width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--accent);cursor:ew-resize;
-  }
-  #bubble-rd-text .rd-numwrap input[type=number]{
-    flex:0 0 58px;height:27px;border:1px solid var(--bd);border-radius:6px;
-    padding:0 6px;font-size:12px;text-align:left;
-  }
-  /* 字号行：Figma 式 scrub 字段——图标可拖动 + 数字可输入 + 窄单位 */
-  #bubble-rd-text .rd-size-row{gap:5px}
-  #bubble-rd-text .rd-size-field{
-    display:flex;align-items:center;flex:1;min-width:0;height:28px;
-    border:1px solid var(--bd);border-radius:7px;background:#f5f7fa;
-    padding:0 2px 0 0;transition:box-shadow .12s;
-  }
-  #bubble-rd-text .rd-size-field:focus-within{box-shadow:inset 0 0 0 1.5px var(--accent)}
-  #bubble-rd-text .rd-size-ico{
-    display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;align-self:stretch;
-    color:#64748b;cursor:ew-resize;user-select:none;border-radius:6px 0 0 6px;
-  }
-  #bubble-rd-text .rd-size-ico:hover{background:#e8eef7;color:var(--accent)}
-  #bubble-rd-text .rd-size-ico svg{
-    width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
-  }
-  #bubble-rd-text .rd-size-row input[type=number]{
-    flex:1;min-width:0;height:100%;border:0;background:transparent;
-    padding:0 4px;font-size:12px;color:var(--txt);
-  }
-  #bubble-rd-text .rd-size-row select{
-    flex:0 0 44px;width:44px;height:22px;border:0;border-left:1px solid var(--line);
-    background:transparent;padding:0 1px 0 3px;font-size:11px;color:var(--muted);border-radius:0;cursor:pointer;
-  }
-  #bubble-rd-text .rd-preset-btn{height:28px;padding:0 8px;border-radius:6px;font-size:11.5px}
-  /* 分段控件：灰底容器 + 白色选中块（Figma segmented） */
-  #bubble-rd-text .rd-pills{
-    display:flex;gap:0;flex-wrap:nowrap;background:#eef1f6;border-radius:8px;padding:3px;
-  }
-  #bubble-rd-text .rd-pill{
-    flex:1;height:26px;border:0;border-radius:6px;background:transparent;
-    color:#64748b;font-size:11px;font-weight:500;
-  }
-  #bubble-rd-text .rd-pill:hover{background:rgba(255,255,255,.6)}
-  #bubble-rd-text .rd-pill.on{
-    background:#fff;color:var(--txt);font-weight:600;box-shadow:0 1px 3px rgba(30,50,90,.14);
-  }
-  /* 对齐：图标化分段 */
-  #bubble-rd-text .rd-pills-icons .rd-pill{display:flex;align-items:center;justify-content:center}
-  #bubble-rd-text .rd-pills-icons .rd-pill svg{
-    width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;
-  }
-  #bubble-rd-text .rd-sel{height:28px;border-radius:6px;font-size:12px}
   /* 左下角：1cm 标尺读数 + 状态读数，均为纯小文字，无框无背景 */
   .rd-bottomleft{position:absolute;left:16px;bottom:14px;z-index:8;display:flex;flex-direction:column;gap:3px;pointer-events:none;font-size:10.5px;line-height:1.5;color:#94a3b8;font-variant-numeric:tabular-nums}
   .rd-status{font-size:10.5px;line-height:1.5;color:#94a3b8}
@@ -483,7 +416,7 @@
   .nav-device-btn:hover [data-see-icon],.nav-device-btn[aria-expanded="true"] [data-see-icon]{color:var(--accent)}
   .entry-set.nav-device-btn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
   /* 图片入口拆分为两个独立按钮：重新上传（描边）/ 图片尺寸设置（蓝色实心） */
-  .img-actions{display:flex;align-items:center;gap:10px}
+  .img-actions{align-items:center}
   /* 观看者参数气泡：与其它气泡统一版式（标题栏+说明+字段+脚注） */
   .vw-sub{font-size:11px;color:var(--muted);margin-bottom:14px}
   .vw-row{display:flex;gap:14px;margin-bottom:14px}
@@ -524,7 +457,7 @@
   .vw-field>span{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px}
   .vw-field select,.vw-field input{width:100%;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 9px;font-size:13px;background:#fff;color:var(--txt);outline:none}
   .vw-field select:focus,.vw-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-  .vw-edit-row{display:flex;gap:9px}
+  .vw-edit-row{display:flex;gap:8px}
   .vw-edit-row .vw-field{flex:1;min-width:0}
   .vw-uinfo{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11px;line-height:1.7;color:var(--c-text-2);margin-bottom:10px}
   .vw-uinfo b{color:var(--accent)}
@@ -532,7 +465,7 @@
   .vw-more-toggle:hover{background:#eff6ff}
   .vw-more{display:none}
   .vw-more.on{display:block}
-  .vw-more-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:9px;background:#f8fafc;border-radius:9px;margin-bottom:8px}
+  .vw-more-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px;background:#f8fafc;border-radius:9px;margin-bottom:8px}
   .vw-more-grid label{display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--muted)}
   .vw-more-grid select{height:28px;border:1px solid var(--line);border-radius:6px;font-size:11px;padding:0 5px;background:#fff;color:var(--txt)}
   .vw-edit-foot{display:flex;gap:8px;margin-top:4px}
@@ -1133,7 +1066,7 @@
   #page-cps6 .c6-font-group{padding:8px 14px 4px}
   #page-cps6 .c6-font-gl{font-size:10.5px;color:var(--muted);margin-bottom:6px}
   #page-cps6 .c6-font-family{font-size:13px;font-weight:700;color:var(--txt);padding:7px 10px;border:1px solid var(--accent);border-radius:7px;background:#eff6ff}
-  #page-cps6 .c6-weight-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #page-cps6 .c6-weight-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   #page-cps6 .c6-weight-opts button{height:32px;border:1px solid var(--bd);border-radius:7px;background:#fff;color:var(--txt);font-size:11.5px;font-weight:600;cursor:pointer;transition:.12s}
   #page-cps6 .c6-weight-opts button:hover{background:var(--fill-hover)}
   #page-cps6 .c6-weight-opts button.on{border-color:var(--accent);background:#eff6ff;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
@@ -1387,7 +1320,7 @@
      同字号同起始，88 列宽起始 44−24=20。三列列宽统一 88
      （库 --see-tbl-metric-col，物理/CSS/实际、印刷 pt 同列），
      首列不另加宽；设备块占满两整列 180、块内 6/8 */
-  .sc-head-cols .hg-dev,.sc-head-cols .h-density,#sc-scale .sc-row .mm,#sc-scale .sc-row .px,#sc-scale .sc-row .rpx,#sc-scale .sc-row .pt,#sc-scale .sc-row .density{padding-left:calc(50% - 2*12px);text-align:left}
+  .sc-head-cols .hg-dev,#sc-scale .sc-row .mm,#sc-scale .sc-row .px,#sc-scale .sc-row .rpx,#sc-scale .sc-row .pt{padding-left:calc(50% - 2*12px);text-align:left}
   .sc-head-groups .hg-meta{display:flex;align-items:center;grid-column:1/-1;min-width:0;font-size:12px;font-weight:500;opacity:.78;
     font-variant-numeric:tabular-nums;overflow:hidden;white-space:nowrap}
   /* 分隔线代逗号（库 .tbl-group-sep 同步）：1px 竖线、高=该行文字 0.8em、距左右文字各 4px */
@@ -1645,8 +1578,9 @@
      500ms）；提示靠右对齐免出表右缘被裁 */
   .sc-head-right{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
   .sc-scale-head .h-set{--fix-bg:#fff;align-self:stretch;display:flex;align-items:center;justify-content:flex-end}
-  .sc-head-cols .h-density{position:relative;display:flex;align-items:center;gap:2px;color:#334155;white-space:nowrap}
-  #sc-scale .sc-row .density{align-self:center}
+  /* 信息密度列整体右对齐（表头+数值）：不走指标列光学居中起始，右缘齐列右缘 */
+  .sc-head-cols .h-density{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:2px;color:#334155;white-space:nowrap;text-align:right}
+  #sc-scale .sc-row .density{align-self:center;text-align:right}
   .sc-head-cols .h-density .tb,#sc-scale .sc-row .density .tb{left:auto;right:0;transform:none;width:196px}
   /* 信息密度下拉：箭头紧贴列名，弹框复用库 .pop + .addon（同字号尺寸预览页
      行高/字间距两列形式，标签在上、图标拖动、% 贴数字）；弹框靠右免出表缘 */
@@ -1656,7 +1590,7 @@
   .dens-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px;background:#eef1f6}
   .dens-btn[aria-expanded=true] .tri-box .ic{color:var(--accent);transform:rotate(180deg)}
   .h-density .density-pop{left:auto;right:0;width:264px;white-space:normal}
-  .density-pop-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .density-pop-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .density-pop .preview-pop-row+.preview-pop-row{margin-top:0}
   .density-pop-note{margin-top:10px;font-size:11px;line-height:1.5;color:var(--muted)}
   /* 齿轮与表头下拉同形式：默认无框，悬停/展开灰底圆角+蓝图标 */
@@ -1986,8 +1920,8 @@
   :where(.note,.sc-note,.rd-hint,.field-label,.rd-lab){color:var(--ws-ink-3)}
 
   /* 胶囊化：模式切换按钮、状态标签（C 工作台的标志性元素） */
-  :where(.sc-mode-pill,.rd-pills,.medium-radio){border-radius:9px}
-  :where(.sm-btn,.rd-pill){border-radius:7px}
+  :where(.sc-mode-pill,.medium-radio){border-radius:9px}
+  :where(.sm-btn){border-radius:7px}
   :where(.sc-badge,.tag2){border-radius:6px}
 
   /* 主按钮：去掉花哨渐变，改纯色扁平 + 轻投影 */
@@ -2019,8 +1953,7 @@
   .pop-bubble.see-ui{background:#fff}
   .pop-bubble.see-ui .sd-wh>.addon{flex:1;min-width:0}
   .pop-bubble.see-ui .sd-wh>.addon.select-only{flex:0 0 78px}
-  .pop-bubble.see-ui .addon.dpr-sel{width:92px}
-  .pop-bubble.see-ui .seg{width:100%;margin-bottom:12px}
+  #bubble-app-medium .seg,#bubble-rd-layout .seg{margin-bottom:12px}
   .left .ctrlrow.see-ui{background:transparent}
   /* 宿主旧 .field/input[type=text] 与组件库同名：只在这三个框内清掉旧 padding/边框/定宽/居中，几何全由组件库决定 */
   .left .ctrlrow.see-ui .field{padding:0;border:0;min-width:0;flex:none}
@@ -2030,7 +1963,7 @@
   .left .label-row{display:flex;align-items:center;justify-content:center;gap:4px}
 
   /* 按钮三档统一（样板）：小26圆角4 / 中32圆角6 / 大40圆角8 */
-  .mm-ico,.mz-lock,.rd-pill,.hz-mini-btn{height:26px;border-radius:4px}
+  .mm-ico,.mz-lock,.hz-mini-btn{height:26px;border-radius:4px}
   .sc-mini-btn,.rd-toolbtn,.sm-btn,.da-tab{height:32px;border-radius:6px}
 
   /* 输入框三档统一（样板）：小26 / 中32 / 大42 */
@@ -2043,39 +1976,23 @@
   .pop-bubble select{height:26px}
   input[type=number],input[type=text]{min-height:26px}
 
-  /* 文字细节面板 Figma式：标签在上框在下，滑杆隐藏（框高小号 26 见下层） */
+  /* 文字细节面板：标签在上、控件在下，全部调用组件库小号（.addon/.seg/.btn，框高26、图标区左距5+图标16+距8） */
   #bubble-rd-text{width:420px}
   #bubble-rd-text .rd-field{display:block}
-  #bubble-rd-text .rd-numwrap input[type=range]{display:none}
-  #bubble-rd-text .rd-numwrap input[type=number]{flex:1;background:#f3f4f6;border:0;padding:0 12px}
-  #bubble-rd-text .rd-sel{width:100%}
-  #bubble-rd-text .rd-size-field{background:#f3f4f6;border:0}
-  #bubble-rd-text .rd-pills{align-items:stretch}
   #bubble-rd-text .rd-pill{height:auto}
 
-  /* 文字细节面板改小号：框高26，标签11px */
+  /* 文字细节标签11px */
   #bubble-rd-text .rd-lab{font-size:11px;margin-bottom:4px}
   #bubble-rd-text .rd-field{margin-bottom:10px}
-  #bubble-rd-text .rd-numwrap input[type=number]{height:26px;font-size:13px;border-radius:4px}
-  #bubble-rd-text .rd-sel{height:26px;font-size:13px;border-radius:4px}
-  #bubble-rd-text .rd-size-field{height:26px;border-radius:4px}
-  #bubble-rd-text .rd-pills{height:26px}
 
-  #bubble-rd-text .rd-row2{display:flex;gap:12px}
+  #bubble-rd-text .rd-row2{display:flex;gap:8px}
   #bubble-rd-text .rd-row2 .rd-field{flex:1;min-width:0}
 
-  #bubble-rd-text .rd-numwrap{background:#f3f4f6;border-radius:4px;height:26px;align-items:center;padding-left:6px}
-  #bubble-rd-text .rd-numwrap input[type=number]{background:transparent;height:26px}
-  #bubble-rd-text .rd-ico-drag{color:#64748b;cursor:ew-resize;user-select:none;width:30px;text-align:center;font-size:12px;flex-shrink:0}
 
   /* 面板对齐修正：两列等宽，控件满宽，对齐行占一半 */
   #bubble-rd-text .rd-row2 .rd-field{flex:1 1 0}
-  #bubble-rd-text .rd-sel{width:100%}
-  #bubble-rd-text .rd-numwrap{width:100%}
-  #bubble-rd-text .rd-pills-icons{width:50%}
 
-  #bubble-rd-text .rd-preset-btn{height:26px}
-  #bubble-rd-text .rd-unit-pct{color:#94a3b8;font-size:12px;padding-right:8px}
+  #bubble-rd-text .rd-preset-btn{width:100%;padding:0}
 </style>
 <style>/* SEE UI v2.1.16 内嵌：单文件预览不加载外部链接；正式版可换回 component-library/dist/see-ui.css */
 /* SEE UI v2.1.16 — generated by scripts/build.mjs, do not edit */
@@ -2548,9 +2465,9 @@
    （.wh-pair.locked 且无 .wh-lock，比例锁死不可解锁）。
    锁定中改一值另一按比例联动（core setupWhPair）。 */
 .wh-pair{--wh-link-bg:var(--see-bg);display:flex;align-items:stretch;gap:8px;position:relative}
-.wh-pair>.addon{flex:1;min-width:0}
+.wh-pair>.addon{flex:1;min-width:0;position:relative;z-index:1}
 .wh-pair.locked::before{content:"";position:absolute;left:50%;top:50%;
-  width:12px;height:8px;background:var(--wh-link-bg);
+  width:12px;height:8px;background:var(--wh-link-bg);z-index:0;
   transform:translate(-50%,-50%);pointer-events:none}
 .wh-pair.locked:has(>.addon.white)::before,
 .wh-pair.locked:has(>.addon.white-shadow)::before{background:var(--see-surface)}
@@ -2590,6 +2507,25 @@
 .addon:not(.select-only) .addon-select-wrap:not(:has(.addon-select:disabled)):hover,
 .addon:not(.select-only) .addon-select-wrap:focus-within{background:var(--see-unit-hover);color:var(--see-ink)}
 .addon.select-only .addon-select-wrap{height:var(--h,32px);margin-left:0;border-radius:0}
+.addon:not(.select-only) .addon-select-wrap:last-child{margin-right:var(--unit-inset,4px)} /* 可选单位最右，hover盒上/下/右等距内缩不压框边 */
+/* 尾部单位下拉与单位盒同形（v4.15.64 用户截图：段间距 % 远离箭头、无
+   分割线，与库单位盒不一致）：默认透明底+左侧竖分割线（1px、高=单位
+   字号×90%、垂直居中），单位文字紧挨窄箭头（间隙 4，同 .unit-box），
+   左内距 10/右内距 8（大号 12/10，同 .unit-box），移入/聚焦整块灰底
+   圆角且分割线消失。原生 select 宽度由核心按当前选中文字实测收紧
+   （见 see-ui.js），不按最长选项留空。 */
+.addon:not(.select-only) .addon-select-wrap:last-child{position:relative;gap:4px;
+  margin-left:2px;padding:0 8px 0 10px}
+.addon[data-size="large"]:not(.select-only) .addon-select-wrap:last-child{padding:0 10px 0 12px}
+.addon:not(.select-only) .addon-select-wrap:last-child::before{content:"";position:absolute;left:0;top:50%;
+  transform:translateY(-50%);width:1px;height:calc(var(--font,13px)*.9);
+  background:var(--see-line-strong);transition:opacity .12s}
+.addon:not(.select-only) .addon-select-wrap:last-child:hover::before,
+.addon:not(.select-only) .addon-select-wrap:last-child:focus-within::before{opacity:0}
+.addon:not(.select-only) .addon-select-wrap:last-child .addon-select{color:inherit;
+  field-sizing:content;
+  padding:0 calc(var(--chev-w,12px) + 4px) 0 0;
+  margin-right:calc(-1*(var(--chev-w,12px) + 4px))}
 .addon .addon-select-wrap .addon-select{appearance:none;-webkit-appearance:none;height:var(--h,32px);
   padding:0 calc(var(--chev-w,12px) + 8px) 0 0;
   margin-right:calc(-1*(var(--chev-w,12px) + 8px - var(--chev-w,12px)/5))}
@@ -2673,6 +2609,11 @@
 .seg:not(.disabled) button:active:not(:disabled):not(.on){background:var(--see-line-hover);color:var(--see-ink)}
 .seg button:focus-visible{outline:2px solid var(--see-blue);outline-offset:1px}
 .seg button.on{background:var(--see-surface);color:var(--see-ink);box-shadow:0 1px 3px color-mix(in srgb,var(--see-black) 12%,transparent);font-weight:600}
+/* 分段图标钮：图标几何居中，尺寸随档位（小16/中20/大24） */
+.seg button{display:flex;align-items:center;justify-content:center}
+.seg button>[data-see-icon]{display:flex;align-items:center;line-height:0}
+.seg[data-size="medium"]{--seg-icon:20px}.seg[data-size="large"]{--seg-icon:24px}
+.seg button svg{width:var(--seg-icon,16px)!important;height:var(--seg-icon,16px)!important;display:block}
 /* 分段单选（label+radio 语义版，如电子/印刷媒介）：同 button 几何，radio 隐藏但可聚焦 */
 .seg label{flex:1;display:flex;align-items:center;justify-content:center;border-radius:3px;cursor:pointer;
   font-size:13px;color:var(--see-muted);position:relative;user-select:none}
@@ -3362,6 +3303,17 @@ a.btn{text-decoration:none}
 .type-scale div{border-bottom:1px solid var(--see-surface-muted);padding:5px 0;display:flex;gap:14px;align-items:baseline}
 .type-scale span{color:var(--see-muted);font-size:12px;width:118px;flex:0 0 auto}
 .form-row{display:grid;grid-template-columns:88px 1fr;gap:8px 12px;align-items:start;margin-bottom:12px;font-size:13px}
+/* 表单对齐（弹框字段右边缘统一，2026-12-23 用户红线）：字段区右边缘
+   卡同一条线——单列框、两列框的第二列右边缘、带单位框都到此线；
+   线外右侧为操作区（小号图标钮 26 + 间隔 8），无操作钮的行也留空
+   操作区，不把字段拉满。容器 .form-align，字段外层 .fa-field，
+   字段+操作钮一行 .fa-row（钮 .fa-op）。 */
+.form-align,:scope.form-align{--form-op-w:26px;--form-op-gap:8px}
+.form-align .fa-field{width:calc(100% - var(--form-op-w) - var(--form-op-gap));box-sizing:border-box}
+.form-align .fa-row{display:flex;align-items:center;gap:var(--form-op-gap)}
+.form-align .fa-row>.fa-field{flex:0 0 auto;min-width:0}
+.form-align .fa-op{flex:0 0 var(--form-op-w);width:var(--form-op-w)}
+.form-align select.fa-field{display:block;max-width:none}
 .form-row label{padding-top:7px;color:var(--see-ink)}
 .form-row label .req{color:var(--see-danger);margin-right:3px}
 .form-help{font-size:12px;color:var(--see-muted);margin-top:4px}
@@ -3887,38 +3839,38 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
           <span>当前设备</span>
         </button>
         <div class="pop-bubble see-ui" id="bubble-device">
-    <div class="panel">
+    <div class="panel form-align">
       <div class="dev-pick">
         <div class="sd-lab dev-pick-lab">设备</div>
-        <div class="addon select-only" data-size="medium"><select id="sd-model" class="addon-select" title="选择当前显示设备预设" aria-label="设备"></select></div>
+        <div class="addon select-only fa-field" data-size="medium"><select id="sd-model" class="addon-select" title="选择当前显示设备预设" aria-label="设备"></select></div>
       </div>
       <div class="sd-grp">
         <div class="sd-lab">物理分辨率</div>
-        <div class="sd-wh">
+        <div class="sd-wh fa-field">
           <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-rw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-rw" value="2560" min="1"></div>
-          <span class="x">×</span>
+          
           <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-rh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-rh" value="1600" min="1"></div>
         </div>
       </div>
       <div class="sd-grp">
         <div class="sd-lab">逻辑分辨率</div>
-        <div class="sd-wh">
+        <div class="sd-wh fa-field">
           <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-lw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-lw" value="2880" min="1"></div>
-          <span class="x">×</span>
+          
           <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-lh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-lh" value="1800" min="1"></div>
         </div>
       </div>
       <div class="sd-grp">
         <div class="sd-lab">屏幕尺寸（对角线）</div>
-        <div class="sd-wh">
-          <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-inch" title="左右拖动调节"><span data-see-icon="maximize" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-inch" value="13.3" min="0.1" step="0.1"><select id="u-sd-inch" class="addon-select" title="屏幕尺寸单位"><option value="inches" selected>英寸</option><option value="centimeters">cm</option><option value="millimeters">mm</option></select></div>
-          <button type="button" class="btn secondary icon-only dim-toggle" data-size="small" id="sd-dim-toggle" title="展开/收起物理宽高" aria-label="展开/收起物理宽高" aria-expanded="false"><span data-see-icon="maximize" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button>
+        <div class="sd-wh fa-row">
+          <div class="addon fa-field" data-size="small"><span class="pre sd-drag" data-sd="sd-inch" title="左右拖动调节"><span data-see-icon="maximize" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-inch" value="13.3" min="0.1" step="0.1"><select id="u-sd-inch" class="addon-select" title="屏幕尺寸单位"><option value="inches" selected>英寸</option><option value="centimeters">cm</option><option value="millimeters">mm</option></select></div>
+          <button type="button" class="btn secondary icon-only dim-toggle fa-op" data-size="small" id="sd-dim-toggle" title="展开/收起物理宽高" aria-label="展开/收起物理宽高" aria-expanded="false"><span data-see-icon="maximize" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button>
         </div>
         <div class="dim-extra" id="sd-dim-extra">
-          <div class="glab">物理宽高 <span class="lockpill">按分辨率宽高比联动</span></div>
-          <div class="sd-wh">
+          <div class="glab">物理宽高 <span class="lockpill">宽高独立 · 同步分辨率与对角线</span></div>
+          <div class="sd-wh fa-field">
             <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-cw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-cw" value="28.3" min="0.1" step="0.1"></div>
-            <span class="x">×</span>
+            
             <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-ch" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-ch" value="17.7" min="0.1" step="0.1"></div>
             <div class="addon select-only" data-size="small"><select id="u-sd-wh" class="addon-select" title="宽高单位"><option value="centimeters" selected>cm</option><option value="inches">英寸</option><option value="millimeters">mm</option></select></div>
           </div>
@@ -3926,11 +3878,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       </div>
       <div class="sd-grp">
         <div class="sd-lab">倍率 DPR</div>
-        <div class="addon select-only dpr-sel" data-size="small"><select id="sd-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="3">3x</option></select></div>
+        <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="sd-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="3">3x</option></select></div>
       </div>
       <div class="sd-grp">
         <div class="sd-lab">观看距离推荐 <span class="sd-rec-tag">按设备品类</span></div>
-        <div class="sd-wh">
+        <div class="sd-wh fa-field">
           <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-rec-dist" title="左右拖动调节"><span data-see-icon="length" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="sd-rec-dist" value="500毫米" data-attached-unit="毫米" min="1" step="10" title="当前设备品类的推荐观看距离（毫米），切换设备时自动填入"></div>
         </div>
       </div>
@@ -3944,43 +3896,43 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
           <span>终端设备</span>
         </button>
         <div class="pop-bubble see-ui" id="bubble-app-medium">
-          <div class="panel">
-            <div class="seg" data-size="small" id="im-medium-radio" role="radiogroup" aria-label="媒介类型">
+          <div class="panel form-align">
+            <div class="seg fa-field" data-size="small" id="im-medium-radio" role="radiogroup" aria-label="媒介类型">
               <label class="on"><input type="radio" name="im-medium" value="device" checked>电子媒介</label>
               <label><input type="radio" name="im-medium" value="print">印刷媒介</label>
             </div>
             <div class="dev-pick" id="im-dev-pick">
               <div class="sd-lab dev-pick-lab">设备</div>
-              <div class="addon select-only" data-size="medium"><select id="im-model" class="addon-select" title="选择目标设备预设" aria-label="设备"></select></div>
+              <div class="addon select-only fa-field" data-size="medium"><select id="im-model" class="addon-select" title="选择目标设备预设" aria-label="设备"></select></div>
             </div>
             <div id="im-dev-fields">
               <div class="sd-grp">
                 <div class="sd-lab">物理分辨率</div>
-                <div class="sd-wh">
+                <div class="sd-wh fa-field">
                   <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-dev-rw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-dev-rw" value="2560" min="1"></div>
-                  <span class="x">×</span>
+                  
                   <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-dev-rh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-dev-rh" value="1600" min="1"></div>
                 </div>
               </div>
               <div class="sd-grp">
                 <div class="sd-lab">逻辑分辨率</div>
-                <div class="sd-wh">
+                <div class="sd-wh fa-field">
                   <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-dev-lw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-dev-lw" value="2880" min="1"></div>
-                  <span class="x">×</span>
+                  
                   <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-dev-lh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-dev-lh" value="1800" min="1"></div>
                 </div>
               </div>
               <div class="sd-grp">
                 <div class="sd-lab">屏幕尺寸（对角线）</div>
-                <div class="sd-wh">
-                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-dev-inch" title="左右拖动调节"><span data-see-icon="maximize" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-dev-inch" value="13.3" min="0.1" step="0.1"><select id="u-im-inch" class="addon-select" title="屏幕尺寸单位"><option value="inches" selected>英寸</option><option value="centimeters">cm</option><option value="millimeters">mm</option></select></div>
-                  <button type="button" class="btn secondary icon-only dim-toggle" data-size="small" id="im-dim-toggle" title="展开/收起物理宽高" aria-label="展开/收起物理宽高" aria-expanded="false"><span data-see-icon="maximize" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button>
+                <div class="sd-wh fa-row">
+                  <div class="addon fa-field" data-size="small"><span class="pre sd-drag" data-sd="im-dev-inch" title="左右拖动调节"><span data-see-icon="maximize" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-dev-inch" value="13.3" min="0.1" step="0.1"><select id="u-im-inch" class="addon-select" title="屏幕尺寸单位"><option value="inches" selected>英寸</option><option value="centimeters">cm</option><option value="millimeters">mm</option></select></div>
+                  <button type="button" class="btn secondary icon-only dim-toggle fa-op" data-size="small" id="im-dim-toggle" title="展开/收起物理宽高" aria-label="展开/收起物理宽高" aria-expanded="false"><span data-see-icon="maximize" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button>
                 </div>
                 <div class="dim-extra" id="im-dim-extra">
-                  <div class="glab">物理宽高 <span class="lockpill">按分辨率宽高比联动</span></div>
-                  <div class="sd-wh">
+                  <div class="glab">物理宽高 <span class="lockpill">宽高独立 · 同步分辨率与对角线</span></div>
+                  <div class="sd-wh fa-field">
                     <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-cw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-cw" value="28.3" min="0.1" step="0.1"></div>
-                    <span class="x">×</span>
+                    
                     <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-ch" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-ch" value="17.7" min="0.1" step="0.1"></div>
                     <div class="addon select-only" data-size="small"><select id="u-im-wh" class="addon-select" title="宽高单位"><option value="centimeters" selected>cm</option><option value="inches">英寸</option><option value="millimeters">mm</option></select></div>
                   </div>
@@ -3988,19 +3940,30 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
               </div>
               <div class="sd-grp">
                 <div class="sd-lab">倍率 DPR</div>
-                <div class="addon select-only dpr-sel" data-size="small"><select id="im-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="3">3x</option></select></div>
+                <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="im-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="3">3x</option></select></div>
               </div>
               <div class="sd-grp">
                 <div class="sd-lab">观看距离推荐 <span class="sd-rec-tag">按设备品类</span></div>
-                <div class="sd-wh">
+                <div class="sd-wh fa-field">
                   <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-rec-dist" title="左右拖动调节"><span data-see-icon="length" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="im-rec-dist" value="500毫米" data-attached-unit="毫米" min="1" step="10" title="该设备品类的推荐观看距离（毫米），切换设备时自动填入"></div>
                 </div>
               </div>
             </div>
             <div id="im-print-fields" hidden>
+              <div class="sd-grp dev-pick">
+                <div class="sd-lab dev-pick-lab">印刷预设</div>
+                <div class="addon select-only fa-field" data-size="medium"><select id="im-print-preset" class="addon-select" title="选择印刷预设（纸张 / 名片 / 照片 / 海报等）" aria-label="印刷预设"></select></div>
+              </div>
+              <div class="sd-grp">
+                <div class="sd-lab">纸张尺寸（毫米）</div>
+                <div class="sd-wh fa-field">
+                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-paper-w" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-paper-w" value="210" min="1" step="0.1" aria-label="纸张宽（毫米）"></div>
+                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-paper-h" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-paper-h" value="297" min="1" step="0.1" aria-label="纸张高（毫米）"></div>
+                </div>
+              </div>
               <div class="sd-grp">
                 <div class="sd-lab">印刷精度 DPI</div>
-                <div class="addon select-only" data-size="small"><select id="im-print-dpi" class="addon-select" title="印刷精度：用于把图片像素换算为默认物理尺寸">
+                <div class="addon select-only fa-field" data-size="small"><select id="im-print-dpi" class="addon-select" title="印刷精度：用于把图片像素换算为默认物理尺寸">
                   <option value="72">72 DPI</option>
                   <option value="96">96 DPI</option>
                   <option value="150">150 DPI</option>
@@ -4109,7 +4072,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
           <div class="glab">物理分辨率</div>
           <div class="pcinp">
             <label class="whinp"><span class="wh-pre">W</span><input type="number" id="pc-pw" value="2560" min="1"></label>
-            <span class="x">×</span>
+            
             <label class="whinp"><span class="wh-pre">H</span><input type="number" id="pc-ph" value="1600" min="1"></label>
           </div>
         </div>
@@ -4117,7 +4080,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
           <div class="glab">逻辑分辨率</div>
           <div class="pcinp">
             <label class="whinp"><span class="wh-pre">W</span><input type="number" id="pc-lw" value="2880" min="1"></label>
-            <span class="x">×</span>
+            
             <label class="whinp"><span class="wh-pre">H</span><input type="number" id="pc-lh" value="1800" min="1"></label>
           </div>
         </div>
@@ -4134,10 +4097,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
             </button>
           </div>
           <div class="dim-extra" id="dim-extra">
-            <div class="glab">物理宽高 <span class="lockpill">按分辨率宽高比联动</span></div>
+            <div class="glab">物理宽高 <span class="lockpill">宽高独立 · 同步分辨率与对角线</span></div>
             <div class="pcinp">
               <label class="whinp"><span class="wh-pre">W</span><input type="number" id="pc-cw" value="28.6" min="0.1" step="0.1"></label>
-              <span class="x">×</span>
+              
               <label class="whinp"><span class="wh-pre">H</span><input type="number" id="pc-ch" value="17.9" min="0.1" step="0.1"></label>
               <select id="u-pc-wh" title="宽高单位"><option value="centimeters" selected>cm</option><option value="inches">英寸</option><option value="millimeters">mm</option></select>
             </div>
@@ -4168,7 +4131,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div class="pcgrid">
         <div class="pcgrp">
           <div class="glab">物理尺寸</div>
-          <div class="pcinp"><input type="number" id="pr-w" value="21" min="0.1" step="0.1"><span class="x">×</span><input type="number" id="pr-h" value="29.7" min="0.1" step="0.1"></div>
+          <div class="pcinp"><input type="number" id="pr-w" value="21" min="0.1" step="0.1"><input type="number" id="pr-h" value="29.7" min="0.1" step="0.1"></div>
         </div>
         <div class="pcgrp">
           <div class="glab">DPI</div>
@@ -4389,15 +4352,15 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   </div>
 </div>
   <div class="entry-wrap see-ui" id="img-entry" hidden>
-    <div class="img-actions">
+    <div class="img-actions btn-group">
       <label class="btn outline" data-size="medium" for="img-upload" title="重新上传图片"><span data-see-icon="refresh" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span>重新上传</label>
       <button type="button" class="btn primary entry-set" data-size="medium" data-bubble="bubble-image" title="图片尺寸设置"><span data-see-icon="settings" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span>图片尺寸</button>
     </div>
     <input type="file" id="img-upload" accept="image/*" hidden>
     <input type="hidden" id="im-pw" value="2880"><input type="hidden" id="im-ph" value="1800">
     <div class="pop-bubble see-ui" id="bubble-image">
-      <div class="panel">
-        <div class="wh-pair locked im-size-wh" data-wh-pair="locked" data-size="small" aria-label="图片宽高（长宽比锁死）">
+      <div class="panel form-align">
+        <div class="wh-pair locked im-size-wh fa-field" data-wh-pair="locked" data-size="small" aria-label="图片宽高（长宽比锁死）">
           <span class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-size-w" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-size-w" value="2560" min="1" aria-label="图片宽（长宽比锁死）"></span>
           <span class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-size-h" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-size-h" value="1600" min="1" aria-label="图片高（长宽比锁死）"><select id="u-im-size" class="addon-select" title="应用尺寸单位" hidden><option value="centimeters" selected>厘米</option><option value="millimeters">毫米</option><option value="inches">英寸</option></select></span>
         </div>
@@ -4626,100 +4589,144 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       </div>
       <div class="rd-btnwrap">
         <button type="button" class="rd-toolbtn" data-bubble="bubble-rd-layout">版面</button>
-        <div class="pop-bubble" id="bubble-rd-layout">
-          <div class="panel">
+        <div class="pop-bubble see-ui" id="bubble-rd-layout">
+          <div class="panel form-align">
             <div class="sec-title">版面设置 <span class="tag2">版面 = 真实尺寸；版心 = 版面 − 页边距</span></div>
+            <!-- 版面设置：与终端设备弹框同一结构（电子/印刷媒介+设备+分辨率+屏幕尺寸（展开物理宽高调厘米值）），
+                 但数据独立（rd-im-*）：首次默认取终端设备数据，之后改这里只改版面、终端改动也不回写；
+                 字阶全屏借用本舞台时版面=终端（原定联动），退出还原本页版面；rd-preset 隐藏保留供快照/全屏逻辑 -->
+            <div id="rd-terminal">
+<div class="seg fa-field" data-size="small" id="rd-im-medium-radio" role="radiogroup" aria-label="媒介类型">
+              <label class="on"><input type="radio" name="rd-im-medium" value="device" checked>电子媒介</label>
+              <label><input type="radio" name="rd-im-medium" value="print">印刷媒介</label>
+            </div>
+            <div class="dev-pick" id="rd-im-dev-pick">
+              <div class="sd-lab dev-pick-lab">设备</div>
+              <div class="addon select-only fa-field" data-size="medium"><select id="rd-im-model" class="addon-select" title="选择目标设备预设" aria-label="设备"></select></div>
+            </div>
+            <div id="rd-im-dev-fields">
+              <div class="sd-grp">
+                <div class="sd-lab">物理分辨率</div>
+                <div class="sd-wh fa-field">
+                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="rd-im-dev-rw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-dev-rw" value="2560" min="1"></div>
+                  
+                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="rd-im-dev-rh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-dev-rh" value="1600" min="1"></div>
+                </div>
+              </div>
+              <div class="sd-grp">
+                <div class="sd-lab">逻辑分辨率</div>
+                <div class="sd-wh fa-field">
+                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="rd-im-dev-lw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-dev-lw" value="2880" min="1"></div>
+                  
+                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="rd-im-dev-lh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-dev-lh" value="1800" min="1"></div>
+                </div>
+              </div>
+              <div class="sd-grp">
+                <div class="sd-lab">屏幕尺寸（对角线）</div>
+                <div class="sd-wh fa-row">
+                  <div class="addon fa-field" data-size="small"><span class="pre sd-drag" data-sd="rd-im-dev-inch" title="左右拖动调节"><span data-see-icon="maximize" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-dev-inch" value="13.3" min="0.1" step="0.1"><select id="u-rd-im-inch" class="addon-select" title="屏幕尺寸单位"><option value="inches" selected>英寸</option><option value="centimeters">cm</option><option value="millimeters">mm</option></select></div>
+                  <button type="button" class="btn secondary icon-only dim-toggle fa-op" data-size="small" id="rd-im-dim-toggle" title="展开/收起物理宽高" aria-label="展开/收起物理宽高" aria-expanded="false"><span data-see-icon="maximize" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button>
+                </div>
+                <div class="dim-extra" id="rd-im-dim-extra">
+                  <div class="glab">物理宽高 <span class="lockpill">宽高独立 · 同步分辨率与对角线</span></div>
+                  <div class="sd-wh fa-field">
+                    <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="rd-im-cw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-cw" value="28.3" min="0.1" step="0.1"></div>
+                    
+                    <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="rd-im-ch" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-ch" value="17.7" min="0.1" step="0.1"></div>
+                    <div class="addon select-only" data-size="small"><select id="u-rd-im-wh" class="addon-select" title="宽高单位"><option value="centimeters" selected>cm</option><option value="inches">英寸</option><option value="millimeters">mm</option></select></div>
+                  </div>
+                </div>
+              </div>
+
+</div>
+            <div id="rd-im-print-fields" hidden>
+              <div class="sd-grp dev-pick">
+                <div class="sd-lab dev-pick-lab">印刷预设</div>
+                <div class="addon select-only fa-field" data-size="medium"><select id="rd-im-print-preset" class="addon-select" title="选择印刷预设（纸张 / 名片 / 照片 / 海报等）" aria-label="印刷预设"></select></div>
+              </div>
+              <div class="sd-grp">
+                <div class="sd-lab">纸张尺寸（毫米）</div>
+                <div class="sd-wh fa-field">
+                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="rd-im-paper-w" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-paper-w" value="210" min="1" step="0.1" aria-label="纸张宽（毫米）"></div>
+                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="rd-im-paper-h" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-paper-h" value="297" min="1" step="0.1" aria-label="纸张高（毫米）"></div>
+                </div>
+              </div>
+            </div>
+              <select id="rd-preset" hidden aria-hidden="true" tabindex="-1"><option value="custom" selected>自定义</option></select>
+            </div>
+            <!-- 版面尺寸即设备尺寸，厘米值在屏幕尺寸展开物理宽高里调；rd-w/rd-h 隐藏保留供版心计算 --><input type="hidden" id="rd-w" value="286.5"><input type="hidden" id="rd-h" value="179.1">
             <div class="rd-field">
-              <div class="rd-lab"><span>预设设备版面</span></div>
-              <select class="rd-sel" id="rd-preset">
-                <option value="phone67">手机 6.7″（约 71×153 mm）</option>
-                <option value="phone61">手机 6.1″（约 65×137 mm）</option>
-                <option value="tablet">平板 10.9″（约 164×236 mm）</option>
-                <option value="kindle">Kindle 6″（约 90×120 mm）</option>
-                <option value="a4">A4 纸（210×297 mm）</option>
-                <option value="custom" selected>自定义</option>
-              </select>
+              <div class="rd-lab fa-field"><span>页边距</span><b id="rd-margin-val">左右 3.8 · 上下 8 mm</b></div>
+              <div class="see-ui"><div class="margin-input" id="rd-margin-input" data-margin-input data-size="small" role="group" aria-label="页边距" data-left="3.8" data-top="8" data-right="3.8" data-bottom="8"><span class="addon margin-fld margin-h" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-horizontal" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="h" value="3.8" min="0" max="999" step="0.1" aria-label="左右页边距"></span><span class="addon margin-fld margin-v" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-vertical" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="v" value="8" min="0" max="999" step="0.1" aria-label="上下页边距"></span><span class="addon margin-fld margin-left" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-left" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="left" value="3.8" min="0" max="999" step="0.1" aria-label="左页边距"></span><span class="addon margin-fld margin-top" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-top" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="top" value="8" min="0" max="999" step="0.1" aria-label="上页边距"></span><span class="addon margin-fld margin-right" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-right" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="right" value="3.8" min="0" max="999" step="0.1" aria-label="右页边距"></span><span class="addon margin-fld margin-bottom" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-bottom" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="bottom" value="8" min="0" max="999" step="0.1" aria-label="下页边距"></span><button type="button" class="margin-link" aria-expanded="false" aria-label="展开四边页边距" title="展开四边页边距"><span data-see-icon="margin-all" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button></div></div>
             </div>
             <div class="rd-field">
-              <div class="rd-lab"><span>版面宽度</span><b>mm</b></div>
-              <div class="rd-numwrap"><input type="number" id="rd-w" value="75" min="10" step="1"><input type="number" id="rd-h" value="160" min="10" step="1" title="版面高度 mm"></div>
-            </div>
-            <div class="rd-field">
-              <div class="rd-lab"><span>页边距</span><b id="rd-margin-val">8 mm</b></div>
-              <div class="see-ui"><div class="margin-input" id="rd-margin-input" data-margin-input data-size="small" role="group" aria-label="页边距" data-left="8" data-top="8" data-right="8" data-bottom="8"><span class="addon margin-fld margin-h" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-horizontal" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="h" value="8" min="0" max="60" step="1" aria-label="左右页边距"></span><span class="addon margin-fld margin-v" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-vertical" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="v" value="8" min="0" max="60" step="1" aria-label="上下页边距"></span><span class="addon margin-fld margin-left" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-left" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="left" value="8" min="0" max="60" step="1" aria-label="左页边距"></span><span class="addon margin-fld margin-top" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-top" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="top" value="8" min="0" max="60" step="1" aria-label="上页边距"></span><span class="addon margin-fld margin-right" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-right" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="right" value="8" min="0" max="60" step="1" aria-label="右页边距"></span><span class="addon margin-fld margin-bottom" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-bottom" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="bottom" value="8" min="0" max="60" step="1" aria-label="下页边距"></span><button type="button" class="margin-link" aria-expanded="false" aria-label="展开四边页边距" title="展开四边页边距"><span data-see-icon="margin-all" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button></div></div>
-            </div>
-            <div class="rd-field">
-              <div class="rd-lab"><span>版心尺寸</span><b id="rd-core-size">—</b></div>
-              <div class="rd-readout" id="rd-readout">—</div>
+              <div class="rd-lab fa-field"><span>版心尺寸</span><b id="rd-core-size">—</b></div>
+              <div class="rd-readout fa-field" id="rd-readout">—</div>
             </div>
           </div>
         </div>
       </div>
       <div class="rd-btnwrap">
         <button type="button" class="rd-toolbtn" data-bubble="bubble-rd-text">文字细节</button>
-        <div class="pop-bubble" id="bubble-rd-text">
-          <div class="panel">
+        <div class="pop-bubble see-ui" id="bubble-rd-text">
+          <div class="panel form-align" style="--form-op-w:52px">
             <div class="sec-title">文字细节 <span class="tag2">只影响版心内的排版</span></div>
             <!-- 字符 -->
             <div class="rd-group">字符</div>
-            <div class="rd-row2"><div class="rd-field">
+            <div class="rd-row2 fa-field"><div class="rd-field">
               <div class="rd-lab"><span>字体</span></div>
-              <select class="rd-sel" id="rd-font">
+              <div class="addon select-only" data-size="small"><select class="addon-select" id="rd-font" aria-label="字体">
                 <option value="'Noto Sans SC',sans-serif">Noto Sans SC（黑体）</option>
                 <option value="'Noto Serif SC',serif">Noto Serif SC（宋体）</option>
                 <option value="'Songti SC',SimSun,serif">宋体</option>
                 <option value="sans-serif">系统黑体</option>
                 <option value="serif">系统宋体</option>
-              </select>
+              </select></div>
             </div>
             <div class="rd-field">
               <div class="rd-lab"><span>字重</span></div>
-              <select class="rd-sel" id="rd-weight-sel">
+              <div class="addon select-only" data-size="small"><select class="addon-select" id="rd-weight-sel" aria-label="字重">
                 <option value="300">细</option>
                 <option value="400" selected>常规</option>
                 <option value="500">中</option>
                 <option value="700">粗</option>
-              </select>
+              </select></div>
             </div>
             </div><div class="rd-field">
               <div class="rd-lab"><span>字号</span><b id="rd-size-mm2" hidden>—</b></div>
-              <div class="rd-size-row">
-                <div class="rd-size-field" title="拖动左侧图标微调，或直接输入数值">
-                  <span class="rd-size-ico" id="rd-size2-ico" title="按住左右拖动调节字号"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l3 0" /> <path d="M14 20l7 0" /> <path d="M6.9 15l6.9 0" /> <path d="M10.2 6.3l5.8 13.7" /> <path d="M5 20l6 -16l2 0l7 16" /></svg></span>
-                  <input type="number" id="rd-size2" value="4.2" min="0.1" step="0.1" title="物理字号（可直接输入任意值）">
-                  <select id="u-rd-size2" title="字号单位"><option value="millimeters" selected>mm</option><option value="centimeters">cm</option><option value="points">pt</option><option value="inches">in</option></select>
-                </div>
-                <div class="rd-preset-wrap">
-                  <button type="button" class="rd-preset-btn" id="rd-preset-btn" title="传统中文字号预设">预设 ▾</button>
+              <div class="rd-size-row fa-row">
+                <div class="addon fa-field" data-size="small" title="拖动左侧图标微调，或直接输入数值"><span class="pre sd-drag" id="rd-size2-ico" title="按住左右拖动调节字号"><span data-see-icon="text-size" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-size2" value="4.2" min="0.1" step="0.1" title="物理字号（可直接输入任意值）"><select class="addon-select" id="u-rd-size2" title="字号单位"><option value="millimeters" selected>mm</option><option value="centimeters">cm</option><option value="points">pt</option><option value="inches">in</option></select></div>
+                <div class="rd-preset-wrap fa-op">
+                  <button type="button" class="btn outline rd-preset-btn" data-size="small" id="rd-preset-btn" title="传统中文字号预设">预设<span data-see-icon="chevron-down-narrow" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button>
                   <div class="rd-preset-pop" id="rd-preset-pop"></div>
                 </div>
               </div>
             </div>
+            <div class="rd-field">
+              <div class="rd-lab fa-field"><span>标题字号</span><b id="rd-title-mm" style="margin-left:auto">—</b></div>
+              <div class="addon fa-field" data-size="small"><span class="pre" data-drag title="按住左右拖动调节"><span data-see-icon="type" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="rd-title-scale-num" value="100%" data-attached-unit="%" min="25" max="400" step="5" title="标题字号 = 正文字号的百分之几（100% = 与正文同大）"></div>
+            </div>
             <!-- 段落 -->
             <div class="rd-group">段落</div>
-            <div class="rd-row2"><div class="rd-field">
+            <div class="rd-row2 fa-field"><div class="rd-field">
               <div class="rd-lab"><span>行高</span><b id="rd-lh-val" hidden>1.6</b></div>
-              <div class="rd-numwrap"><input type="range" id="rd-lh" min="1" max="3" step="0.05" value="1.6"><span class="rd-ico-drag" data-target="rd-lh-num" title="按住左右拖动调节">A↕</span><input type="number" id="rd-lh-num" value="1.6" min="1" max="3" step="0.05"><span class="rd-unit-pct">%</span></div>
+              <input type="range" id="rd-lh" min="1" max="3" step="0.05" value="1.6" hidden><div class="addon" data-size="small"><span class="pre" data-drag title="按住左右拖动调节"><span data-see-icon="height" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="rd-lh-num" value="160%" data-attached-unit="%" min="100" max="300" step="5"></div>
             </div>
             <div class="rd-field">
               <div class="rd-lab"><span>字间距</span><b id="rd-ls-val" hidden>0</b></div>
-              <div class="rd-numwrap"><input type="range" id="rd-ls" min="-0.1" max="0.5" step="0.01" value="0"><span class="rd-ico-drag" data-target="rd-ls-num" title="按住左右拖动调节">|A|</span><input type="number" id="rd-ls-num" value="0" min="-0.1" max="0.5" step="0.01"><span class="rd-unit-pct">%</span></div>
+              <input type="range" id="rd-ls" min="-0.1" max="0.5" step="0.01" value="0" hidden><div class="addon" data-size="small"><span class="pre" data-drag title="按住左右拖动调节"><span data-see-icon="length" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="rd-ls-num" value="0%" data-attached-unit="%" min="-10" max="50" step="1"></div>
             </div>
-            </div><div class="rd-row2"><div class="rd-field">
+            </div><div class="rd-row2 fa-field"><div class="rd-field">
               <div class="rd-lab"><span>段间距</span><b id="rd-para-val" hidden>0.8</b></div>
-              <div class="rd-numwrap"><input type="range" id="rd-para" min="0" max="3" step="0.1" value="0.8"><span class="rd-ico-drag" data-target="rd-para-num" title="按住左右拖动调节">¶</span><input type="number" id="rd-para-num" value="0.8" min="0" max="3" step="0.1"><select id="rd-para-unit" title="段间距单位"><option value="%">%</option><option value="mm">mm</option><option value="px">px</option></select></div>
+              <input type="range" id="rd-para" min="0" max="3" step="0.1" value="0.8" hidden><div class="addon" data-size="small"><span class="pre" data-drag title="按住左右拖动调节"><span data-see-icon="list" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-para-num" value="80" min="0" max="300" step="10"><select class="addon-select" id="rd-para-unit" title="段间距单位"><option value="%">%</option><option value="mm">mm</option><option value="px">px</option></select></div>
             </div>
             <div class="rd-field">
               <div class="rd-lab"><span>首行缩进</span><b id="rd-indent-val" hidden>0</b></div>
-              <div class="rd-numwrap"><input type="range" id="rd-indent" min="0" max="4" step="0.1" value="0"><span class="rd-ico-drag" data-target="rd-indent-num" title="按住左右拖动调节">→|</span><input type="number" id="rd-indent-num" value="0" min="0" max="4" step="0.1"><span class="rd-unit-pct">%</span></div>
+              <input type="range" id="rd-indent" min="0" max="4" step="0.1" value="0" hidden><div class="addon" data-size="small"><span class="pre" data-drag title="按住左右拖动调节"><span data-see-icon="arrow-right" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="rd-indent-num" value="0%" data-attached-unit="%" min="0" max="400" step="10"></div>
             </div>
             </div><div class="rd-field">
               <div class="rd-lab"><span>对齐</span></div>
-              <div class="rd-pills rd-pills-icons" id="rd-align">
-                <button type="button" class="rd-pill on" data-a="left" title="左对齐"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l16 0" /> <path d="M4 12l10 0" /> <path d="M4 18l14 0" /></svg></button>
-                <button type="button" class="rd-pill" data-a="center" title="居中"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l16 0" /> <path d="M8 12l8 0" /> <path d="M6 18l12 0" /></svg></button>
-                <button type="button" class="rd-pill" data-a="justify" title="两端对齐"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l16 0" /> <path d="M4 12l16 0" /> <path d="M4 18l10 0" /></svg></button>
-              </div>
+              <div class="seg fa-field" data-size="small" id="rd-align" role="group" aria-label="对齐"><button type="button" class="rd-pill on" data-a="left" title="左对齐" aria-label="左对齐"><span data-see-icon="align-left" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button><button type="button" class="rd-pill" data-a="center" title="居中" aria-label="居中"><span data-see-icon="align-center" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button><button type="button" class="rd-pill" data-a="justify" title="两端对齐" aria-label="两端对齐"><span data-see-icon="align-justify" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button></div>
             </div>
           </div>
         </div>
@@ -4732,6 +4739,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <span class="rd-k">字号</span>
       <input type="number" id="rd-size" value="4.2" min="0.1" step="0.1" title="物理字号">
       <select id="u-rd-size" title="字号单位"><option value="millimeters" selected>mm</option><option value="centimeters">cm</option><option value="points">pt</option><option value="inches">in</option></select>
+      <div class="rd-preset-wrap">
+        <button type="button" class="rd-preset-btn" id="rd-preset-btn2" title="传统中文字号预设（一号/小一/二号…）">预设 ▾</button>
+        <div class="rd-preset-pop" id="rd-preset-pop2"></div>
+      </div>
     </div>
 
     <!-- 左下角：1cm 标尺读数 + 状态读数，都是纯小文字 -->
@@ -6035,9 +6046,133 @@ function bindDragValue(handle,opts){
    上下步进（同 .field 几何，移入数字区/步进区才显示）；步长取 step 属性
    （缺省 1），守 min/max，小数位随步长，派发 input/change 让宿主联动照常。
    前置图标拖动由宿主把手（.sd-drag/data-drag）承接其比例逻辑，核心只给光标/hover。 */
+/* 文字选择（全输入类共用一套，.field 与 .addon 不得各写各的）：
+   第一次点进全选；再点光标落到点的位置，之后再点还是光标（不交替）；
+   拖选局部高亮那一块；拖动没选中任何东西松开全选；键盘 Tab 进入全选；
+   按下瞬间只出光标、松开按规则定选区。状态以显式记账为准，不看按下前
+   实际选区，双击原生选词恢复回记账选区。位移 ≤4px 算点击、>4px 算拖动。
+   type=number 不支持选区（selectionStart 为 null、setSelectionRange 抛错），
+   数字输入一律 text+inputmode=decimal（同首页面型/贴单位形式），
+   min/max/step 属性保留供步进/拖动逻辑读取。 */
+function setupInputSelection(input,ctx,opts){
+  opts=opts||{};
+  if(!input||input.dataset.seeSelection) return null;
+  input.dataset.seeSelection='1';
+  ctx.cleanups.push(()=>{delete input.dataset.seeSelection;});
+  if(input.type==='number'){
+    input.type='text';
+    if(!input.getAttribute('inputmode'))input.setAttribute('inputmode','decimal');
+    input.setAttribute('autocomplete','off');input.setAttribute('spellcheck','false');
+  }
+  const disabled=()=>input.disabled||(opts.disabled&&opts.disabled());
+  let suppressFocusSelect=false,selectionMode=null,lastSelectionRange=null;
+  const remember=(mode,start,end)=>{selectionMode=mode;lastSelectionRange=[start,end];};
+  const sync=()=>{
+    if(document.activeElement!==input){selectionMode=null;lastSelectionRange=null;return;}
+    const a=input.selectionStart,b=input.selectionEnd;
+    if(a===null||b===null){selectionMode=null;lastSelectionRange=null;return;}
+    remember(a===b?'caret':(a===0&&b===input.value.length?'all':'partial'),a,b);
+  };
+  let downX=null,downY=null,anchor=null,bounds=null,wasFocused=false,modeBefore=null;
+  /* 字符位置实测：镜像 span 复制全部字体样式（含等宽数字），Range 量每个
+     字符边界的真实渲染宽度；按下时量一次缓存，拖动全程同一组边界。 */
+  const measureBounds=()=>{
+    const cs=getComputedStyle(input);
+    let span=measureBounds.span;
+    if(!span){
+      span=measureBounds.span=document.createElement('span');
+      span.setAttribute('aria-hidden','true');span.dataset.seeMeasure='1';
+      span.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;pointer-events:none;';
+      document.body.appendChild(span);
+    }
+    span.style.fontFamily=cs.fontFamily;span.style.fontSize=cs.fontSize;
+    span.style.fontWeight=cs.fontWeight;span.style.fontStyle=cs.fontStyle;
+    span.style.fontVariantNumeric=cs.fontVariantNumeric;
+    span.style.letterSpacing=cs.letterSpacing;span.style.textTransform=cs.textTransform;
+    span.textContent=input.value;
+    const out=[0],node=span.firstChild;
+    if(node){
+      const range=document.createRange();
+      for(let i=1;i<=input.value.length;i++){
+        range.setStart(node,0);range.setEnd(node,i);
+        out.push(range.getBoundingClientRect().width);
+      }
+    }
+    return out;
+  };
+  const caretIndex=clientX=>{
+    const rect=input.getBoundingClientRect(),cs=getComputedStyle(input);
+    const x=clientX-rect.left-parseFloat(cs.borderLeftWidth||0)
+      -parseFloat(cs.paddingLeft||0)+(input.scrollLeft||0);
+    let best=0,bestDist=Infinity;
+    for(let i=0;i<bounds.length;i++){
+      const d=Math.abs(bounds[i]-x);
+      if(d<bestDist){bestDist=d;best=i;}
+    }
+    return best;
+  };
+  listen(ctx,input,'pointerdown',e=>{
+    if(disabled()||(e.button!==undefined&&e.button!==0))return;
+    suppressFocusSelect=true; /* 鼠标进入：focus 不全选，松开再按规则定 */
+    wasFocused=document.activeElement===input;
+    modeBefore=wasFocused?selectionMode:null;
+    downX=e.clientX;downY=e.clientY;
+    e.preventDefault(); /* 阻止原生拖选与自定义选区打架；按下瞬间只出光标 */
+    if(!wasFocused)input.focus({preventScroll:true});
+    bounds=measureBounds();anchor=caretIndex(e.clientX);
+    input.setSelectionRange(anchor,anchor);
+    try{input.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  listen(ctx,input,'pointermove',e=>{
+    if(downX===null||Math.hypot(e.clientX-downX,e.clientY-downY)<=4)return;
+    const cur=caretIndex(e.clientX);
+    input.setSelectionRange(Math.min(anchor,cur),Math.max(anchor,cur),
+      cur<anchor?'backward':'forward');
+  });
+  const reset=()=>{downX=downY=anchor=bounds=null;wasFocused=false;modeBefore=null;
+    setTimeout(()=>{suppressFocusSelect=false;},0);};
+  listen(ctx,input,'pointerup',e=>{
+    if(downX===null)return;
+    const moved=Math.hypot(e.clientX-downX,e.clientY-downY),cur=caretIndex(e.clientX);
+    const action=moved>4?(anchor===cur?'all':'partial'):(modeBefore===null?'all':'caret');
+    if(action==='all'){input.select();remember('all',0,input.value.length);}
+    else if(action==='caret'){input.setSelectionRange(anchor,anchor);remember('caret',anchor,anchor);}
+    else{const a=Math.min(anchor,cur),b=Math.max(anchor,cur);
+      input.setSelectionRange(a,b,cur<anchor?'backward':'forward');remember('partial',a,b);}
+    reset();
+  });
+  listen(ctx,input,'pointercancel',()=>{reset();sync();});
+  const restoreRecorded=e=>{
+    if(selectionMode===null||!lastSelectionRange)return;
+    e.preventDefault();
+    const len=input.value.length;
+    input.setSelectionRange(Math.min(lastSelectionRange[0],len),
+      Math.min(lastSelectionRange[1],len));
+  };
+  listen(ctx,input,'dblclick',restoreRecorded);
+  listen(ctx,input,'click',e=>{if(e.detail>1)restoreRecorded(e);});
+  listen(ctx,input,'focus',()=>{
+    if(disabled()){input.blur();return;}
+    if(opts.onFocus)opts.onFocus();
+    if(!suppressFocusSelect){input.select();remember('all',0,input.value.length);}
+  });
+  listen(ctx,input,'blur',()=>{selectionMode=null;lastSelectionRange=null;});
+  listen(ctx,input,'keyup',e=>{
+    if(e.shiftKey||e.key==='Home'||e.key==='End'
+      ||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'))sync();
+  });
+  return {remember,sync,
+    reset:()=>{selectionMode=null;lastSelectionRange=null;}};
+}
+/* 宿主旧式数字框（非 .field/.addon）调用同一套选择：SeeUI.inputSelection(el) */
+function bindInputSelection(input){
+  if(!input)return null;
+  return setupInputSelection(input,{listeners:[],cleanups:[]});
+}
 function setupAddon(field,ctx){
   const input=field.querySelector('.adv-input[type=number],.adv-input[data-attached-unit],.adv-input[data-ratio]');
   if(!input) return; /* 只读/禁用也照常绑定、各入口守卫：初始化时锁定、之后解锁的框拖动/步进不能缺席 */
+  setupInputSelection(input,ctx,{disabled:()=>field.classList.contains('disabled')}); /* 库 v4.15.65 同步：点击全选同 .field */
   /* 单单位贴数字（data-attached-unit="′"）与比例合一（data-ratio，1.25:1）：
      同库 v4.15.0，拖拽/步进只调前数，完成才格式化/归一。 */
   const attached=input.dataset.attachedUnit||'', isRatio=input.hasAttribute('data-ratio');
@@ -6232,6 +6367,27 @@ function initField(field){
         ctx.cleanups.push(()=>mo.disconnect());
       }
     }
+    /* 尾部单位下拉（非整框、wrap 在尾段）与单位盒同形：CSS
+       field-sizing:content 按当前选中文字收宽，单位紧挨箭头；
+       不支持的浏览器在此实测选中文字宽兜底，change 时重测。 */
+    const host=wrap&&wrap.parentElement;
+    if(wrap&&host&&host.classList.contains('addon')&&!host.classList.contains('select-only')
+      &&wrap===host.lastElementChild
+      &&!(typeof CSS!=='undefined'&&CSS.supports&&CSS.supports('field-sizing','content'))){
+      const fitUnit=()=>{
+        const opt=field.selectedOptions&&field.selectedOptions[0];
+        if(!opt||typeof document==='undefined')return;
+        const cs=getComputedStyle(field);
+        const cv=document.createElement('canvas').getContext('2d');
+        if(!cv)return;
+        cv.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+        field.style.width=(cv.measureText(opt.textContent.trim()).width
+          +parseFloat(cs.paddingRight)+0.5)+'px';
+      };
+      fitUnit();
+      listen(ctx,field,'change',fitUnit);
+      ctx.cleanups.push(()=>{field.style.width='';});
+    }
     /* 箭头区已由 CSS 让 select 伸到箭头底下承接点击；wrap 内边距区
        （箭头右/文字左的小条）点击同样打开，不留死区 */
     if(wrap) listen(ctx,wrap,'click',e=>{
@@ -6304,28 +6460,9 @@ function initField(field){
     if(sliderBubble){sliderBubble.textContent=Math.round(v)+'%';
       sliderBubble.style.setProperty('--pct',String(Math.min(100,Math.max(0,v))/100));}
   }
-  /* 选择状态记账（显式记录，不靠按下前实际选区推断）：
-     null 未进入 / 'all' 全选 / 'caret' 只有光标 / 'partial' 局部高亮。
-     不交替：未进入时点一下全选；已进入后点一下变光标，
-     之后再点还是光标（落到点的位置），不会又变全选。
-     显式状态不受快速连点时浏览器双击选词的影响，
-     双击的原生选词也在 dblclick 时恢复回记账的选区。 */
-  let suppressFocusSelect = false;
-  let selectionMode = null;
-  let lastSelectionRange = null;
-  const rememberSelection = (mode, start, end)=>{
-    selectionMode = mode;
-    lastSelectionRange = [start, end];
-  };
-  const syncSelectionMode = ()=>{
-    if(document.activeElement !== input){
-      selectionMode = null; lastSelectionRange = null; return;
-    }
-    const a = input.selectionStart, b = input.selectionEnd;
-    if(a === null || b === null){ selectionMode = null; lastSelectionRange = null; return; }
-    rememberSelection(a === b ? 'caret'
-      : (a === 0 && b === input.value.length ? 'all' : 'partial'), a, b);
-  };
+  const sel=setupInputSelection(input,ctx,{
+    disabled:()=>field.classList.contains('disabled'),
+    onFocus:()=>{if(isPercent)show(parseNum(input.value));}});
   function show(v){
     v = clamp(type === 'firstpage' ? Math.round(v*1000)/1000 : Math.round(v));
     input.value = isPercent ? v+'%' : String(v);
@@ -6334,8 +6471,8 @@ function initField(field){
        已进入时下一次点击仍是光标，不交替回全选；
        需要保留选区的调用方随后自行恢复并 sync */
     if(document.activeElement === input)
-      rememberSelection('caret', input.value.length, input.value.length);
-    else { selectionMode = null; lastSelectionRange = null; }
+      sel.remember('caret', input.value.length, input.value.length);
+    else sel.reset();
     return v;
   }
   if(sliderEl){
@@ -6347,149 +6484,8 @@ function initField(field){
     listen(ctx,sliderEl,'pointercancel', ()=>sliderBubble.classList.remove('on'));
     listen(ctx,sliderEl,'pointerup', ()=>{sliderBubble.classList.remove('on');releaseFieldFocus(field);}); /* 拖完松手气泡消失、退回 hover/default，键盘调保留焦点 */
   }
-  /* 百分比与文字选择（现行规则）：
-     · % 一直显示（上下键/步进/拖动都保留）；局部改一位 % 不消失
-       （34% 选 4 改 5 立刻 35%）；只有全选重输时输入中是纯数字，
-       完成（回车/失焦）自动补回 %；
-     · 第一次点进输入区全选；再点光标落到点的位置；之后再点还是
-       光标，不交替回全选；拖选到东西高亮那一块（如只选 160% 的 0），
-       之后点一下变光标；拖动没选中任何东西，松开全选；
-     · 按下瞬间只出光标，松开按规则定选区；键盘 Tab 进入全选；
-       上下键/回车改值保留原选区。位移 ≤4px 算点击，>4px 算拖动；
-     · 状态以显式 selectionMode 记账，不看按下前实际选区，
-       双击原生选词会被恢复回记账选区。 */
-  {
-    let downX=null, downY=null, anchor=null, bounds=null;
-    let wasFocused=false, modeBefore=null;
-    /* 字符位置实测：镜像 span 复制输入框全部字体样式（含等宽数字
-       tabular-nums/字距），用 Range 量每个字符边界的真实渲染宽度；
-       按下时量一次缓存，拖动全程用同一组边界，选区不偏移不跳。
-       （canvas measureText 量不到等宽数字，不可用。） */
-    const measureBounds = ()=>{
-      const cs=getComputedStyle(input);
-      let span=measureBounds.span;
-      if(!span){
-        span=measureBounds.span=document.createElement('span');
-        span.setAttribute('aria-hidden','true'); span.dataset.seeMeasure='1';
-        span.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;pointer-events:none;';
-        document.body.appendChild(span);
-      }
-      span.style.fontFamily=cs.fontFamily;
-      span.style.fontSize=cs.fontSize;
-      span.style.fontWeight=cs.fontWeight;
-      span.style.fontStyle=cs.fontStyle;
-      span.style.fontVariantNumeric=cs.fontVariantNumeric;
-      span.style.letterSpacing=cs.letterSpacing;
-      span.style.textTransform=cs.textTransform;
-      span.textContent=input.value;
-      const out=[0];
-      const node=span.firstChild;
-      if(node){
-        const range=document.createRange();
-        for(let i=1;i<=input.value.length;i++){
-          range.setStart(node,0); range.setEnd(node,i);
-          out.push(range.getBoundingClientRect().width);
-        }
-      }
-      return out;
-    };
-    const caretIndex = clientX=>{
-      const rect=input.getBoundingClientRect();
-      const cs=getComputedStyle(input);
-      const x=clientX-rect.left
-        -parseFloat(cs.borderLeftWidth||0)
-        -parseFloat(cs.paddingLeft||0)
-        +(input.scrollLeft||0);
-      let best=0, bestDist=Infinity;
-      for(let i=0;i<bounds.length;i++){
-        const d=Math.abs(bounds[i]-x);
-        if(d<bestDist){ bestDist=d; best=i; }
-      }
-      return best;
-    };
-    /* 松开时选区怎么定：'all' 全选 / 'caret' 落光标 / 'partial' 保留拖选高亮。
-       点击不交替：未进入（prevMode 为 null）→ 全选；
-       已进入（全选/局部高亮/只有光标）→ 落光标，之后再点还是光标。 */
-    const releaseAction = (moved, anchorPos, curPos, prevMode)=>{
-      if(moved > 4) return anchorPos === curPos ? 'all' : 'partial';
-      return prevMode === null ? 'all' : 'caret';
-    };
-    listen(ctx,input,'pointerdown', e=>{
-      if(e.button !== undefined && e.button !== 0) return;
-      suppressFocusSelect=true; /* 鼠标进入：focus 不全选，松开再按规则定 */
-      /* 按下前状态：是否已聚焦；看显式记账状态，未聚焦视为未进入 */
-      wasFocused = document.activeElement === input;
-      modeBefore = wasFocused ? selectionMode : null;
-      downX=e.clientX; downY=e.clientY;
-      /* 阻止原生拖选/拖字与自定义选区打架；手动聚焦并在落点放光标
-         （按下瞬间只出光标，松开才按规则全选/高亮） */
-      e.preventDefault();
-      if(!wasFocused) input.focus({preventScroll:true});
-      bounds=measureBounds();
-      anchor=caretIndex(e.clientX);
-      input.setSelectionRange(anchor, anchor);
-      try{ input.setPointerCapture(e.pointerId); }catch(_){}
-    });
-    listen(ctx,input,'pointermove', e=>{
-      if(downX===null) return;
-      if(Math.hypot(e.clientX-downX, e.clientY-downY)<=4) return;
-      const cur=caretIndex(e.clientX);
-      input.setSelectionRange(Math.min(anchor,cur), Math.max(anchor,cur),
-        cur<anchor?'backward':'forward');
-    });
-    const reset = ()=>{
-      downX=downY=anchor=bounds=null; wasFocused=false; modeBefore=null;
-      setTimeout(()=>{ suppressFocusSelect=false; },0);
-    };
-    listen(ctx,input,'pointerup', e=>{
-      if(downX===null) return;
-      const moved=Math.hypot(e.clientX-downX, e.clientY-downY);
-      const cur=caretIndex(e.clientX);
-      const action=releaseAction(moved, anchor, cur, modeBefore);
-      if(action==='all'){
-        input.select();
-        rememberSelection('all', 0, input.value.length);
-      } else if(action==='caret'){
-        input.setSelectionRange(anchor, anchor); /* 光标落到点的位置 */
-        rememberSelection('caret', anchor, anchor);
-      } else {
-        const a=Math.min(anchor,cur), b=Math.max(anchor,cur);
-        input.setSelectionRange(a, b, cur<anchor?'backward':'forward');
-        rememberSelection('partial', a, b); /* 高亮拖的那一块 */
-      }
-      reset();
-    });
-    listen(ctx,input,'pointercancel', ()=>{ reset(); syncSelectionMode(); });
-    /* 快速连点会触发双击：原生选词不许改掉记账结果，恢复记账选区 */
-    const restoreRecordedSelection = e=>{
-      if(selectionMode === null || !lastSelectionRange) return;
-      e.preventDefault();
-      const len=input.value.length;
-      input.setSelectionRange(Math.min(lastSelectionRange[0],len),
-        Math.min(lastSelectionRange[1],len));
-    };
-    listen(ctx,input,'dblclick', restoreRecordedSelection);
-    listen(ctx,input,'click', e=>{
-      if(e.detail > 1) restoreRecordedSelection(e);
-    });
-  }
-  listen(ctx,input,'focus', ()=>{
-    if(field.classList.contains('disabled')||input.disabled){input.blur();return;}
-    if(isPercent) show(parseNum(input.value));
-    if(!suppressFocusSelect){
-      input.select(); /* 键盘进入全选；鼠标进入松开时按规则定选区 */
-      rememberSelection('all', 0, input.value.length);
-    }
-  });
-  listen(ctx,input,'blur', ()=>{
-    selectionMode = null; lastSelectionRange = null; /* 离开后下次点进重新全选 */
-  });
-  /* 键盘选字（Shift+方向/Home/End、全选）后同步记账状态 */
-  listen(ctx,input,'keyup', e=>{
-    if(e.shiftKey || e.key==='Home' || e.key==='End'
-      || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='a'))
-      syncSelectionMode();
-  });
+  /* 百分比规则：% 一直显示；局部改一位 % 不消失，全选重输完成补回 %。
+     文字选择走 setupInputSelection 共用逻辑（库 v4.15.65 同步，同 .addon）。 */
   if(isPercent){
     /* 改值后恢复选区（夹到新长度内），不把局部选区冲成全选 */
     const showKeepSelection = v=>{
@@ -6499,7 +6495,7 @@ function initField(field){
         const len = input.value.length;
         input.setSelectionRange(Math.min(s, len), Math.min(e, len));
       }
-      syncSelectionMode();
+      sel.sync();
     };
     /* 改字时 % 怎么处理（整块规则）：
        · 局部改一位/插入/删数字：% 没被删就不许消失，立刻保留
@@ -6541,7 +6537,7 @@ function initField(field){
           if(input.value !== digits + '%') setVal(digits + '%');
         }
       }
-      syncSelectionMode(); /* 打字后多为光标：下一次点击仍是光标 */
+      sel.sync(); /* 打字后多为光标：下一次点击仍是光标 */
     });
     /* 键盘上下键：调整数值且 % 一直显示，不进入纯数字输入状态，
        也不强制全选——原来选中的那一位还选中着 */
@@ -6792,7 +6788,7 @@ function destroySeeUI(root){
   }
   return n;
 }
-window.SeeUI = {init:initSeeUI, destroy:destroySeeUI, version:'2.1.16', iconSVG, icons:ICONS, fieldHTML, selectHTML, labeledHTML, setLocked:setFieldLocked, dragValue:bindDragValue,
+window.SeeUI = {init:initSeeUI, destroy:destroySeeUI, version:'2.1.16', iconSVG, icons:ICONS, fieldHTML, selectHTML, labeledHTML, setLocked:setFieldLocked, dragValue:bindDragValue, inputSelection:bindInputSelection,
   color:{parse:parseColor,hsvToRgb,rgbToHsv,rgbToHsl,hslToRgb,rgbToHex}};
 if(document.readyState === 'loading')
   document.addEventListener('DOMContentLoaded', ()=>initSeeUI());
@@ -6817,6 +6813,9 @@ const RANGE={
 const NAME={distance:'观看距离',size:'物理尺寸',angle:'感知视角'};
 const LINK={distance:{lock:'size',out:'angle'},angle:{lock:'distance',out:'size'},size:{lock:'distance',out:'angle'}};
 const $=id=>document.getElementById(id);
+/* 旧式数字框（非 .field/.addon）同套点击全选（库 v4.15.65 SeeUI.inputSelection） */
+['viewer-height','pc-pw','pc-ph','pc-lw','pc-lh','pc-inch','pc-cw','pc-ch','pr-w','pr-h','pr-dpi','rd-size','c6-dist-num','ve-k']
+  .forEach(id=>{const el=$(id);if(el&&window.SeeUI&&SeeUI.inputSelection)SeeUI.inputSelection(el);});
 /* ===== 统一图标集：空心线性描边（Lucide 风格，stroke=currentColor，圆角端点）=====
    全站符号统一使用这一套，避免实心方块/实心三角/emoji/文字符号混杂。 */
 const ICONS={
@@ -6858,7 +6857,8 @@ let baseVals={distance:null,size:null,angle:null};
 function logicalPxMm(){
   const rw=parseFloat(($('sd-rw')||{}).value),rh=parseFloat(($('sd-rh')||{}).value);
   const lw=parseFloat(($('sd-lw')||{}).value),inchRaw=parseFloat(($('sd-inch')||{}).value);
-  const u=$('u-sd-inch');const inch=inchRaw&&u?inchRaw*LEN[u.value]/0.0254:null;
+  const u=$('u-sd-inch'),ex=parseFloat(($('sd-inch')||{}).dataset&&$('sd-inch').dataset.exact);
+  const inch=(isFinite(ex)&&ex>0)?ex:(inchRaw&&u?inchRaw*LEN[u.value]/0.0254:null);
   if(!(rw>0&&rh>0&&inch>0&&lw>0))return null;
   const ratio=rw/rh,diagCm=inch*2.54;
   const Wmm=diagCm*ratio/Math.sqrt(1+ratio*ratio)*10;
@@ -7457,8 +7457,8 @@ function drawMonitor(){
   const num=id=>{const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)&&v>0?v:null;};
   // === 显示设备：物理/逻辑分辨率 + 对角线 → PPI、CSS px、每像素尺寸 ===
   const rw=num('sd-rw'),rh=num('sd-rh'),lw=num('sd-lw'),lh=num('sd-lh');
-  const inchRaw=num('sd-inch');
-  const inch=inchRaw?inchRaw*LEN[$('u-sd-inch').value]/0.0254:null;   // 统一成英寸
+  const inchRaw=num('sd-inch'),sdEx=parseFloat(($('sd-inch')||{}).dataset&&$('sd-inch').dataset.exact);
+  const inch=(isFinite(sdEx)&&sdEx>0)?sdEx:(inchRaw?inchRaw*LEN[$('u-sd-inch').value]/0.0254:null);
   if(!(rw&&rh&&inch))return;
   const ppi=Math.hypot(rw,rh)/inch;               // 屏幕每英寸像素
   const dpr=parseFloat($('sd-dpr').value)||1;
@@ -7484,7 +7484,8 @@ function drawMonitor(){
   if(imMode==='device'){
     // 逻辑像素颗粒 = 应用设备屏幕物理宽 ÷ 逻辑分辨率宽
     const dlw=num('im-dev-lw'),dlh=num('im-dev-lh');
-    const dInRaw=num('im-dev-inch'),dIn=dInRaw?dInRaw*LEN[($('u-im-inch')||{}).value||'inches']/0.0254:null,drw=num('im-dev-rw'),drh=num('im-dev-rh');
+    const dInRaw=num('im-dev-inch'),imEx=parseFloat(($('im-dev-inch')||{}).dataset&&$('im-dev-inch').dataset.exact),
+      dIn=(isFinite(imEx)&&imEx>0)?imEx:(dInRaw?dInRaw*LEN[($('u-im-inch')||{}).value||'inches']/0.0254:null),drw=num('im-dev-rw'),drh=num('im-dev-rh');
     if(!(dIn&&drw&&drh&&dlw))return;
     const dratio=drw/drh,dDiagCm=dIn*2.54;
     const dWcm=dDiagCm*dratio/Math.sqrt(1+dratio*dratio);
@@ -7902,14 +7903,10 @@ function syncSdToPcMirror(){
   for(const s in pairs){const from=$(s),to=$(pairs[s]);
     if(from&&to&&isFinite(parseFloat(from.value)))$(pairs[s]).value=from.value;}
   if($('sd-dpr')&&$('pc-dpr'))$('pc-dpr').value=$('sd-dpr').value;
-  // 对角线：按单位统一成英寸，再写到 pc 当前单位（u-pc-inch 默认英寸）
+  // 对角线：全精度英寸镜像到 pc（显示按 pc 当前单位），pc 物理宽高随之同步
   if($('sd-inch')&&$('pc-inch')){
-    const v=parseFloat($('sd-inch').value);
-    if(isFinite(v)&&v>0){
-      const inch=v*LEN[$('u-sd-inch').value]/LEN.inches;   // 物理英寸
-      $('pc-inch').value=fmt(inch*LEN.inches/LEN[$('u-pc-inch').value]);  // 英寸→pc 当前单位
-      if($('u-pc-inch'))$('u-pc-inch').dataset.prev=$('u-pc-inch').value;
-    }
+    const inch=devDiagInches('sd');
+    if(inch){devSetDiag('pc',inch);devSyncWHFromDiag('pc');}
   }
 }
 ['sd-rw','sd-rh','sd-lw','sd-lh','sd-dpr','sd-inch','u-sd-inch','sd-dist','im-dist','u-sd-dist','u-im-dist','im-size-w','im-size-h'].forEach(id=>{
@@ -7919,8 +7916,10 @@ function syncSdToPcMirror(){
     if(['sd-rw','sd-rh','sd-lw','sd-lh','sd-dpr','sd-inch'].includes(id))markSdCustom();
     if(id==='im-size-w')syncSizeRatio('w');
     else if(id==='im-size-h')syncSizeRatio('h');
-    // 对角线或物理分辨率变化 → 若宽高已展开则按分辨率比重写宽高
-    if((id==='sd-inch'||id==='sd-rw'||id==='sd-rh')&&typeof sdSyncWHFromDiag==='function'&&$('sd-dim-extra')&&$('sd-dim-extra').classList.contains('show'))sdSyncWHFromDiag();
+    // 对角线变化→宽高同比例；分辨率独立改一维→对应物理宽/高+另一类分辨率+对角线同步
+    if(id==='sd-inch'){const v=parseFloat(el.value);
+      if(isFinite(v)&&v>0){el.dataset.exact=String(v*LEN[$('u-sd-inch').value]/0.0254);sdSyncWHFromDiag();}}
+    else if(['sd-rw','sd-rh','sd-lw','sd-lh'].includes(id))devEditRes('sd',id);
     // 设备硬件字段改动 → 同步镜像 + 刷新观看距离推荐
     if(['sd-rw','sd-rh','sd-lw','sd-lh','sd-dpr','sd-inch','u-sd-inch'].includes(id)){
       syncSdToPcMirror();
@@ -7956,7 +7955,7 @@ function mzSyncDragStep(k){
 function applyImMedium(mode){
   const dev=mode==='device';
   document.querySelectorAll('#im-medium-radio label').forEach(l=>l.classList.toggle('on',l.querySelector('input').value===mode));
-  // 印刷媒介：无需设备（没有 A4 下拉），只需填应用尺寸+单位；电子媒介：显示设备预设与其分辨率
+  // 印刷媒介：印刷预设（纸张/名片/照片/海报）+纸张尺寸+DPI；电子媒介：设备预设与其分辨率
   $('im-model').hidden=!dev;
   $('im-dev-pick').hidden=!dev;   // 设备标题+下划线容器随下拉框一起显隐
   $('im-dev-fields').hidden=!dev;
@@ -7970,8 +7969,11 @@ function applyImMedium(mode){
     const pick=def||$('im-model').options[0];
     if(pick){$('im-model').value=pick.value;applyImModel(pick.value);}
   }else{
-    // 切到印刷：终端图片实际尺寸默认 = 图片原像素 ÷ 300 DPI（绝对物理尺寸，无 DPR/逻辑像素概念）
+    // 切到印刷：默认 A4（已选过预设则保留）；第二 tab 图片实际尺寸默认 = 原像素 ÷ DPI
     const ui=$('u-im-size');ui.value='centimeters';ui.dataset.prev='centimeters';
+    if(typeof fillPrintPresetOptions==='function')fillPrintPresetOptions();
+    const pp=$('im-print-preset');
+    if(pp&&!pp.dataset.applied)applyPrintPreset(pp.value||'a4');
     resetImSizeForPrint();
   }
   drawMonitor();
@@ -8013,7 +8015,7 @@ function applyImModel(key){
   $('im-dev-inch').dataset.exact=String(inch);
   if($('im-dpr'))$('im-dpr').value=String(dpr);      // DPR 倍率随预设带入
   const imEx=$('im-dim-extra');
-  if(imEx&&imEx.classList.contains('show')&&typeof imSyncWHFromDiag==='function')imSyncWHFromDiag();
+  if(typeof imSyncWHFromDiag==='function')imSyncWHFromDiag();   // 载入预设即同步物理宽高全精度（展开与否都一致）
   // 应用尺寸默认 = 图片原像素（如 480×880 → 480×880，与 DPR 无关）
   // 不再带入设备物理面板宽度，使默认值有确定依据
   resetImSizeToSource();
@@ -8047,39 +8049,109 @@ function applyRecDist(recId,distId,unitId,key){
 const imModel=$('im-model');
 if(imModel)imModel.addEventListener('change',e=>{applyImModel(e.target.value);applyRecDist('im-rec-dist','im-dist','u-im-dist',e.target.value);});
 
-/* ---- 应用媒介信息：屏幕对角线 ↔ 物理宽高 联动（按物理分辨率宽高比，同显示设备）---- */
+
+/* ---- 设备物理宽高不锁死：宽、高可独立改，比例关系永远一致 ----
+   物理宽高比 = 物理分辨率比 = 逻辑分辨率比，对角线 = hypot(宽,高)，四者恒一致。
+   改物理宽/高一维：另一维不动，对应维物理+逻辑分辨率同倍缩放（像素间距不变），对角线按勾股更新；
+   改物理/逻辑分辨率一维：对应维物理宽/高与另一类分辨率同倍缩放，另一维不动，对角线更新；
+   改对角线：宽高同比例缩放（比例不变），分辨率不动。
+   物理宽高全精度存 dataset.exactCm，对角线全精度存 dataset.exact（英寸），显示保留1位。 */
+function devCfg(p){
+  return {
+    sd:{rw:'sd-rw',rh:'sd-rh',lw:'sd-lw',lh:'sd-lh',diag:'sd-inch',uDiag:'u-sd-inch',cw:'sd-cw',ch:'sd-ch',uWH:'u-sd-wh'},
+    im:{rw:'im-dev-rw',rh:'im-dev-rh',lw:'im-dev-lw',lh:'im-dev-lh',diag:'im-dev-inch',uDiag:'u-im-inch',cw:'im-cw',ch:'im-ch',uWH:'u-im-wh'},
+    rd:{rw:'rd-im-dev-rw',rh:'rd-im-dev-rh',lw:'rd-im-dev-lw',lh:'rd-im-dev-lh',diag:'rd-im-dev-inch',uDiag:'u-rd-im-inch',cw:'rd-im-cw',ch:'rd-im-ch',uWH:'u-rd-im-wh'},
+    pc:{rw:'pc-pw',rh:'pc-ph',lw:'pc-lw',lh:'pc-lh',diag:'pc-inch',uDiag:'u-pc-inch',cw:'pc-cw',ch:'pc-ch',uWH:'u-pc-wh'}
+  }[p];
+}
+function devNum(id){const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)&&v>0?v:null;}
+function devF1(v){return Math.round(v*10)/10;}
+function devDiagInches(p){
+  const c=devCfg(p),el=$(c.diag);
+  const exact=el&&parseFloat(el.dataset.exact);
+  if(isFinite(exact)&&exact>0)return exact;
+  const v=devNum(c.diag);return v?v*LEN[($(c.uDiag)||{}).value||'inches']/0.0254:null;
+}
+function devSetDiag(p,inchExact){
+  const c=devCfg(p),el=$(c.diag);if(!el||!(inchExact>0))return;
+  el.value=devF1(inchExact*LEN.inches/LEN[($(c.uDiag)||{}).value||'inches']);
+  el.dataset.exact=String(inchExact);
+}
+function devRemember(p){
+  const c=devCfg(p);
+  [c.rw,c.rh,c.lw,c.lh].forEach(id=>{const e=$(id);if(e&&devNum(id))e.dataset.prev=String(devNum(id));});
+}
+function devWHDisplay(p,wcm,hcm,skip){
+  const c=devCfg(p),f=LEN[$(c.uWH).value];
+  if(skip!=='w')$(c.cw).value=(p==='pc'?fmt(wcm/100/f):devF1(wcm/100/f));
+  if(skip!=='h')$(c.ch).value=(p==='pc'?fmt(hcm/100/f):devF1(hcm/100/f));
+  $(c.cw).dataset.exactCm=String(wcm);$(c.ch).dataset.exactCm=String(hcm);
+}
+function devWHExactCm(p){
+  const c=devCfg(p);
+  let w=parseFloat($(c.cw).dataset.exactCm),h=parseFloat($(c.ch).dataset.exactCm);
+  if(isFinite(w)&&w>0&&isFinite(h)&&h>0)return [w,h];
+  const dIn=devDiagInches(p);if(!dIn)return null;
+  const ratio=(devNum(c.rw)||1)/(devNum(c.rh)||1),dCm=dIn*2.54;
+  w=dCm*ratio/Math.sqrt(1+ratio*ratio);h=w/ratio;
+  devWHDisplay(p,w,h);devRemember(p);
+  return [w,h];
+}
+// 对角线 + 分辨率比 → 物理宽高（改对角线/载入预设/展开时：宽高同比例，比例不变）
+function devSyncWHFromDiag(p){
+  const c=devCfg(p),dIn=devDiagInches(p);if(!dIn)return;
+  const ratio=(devNum(c.rw)||1)/(devNum(c.rh)||1),dCm=dIn*2.54;
+  const w=dCm*ratio/Math.sqrt(1+ratio*ratio),h=w/ratio;
+  devWHDisplay(p,w,h);devRemember(p);
+}
+// 独立改物理宽或高：另一维不动，对应维物理+逻辑分辨率同倍缩放，对角线按勾股更新
+function devEditWH(p,which){
+  const c=devCfg(p),f=LEN[$(c.uWH).value];
+  const typed=devNum(which==='w'?c.cw:c.ch);if(!typed)return;   // 编辑中（空/非法）：其余不动
+  const wh=devWHExactCm(p);if(!wh)return;
+  const i=which==='w'?0:1,oldCm=wh[i],newCm=typed*f*100;
+  if(!(oldCm>0)||Math.abs(newCm-oldCm)<1e-9){wh[i]=newCm;devWHDisplay(p,wh[0],wh[1],which);devRemember(p);return;}
+  const scale=newCm/oldCm;wh[i]=newCm;
+  const resId=which==='w'?c.rw:c.rh,logId=which==='w'?c.lw:c.lh;
+  if(devNum(resId))$(resId).value=Math.max(1,Math.round(devNum(resId)*scale));
+  if(devNum(logId))$(logId).value=Math.max(1,Math.round(devNum(logId)*scale));
+  devWHDisplay(p,wh[0],wh[1],which);
+  devSetDiag(p,Math.hypot(wh[0],wh[1])/2.54);
+  devRemember(p);
+}
+// 独立改物理/逻辑分辨率一维：对应维物理宽/高与另一类分辨率同倍缩放，另一维不动，对角线更新
+function devEditRes(p,id){
+  const c=devCfg(p);
+  const dim=(id===c.rw||id===c.lw)?'w':'h';
+  const otherId=(id===c.rw)?c.lw:(id===c.lw)?c.rw:(id===c.rh)?c.lh:c.rh;
+  const el=$(id),typed=devNum(id),prev=parseFloat(el&&el.dataset.prev);
+  if(!typed)return;                                            // 编辑中：其余不动，prev 保留
+  if(!isFinite(prev)||prev<=0){devRemember(p);return;}
+  const scale=typed/prev;
+  if(Math.abs(scale-1)<1e-12){devRemember(p);return;}
+  const wh=devWHExactCm(p);if(!wh){devRemember(p);return;}
+  if(devNum(otherId))$(otherId).value=Math.max(1,Math.round(devNum(otherId)*scale));
+  wh[dim==='w'?0:1]*=scale;
+  devWHDisplay(p,wh[0],wh[1]);
+  devSetDiag(p,Math.hypot(wh[0],wh[1])/2.54);
+  devRemember(p);
+}
+
+/* 设备几何供版面独立逻辑调用（版面脚本在外层作用域之外，同 SEE_findPreset 先例） */
+window.SEE_devGeom={syncWHFromDiag:devSyncWHFromDiag,editWH:devEditWH,editRes:devEditRes,
+  remember:devRemember,diagInches:devDiagInches,setDiag:devSetDiag,
+  whExactCm:devWHExactCm,whDisplay:devWHDisplay};
+/* ---- 应用媒介信息（终端设备）：物理宽高独立改，同步分辨率与对角线 ---- */
 const imToggle=$('im-dim-toggle'),imExtra=$('im-dim-extra');
 const imNum=id=>{const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)&&v>0?v:null;};
 const imF1=v=>Math.round(v*10)/10;
 // 应用媒介屏幕尺寸单位与当前设备一致可选（英寸/cm/mm）：dataset.exact 恒存英寸全精度，
 // 计算优先用 exact，仅在没有时回退显示值并按所选单位换算成英寸
-function imDiagInches(){
-  const el=$('im-dev-inch');
-  const exact=el&&parseFloat(el.dataset.exact);
-  if(isFinite(exact)&&exact>0)return exact;
-  const v=imNum('im-dev-inch');return v?v*LEN[($('u-im-inch')||{}).value||'inches']/0.0254:null;
-}
-function imPhysRatio(){return (imNum('im-dev-rw')||1)/(imNum('im-dev-rh')||1);}
-function imSyncWHFromDiag(){
-  const dIn=imDiagInches();if(!dIn)return;
-  const ratio=imPhysRatio(),dCm=dIn*2.54;
-  const w=dCm*ratio/Math.sqrt(1+ratio*ratio),h=w/ratio;
-  const f=LEN[$('u-im-wh').value];
-  $('im-cw').value=imF1(w/100/f);   // w 是 cm → 米(w/100) → 当前单位
-  $('im-ch').value=imF1(h/100/f);
-}
+function imDiagInches(){return devDiagInches('im');}
+function imSyncWHFromDiag(){devSyncWHFromDiag('im');}
 function imSyncDiagFromWH(which){
-  const f=LEN[$('u-im-wh').value],ratio=imPhysRatio();
-  let w=imNum('im-cw'),h=imNum('im-ch');if(!w&&!h)return;
-  if(which==='w'&&w)h=w/ratio;else if(which==='h'&&h)w=h*ratio;
-  if(w)$('im-cw').value=imF1(w);if(h)$('im-ch').value=imF1(h);
-  // 宽高(当前单位→米→cm) → 对角线(cm→英寸，字段固定英寸)：显示 1 位，计算存全精度
-  const wcm=w*f*100,hcm=h*f*100;
-  const diagExact=Math.hypot(wcm,hcm)/2.54;
-  $('im-dev-inch').value=imF1(diagExact*LEN.inches/LEN[($('u-im-inch')||{}).value||'inches']);
-  $('im-dev-inch').dataset.exact=String(diagExact);
+  devEditWH('im',which);   // 独立改一维：另一维不动，对应分辨率+对角线同步
   if(typeof drawMonitor==='function')drawMonitor();
-  // 通知第三页重算（它监听 im-cw/im-ch 的 input）
 }
 if(imToggle&&imExtra)imToggle.addEventListener('click',()=>{
   const on=imExtra.classList.toggle('show');imToggle.classList.toggle('on',on);
@@ -8093,24 +8165,23 @@ if(imToggle&&imExtra)imToggle.addEventListener('click',()=>{
 const uImWh=$('u-im-wh');
 if(uImWh){uImWh.dataset.prev='centimeters';uImWh.addEventListener('change',e=>{
   const nu=e.target.value,ou=e.target.dataset.prev||'centimeters';
-  ['im-cw','im-ch'].forEach(id=>{const v=imNum(id);if(v)$(id).value=imF1(v*LEN[ou]/LEN[nu]);});
+  const wh=devWHExactCm('im');if(wh)devWHDisplay('im',wh[0],wh[1]);
   e.target.dataset.prev=nu;
 });}
 // 终端屏幕尺寸单位切换：与当前设备一致，等效换算显示值，物理对角线（exact 英寸）不变
 const uImInch=$('u-im-inch');
 if(uImInch){uImInch.dataset.prev='inches';uImInch.addEventListener('change',e=>{
   const nu=e.target.value,ou=e.target.dataset.prev||'inches';
-  reunit('im-dev-inch',ou,nu);e.target.dataset.prev=nu;
-  if(imExtra&&imExtra.classList.contains('show'))imSyncWHFromDiag();
+  const exactIn=devDiagInches('im');e.target.dataset.prev=nu;
+  if(exactIn)devSetDiag('im',exactIn);
+  imSyncWHFromDiag();
   if(typeof drawMonitor==='function')drawMonitor();
 });}
-// 手动输入/步进终端对角线：exact 同步为英寸，展开宽高时联动（与当前设备一致）
-// 终端分辨率手动输入/步进/拖动：与当前设备一致可改，改后下拉标「自定义」；物理比变化时展开宽高按新比联动
+// 终端分辨率手动输入/步进/拖动：独立改一维，对应物理宽/高+另一类分辨率+对角线同步，另一维不动
 ['im-dev-rw','im-dev-rh','im-dev-lw','im-dev-lh'].forEach(id=>{
   const el=$(id);if(!el)return;
   el.addEventListener('input',()=>{
-    markImCustom();
-    if((id==='im-dev-rw'||id==='im-dev-rh')&&imExtra&&imExtra.classList.contains('show'))imSyncWHFromDiag();
+    markImCustom();devEditRes('im',id);
     if(typeof drawMonitor==='function')drawMonitor();
   });
 });
@@ -8118,8 +8189,8 @@ const imInchEl=$('im-dev-inch');
 if(imInchEl)imInchEl.addEventListener('input',()=>{
   markImCustom();
   const v=parseFloat(imInchEl.value);
-  if(isFinite(v)&&v>0)imInchEl.dataset.exact=String(v*LEN[($('u-im-inch')||{}).value||'inches']/0.0254);
-  if(imExtra&&imExtra.classList.contains('show'))imSyncWHFromDiag();
+  if(isFinite(v)&&v>0){imInchEl.dataset.exact=String(v*LEN[($('u-im-inch')||{}).value||'inches']/0.0254);imSyncWHFromDiag();}
+  if(typeof drawMonitor==='function')drawMonitor();
 });
 // DPR 变化：影响 @1x 字号与实际字号，重算两页（终端图片像素默认与原图像素一致，不随 DPR 变）
 const imDpr=$('im-dpr');
@@ -8130,6 +8201,26 @@ if(imPrintDpi)imPrintDpi.addEventListener('change',()=>{
   if(typeof resetImSizeForPrint==='function')resetImSizeForPrint();
   if(typeof drawMonitor==='function')drawMonitor();
 });
+// 印刷预设：纸张尺寸（终端物理尺寸）与图片应用尺寸分离——选预设只定纸张+DPI 推荐值，
+// 第二 tab 图片尺寸仍按原像素÷DPI；手动改纸张宽高标「自定义」，改 DPI 不动预设。
+function applyPrintPreset(key){
+  const sel=$('im-print-preset');if(sel)sel.dataset.applied='1';
+  if(key==='custom')return;
+  const m=(typeof findPreset==='function')?findPreset(key):null;
+  if(!m||m.m!=='p')return;
+  if(sel)sel.value=key;
+  if($('im-paper-w'))$('im-paper-w').value=Math.round(m.w*100)/10;
+  if($('im-paper-h'))$('im-paper-h').value=Math.round(m.h*100)/10;
+  if($('im-print-dpi')&&m.dpi)$('im-print-dpi').value=String(m.dpi);
+  if(typeof resetImSizeForPrint==='function')resetImSizeForPrint();
+  if(typeof drawMonitor==='function')drawMonitor();
+}
+const imPrintPreset=$('im-print-preset');
+if(imPrintPreset)imPrintPreset.addEventListener('change',e=>applyPrintPreset(e.target.value));
+['im-paper-w','im-paper-h'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{
+  const sel=$('im-print-preset');if(sel){sel.value='custom';sel.dataset.applied='1';}
+  if(typeof drawMonitor==='function')drawMonitor();
+});});
 // 显示设备信息卡：选择设备预设 → 载入该预设（同步示意界面与两卡字段）
 const sdModel=$('sd-model');
 if(sdModel)sdModel.addEventListener('change',e=>{
@@ -8149,37 +8240,14 @@ function markSdCustom(){
   if($('sd-model'))$('sd-model').value='custom';
 }
 function markImCustom(){ if($('im-model'))$('im-model').value='custom'; }
-/* ---- 第二页 显示设备屏幕尺寸：对角线 ↔ 物理宽高 联动（按物理分辨率宽高比锁定，保留1位小数，同第一页交互）---- */
+/* ---- 第二页 显示设备屏幕尺寸：物理宽高独立改，同步分辨率与对角线（同终端/第一页）---- */
 const sdToggle=$('sd-dim-toggle'),sdExtra=$('sd-dim-extra');
 const sdNum=id=>{const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)&&v>0?v:null;};
 const sdF1=v=>Math.round(v*10)/10;   // 保留一位小数
 // 屏幕对角线统一成英寸
-function sdDiagInches(){
-  const v=sdNum('sd-inch');if(!v)return null;
-  return v*LEN[$('u-sd-inch').value]/0.0254;
-}
-// 物理分辨率宽高比（锁定的比例依据）
-function sdPhysRatio(){return (sdNum('sd-rw')||1)/(sdNum('sd-rh')||1);}
-// 对角线 + 分辨率比 → 物理宽高（写回，单位按 u-sd-wh）
-function sdSyncWHFromDiag(){
-  const dIn=sdDiagInches();if(!dIn)return;
-  const ratio=sdPhysRatio(),dCm=dIn*2.54;
-  const w=dCm*ratio/Math.sqrt(1+ratio*ratio),h=w/ratio;   // cm
-  const f=LEN[$('u-sd-wh').value];
-  $('sd-cw').value=sdF1(w/100/f);   // cm→米→当前单位
-  $('sd-ch').value=sdF1(h/100/f);
-}
-// 改宽或高 → 按比联动另一个 → 反算对角线（保留1位小数）
-function sdSyncDiagFromWH(which){
-  const f=LEN[$('u-sd-wh').value],ratio=sdPhysRatio();
-  let w=sdNum('sd-cw'),h=sdNum('sd-ch');
-  if(!w&&!h)return;
-  if(which==='w'&&w)h=w/ratio;
-  else if(which==='h'&&h)w=h*ratio;
-  if(w)$('sd-cw').value=sdF1(w);
-  if(h)$('sd-ch').value=sdF1(h);
-  $('sd-inch').value=sdF1(Math.hypot(w||0,h||0)*f/LEN[$('u-sd-inch').value]);
-}
+function sdDiagInches(){return devDiagInches('sd');}
+function sdSyncWHFromDiag(){devSyncWHFromDiag('sd');}
+function sdSyncDiagFromWH(which){devEditWH('sd',which);}
 // 展开/收起物理宽高：展开时按当前对角线+分辨率比算好宽高
 if(sdToggle&&sdExtra)sdToggle.addEventListener('click',()=>{
   const on=sdExtra.classList.toggle('show');
@@ -8187,12 +8255,15 @@ if(sdToggle&&sdExtra)sdToggle.addEventListener('click',()=>{
   sdToggle.setAttribute('aria-expanded',on?'true':'false');
   if(on)sdSyncWHFromDiag();
 });
-// 宽高输入：改一个→按分辨率比联动另一个→反算对角线
+// 宽高输入：独立改一维，另一维不动，对应分辨率+对角线同步，并镜像到第一页 pc-*
 ['sd-cw','sd-ch'].forEach(id=>{
   const el=$(id);if(!el)return;
   el.addEventListener('input',()=>{
     markSdCustom();
-    sdSyncDiagFromWH(id==='sd-cw'?'w':'h');drawMonitor();
+    sdSyncDiagFromWH(id==='sd-cw'?'w':'h');
+    if(typeof syncSdToPcMirror==='function')syncSdToPcMirror();
+    if(typeof refreshViewDist==='function')refreshViewDist(false);
+    drawMonitor();
   });
 });
 // 宽高单位切换：等效换算两个显示值（物理尺寸不变）
@@ -8201,7 +8272,7 @@ if(uSdWh){
   uSdWh.dataset.prev='centimeters';
   uSdWh.addEventListener('change',e=>{
     const nu=e.target.value,ou=e.target.dataset.prev||'centimeters';
-    ['sd-cw','sd-ch'].forEach(id=>{const v=sdNum(id);if(v)$(id).value=sdF1(v*LEN[ou]/LEN[nu]);});
+    const wh=devWHExactCm('sd');if(wh)devWHDisplay('sd',wh[0],wh[1]);
     e.target.dataset.prev=nu;
   });
 }
@@ -8211,8 +8282,9 @@ if(uSdInch){
   uSdInch.dataset.prev='inches';
   uSdInch.addEventListener('change',e=>{
     const nu=e.target.value,ou=e.target.dataset.prev||'inches';
-    reunit('sd-inch',ou,nu);e.target.dataset.prev=nu;
-    if(sdExtra&&sdExtra.classList.contains('show'))sdSyncWHFromDiag();
+    const exactIn=devDiagInches('sd');e.target.dataset.prev=nu;
+    if(exactIn)devSetDiag('sd',exactIn);
+    sdSyncWHFromDiag();
     drawMonitor();
   });
 }
@@ -8230,9 +8302,10 @@ document.querySelectorAll('.sd-drag').forEach(handle=>{
     apply:([dx,v0])=>{if(!moved&&Math.abs(dx)>3){moved=true;window.getSelection().removeAllRanges();}
       if(!moved)return;
       const nv=Math.max(parseFloat(inp.min)||0,v0*(1+0.004*dx));
-      inp.value=(id==='sd-inch'||id==='sd-cw'||id==='sd-ch'||id==='im-dev-inch'||id==='im-cw'||id==='im-ch'||id==='pc-inch')?(Math.round(nv*10)/10):fmt(nv);
+      inp.value=(id==='sd-inch'||id==='sd-cw'||id==='sd-ch'||id==='im-dev-inch'||id==='im-cw'||id==='im-ch'||id==='pc-inch'||id==='rd-im-dev-inch'||id==='rd-im-cw'||id==='rd-im-ch')?(Math.round(nv*10)/10):fmt(nv);
       if(id==='im-dev-inch'&&inp.dataset.exact!==undefined)inp.dataset.exact=String(nv*LEN[($('u-im-inch')||{}).value||'inches']/0.0254);
-      if(!id.endsWith('rec-dist')){if(id.indexOf('im-')===0)markImCustom();else markSdCustom();}
+      if(id==='rd-im-dev-inch')inp.dataset.exact=String(nv*LEN[($('u-rd-im-inch')||{}).value||'inches']/0.0254);
+      if(!id.endsWith('rec-dist')){if(id.indexOf('rd-im-')===0){/* 版面独立字段：自定义标记由版面逻辑处理，不动终端/当前设备 */}else if(id.indexOf('im-')===0)markImCustom();else markSdCustom();}
       inp.dispatchEvent(new Event('input',{bubbles:true}));},
     onEnd:()=>{if(wrap)wrap.classList.remove('dragging-h');
       if(moved&&wrap&&wrap.contains(document.activeElement))document.activeElement.blur();}});
@@ -8712,37 +8785,46 @@ const CANVASES=[
     {k:'profilebanner',label:'Profile banner',c:[1680,240]},
     {k:'filecover',label:'Plugin / file cover',c:[1920,1080]}
   ]},
-  {g:'印刷 · ISO 纸张',items:[
+  {g:'印刷 · 纸张（ISO A/B）',items:[
     {k:'a4',label:'A4 · 21×29.7cm',m:'p',w:21,h:29.7,dpi:300},
+    {k:'a3',label:'A3 · 29.7×42cm',m:'p',w:29.7,h:42,dpi:300},
     {k:'a5',label:'A5 · 14.8×21cm',m:'p',w:14.8,h:21,dpi:300},
     {k:'a6',label:'A6 · 10.5×14.8cm',m:'p',w:10.5,h:14.8,dpi:300},
-    {k:'a3',label:'A3 · 29.7×42cm',m:'p',w:29.7,h:42,dpi:300},
     {k:'a2',label:'A2 · 42×59.4cm',m:'p',w:42,h:59.4,dpi:300},
     {k:'a1',label:'A1 · 59.4×84.1cm',m:'p',w:59.4,h:84.1,dpi:150},
-    {k:'b4',label:'B4 · 25×35.3cm',m:'p',w:25,h:35.3,dpi:300},
     {k:'b5',label:'B5 · 17.6×25cm',m:'p',w:17.6,h:25,dpi:300},
+    {k:'b4',label:'B4 · 25×35.3cm',m:'p',w:25,h:35.3,dpi:300}
+  ]},
+  {g:'印刷 · 美式纸张',items:[
     {k:'letter',label:'Letter · 21.6×27.9cm',m:'p',w:21.59,h:27.94,dpi:300},
     {k:'legal',label:'Legal · 21.6×35.6cm',m:'p',w:21.59,h:35.56,dpi:300},
     {k:'tabloid',label:'Tabloid · 27.9×43.2cm',m:'p',w:27.94,h:43.18,dpi:300}
   ]},
   {g:'印刷 · 名片 / 卡片',items:[
-    {k:'card_cn',label:'名片(国内) 90×54mm',m:'p',w:9,h:5.4,dpi:300},
-    {k:'card_eu',label:'名片(欧美) 85×55mm',m:'p',w:8.5,h:5.5,dpi:300},
-    {k:'card_jp',label:'名片(日本) 91×55mm',m:'p',w:9.1,h:5.5,dpi:300},
+    {k:'card_cn',label:'名片（国内）90×54mm',m:'p',w:9,h:5.4,dpi:300},
+    {k:'card_eu',label:'名片（欧美）85×55mm',m:'p',w:8.5,h:5.5,dpi:300},
+    {k:'card_jp',label:'名片（日本）91×55mm',m:'p',w:9.1,h:5.5,dpi:300},
     {k:'card_slim',label:'窄版名片 90×50mm',m:'p',w:9,h:5,dpi:300},
     {k:'iccard',label:'IC卡 85.6×54mm',m:'p',w:8.56,h:5.4,dpi:300},
-    {k:'postcard4r',label:'明信片 4R 10×15cm',m:'p',w:10,h:15,dpi:300},
-    {k:'postcarda6',label:'明信片 A6 10.5×14.8cm',m:'p',w:10.5,h:14.8,dpi:300},
     {k:'squarecard',label:'方卡 12×12cm',m:'p',w:12,h:12,dpi:300}
   ]},
-  {g:'印刷 · 信封 / 宣传',items:[
+  {g:'印刷 · 照片 / 明信片',items:[
+    {k:'photo4x6',label:'照片 4×6″ · 10.2×15.2cm',m:'p',w:10.16,h:15.24,dpi:300},
+    {k:'photo5x7',label:'照片 5×7″ · 12.7×17.8cm',m:'p',w:12.7,h:17.78,dpi:300},
+    {k:'photo8x10',label:'照片 8×10″ · 20.3×25.4cm',m:'p',w:20.32,h:25.4,dpi:300},
+    {k:'postcard4r',label:'明信片 4R 10×15cm',m:'p',w:10,h:15,dpi:300},
+    {k:'postcarda6',label:'明信片 A6 10.5×14.8cm',m:'p',w:10.5,h:14.8,dpi:300}
+  ]},
+  {g:'印刷 · 信封 / 宣传单',items:[
     {k:'env_dl',label:'信封 DL 11×22cm',m:'p',w:11,h:22,dpi:300},
     {k:'env_c5',label:'信封 C5 16.2×22.9cm',m:'p',w:16.2,h:22.9,dpi:300},
     {k:'env_c6',label:'信封 C6 11.4×16.2cm',m:'p',w:11.4,h:16.2,dpi:300},
     {k:'flyer',label:'宣传单 21×28.5cm',m:'p',w:21,h:28.5,dpi:300},
     {k:'brochure',label:'三折页 28.5×21cm',m:'p',w:28.5,h:21,dpi:300},
     {k:'album',label:'画册 28.5×42cm',m:'p',w:28.5,h:42,dpi:300},
-    {k:'coupon',label:'优惠券 21.5×9.5cm',m:'p',w:21.5,h:9.5,dpi:300},
+    {k:'coupon',label:'优惠券 21.5×9.5cm',m:'p',w:21.5,h:9.5,dpi:300}
+  ]},
+  {g:'印刷 · 海报 / 展架',items:[
     {k:'poster',label:'海报 50×70cm',m:'p',w:50,h:70,dpi:150},
     {k:'poster_l',label:'大海报 60×90cm',m:'p',w:60,h:90,dpi:150},
     {k:'standee',label:'展架 80×180cm',m:'p',w:80,h:180,dpi:72},
@@ -8751,6 +8833,7 @@ const CANVASES=[
 ];
 const ALL_PRESETS=CANVASES.reduce((a,g)=>a.concat(g.items),[]);
 function findPreset(k){return ALL_PRESETS.find(x=>x.k===k)||null;}
+window.SEE_findPreset=findPreset; // 供字号尺寸预览页版面预设同源取设备物理尺寸
 let curMode='e';   // 当前媒介模式：e 电子 / p 印刷，由所选画布决定
 const isElectronic=()=>curMode==='e';
 
@@ -8831,33 +8914,9 @@ function refreshViewDist(writeBack){
 function pcNum(id){const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:null;}
 /* ---- 屏幕尺寸：单位换算 + 对角线↔宽高联动 ---- */
 // 屏幕对角线统一为英寸（按所选单位换算）
-function screenDiagInches(){
-  const v=pcNum('pc-inch');if(!v)return null;
-  return v*LEN[$('u-pc-inch').value]/0.0254;   // 当前单位→米→英寸
-}
-// 由对角线 + 物理分辨率宽高比 → 宽高（写回，单位按 u-pc-wh）
-function syncWHFromDiag(){
-  const dIn=screenDiagInches();if(!dIn)return;
-  const ratio=(pcNum('pc-pw')||1)/(pcNum('pc-ph')||1);
-  const dCm=dIn*2.54;
-  const w=dCm*ratio/Math.sqrt(1+ratio*ratio),h=w/ratio;   // cm
-  const f=LEN[$('u-pc-wh').value];
-  $('pc-cw').value=fmt(w/100/f);   // cm→米→当前单位
-  $('pc-ch').value=fmt(h/100/f);
-}
-// 由宽或高 + 物理宽高比 → 另一个宽/高，并反算对角线写回
-function syncDiagFromWH(which){
-  const f=LEN[$('u-pc-wh').value];
-  const ratio=(pcNum('pc-pw')||1)/(pcNum('pc-ph')||1);
-  let w=pcNum('pc-cw'),h=pcNum('pc-ch');
-  if(!w&&!h)return;
-  if(which==='w'&&w)h=w/ratio;       // 改宽→高按比联动
-  else if(which==='h'&&h)w=h*ratio;  // 改高→宽按比联动
-  if(w)$('pc-cw').value=fmt(w);
-  if(h)$('pc-ch').value=fmt(h);
-  // 对角线显示值 = hypot(w,h) × 宽高单位米数 ÷ 屏幕单位米数
-  $('pc-inch').value=fmt(Math.hypot(w||0,h||0)*f/LEN[$('u-pc-inch').value]);
-}
+function screenDiagInches(){return devDiagInches('pc');}
+function syncWHFromDiag(){devSyncWHFromDiag('pc');}
+function syncDiagFromWH(which){devEditWH('pc',which);}
 // 单位切换时等效改写显示值（物理值不变）
 function reunit(id,oldU,newU){
   const v=pcNum(id);if(v===null)return;
@@ -8878,6 +8937,24 @@ function fillModelOptions(mode){
   // 「自定义」：手动改动任一数值后的状态（放末尾）
   sels.forEach(sel=>{const o=document.createElement('option');o.value='custom';o.textContent='自定义';sel.appendChild(o);});
   sels.forEach((sel,i)=>{if(prev[i]&&[...sel.options].some(o=>o.value===prev[i]))sel.value=prev[i];});
+  fillPrintPresetOptions();
+}
+// 印刷预设下拉（终端+版面同列表、各自独立值）：同 CANVASES 印刷分组（纸张/美式/名片/照片/信封宣传/海报展架），默认 A4
+function fillPrintPresetOptions(){
+  for(const id of ['im-print-preset','rd-im-print-preset']){
+    const sel=$(id);if(!sel)continue;
+    const prev=sel.value;
+    sel.innerHTML='';
+    for(const grp of CANVASES){
+      const items=grp.items.filter(it=>it.m==='p');
+      if(!items.length)continue;
+      const og=document.createElement('optgroup');og.label=grp.g;
+      for(const it of items){const o=document.createElement('option');o.value=it.k;o.textContent=it.label;og.appendChild(o);}
+      sel.appendChild(og);
+    }
+    const o=document.createElement('option');o.value='custom';o.textContent='自定义';sel.appendChild(o);
+    sel.value=[...sel.options].some(x=>x.value===prev)?prev:'a4';
+  }
 }
 // 切换电子/印刷媒介：重填下拉为该类型的预设，并载入第一个
 function setMedium(mode){
@@ -8916,7 +8993,8 @@ function loadModel(key,writeDist){
   $('pc-lw').value=fmt(lw);$('pc-lh').value=fmt(lh);
   $('pc-dpr').value=String(dpr);
   $('u-pc-inch').value='inches';$('u-pc-inch').dataset.prev='inches';
-  $('pc-inch').value=Math.round(inch*10)/10;   // 对角线保留一位小数
+  $('pc-inch').value=Math.round(inch*10)/10;   // 对角线显示保留一位小数，全精度存 exact
+  $('pc-inch').dataset.exact=String(inch);
   syncWHFromDiag();
   calcElectronic();
   refreshViewDist(writeDist);
@@ -8943,6 +9021,7 @@ function calcElectronic(){
   $('sd-lw').value=fmt(lw);$('sd-lh').value=fmt(lh);
   $('sd-dpr').value=String(dpr);
   $('u-sd-inch').value='inches';if($('u-sd-inch'))$('u-sd-inch').dataset.prev='inches';$('sd-inch').value=(Math.round(inch*10)/10);
+  $('sd-inch').dataset.exact=String(inch);devSyncWHFromDiag('sd');
   // 同步展示页设备下拉（与示意界面同预设；custom 时标记自定义）
   const sdSel=$('sd-model');
   if(sdSel){const mv=$('pc-model').value;sdSel.value=(mv&&[...sdSel.options].some(o=>o.value===mv))?mv:'custom';}
@@ -8952,33 +9031,36 @@ function calcElectronic(){
 function calcPrint(){
   // 印刷派生读数块已移除，保留此函数以兼容调用点（观看距离直接读 pr-w/pr-h）
 }
-// 分辨率：宽/高比变了，若宽高已展开则按对角线重算宽高
+// 分辨率独立改一维：对应物理宽/高+另一类分辨率+对角线同步，另一维不动
 ['pc-pw','pc-lw','pc-ph','pc-lh'].forEach(id=>{
   $(id).addEventListener('input',()=>{
     $('pc-model').value='custom';
-    if($('dim-extra').classList.contains('show'))syncWHFromDiag();
+    devEditRes('pc',id);
     calcElectronic();refreshViewDist(true);
   });
 });
 // 对角线（带单位）：改对角线 → 按宽高比重算宽高
 $('pc-inch').addEventListener('input',()=>{
   $('pc-model').value='custom';
+  const v=parseFloat($('pc-inch').value);
+  if(isFinite(v)&&v>0)$('pc-inch').dataset.exact=String(v*LEN[$('u-pc-inch').value]/0.0254);
   syncWHFromDiag();calcElectronic();refreshViewDist(true);
 });
 // 屏幕尺寸单位切换：等效换算对角线显示值，物理尺寸不变
 $('u-pc-inch').addEventListener('change',e=>{
   const nu=e.target.value,ou=e.target.dataset.prev||'inches';
-  reunit('pc-inch',ou,nu);e.target.dataset.prev=nu;
+  const exactIn=devDiagInches('pc');e.target.dataset.prev=nu;
+  if(exactIn)devSetDiag('pc',exactIn);
   syncWHFromDiag();calcElectronic();refreshViewDist(true);
 });
 $('u-pc-inch').dataset.prev='inches';
-// 宽高输入：改一个→按比联动另一个→反算对角线
+// 宽高输入：独立改一维，另一维不动，对应分辨率+对角线同步
 $('pc-cw').addEventListener('input',()=>{$('pc-model').value='custom';syncDiagFromWH('w');calcElectronic();refreshViewDist(true);});
 $('pc-ch').addEventListener('input',()=>{$('pc-model').value='custom';syncDiagFromWH('h');calcElectronic();refreshViewDist(true);});
 // 宽高单位切换：等效换算两个显示值
 $('u-pc-wh').addEventListener('change',e=>{
   const nu=e.target.value,ou=e.target.dataset.prev||'centimeters';
-  reunit('pc-cw',ou,nu);reunit('pc-ch',ou,nu);e.target.dataset.prev=nu;
+  const wh=devWHExactCm('pc');if(wh)devWHDisplay('pc',wh[0],wh[1]);e.target.dataset.prev=nu;
 });
 $('u-pc-wh').dataset.prev='centimeters';
 // 展开/收起物理宽高
@@ -9011,7 +9093,7 @@ window.closeAllBubbles=function(ev){
   }
   document.querySelectorAll('.pop-bubble').forEach(b=>b.classList.remove('show'));document.querySelectorAll('#bubble-scale-ratio,#bubble-cps-preset').forEach(b=>b.classList.remove('open'));
   document.querySelectorAll('[data-bubble][aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'));
-  const pp=document.getElementById('rd-preset-pop');if(pp)pp.classList.remove('show');
+  document.querySelectorAll('.rd-preset-pop.show').forEach(p=>p.classList.remove('show'));
   document.querySelectorAll('.cps-factor,[data-bubble],.rd-preset-btn').forEach(b=>b.classList.remove('open'));
 };
 // 右上角设置气泡：互斥开关，点外部关闭，点气泡内部不关闭
@@ -9233,18 +9315,20 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const cur=radios.length?[...radios].find(r=>r.checked):null;
     const mode=cur?cur.value:'device';
     if(mode==='print'){
-      // 印刷媒介：应用尺寸（im-size-w/h + 单位）即纸张尺寸，CSS px 用 96dpi 基准（DPR=1）
-      const unitMul=LEN[$('u-im-size').value]*1000;   // 单位→毫米
-      const wmm=Math.max(0.1,(parseFloat($('im-size-w').value)||21)*unitMul);
-      const hmm=Math.max(0.1,(parseFloat($('im-size-h').value)||29.7)*unitMul);
-      return {mode:'print', shortMM:Math.min(wmm,hmm), shortPx:0, mmPerCssPx:25.4/96, dpr:1, wmm, hmm,
-        label:'印刷媒介 '+fmt(wmm/10)+'×'+fmt(hmm/10)+'cm', cssW:0, cssH:0, diagIn:0};
+      // 印刷媒介：纸张尺寸（im-paper-w/h，毫米）即终端物理尺寸；图片应用尺寸在第二 tab 按 DPI 算，两者分离
+      const wmm=Math.max(0.1,parseFloat(($('im-paper-w')||{}).value)||210);
+      const hmm=Math.max(0.1,parseFloat(($('im-paper-h')||{}).value)||297);
+      const psel=$('im-print-preset'),popt=psel&&psel.options[psel.selectedIndex];
+      const dpi=parseFloat(($('im-print-dpi')||{}).value)||300;
+      return {mode:'print', shortMM:Math.min(wmm,hmm), shortPx:0, mmPerCssPx:25.4/96, dpr:1, wmm, hmm, dpi,
+        label:(popt&&popt.value!=='custom')?popt.textContent:'自定义纸张', cssW:0, cssH:0, diagIn:0};
     }
     // 电子媒介：物理/逻辑分辨率 + 屏幕尺寸（全局 im-dev-*）
     const rw=parseFloat($('im-dev-rw').value)||1, rh=parseFloat($('im-dev-rh').value)||1;
     const lw=parseFloat($('im-dev-lw').value)||1, lh=parseFloat($('im-dev-lh').value)||1;
     const dpr=parseFloat(($('im-dpr')||$('sd-dpr')).value)||1;
-    const inchRaw=(parseFloat($('im-dev-inch').value)||0)*LEN[($('u-im-inch')||{}).value||'inches']/0.0254;
+    const imEx2=parseFloat(($('im-dev-inch')||{}).dataset&&$('im-dev-inch').dataset.exact);
+    const inchRaw=(isFinite(imEx2)&&imEx2>0)?imEx2:(parseFloat($('im-dev-inch').value)||0)*LEN[($('u-im-inch')||{}).value||'inches']/0.0254;
     if(!inchRaw)return null;
     const ratio=rw/rh, diagMM=inchRaw*25.4;
     const wmm=diagMM*ratio/Math.sqrt(1+ratio*ratio), hmm=diagMM/Math.sqrt(1+ratio*ratio);
@@ -9376,12 +9460,11 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(g.presetKey==='current'){
       const sel=$('sd-model'),opt=sel&&sel.options[sel.selectedIndex];
       return {model:(opt&&opt.value!=='custom')?opt.textContent:'自定义',
-        meta:meta(parseFloat($('sd-lw').value)||0,parseFloat($('sd-lh').value)||0,
-          (parseFloat($('sd-inch').value)||0)*LEN[$('u-sd-inch').value]/0.0254)};
+        meta:meta(parseFloat($('sd-lw').value)||0,parseFloat($('sd-lh').value)||0,devDiagInches('sd')||0)};
     }
     if(g.presetKey==null){
       const d=tmMedium();
-      if(d&&d.mode==='print')return {model:'印刷媒介',meta:d.label.replace(/^印刷媒介\s*/,'')};
+      if(d&&d.mode==='print')return {model:d.label,meta:fmt(d.wmm)+'×'+fmt(d.hmm)+'mm · '+d.dpi+' DPI'};
       const sel=$('im-model'),opt=sel&&sel.options[sel.selectedIndex];
       return {model:(opt&&opt.value!=='custom')?opt.textContent:'自定义',
         meta:meta(parseFloat($('im-dev-lw').value)||0,parseFloat($('im-dev-lh').value)||0,d?d.diagIn:0)};
@@ -9435,9 +9518,8 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   function screenMmPerCssPx(){
     const rw=parseFloat($('sd-rw').value)||1, rh=parseFloat($('sd-rh').value)||1;
     const lw=parseFloat($('sd-lw').value)||1, dpr=parseFloat($('sd-dpr').value)||1;
-    const inchRaw=parseFloat($('sd-inch').value)||0;
-    if(!inchRaw||!lw)return 25.4/96;              // 回退：CSS 标准 96dpi
-    const inch=inchRaw*LEN[$('u-sd-inch').value]/0.0254;
+    const inch=devDiagInches('sd');
+    if(!inch||!lw)return 25.4/96;              // 回退：CSS 标准 96dpi
     const ratio=rw/rh, diagMM=inch*25.4;
     const wmm=diagMM*ratio/Math.sqrt(1+ratio*ratio);
     return (wmm/(lw/dpr))||(25.4/96);
@@ -9713,8 +9795,10 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     updateHeadPin();     // 表头吸顶状态（通栏切换）
   }
 
-  // 全屏文章预览：整合字号尺寸预览页（文章/版面/文字细节），默认终端设备版面+距离，
-  // 版面设置改设备=改终端设备（双向同步）；底部选 ms 级，字号由 ms 级决定，退出在最右
+  // 全屏文章预览：借用字号尺寸预览页舞台（文章/版面/文字细节），默认终端设备版面+距离，
+  // 版面设置改设备=改终端设备（双向同步）；底部选 ms 级，字号由 ms 级决定，退出在最右。
+  // 数据与字号尺寸预览页不共享：进入时保存该页状态、载入全屏自己的状态（无则出厂默认），
+  // 退出时保存全屏状态、还原该页状态（SEE_rdEnterFull/SEE_rdExitFull，各自独立 localStorage 键）
   $('sc-scale').addEventListener('click',e=>{
     const btn=e.target.closest('[data-prev-full]');if(!btn)return;
     if(!window.__scFull||!window.__scFull.rows.length)return;
@@ -9772,23 +9856,22 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       buildItems(); // 终端变→距离/版面/ms 物理尺寸重算后刷新
     };
     if(preset)preset.addEventListener('change',onPresetChange);
-    // 版面宽高改动 → 同步终端物理尺寸（电子改对角线+宽高，印刷改纸张尺寸），标自定义
-    const onWH=()=>{
+    // 版面宽高独立改一维 → 只同步终端对应维（另一维不动，对应分辨率+对角线随之同步），标自定义
+    const onWH=e=>{
       if(closed||syncing)return;
-      const w=parseFloat($('rd-w').value),h=parseFloat($('rd-h').value);
-      if(!(w>0&&h>0))return;
+      const dim=e.target.id==='rd-w'?'w':'h';
+      const v=parseFloat(e.target.value);
+      if(!(v>0))return;
       syncing=true;
       const print=document.querySelector('input[name=im-medium]:checked')?.value==='print';
       if(print){
-        if($('im-size-w'))$('im-size-w').value=(w/10).toFixed(2);
-        if($('im-size-h'))$('im-size-h').value=(h/10).toFixed(2);
-        ['im-size-w','im-size-h'].forEach(id=>{const el=$(id);if(el)el.dispatchEvent(new Event('input',{bubbles:true}));});
+        const tid=dim==='w'?'im-size-w':'im-size-h',el=$(tid);
+        if(el){el.value=((v/1000)/LEN[($('u-im-size')||{}).value||'centimeters']).toFixed(2);
+          el.dispatchEvent(new Event('input',{bubbles:true}));}
       }else{
-        if($('im-cw'))$('im-cw').value=(w/10).toFixed(2);
-        if($('im-ch'))$('im-ch').value=(h/10).toFixed(2);
-        const inch=$('im-dev-inch');
-        if(inch){inch.value=(Math.hypot(w,h)/25.4).toFixed(2);inch.dataset.exact=String(Math.hypot(w,h)/25.4);
-          inch.dispatchEvent(new Event('input',{bubbles:true}));}
+        const tid=dim==='w'?'im-cw':'im-ch',el=$(tid);
+        if(el){el.value=((v/1000)/LEN[($('u-im-wh')||{}).value||'centimeters']).toFixed(2);
+          el.dispatchEvent(new Event('input',{bubbles:true}));}   // 终端逻辑同步对应分辨率+对角线
       }
       if(imModel)imModel.value='custom';
       if(preset)preset.value='custom';
@@ -9798,6 +9881,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     // 终端设备在别处变化 → 版面与 ms 条跟随（render 后广播）
     const onData=()=>{if(closed||syncing)return;syncPresetFromTerminal();buildItems();};
     document.addEventListener('sc-full-data',onData);
+    if(window.SEE_rdEnterFull)window.SEE_rdEnterFull();
     buildItems();
     const sel=list.querySelector('.fs-ms-item.on');if(sel)sel.scrollIntoView({inline:'center',block:'nearest'});
     let entered=false;
@@ -9808,7 +9892,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       if(preset){preset.innerHTML=presetHTML;preset.value=presetVal;}
       if(presetLab)presetLab.textContent=presetLabTxt;
       if(home){if(homeNext)home.insertBefore(stage,homeNext);else home.appendChild(stage);}
-      ov.remove();if(window.SEE_rdRender)window.SEE_rdRender();btn.focus();};
+      ov.remove();if(window.SEE_rdExitFull)window.SEE_rdExitFull();else if(window.SEE_rdRender)window.SEE_rdRender();btn.focus();};
     const onFs=()=>{if(document.fullscreenElement===ov)entered=true;else if(entered)cleanup();};
     const onKey=ev=>{if(ev.key==='Escape'&&!document.fullscreenElement)cleanup();};
     document.addEventListener('fullscreenchange',onFs);
@@ -10484,7 +10568,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const rec=parseFloat(($('im-rec-dist')||{}).value);
     if(isFinite(rec)&&rec>0&&$('tm-dist'))setDistInputCm($('tm-dist'),rec/10);
   }
-  ['im-model','im-medium-radio','im-dev-rw','im-dev-rh','im-dev-lw','im-dev-lh','im-dev-inch','u-im-inch','im-dpr','im-cw','im-ch','u-im-wh','im-size-w','im-size-h','u-im-size','im-rec-dist'].forEach(id=>{
+  ['im-model','im-medium-radio','im-dev-rw','im-dev-rh','im-dev-lw','im-dev-lh','im-dev-inch','u-im-inch','im-dpr','im-cw','im-ch','u-im-wh','im-size-w','im-size-h','u-im-size','im-rec-dist','im-print-preset','im-paper-w','im-paper-h','im-print-dpi'].forEach(id=>{
     const el=$(id);if(!el)return;
     el.addEventListener('input',()=>{resetTmDistToRec();render();});
     el.addEventListener('change',()=>{resetTmDistToRec();render();});
@@ -10510,11 +10594,235 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
 const $=id=>document.getElementById(id);
 const radPerArcmin=Math.PI/(180*60);
 const LEN5={millimeters:.001,centimeters:.01,meters:1,inches:.0254,points:.0254/72,picas:.0254/6};
-// 版面预设：物理尺寸(mm)
-const PRESETS={
-  phone67:{w:71,h:153}, phone61:{w:65,h:137}, tablet:{w:164,h:236},
-  kindle:{w:90,h:120}, a4:{w:210,h:297}
-};
+// 版面设置（字号尺寸预览页）：与终端设备同一结构（电子/印刷媒介+设备+分辨率+屏幕尺寸），
+// 但数据独立：首次打开时默认取终端设备数据并存入本页快照，之后在这里调整只改版面、
+// 终端设备改动也不回写版面，两边不实时相通。字阶页全屏预览借用本舞台时例外：
+// 全屏内版面=终端设备（原定联动），退出全屏还原字号页自己的版面。
+function rdDeviceSizeMM(key){
+  const m=window.SEE_findPreset?window.SEE_findPreset(key):null;if(!m)return null;
+  if(m.m==='p')return {w:m.w*10,h:m.h*10};
+  const ratio=m.p?m.p[0]/m.p[1]:m.c[0]/m.c[1];
+  const diag=(m.i!=null?m.i:Math.hypot(m.c[0],m.c[1])/96)*25.4;
+  const w=diag*ratio/Math.sqrt(1+ratio*ratio);
+  return {w:w,h:w/ratio};
+}
+function rdTerminalSizeMM(){
+  // 当前终端物理尺寸（首次种子/全屏联动用）：电子按对角线+物理分辨率比，印刷按纸张尺寸
+  const print=document.querySelector('input[name=im-medium]:checked')?.value==='print';
+  if(print){
+    return {w:parseFloat(($('im-paper-w')||{}).value)||210,h:parseFloat(($('im-paper-h')||{}).value)||297};
+  }
+  const rw=parseFloat($('im-dev-rw').value)||1,rh=parseFloat($('im-dev-rh').value)||1;
+  const inchEl=$('im-dev-inch'),ex=parseFloat(inchEl&&inchEl.dataset&&inchEl.dataset.exact);
+  const inch=(isFinite(ex)&&ex>0)?ex:(parseFloat(inchEl.value)||0)*(LEN5[($('u-im-inch')||{}).value||'inches']||.0254)/.0254;
+  if(!inch)return null;
+  const ratio=rw/rh,diag=inch*25.4,w=diag*ratio/Math.sqrt(1+ratio*ratio);
+  return {w:w,h:w/ratio};
+}
+function rdSyncPresetOptions(){
+  const sel=$('rd-preset'),im=$('im-model');
+  if(!sel||!im||!im.options.length)return;
+  const v=sel.value;
+  sel.innerHTML=im.innerHTML;
+  sel.value=[...sel.options].some(o=>o.value===v)?v:'custom';
+}
+const RD_TERM_PAIRS=[['im-model','rd-im-model'],['im-dev-rw','rd-im-dev-rw'],['im-dev-rh','rd-im-dev-rh'],
+  ['im-dev-lw','rd-im-dev-lw'],['im-dev-lh','rd-im-dev-lh'],['im-dev-inch','rd-im-dev-inch'],['u-im-inch','u-rd-im-inch'],
+  ['im-cw','rd-im-cw'],['im-ch','rd-im-ch'],['u-im-wh','u-rd-im-wh'],['im-print-preset','rd-im-print-preset'],['im-paper-w','rd-im-paper-w'],['im-paper-h','rd-im-paper-h']];
+let rdTermSyncing=false;
+const rdInFull=()=>{const st=$('rd-stage-wrap');return !!(st&&st.closest('.true-fullscreen'));};
+function rdEnsureLayoutOptions(){
+  // 选项列表与终端同源（只补列表，不同步选中值）
+  const im=$('im-model'),rm=$('rd-im-model');
+  if(im&&rm&&!rm.options.length)rm.innerHTML=im.innerHTML;
+  const pp=$('im-print-preset'),rp=$('rd-im-print-preset');
+  if(pp&&rp&&!rp.options.length)rp.innerHTML=pp.innerHTML;
+}
+function rdLayoutMedium(){
+  return document.querySelector('input[name=rd-im-medium]:checked')?.value==='print'?'print':'device';
+}
+function rdLayoutShow(){
+  const print=rdLayoutMedium()==='print';
+  document.querySelectorAll('input[name=rd-im-medium]').forEach(r=>
+    r.closest('label')?.classList.toggle('on',r.checked));
+  const devPick=$('rd-im-dev-pick'),devF=$('rd-im-dev-fields'),prF=$('rd-im-print-fields');
+  if(devPick)devPick.hidden=print; if(devF)devF.hidden=print; if(prF)prF.hidden=!print;
+}
+function rdLayoutSizeMM(){
+  // 版面自身物理尺寸：电子按版面对角线+物理分辨率比，印刷按版面纸张尺寸
+  if(rdLayoutMedium()==='print'){
+    return {w:parseFloat(($('rd-im-paper-w')||{}).value)||210,h:parseFloat(($('rd-im-paper-h')||{}).value)||297};
+  }
+  const rw=parseFloat($('rd-im-dev-rw').value)||1,rh=parseFloat($('rd-im-dev-rh').value)||1;
+  const inchEl=$('rd-im-dev-inch'),ex=parseFloat(inchEl&&inchEl.dataset&&inchEl.dataset.exact);
+  const inch=(isFinite(ex)&&ex>0)?ex:(parseFloat(inchEl.value)||0)*(LEN5[($('u-rd-im-inch')||{}).value||'inches']||.0254)/.0254;
+  if(!inch)return null;
+  const ratio=rw/rh,diag=inch*25.4,w=diag*ratio/Math.sqrt(1+ratio*ratio);
+  return {w:w,h:w/ratio};
+}
+function rdApplyLayoutSize(){
+  rdEnsureLayoutOptions();rdLayoutShow();rdSyncPresetOptions();
+  const sel=$('rd-preset');
+  if(sel)sel.value=rdLayoutMedium()==='print'?'custom':(($('rd-im-model')||{}).value||'custom');
+  const t=rdLayoutSizeMM();
+  if(t&&isFinite(t.w)&&isFinite(t.h)){$('rd-w').value=Math.round(t.w*10)/10;$('rd-h').value=Math.round(t.h*10)/10;}
+}
+function rdSyncFromTerminal(keepWH){
+  // 仅两种时机调用：首次种子（默认取终端）与字阶全屏联动；字号页日常不与终端同步
+  if(rdTermSyncing)return;rdTermSyncing=true;
+  try{
+    const print=document.querySelector('input[name=im-medium]:checked')?.value==='print';
+    document.querySelectorAll('input[name=rd-im-medium]').forEach(r=>{
+      r.checked=(r.value===(print?'print':'device'));
+      r.closest('label')?.classList.toggle('on',r.checked);});
+    const devPick=$('rd-im-dev-pick'),devF=$('rd-im-dev-fields'),prF=$('rd-im-print-fields');
+    if(devPick)devPick.hidden=print; if(devF)devF.hidden=print; if(prF)prF.hidden=!print;
+    const im=$('im-model'),rm=$('rd-im-model');
+    if(im&&rm){if(rm.innerHTML!==im.innerHTML)rm.innerHTML=im.innerHTML;rm.value=im.value;}
+    const pp=$('im-print-preset'),rp=$('rd-im-print-preset');
+    if(pp&&rp){if(rp.innerHTML!==pp.innerHTML)rp.innerHTML=pp.innerHTML;rp.value=pp.value;}
+    RD_TERM_PAIRS.forEach(([a,b])=>{const ea=$(a),eb=$(b);
+      if(ea&&eb&&document.activeElement!==eb)eb.value=ea.value;
+      if(ea&&eb){if(ea.dataset.exactCm)eb.dataset.exactCm=ea.dataset.exactCm;
+        if(ea.dataset.prev)eb.dataset.prev=ea.dataset.prev;}});
+    const inch=$('im-dev-inch'),rInch=$('rd-im-dev-inch');
+    if(inch&&rInch&&inch.dataset.exact)rInch.dataset.exact=inch.dataset.exact;
+    const ex=$('im-dim-extra'),rEx=$('rd-im-dim-extra'),tg=$('rd-im-dim-toggle');
+    if(ex&&rEx){rEx.classList.toggle('show',ex.classList.contains('show'));
+      if(tg){tg.classList.toggle('on',ex.classList.contains('show'));
+        tg.setAttribute('aria-expanded',String(ex.classList.contains('show')));}}
+    rdSyncPresetOptions();
+    const sel=$('rd-preset');if(sel&&im)sel.value=print?'custom':im.value;
+    if(!keepWH){const t=rdTerminalSizeMM();
+      if(t&&isFinite(t.w)&&isFinite(t.h)){$('rd-w').value=Math.round(t.w*10)/10;$('rd-h').value=Math.round(t.h*10)/10;}}
+    if(window.SEE_devGeom)SEE_devGeom.remember('rd');
+  }finally{rdTermSyncing=false;}
+}
+const rdSeedLayoutFromTerminal=()=>rdSyncFromTerminal();
+// 版面独立快照：媒介+全部 rd-im 字段+全精度值+展开状态，随本页预览快照一起存取
+const RD_LAYOUT_IDS=RD_TERM_PAIRS.map(p=>p[1]);
+function rdLayoutSnapshot(){
+  const fields={};RD_LAYOUT_IDS.forEach(id=>{const el=$(id);fields[id]=el?el.value:'';});
+  const prev={};['rd-im-dev-rw','rd-im-dev-rh','rd-im-dev-lw','rd-im-dev-lh','u-rd-im-inch','u-rd-im-wh']
+    .forEach(id=>{const el=$(id);if(el&&el.dataset.prev)prev[id]=el.dataset.prev;});
+  return {medium:rdLayoutMedium(),fields,prev,
+    exact:{inch:($('rd-im-dev-inch')||{}).dataset?.exact||'',
+      cw:($('rd-im-cw')||{}).dataset?.exactCm||'',ch:($('rd-im-ch')||{}).dataset?.exactCm||''},
+    dimExpanded:!!($('rd-im-dim-extra')&&$('rd-im-dim-extra').classList.contains('show'))};
+}
+function rdApplyLayoutSnapshot(layout){
+  if(!layout){rdSeedLayoutFromTerminal();return;} // 旧存档无版面数据：首次取终端，之后自存
+  rdEnsureLayoutOptions();
+  document.querySelectorAll('input[name=rd-im-medium]').forEach(r=>
+    r.checked=(r.value===(layout.medium==='print'?'print':'device')));
+  RD_LAYOUT_IDS.forEach(id=>{const el=$(id);
+    if(el&&layout.fields&&layout.fields[id]!==undefined)el.value=layout.fields[id];});
+  ['rd-im-model','rd-im-print-preset'].forEach(id=>{const el=$(id);
+    if(el&&![...el.options].some(o=>o.value===el.value))el.value='custom';});
+  const ex=layout.exact||{};
+  if($('rd-im-dev-inch')){if(ex.inch)$('rd-im-dev-inch').dataset.exact=ex.inch;else delete $('rd-im-dev-inch').dataset.exact;}
+  if($('rd-im-cw')){if(ex.cw)$('rd-im-cw').dataset.exactCm=ex.cw;else delete $('rd-im-cw').dataset.exactCm;}
+  if($('rd-im-ch')){if(ex.ch)$('rd-im-ch').dataset.exactCm=ex.ch;else delete $('rd-im-ch').dataset.exactCm;}
+  Object.keys(layout.prev||{}).forEach(id=>{const el=$(id);if(el)el.dataset.prev=layout.prev[id];});
+  const rEx=$('rd-im-dim-extra'),tg=$('rd-im-dim-toggle');
+  if(rEx)rEx.classList.toggle('show',!!layout.dimExpanded);
+  if(tg){tg.classList.toggle('on',!!layout.dimExpanded);
+    tg.setAttribute('aria-expanded',String(!!layout.dimExpanded));}
+  rdApplyLayoutSize();
+  if(window.SEE_devGeom)SEE_devGeom.remember('rd');
+}
+function rdApplyDevicePreset(key){
+  if(key==='custom')return;
+  const m=window.SEE_findPreset?window.SEE_findPreset(key):null;
+  if(!m||m.m==='p'||!m.c)return;
+  const dpr=m.d||1,phys=m.p||m.c;
+  $('rd-im-dev-rw').value=phys[0];$('rd-im-dev-rh').value=phys[1];
+  $('rd-im-dev-lw').value=m.c[0]*dpr;$('rd-im-dev-lh').value=m.c[1]*dpr;
+  const inch=m.i!=null?m.i:Math.hypot(m.c[0],m.c[1])/96;
+  const inchEl=$('rd-im-dev-inch');
+  inchEl.value=Math.round(inch*0.0254/(LEN5[($('u-rd-im-inch')||{}).value||'inches']||.0254)*10)/10;
+  inchEl.dataset.exact=String(inch);
+  if(window.SEE_devGeom)SEE_devGeom.syncWHFromDiag('rd');
+}
+function rdApplyPrintPreset(key){
+  if(key==='custom')return;
+  const m=window.SEE_findPreset?window.SEE_findPreset(key):null;
+  if(!m||m.m!=='p')return;
+  $('rd-im-paper-w').value=Math.round(m.w*100)/10;
+  $('rd-im-paper-h').value=Math.round(m.h*100)/10;
+}
+(function(){
+  // 全屏内：版面字段写回终端并走终端原有逻辑（原定联动）；字号页：只改版面自身
+  RD_TERM_PAIRS.forEach(([a,b])=>{const ea=$(a),eb=$(b);if(!ea||!eb)return;
+    ['input','change'].forEach(ev=>eb.addEventListener(ev,()=>{
+      if(rdTermSyncing||!rdInFull())return;
+      if(ea.value!==eb.value)ea.value=eb.value;
+      ea.dispatchEvent(new Event(ev,{bubbles:true}));
+      rdSyncFromTerminal();render();
+    }));});
+  const home=fn=>e=>{if(!rdInFull())fn(e);};
+  const markCustom=()=>{const m=$('rd-im-model');if(m)m.value='custom';};
+  const done=()=>{rdApplyLayoutSize();render();};
+  const model=$('rd-im-model');
+  if(model)model.addEventListener('change',home(e=>{rdApplyDevicePreset(e.target.value);done();}));
+  const pp=$('rd-im-print-preset');
+  if(pp)pp.addEventListener('change',home(e=>{rdApplyPrintPreset(e.target.value);done();}));
+  // 分辨率独立改一维：对应物理宽/高+另一类分辨率+对角线同步，另一维不动（同终端几何规则，只作用于版面）
+  ['rd-im-dev-rw','rd-im-dev-rh','rd-im-dev-lw','rd-im-dev-lh'].forEach(id=>{
+    const el=$(id);if(el)el.addEventListener('input',home(()=>{
+      markCustom();if(window.SEE_devGeom)SEE_devGeom.editRes('rd',id);done();}));});
+  const inchEl=$('rd-im-dev-inch');
+  if(inchEl)inchEl.addEventListener('input',home(()=>{
+    markCustom();const v=parseFloat(inchEl.value);
+    if(isFinite(v)&&v>0){inchEl.dataset.exact=String(v*(LEN5[($('u-rd-im-inch')||{}).value||'inches']||.0254)/0.0254);
+      if(window.SEE_devGeom)SEE_devGeom.syncWHFromDiag('rd');}
+    done();}));
+  ['rd-im-cw','rd-im-ch'].forEach(id=>{
+    const el=$(id);if(el)el.addEventListener('input',home(()=>{
+      markCustom();if(window.SEE_devGeom)SEE_devGeom.editWH('rd',id==='rd-im-cw'?'w':'h');done();}));});
+  const uInch=$('u-rd-im-inch');
+  if(uInch)uInch.addEventListener('change',home(()=>{
+    const exact=window.SEE_devGeom?SEE_devGeom.diagInches('rd'):null;
+    uInch.dataset.prev=uInch.value;
+    if(exact&&window.SEE_devGeom)SEE_devGeom.setDiag('rd',exact);
+    if(window.SEE_devGeom)SEE_devGeom.syncWHFromDiag('rd');
+    done();}));
+  const uWh=$('u-rd-im-wh');
+  if(uWh)uWh.addEventListener('change',home(()=>{
+    const wh=window.SEE_devGeom?SEE_devGeom.whExactCm('rd'):null;
+    if(wh&&window.SEE_devGeom)SEE_devGeom.whDisplay('rd',wh[0],wh[1]);
+    uWh.dataset.prev=uWh.value;done();}));
+  ['rd-im-paper-w','rd-im-paper-h'].forEach(id=>{
+    const el=$(id);if(el)el.addEventListener('input',home(()=>{
+      const sel=$('rd-im-print-preset');if(sel)sel.value='custom';done();}));});
+  document.querySelectorAll('input[name=rd-im-medium]').forEach(r=>r.addEventListener('change',()=>{
+    if(rdTermSyncing)return;
+    if(rdInFull()){
+      const orig=document.querySelector('input[name=im-medium][value="'+r.value+'"]');
+      if(orig&&!orig.checked){orig.checked=true;orig.dispatchEvent(new Event('change',{bubbles:true}));}
+      rdSyncFromTerminal();render();
+    }else{rdLayoutShow();done();}
+  }));
+  const tg=$('rd-im-dim-toggle');
+  if(tg)tg.addEventListener('click',()=>{
+    if(rdInFull()){const o=$('im-dim-toggle');if(o)o.click();rdSyncFromTerminal();return;}
+    const rEx=$('rd-im-dim-extra');if(!rEx)return;
+    const on=rEx.classList.toggle('show');
+    tg.classList.toggle('on',on);tg.setAttribute('aria-expanded',String(on));
+    if(on&&window.SEE_devGeom)SEE_devGeom.syncWHFromDiag('rd');
+    rdApplyLayoutSize();
+  });
+  // 终端变化只在全屏联动时回写版面；字号页版面不受终端影响
+  document.addEventListener('input',e=>{const id=e.target&&e.target.id||'';
+    if(rdInFull()&&/^(im-|u-im-)/.test(id))rdSyncFromTerminal();});
+  document.addEventListener('change',e=>{const id=e.target&&e.target.id||'';
+    if(rdInFull()&&(/^(im-|u-im-)/.test(id)||e.target.name==='im-medium'))rdSyncFromTerminal();});
+  const btn=document.querySelector('#page-read .rd-toolbtn[data-bubble="bubble-rd-layout"]');
+  if(btn)btn.addEventListener('click',()=>setTimeout(()=>{
+    if(rdInFull())rdSyncFromTerminal();
+    else{rdEnsureLayoutOptions();rdLayoutShow();}
+  },0));
+})();
 const ARTICLES={
   story:{title:'河畔的旧书店',author:'',lines:[
     '午后的光斜斜地穿过临河的窗，落在书架最上一层的旧书上。灰尘在光里浮着，慢慢地转，像一群不知疲倦的小虫。书店主人坐在柜台后，戴着老花镜，翻一本卷了边的诗集，指尖在纸页上轻轻摩挲。',
@@ -10537,9 +10845,10 @@ const ARTICLES={
 function mmPerCssPx(){
   const rw=parseFloat(($('sd-rw')||{}).value)||1, rh=parseFloat(($('sd-rh')||{}).value)||1;
   const lw=parseFloat(($('sd-lw')||{}).value)||1, dpr=parseFloat(($('sd-dpr')||{}).value)||1;
+  const sdEx=parseFloat(($('sd-inch')||{}).dataset&&$('sd-inch').dataset.exact);
   const inchRaw=parseFloat(($('sd-inch')||{}).value)||0;
-  if(!inchRaw||!lw)return 25.4/96;
-  const inch=inchRaw*(LEN5[($('u-sd-inch')||{}).value||'inches']||.0254)/.0254;
+  const inch=(isFinite(sdEx)&&sdEx>0)?sdEx:inchRaw*(LEN5[($('u-sd-inch')||{}).value||'inches']||.0254)/.0254;
+  if(!inch||!lw)return 25.4/96;
   const ratio=rw/rh, diagMM=inch*25.4;
   const wmm=diagMM*ratio/Math.sqrt(1+ratio*ratio);
   return (wmm/(lw/dpr))||(25.4/96);
@@ -10567,13 +10876,11 @@ function loadArticle(key){
   const a=ARTICLES[key];if(!a)return;
   const art=$('rd-article');art.textContent='';
   if(a.title){
-    const t=document.createElement('p');
-    t.style.cssText='text-align:center;font-weight:700;margin:0 0 .35em';
+    const t=document.createElement('p');t.className='rd-title';
     t.textContent=a.title;art.appendChild(t);
   }
   if(a.author){
-    const au=document.createElement('p');
-    au.style.cssText='text-align:center;font-size:.62em;color:#777;margin:0 0 1.2em';
+    const au=document.createElement('p');au.className='rd-author';
     au.textContent='— '+a.author+' —';art.appendChild(au);
   }
   a.lines.forEach(line=>{
@@ -10606,10 +10913,23 @@ function clampPan(){
   sheet.style.transform='translate(-50%,-50%) translate('+pan.x+'px,'+pan.y+'px)';
   mon.classList.toggle('can-pan',hiX-loX>1||hiY-loY>1);
 }
+// 页边距默认值：左右各为版面宽的 5%、上下各为版面高的 5%（取 0.1mm）。
+// 未手动改过页边距时随版面尺寸（预设/终端设备/宽高）自动保持 5%；手动改过即停随，按用户值走。
+let marginAuto=true;
+const mgFmt=v=>String(Math.round(v*10)/10);
+function applyMarginDefault(wmm,hmm){
+  if(!marginAuto)return;
+  const rootEl=$('rd-margin-input');if(!rootEl)return;
+  const lr=Math.round(wmm*0.05*10)/10, tb=Math.round(hmm*0.05*10)/10;
+  const vals={h:lr,v:tb,left:lr,right:lr,top:tb,bottom:tb};
+  rootEl.querySelectorAll('[data-margin-side]').forEach(i=>{i.value=vals[i.dataset.marginSide];});
+  rootEl.dataset.left=lr;rootEl.dataset.right=lr;rootEl.dataset.top=tb;rootEl.dataset.bottom=tb;
+}
 function render(){
   if(!$('rd-article'))return;
   const mm=sizeMm(), mmp=mmPerCssPx(), cssPx=mm/mmp;
   const wmm=parseFloat($('rd-w').value)||75, hmm=parseFloat($('rd-h').value)||160;
+  applyMarginDefault(wmm,hmm);
   const mgEl=$('rd-margin-input'), mg={left:parseFloat(mgEl.dataset.left)||0,top:parseFloat(mgEl.dataset.top)||0,right:parseFloat(mgEl.dataset.right)||0,bottom:parseFloat(mgEl.dataset.bottom)||0};
   const sheetW=wmm/mmp, sheetH=hmm/mmp;
   const art=$('rd-article'),sheet=$('rd-sheet'),content=$('rd-content');
@@ -10628,23 +10948,25 @@ function render(){
   art.style.fontWeight=state.weight;
   art.style.fontFamily=$('rd-font').value;
   art.style.textIndent=($('rd-indent').value)+'em';
-  art.style.setProperty('--rd-para',($('rd-para').value)+'em');
+  art.style.setProperty('--rd-para',$('rd-para').value);
+  const tScale=Math.max(.25,Math.min(4,(parseFloat(($('rd-title-scale-num')||{}).value)||100)/100));
+  art.style.setProperty('--rd-title-scale',tScale);
+  const tm=$('rd-title-mm');if(tm)tm.textContent=(mm*tScale).toFixed(2)+' mm';
   // 标签数值
-  $('rd-margin-val').textContent=(mg.left===mg.right&&mg.top===mg.bottom&&mg.left===mg.top)?mg.left.toFixed(0)+' mm':('左'+mg.left.toFixed(0)+' 上'+mg.top.toFixed(0)+' 右'+mg.right.toFixed(0)+' 下'+mg.bottom.toFixed(0)+' mm');
+  $('rd-margin-val').textContent=(mg.left===mg.right&&mg.top===mg.bottom)?(mg.left===mg.top?mgFmt(mg.left)+' mm':'左右 '+mgFmt(mg.left)+' · 上下 '+mgFmt(mg.top)+' mm'):('左'+mgFmt(mg.left)+' 上'+mgFmt(mg.top)+' 右'+mgFmt(mg.right)+' 下'+mgFmt(mg.bottom)+' mm');
   $('rd-lh-val').textContent=parseFloat($('rd-lh').value).toFixed(2);
   $('rd-ls-val').textContent=parseFloat($('rd-ls').value).toFixed(2)+' em';
   $('rd-para-val').textContent=parseFloat($('rd-para').value).toFixed(1)+' em';
   $('rd-indent-val').textContent=parseFloat($('rd-indent').value).toFixed(1)+' em';
-  $('rd-core-size').textContent=(wmm-mg.left-mg.right).toFixed(0)+' × '+(hmm-mg.top-mg.bottom).toFixed(0)+' mm';
+  $('rd-core-size').textContent=mgFmt(wmm-mg.left-mg.right)+' × '+mgFmt(hmm-mg.top-mg.bottom)+' mm';
   // 1cm 标尺读数（左下角纯小文字）
   const bar=$('rd-ruler-bar');if(bar)bar.style.width=(10/mmp).toFixed(2)+'px';
   const note=$('rd-ruler-note');if(note)note.textContent='1 cm ≈ '+(10/mmp).toFixed(1)+' px';
   // 换算读数
   const D=distInputCm($('tm-dist'))||30;
   const ang=2*Math.atan(mm/(2*D*10))/radPerArcmin;
-  $('rd-readout').innerHTML='字号 <b>'+mm.toFixed(2)+' mm</b> → 本屏 <b>'+cssPx.toFixed(1)+' CSS px</b><br>'+
-    '1 CSS px = '+mmp.toFixed(4)+' mm · 距 '+D+' cm 字高 <b>'+ang.toFixed(1)+'′</b><br>'+
-    '版面 '+wmm.toFixed(0)+'×'+hmm.toFixed(0)+' mm → 本屏 '+sheetW.toFixed(0)+'×'+sheetH.toFixed(0)+' px';
+  $('rd-readout').innerHTML='<div>字号：<span>'+mm.toFixed(2)+' mm · 本屏 '+cssPx.toFixed(1)+' CSS px · '+ang.toFixed(1)+'′@'+D+'cm</span></div>'+
+    '<div>版面：<span>'+mgFmt(wmm)+'×'+mgFmt(hmm)+' mm · '+sheetW.toFixed(0)+'×'+sheetH.toFixed(0)+' px · '+mmp.toFixed(4)+' mm/px</span></div>';
   clampPan();
   // 字数 / 溢出反馈：版心可容纳的信息量
   const chars=(art.textContent||'').replace(/\s/g,'').length;
@@ -10705,36 +11027,72 @@ $('rd-size2').addEventListener('input',e=>{
   });
   window.addEventListener('mouseup',()=>{if(!dragging)return;dragging=false;document.body.classList.remove('rd-size-dragging');});
 })();
-// 预设弹层：填充传统字号列表；点选后写入中央状态并关闭
+// 预设弹层：文字细节与底部字号条两处共用同一传统字号列表；点选后写入中央状态并关闭
 (function(){
-  const pop=$('rd-preset-pop'),btn=$('rd-preset-btn');if(!pop||!btn)return;
   let html='<div class="pg">传统字号 · 点击填入（1 pt ≈ 0.353 mm）</div>';
   SIZE_PRESETS.forEach(([name,pt])=>{
     const mm=pt*25.4/72;
-    html+='<button type="button" data-mm="'+mm.toFixed(4)+'"><span>'+name+'</span><small>'+mm.toFixed(2)+' mm</small></button>';
+    html+='<button type="button" data-mm="'+mm.toFixed(4)+'"><span>'+name+'</span><small>'+pt+' pt · '+mm.toFixed(2)+' mm</small></button>';
   });
-  pop.innerHTML=html;
-  btn.addEventListener('click',e=>{
-    e.stopPropagation();
-    // 只切换预设弹层自身，不调用 closeAllBubbles——否则会连父气泡（文字细节）一起关掉
-    pop.classList.toggle('show');
-    btn.classList.toggle('open');
+  [['rd-preset-pop','rd-preset-btn'],['rd-preset-pop2','rd-preset-btn2']].forEach(([pid,bid])=>{
+    const pop=$(pid),btn=$(bid);if(!pop||!btn)return;
+    pop.innerHTML=html;
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      // 只切换预设弹层自身，不调用 closeAllBubbles——否则会连父气泡（文字细节）一起关掉
+      const willOpen=!pop.classList.contains('show');
+      document.querySelectorAll('.rd-preset-pop.show').forEach(p=>p.classList.remove('show'));
+      document.querySelectorAll('.rd-preset-btn.open').forEach(b=>b.classList.remove('open'));
+      if(willOpen){pop.classList.add('show');btn.classList.add('open');}
+      else if(e.detail>0)btn.blur(); // 鼠标关掉后不留焦点高亮（同库 releaseFieldFocus）
+    });
+    pop.addEventListener('click',e=>{
+      const b=e.target.closest('button[data-mm]');if(!b)return;
+      e.stopPropagation();
+      setSizeMM(parseFloat(b.dataset.mm),'preset');
+      pop.classList.remove('show');btn.classList.remove('open');btn.blur();
+    });
   });
-  pop.addEventListener('click',e=>{
-    const b=e.target.closest('button[data-mm]');if(!b)return;
-    e.stopPropagation();
-    setSizeMM(parseFloat(b.dataset.mm),'preset');
-    pop.classList.remove('show');btn.classList.remove('open');
-  });
+  // 点别处关预设并清高亮：捕获阶段先于气泡 stopPropagation（气泡内点别处也要关，同库下拉）
+  document.addEventListener('click',ev=>{
+    if(ev.target.closest&&ev.target.closest('.rd-preset-wrap'))return;
+    document.querySelectorAll('.rd-preset-pop.show').forEach(p=>p.classList.remove('show'));
+    document.querySelectorAll('.rd-preset-btn.open').forEach(b=>{b.classList.remove('open');b.blur();});
+  },true);
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape')document.querySelectorAll('.rd-preset-btn.open').forEach(b=>{b.classList.remove('open');b.blur();});});
   document.addEventListener('click',ev=>closeAllBubbles(ev));
 })();
+// 标题字号（正文的百分比）：输入即生效，随快照按 id 自动保存/还原
+(function(){const n=$('rd-title-scale-num');if(n)n.addEventListener('input',render);})();
 // 版面：预设 / 宽高 / 边距
 $('rd-preset').addEventListener('change',e=>{
-  const p=PRESETS[e.target.value];
-  if(p){$('rd-w').value=p.w;$('rd-h').value=p.h;pan.x=NaN;pan.y=NaN;}
+  const s=rdDeviceSizeMM(e.target.value);
+  if(s){$('rd-w').value=Math.round(s.w*10)/10;$('rd-h').value=Math.round(s.h*10)/10;pan.x=NaN;pan.y=NaN;}
   render();
 });
-['rd-w','rd-h'].forEach(id=>$(id).addEventListener('input',render));
+// 手动改版面宽高：字号页只改版面自身（不回写终端）；全屏内才独立改终端物理宽或高一维
+//（另一维不动，对应分辨率+对角线同步；印刷改纸张对应边），标「自定义」
+['rd-w','rd-h'].forEach(id=>$(id).addEventListener('input',()=>{
+  const v=parseFloat($(id).value),dim=id==='rd-w'?'w':'h';
+  const sel=$('rd-preset');if(sel)sel.value='custom';
+  if(v>0&&rdInFull()){
+    rdTermSyncing=true; // 派发终端事件期间不让文档级同步回写版面宽高
+    const print=document.querySelector('input[name=im-medium]:checked')?.value==='print';
+    if(print){
+      const tid=dim==='w'?'im-paper-w':'im-paper-h',el=$(tid);
+      if(el){el.value=Math.round(v*10)/10;
+        el.dispatchEvent(new Event('input',{bubbles:true}));}
+    }else{
+      const tid=dim==='w'?'im-cw':'im-ch',el=$(tid);
+      if(el){el.value=((v/1000)/(LEN5[($('u-im-wh')||{}).value]||.01)).toFixed(2);
+        el.dispatchEvent(new Event('input',{bubbles:true}));}   // 终端逻辑同步对应分辨率+对角线
+      if($('im-model'))$('im-model').value='custom';
+    }
+    rdTermSyncing=false;
+    rdSyncFromTerminal(true);
+  }
+  render();
+}));
 // 页边距 MarginInput（与组件库 setupMarginInput 同步 v4.15.53）：小号带图标框、图标可拖（库 init 绑 .pre[data-drag]）；收起左右/上下联动，联动钮展开四边
 (function(){
   const rootEl=$('rd-margin-input');if(!rootEl)return;
@@ -10742,10 +11100,10 @@ $('rd-preset').addEventListener('change',e=>{
   const btn=rootEl.querySelector('.margin-link');
   const num=i=>{const n=parseFloat(i.value);return isFinite(n)?Math.max(0,n):0;};
   const emit=()=>{['left','top','right','bottom'].forEach(k=>rootEl.dataset[k]=num(inp[k]));render();};
-  inp.h.addEventListener('input',()=>{inp.left.value=num(inp.h);inp.right.value=num(inp.h);emit();});
-  inp.v.addEventListener('input',()=>{inp.top.value=num(inp.v);inp.bottom.value=num(inp.v);emit();});
+  inp.h.addEventListener('input',()=>{marginAuto=false;inp.left.value=num(inp.h);inp.right.value=num(inp.h);emit();});
+  inp.v.addEventListener('input',()=>{marginAuto=false;inp.top.value=num(inp.v);inp.bottom.value=num(inp.v);emit();});
   ['left','top','right','bottom'].forEach(side=>inp[side].addEventListener('input',()=>{
-    inp[side==='left'||side==='right'?'h':'v'].value=num(inp[side]);emit();}));
+    marginAuto=false;inp[side==='left'||side==='right'?'h':'v'].value=num(inp[side]);emit();}));
   btn.addEventListener('click',()=>{const open=rootEl.classList.toggle('expanded');
     btn.classList.toggle('on',open);btn.setAttribute('aria-expanded',String(open));
     const lab=open?'收起为左右/上下页边距':'展开四边页边距';
@@ -10763,15 +11121,15 @@ function bindPair(rid,nid){
   n.addEventListener('input',e=>upd(e.target.value));
 }
 // 百分比显示：行高/字距/段间距/首行缩进数字框显示 %（值=倍数×100），内部仍用倍数
-function bindPercent(rid,nid){
+function bindPercent(rid,nid,attached){
   const r=$(rid),n=$(nid);
-  n.min=r.min*100;n.max=r.max*100;n.step=r.step*100;n.value=Math.round(r.value*100);
+  n.min=r.min*100;n.max=r.max*100;n.step=r.step*100;n.value=Math.round(r.value*100)+(attached?'%':'');
   n.title='百分比（字号的百分之几）';
-  r.addEventListener('input',e=>{n.value=Math.round(e.target.value*100);render();});
+  r.addEventListener('input',e=>{n.value=Math.round(e.target.value*100)+(attached?'%':'');render();});
   n.addEventListener('input',e=>{r.value=e.target.value/100;render();});
 }
-bindPercent('rd-lh','rd-lh-num');bindPercent('rd-ls','rd-ls-num');
-bindPercent('rd-para','rd-para-num');bindPercent('rd-indent','rd-indent-num');
+bindPercent('rd-lh','rd-lh-num',1);bindPercent('rd-ls','rd-ls-num',1);
+bindPercent('rd-para','rd-para-num');bindPercent('rd-indent','rd-indent-num',1);
 // 字重 / 对齐 pill
 function bindPills(boxId,attr,stateKey){
   const box=$(boxId);if(!box)return;
@@ -10827,7 +11185,108 @@ window.SEE_rdApply=function(mm,wmm,hmm){
   setSizeMM(mm,'ms');
 };
 window.SEE_rdRender=function(){pan.x=NaN;pan.y=NaN;panTouched=false;render();};
+// ===== 预览数据解耦：字号尺寸预览页与字阶页全屏预览各一份状态、各自独立键、各自默认 =====
+// 全屏借用本舞台节点，但进入/退出时整份保存-还原，改一处另一页不变。
+const LS_RD='vac_rd_preview_v1',LS_FS='vac_sc_full_preview_v1';
+function rdSnapshot(withPreset){
+  const stage=$('rd-stage-wrap');if(!stage)return null;
+  const fields={};
+  stage.querySelectorAll('input,select,textarea').forEach(el=>{
+    if(el.id==='rd-preset'&&!withPreset)return;
+    if(/^(rd-im-|u-rd-im-)/.test(el.id||'')||el.name==='rd-im-medium')return; // 版面字段单独存 layout（见下），不走通用字段表
+    const k=el.id||(el.dataset&&el.dataset.marginSide?'margin:'+el.dataset.marginSide:'');
+    if(k)fields[k]={v:el.value,c:!!el.checked};
+  });
+  const mg=$('rd-margin-input');
+  return {fields,layout:rdLayoutSnapshot(),article:$('rd-article').innerHTML,sizeMM,weight:state.weight,align:state.align,marginAuto,
+    pan:{x:pan.x,y:pan.y},panTouched,
+    margin:mg?{left:mg.dataset.left,top:mg.dataset.top,right:mg.dataset.right,bottom:mg.dataset.bottom,expanded:mg.classList.contains('expanded')}:null};
+}
+function rdRestore(snap,applyPreset){
+  const stage=$('rd-stage-wrap');if(!stage||!snap)return;
+  Object.keys(snap.fields||{}).forEach(k=>{
+    if(k==='rd-preset'&&!applyPreset)return;
+    const el=k.indexOf('margin:')===0?stage.querySelector('[data-margin-side="'+k.slice(7)+'"]'):$(k);
+    if(el){el.value=snap.fields[k].v;if(el.type==='checkbox'||el.type==='radio')el.checked=!!snap.fields[k].c;}
+  });
+  if(applyPreset){
+    // 旧版预设（手机/平板/Kindle/A4）迁到终端设备列表：能对应设备的换成该设备并同步版面尺寸，
+    // 其余标自定义保留原宽高；自定义但宽高恰为终端物理尺寸的，认回当前终端设备
+    const sel=$('rd-preset'),saved=snap.fields&&snap.fields['rd-preset']&&snap.fields['rd-preset'].v;
+    if(sel&&saved!==undefined){
+      const mapped={phone67:'ip16plus',phone61:'ip16',tablet:'ipadpro11',kindle:'custom',a4:'custom'}[saved];
+      if(mapped!==undefined){
+        sel.value=mapped;
+        const ds=rdDeviceSizeMM(mapped);
+        if(ds){$('rd-w').value=Math.round(ds.w*10)/10;$('rd-h').value=Math.round(ds.h*10)/10;}
+      }else if(![...sel.options].some(o=>o.value===saved))sel.value='custom';
+      if(sel.value==='custom'){
+        const im=$('im-model'),t=rdTerminalSizeMM();
+        if(im&&t&&Math.abs(parseFloat($('rd-w').value)-t.w)<0.6&&Math.abs(parseFloat($('rd-h').value)-t.h)<0.6
+          &&[...sel.options].some(o=>o.value===im.value))sel.value=im.value;
+      }
+    }
+  }
+  stage.querySelectorAll('input[data-attached-unit]').forEach(el=>{const u=el.dataset.attachedUnit;if(u&&el.value&&!el.value.endsWith(u)&&isFinite(parseFloat(el.value)))el.value=parseFloat(el.value)+u;});
+  const mg=$('rd-margin-input');
+  // 旧存档无 marginAuto：四边恰为旧默认 8mm 视为未手动改过，迁到 5% 默认；其余按用户值保留
+  marginAuto=snap.marginAuto!==undefined?!!snap.marginAuto:
+    !!(snap.margin&&['left','top','right','bottom'].every(s=>parseFloat(snap.margin[s])===8));
+  if(mg&&snap.margin){['left','top','right','bottom'].forEach(s=>mg.dataset[s]=snap.margin[s]);
+    mg.classList.toggle('expanded',!!snap.margin.expanded);
+    const lb=mg.querySelector('.margin-link');
+    if(lb){lb.classList.toggle('on',!!snap.margin.expanded);lb.setAttribute('aria-expanded',String(!!snap.margin.expanded));}}
+  if(typeof snap.article==='string'){$('rd-article').innerHTML=snap.article;
+    // 旧存档标题/作者带写死内联间距（.35em/1.2em）：迁到类，间距改跟段间距、标题字号可调
+    $('rd-article').querySelectorAll('p:not(.rd-para):not(.rd-title):not(.rd-author)').forEach((p,i)=>{
+      p.removeAttribute('style');p.className=(i===0?'rd-title':'rd-author');});}
+  state.weight=snap.weight||'400';state.align=snap.align||'left';
+  const ab=$('rd-align');if(ab)ab.querySelectorAll('.rd-pill').forEach(x=>x.classList.toggle('on',x.dataset.a===state.align));
+  pan.x=snap.pan&&isFinite(snap.pan.x)?snap.pan.x:NaN;
+  pan.y=snap.pan&&isFinite(snap.pan.y)?snap.pan.y:NaN;
+  panTouched=!!snap.panTouched;
+  stage.querySelectorAll('.pop-bubble.show').forEach(n=>n.classList.remove('show'));
+  stage.querySelectorAll('.rd-toolbtn.open').forEach(n=>n.classList.remove('open'));
+  if(rdInFull())rdSyncFromTerminal(); // 全屏：版面=终端设备（原定联动）
+  else rdApplyLayoutSnapshot(snap.layout); // 字号页：还原自己的版面（旧存档无 layout 时首次取终端）
+  setSizeMM(isFinite(snap.sizeMM)?snap.sizeMM:4.2,'restore');
+}
+const rdSave=(key,withPreset)=>{try{localStorage.setItem(key,JSON.stringify(rdSnapshot(withPreset)));}catch(e){}};
+const rdLoad=key=>{try{return JSON.parse(localStorage.getItem(key)||'null');}catch(e){return null;}};
+// 舞台内任何改动只存进当前所属的那一份（全屏中→全屏键，否则→本页键）
+(function(){
+  const stage=$('rd-stage-wrap');if(!stage)return;
+  const save=()=>{const fs=!!stage.closest('.true-fullscreen');rdSave(fs?LS_FS:LS_RD,!fs);};
+  stage.addEventListener('input',save);stage.addEventListener('change',save);
+  stage.addEventListener('click',()=>setTimeout(save,0));
+  stage.addEventListener('mouseup',()=>setTimeout(save,0));
+})();
+let rdHomeSnap=null,rdFactorySnap=null;
+window.SEE_rdEnterFull=function(){
+  rdHomeSnap=rdSnapshot(false); // 预设下拉进入时已换终端列表，由 cleanup 还原，不进快照
+  rdRestore(rdLoad(LS_FS)||rdFactorySnap);
+};
+window.SEE_rdExitFull=function(){
+  rdSave(LS_FS,false);
+  if(rdHomeSnap)rdRestore(rdHomeSnap);
+  rdHomeSnap=null;
+};
+// 预设下拉与终端设备同源：先镜像选项，终端列表重填（媒介切换）时跟随；出厂默认=当前终端设备+其物理尺寸
+rdSyncPresetOptions();
+(function(){
+  const im=$('im-model');
+  if(im&&window.MutationObserver)new MutationObserver(rdSyncPresetOptions).observe(im,{childList:true});
+  const sel=$('rd-preset'),s=rdTerminalSizeMM();
+  const print=document.querySelector('input[name=im-medium]:checked')?.value==='print';
+  if(sel&&im&&!print&&[...sel.options].some(o=>o.value===im.value))sel.value=im.value;
+  if(s){$('rd-w').value=Math.round(s.w*10)/10;$('rd-h').value=Math.round(s.h*10)/10;}
+})();
+rdSeedLayoutFromTerminal();              // 首次默认：版面取当前终端设备数据
 loadArticle('story');setSizeMM(sizeMM,'init');
+rdFactorySnap=rdSnapshot(true);          // 出厂默认（全屏无存档时用，不继承本页改动）
+const _rdSaved=rdLoad(LS_RD);
+if(_rdSaved)rdRestore(_rdSaved,true);   // 有存档还原自己的版面；旧存档无 layout 时在还原中首次取终端
+rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之后终端再改也不回写版面
 })();
 </script>
 
@@ -10929,11 +11388,12 @@ loadArticle('story');setSizeMM(sizeMM,'init');
     const rw=parseFloat((g6('sd-rw')||{}).value)||1, rh=parseFloat((g6('sd-rh')||{}).value)||1;
     const lw=parseFloat((g6('sd-lw')||{}).value)||1, dpr=parseFloat((g6('sd-dpr')||{}).value)||1;
     const inchRaw=parseFloat((g6('sd-inch')||{}).value)||0;
+    const sdEx=parseFloat((g6('sd-inch')||{}).dataset&&(g6('sd-inch')||{}).dataset.exact);
     const uEl=g6('u-sd-inch');
     const UMM={millimeters:.001,centimeters:.01,meters:1,inches:.0254,feet:.3048,points:.0254/72};
     const unitMM=(uEl&&UMM[uEl.value])||0.0254;
-    if(!inchRaw||!lw)return 25.4/96;
-    const inch=inchRaw*unitMM/0.0254;
+    const inch=(isFinite(sdEx)&&sdEx>0)?sdEx:inchRaw*unitMM/0.0254;
+    if(!inch||!lw)return 25.4/96;
     const ratio=rw/rh, diagMM=inch*25.4;
     const wmm=diagMM*ratio/Math.sqrt(1+ratio*ratio);
     return (wmm/(lw/dpr))||(25.4/96);
@@ -12038,16 +12498,6 @@ loadArticle('story');setSizeMM(sizeMM,'init');
 })();
 </script>
 
-<script>
-document.querySelectorAll('.rd-ico-drag').forEach(function(el){
-  el.addEventListener('pointerdown',function(e){
-    var inp=document.getElementById(el.dataset.target);if(!inp)return;
-    var x0=e.clientX,v0=parseFloat(inp.value)||0;
-    function mv(ev){var nv=Math.round(v0+(ev.clientX-x0));if(inp.min!=='')nv=Math.max(parseFloat(inp.min),nv);if(inp.max!=='')nv=Math.min(parseFloat(inp.max),nv);inp.value=nv;inp.dispatchEvent(new Event('input',{bubbles:true}));}
-    function up(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);}
-    addEventListener('pointermove',mv);addEventListener('pointerup',up);
-  });
-});
-</script>
+
 </body>
 </html>
