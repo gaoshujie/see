@@ -775,12 +775,12 @@
   /* 顶部 CPS视角/层级比例：大号标签拖（库 .addon.label-drag large
      v4.15.48 镜像）：无前置图标，移到文字上光标变拖动把手拖调值，
      同距离行；标签 14px/400、到输入框 8px（space-md），移入高亮
-     紧贴文字左右各 +1px、整高 40，中性底叠 8% 黑；白框大号 40
+     紧贴文字左右各 +1px、整高 42，中性底叠 8% 黑；白框大号 42
      圆角 8、输入 15px、步进段同白底拼整框。CPS 文字兼介绍触发
      （库 .info-tip.wide）：无感叹号，悬停停留 500ms 出介绍 */
   .sc-table-bar .addon.label-drag{background:transparent;overflow:visible}
   .sc-table-bar .addon.label-drag:hover,.sc-table-bar .addon.label-drag:focus-within{box-shadow:none}
-  .sc-table-bar .drag-label{position:relative;isolation:isolate;display:flex;align-items:center;align-self:center;height:40px;
+  .sc-table-bar .drag-label{position:relative;isolation:isolate;display:flex;align-items:center;align-self:center;height:42px;
     margin-left:-1px;padding:0 8px 0 1px;font-size:14px;font-weight:400;color:#111827;white-space:nowrap;
     cursor:ew-resize;user-select:none;-webkit-user-select:none;touch-action:none}
   .sc-table-bar .drag-label::before{content:"";position:absolute;left:0;top:0;bottom:0;z-index:-1;
@@ -803,7 +803,7 @@
   .sc-table-bar-slot{position:relative;z-index:50} /* 高于吸顶表头 z40，介绍/比例气泡不被表头遮 */
   .sc-table-bar .info-tip.wide .tb{width:262px;text-align:left;left:-1px;transform:none}
   .sc-tb-ratio{position:relative}
-  .sc-tb-drop{width:32px;height:40px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .sc-tb-drop{width:32px;height:42px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
   .sc-tb-drop:hover{border-color:var(--accent);color:var(--accent)}
   .sc-tb-drop svg{width:12px;height:12px}
   @media(max-width:620px){.sc-table-bar{gap:12px}}
@@ -1512,7 +1512,7 @@
      不超过完整展示，超过才格内滚动。--true-device-height 由 render
      按当前设备参数写入（逻辑分辨率高÷DPR，取不到 screen.height）。 */
   .sc-row .prev{font-size:12px;color:#1f2937;line-height:1.15;display:flex;flex-direction:column;gap:3px;min-width:0;padding-left:calc(2em - 3px); /* 2em 内缩抵 prev-inner 防裁 3px，方框起始恰 2em 与表头对齐 */max-height:calc(var(--true-device-height,100vh)/2 - 8px)}
-  .sc-row .prev .prev-badge{flex:none;align-self:flex-start;margin-left:3px;font-size:12px;font-weight:600;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:1px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .sc-row .prev .prev-badge{flex:none;align-self:flex-start;margin-left:3px;display:inline-flex;align-items:center;height:16px;font-size:10px;font-weight:400;line-height:1;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:2px;padding:0 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
   /* display:block 去掉行内 strut 撑高；内容四周留 3px 内边距（见 prev-inner），
      否则参照方框贴着滚动视窗左上角，4px 圆角裁切把方框角遮掉（实测 dx=0,dy=0） */
   .sc-row .prev .prev-view{display:block;min-width:0;min-height:0;max-width:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(15,23,42,.28) transparent;overscroll-behavior:auto;border-radius:4px}
@@ -1529,11 +1529,12 @@
   /* EM 框（与组件库 .em-ch/.em-word 同步，v4.11.1）：方块字逐字 1em×1em 方框，
      拉丁整词一个长框（高 1em、宽=自然宽度、自然字距），空格自然宽；
      描边恒定 0.5px、10% 黑，相邻框共用边只画一条。 */
-  .sc-row .prev .em-ch,.sc-row .prev .em-word{position:relative;z-index:0;display:inline-block;height:1em;line-height:1;vertical-align:baseline;text-align:left}
+  /* 字形居中校正（与组件库 v4.15.60 同步）：字体 hhea 度量使基线偏低约 .05em，大字墨迹偏下溢出框；整行字形按 --em-shift 平移（render 实测写入），框 ::before 反向平移留在原位 */
+  .sc-row .prev .em-ch,.sc-row .prev .em-word{position:relative;z-index:0;display:inline-block;height:1em;line-height:1;vertical-align:baseline;text-align:left;transform:translateY(var(--em-shift,0))}
   .sc-row .prev .em-ch{width:1em}
   .sc-row .prev .em-space{display:inline-block;white-space:pre}
   /* 描边不用 border：Chromium/Firefox 会把 0.5px border 计算成 1px；改用 0.5px 背景渐变条真画 0.5px */
-  .sc-row .prev .em-ch::before,.sc-row .prev .em-word::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-repeat:no-repeat;
+  .sc-row .prev .em-ch::before,.sc-row .prev .em-word::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-repeat:no-repeat;transform:translateY(calc(-1*var(--em-shift,0)));
     background-image:linear-gradient(rgba(0,0,0,0.1),rgba(0,0,0,0.1)),linear-gradient(rgba(0,0,0,0.1),rgba(0,0,0,0.1)),linear-gradient(rgba(0,0,0,0.1),rgba(0,0,0,0.1));
     background-size:100% 0.5px,100% 0.5px,0.5px 100%;background-position:0 0,0 100%,0 0}
   .sc-row .prev .em-ch.em-end::before,.sc-row .prev .em-word::before{
@@ -1553,7 +1554,7 @@
      徽标旁全屏钮，点击克隆该行真尺寸内容进覆盖层真全屏查看 */
   .sc-row .prev .prev-head{display:flex;align-items:center;gap:6px;flex:none;margin-left:3px}
   .sc-row .prev .prev-head .prev-badge{margin-left:0}
-  .sc-row .prev .prev-full-btn{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border:1px solid #e2e8f0;border-radius:999px;background:#fff;color:#475569;font:inherit;font-size:12px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap}
+  .sc-row .prev .prev-full-btn{display:inline-flex;align-items:center;gap:4px;height:16px;padding:0 4px;border:1px solid #e2e8f0;border-radius:2px;background:#fff;color:#475569;font:inherit;font-size:10px;font-weight:400;line-height:1;cursor:pointer;white-space:nowrap}
   .sc-row .prev .prev-full-btn:hover{background:#eef1f6;color:#1f2937}
   .sc-row .prev .prev-full-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -1577,10 +1578,10 @@
   .true-fullscreen-view .prev-inner{display:inline-flex;align-items:flex-start;gap:8px;white-space:nowrap;padding:3px}
   .true-fullscreen-view .gsq{flex:none;display:inline-block;border:1px solid #1f2937;box-sizing:border-box;background:transparent}
   .true-fullscreen-view .prev-txt{display:inline-block;white-space:nowrap;line-height:1;padding-bottom:.25em}
-  .true-fullscreen-view .em-ch,.true-fullscreen-view .em-word{position:relative;z-index:0;display:inline-block;height:1em;line-height:1;vertical-align:baseline;text-align:left}
+  .true-fullscreen-view .em-ch,.true-fullscreen-view .em-word{position:relative;z-index:0;display:inline-block;height:1em;line-height:1;vertical-align:baseline;text-align:left;transform:translateY(var(--em-shift,0))}
   .true-fullscreen-view .em-ch{width:1em}
   .true-fullscreen-view .em-space{display:inline-block;white-space:pre}
-  .true-fullscreen-view .em-ch::before,.true-fullscreen-view .em-word::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-repeat:no-repeat;
+  .true-fullscreen-view .em-ch::before,.true-fullscreen-view .em-word::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-repeat:no-repeat;transform:translateY(calc(-1*var(--em-shift,0)));
     background-image:linear-gradient(rgba(0,0,0,0.1),rgba(0,0,0,0.1)),linear-gradient(rgba(0,0,0,0.1),rgba(0,0,0,0.1)),linear-gradient(rgba(0,0,0,0.1),rgba(0,0,0,0.1));
     background-size:100% 0.5px,100% 0.5px,0.5px 100%;background-position:0 0,0 100%,0 0}
   .true-fullscreen-view .em-ch.em-end::before,.true-fullscreen-view .em-word::before{
@@ -2032,26 +2033,24 @@
   .mm-ico,.mz-lock,.rd-pill,.hz-mini-btn{height:26px;border-radius:4px}
   .sc-mini-btn,.rd-toolbtn,.sm-btn,.da-tab{height:32px;border-radius:6px}
 
-  /* 输入框三档统一（样板）：小26 / 中32 / 大40 */
+  /* 输入框三档统一（样板）：小26 / 中32 / 大42 */
   .hz-input,.pop-bubble .uni-field,.pop-bubble .whinp{height:26px}
   .sf-in,.sc-field,.uni-field,.whinp{height:32px}
-  .hfield{height:40px}
 
-  /* 剩余控件归档26/32/40：下拉、动态行内框、单独定义框 */
+  /* 剩余控件归档26/32/42：下拉、动态行内框、单独定义框 */
   select{height:32px}
   .sc-field select,.sd-model-sel,.vw-sel{height:32px}
   .pop-bubble select{height:26px}
   input[type=number],input[type=text]{min-height:26px}
 
-  /* 文字细节面板 Figma式：标签在上框在下，滑杆隐藏，灰底图标框高40 */
+  /* 文字细节面板 Figma式：标签在上框在下，滑杆隐藏（框高小号 26 见下层） */
   #bubble-rd-text{width:420px}
-  #bubble-rd-text .rd-field{display:block;margin-bottom:14px}
-  #bubble-rd-text .rd-lab{margin-bottom:6px;font-size:13px}
+  #bubble-rd-text .rd-field{display:block}
   #bubble-rd-text .rd-numwrap input[type=range]{display:none}
-  #bubble-rd-text .rd-numwrap input[type=number]{flex:1;height:40px;background:#f3f4f6;border:0;border-radius:8px;padding:0 12px;font-size:15px}
-  #bubble-rd-text .rd-sel{height:40px;border-radius:8px;font-size:15px;width:100%}
-  #bubble-rd-text .rd-size-field{height:40px;background:#f3f4f6;border:0;border-radius:8px}
-  #bubble-rd-text .rd-pills{height:40px;align-items:stretch}
+  #bubble-rd-text .rd-numwrap input[type=number]{flex:1;background:#f3f4f6;border:0;padding:0 12px}
+  #bubble-rd-text .rd-sel{width:100%}
+  #bubble-rd-text .rd-size-field{background:#f3f4f6;border:0}
+  #bubble-rd-text .rd-pills{align-items:stretch}
   #bubble-rd-text .rd-pill{height:auto}
 
   /* 文字细节面板改小号：框高26，标签11px */
@@ -2109,8 +2108,8 @@
   --see-spectrum-green:#0f0; --see-spectrum-cyan:#0ff; --see-spectrum-blue:#00f; --see-spectrum-magenta:#f0f;
   /* 禁用（底色不变、只灰字；禁用态豁免对比度，见 docs/API.md） */
   --see-disabled-text:#9aa3b2; --see-disabled-line:#a8b0bf; --see-disabled-bg:#e7ebf1;
-  /* 尺寸档：26/32/40，圆角 4/6/8，图标 16/20/24 */
-  --see-size-small:26px; --see-size-medium:32px; --see-size-large:40px;
+  /* 尺寸档：26/32/42，圆角 4/6/8，图标 16/20/24 */
+  --see-size-small:26px; --see-size-medium:32px; --see-size-large:42px;
   --see-radius-small:4px; --see-radius-medium:6px; --see-radius-large:8px;
   --see-icon-small:16px; --see-icon-medium:20px; --see-icon-large:24px;
   --see-label-small:11px; --see-label-medium:12px; --see-label-large:13px;
@@ -2246,7 +2245,7 @@
 }
 /* 左图标按框高几何居中：占位 span 与 svg 都脱离文字基线，
    否则 .see-icon 的 vertical-align:-.125em + 宿主 line-height 会把图标顶偏，
-   上下间距不等（大号 40 框 24 图标应上下各 8） */
+   上下间距不等（大号 42 框 24 图标应上下各 9） */
 .field .drag>[data-see-icon]{display:flex;align-items:center;line-height:0}
 .field .drag svg{display:block;width:var(--icon)!important;height:var(--icon)!important;flex-shrink:0;vertical-align:0} /* !important:iconSVG 内联宽高不得压过档位几何（步进/窄箭头同理） */
 /* 移入拖动区：只让图标变蓝，底色不变（不拆框） */
@@ -2662,7 +2661,7 @@
 /* 分段选择：三档同输入框高；灰底无描边无阴影、选中白块，描边/白阴影选中灰块 */
 .seg{display:flex;background:var(--see-bg);border:0;box-shadow:none;border-radius:4px;height:26px;padding:3px;gap:2px;width:220px}
 .seg[data-size="medium"]{height:32px;border-radius:6px;padding:3px}
-.seg[data-size="large"]{height:40px;border-radius:8px;padding:4px}
+.seg[data-size="large"]{height:42px;border-radius:8px;padding:4px}
 .seg button{flex:1;border:0;background:transparent;border-radius:3px;cursor:pointer;
   font:inherit;font-size:13px;color:var(--see-muted);padding:0 8px;white-space:nowrap;
   transition:background .15s,color .15s}
@@ -2789,7 +2788,7 @@
   border:1px solid var(--see-line);border-radius:12px;
   box-shadow:0 16px 40px color-mix(in srgb,var(--see-shadow) 18%,transparent)}
 .color-panel[data-size="small"]{--h:26px;--r:4px}
-.color-panel[data-size="large"]{--h:40px;--r:8px}
+.color-panel[data-size="large"]{--h:42px;--r:8px}
 .color-panel.open{display:block}
 .color-sv{position:relative;height:216px;border-radius:8px;cursor:crosshair;touch-action:none;overflow:hidden;
   background:linear-gradient(to top,var(--see-pure-black),transparent),
@@ -2869,7 +2868,7 @@
   cursor:pointer;white-space:nowrap;user-select:none;-webkit-user-select:none;
   transition:background .12s,border-color .12s,color .12s,box-shadow .12s}
 .btn[data-size="medium"]{--h:32px;--r:6px;--font:14px;--icon:20px;--pad:12px}
-.btn[data-size="large"]{--h:40px;--r:8px;--font:15px;--icon:24px;--pad:14px}
+.btn[data-size="large"]{--h:42px;--r:8px;--font:15px;--icon:24px;--pad:14px}
 .btn svg{width:var(--icon)!important;height:var(--icon)!important;flex:0 0 auto}
 a.btn{text-decoration:none}
 .btn:focus-visible{outline:2px solid var(--see-blue);outline-offset:2px}
@@ -2970,7 +2969,7 @@ a.btn{text-decoration:none}
    （Regular 约0.07em，即1000网格70；其余按「十」字重比例约84/113/141）：
    400→1.68、500→2.02、700→2.71、900→3.38 单位（24 画布），跟在哪个字重后面就用哪档；
    实心没有描边，不分字重，是比 900 更强调的一档。
-   输入框/按钮只用 16/20/24 三档，分别配框高 26/32/40；
+   输入框/按钮只用 16/20/24 三档，分别配框高 26/32/42；
    不做像素对齐，靠现代屏幕抗锯齿；只守下限：最小 em 16，
    400 档在 16 时实际约 1.12px；900 档描边 3.38 单位，内部间隙不足时改用实心。
    默认方 em，像汉字一格；窄图标像半角标点，字宽约 0.6em、高仍 1em：
@@ -3005,7 +3004,7 @@ a.btn{text-decoration:none}
   border-radius:4px;font:inherit;font-size:13px;color:var(--see-ink);cursor:pointer}
 .pager.white button{background:var(--see-surface);border-color:var(--see-line-strong)}
 .pager[data-size="medium"] button{min-width:32px;height:32px;border-radius:6px}
-.pager[data-size="large"] button{min-width:40px;height:40px;border-radius:8px;font-size:15px}
+.pager[data-size="large"] button{min-width:42px;height:42px;border-radius:8px;font-size:15px}
 .pager button:hover:not(:disabled):not(.on){border-color:var(--see-border-hover)}
 .pager.white button:hover:not(:disabled):not(.on){border-color:var(--see-disabled-line)}
 .pager button.on{background:var(--see-accent-bg);border-color:var(--see-blue);color:var(--see-on-accent);font-weight:600}
@@ -3029,7 +3028,11 @@ a.btn{text-decoration:none}
 .list li{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:13px;border-bottom:1px solid var(--see-surface-muted)}
 .list li:last-child{border-bottom:0}.list li:hover{background:var(--see-blue-surface)}
 .list .grow{flex:1;min-width:0}.list .meta{color:var(--see-muted);font-size:12px}
-.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--see-surface-muted);color:var(--see-muted)}
+.badge{display:inline-flex;align-items:center;gap:5px;height:20px;font-size:11px;font-weight:400;line-height:1;padding:0 6px;border-radius:999px;background:var(--see-surface-muted);color:var(--see-muted);white-space:nowrap}
+.badge[data-size="small"]{height:16px;font-size:10px;padding:0 4px}
+.badge[data-size="large"]{height:26px;font-size:12px;padding:0 8px}
+.badge[data-size="xlarge"]{height:32px;font-size:13px;padding:0 10px}
+.badge[data-shape="rounded"]{border-radius:2px}
 .badge.blue{background:color-mix(in srgb,var(--see-blue) 10%,transparent);color:var(--see-blue)}.badge.green{background:color-mix(in srgb,var(--see-success) 12%,transparent);color:var(--see-success-dark)}
 .badge.amber{background:color-mix(in srgb,var(--see-warning) 12%,transparent);color:var(--see-warning-dark)}.badge.red{background:color-mix(in srgb,var(--see-danger) 10%,transparent);color:var(--see-danger)}
 .badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
@@ -3377,7 +3380,7 @@ a.btn{text-decoration:none}
 .adv-input.white:disabled{background:var(--see-surface-subtle);border-color:var(--see-line)}
 .adv-input.white-shadow:disabled{background:var(--see-surface);box-shadow:none}
 .adv-input[data-size="small"]{height:26px;border-radius:4px;font-size:13px}
-.adv-input[data-size="large"]{height:40px;border-radius:8px;font-size:15px}
+.adv-input[data-size="large"]{height:42px;border-radius:8px;font-size:15px}
 textarea.adv-input{height:auto;min-height:64px;padding:8px 10px;resize:vertical;line-height:1.6}
 .char-count{text-align:right;font-size:12px;color:var(--see-muted);margin-top:3px}
 .otp{display:flex;gap:8px}.otp input{width:40px;height:44px;text-align:center;font-size:18px;font-weight:600;
@@ -3501,7 +3504,7 @@ kbd{font-family:inherit;font-size:11px;background:var(--see-surface-subtle);bord
 .addon{--h:32px;--r:6px;--icon:20px;--m:6px;--pad:10px;--font:13px;--chev-w:12px;--chev-h:20px;--chev-dy:1px;--step-w:14px;--step-h:10px;
   display:flex;align-items:stretch;height:var(--h);border-radius:var(--r);background:var(--see-bg);overflow:hidden;transition:box-shadow .15s}
 .addon[data-size="small"]{--h:26px;--r:4px;--icon:16px;--m:5px;--pad:8px;--chev-w:10px;--chev-h:16px;--chev-dy:.5px;--step-w:12px;--step-h:8px}
-.addon[data-size="large"]{--h:40px;--r:8px;--icon:24px;--m:8px;--pad:12px;--font:15px;--chev-w:12px;--chev-h:20px;--chev-dy:1px;--step-w:16px;--step-h:12px}
+.addon[data-size="large"]{--h:42px;--r:8px;--icon:24px;--m:8px;--pad:12px;--font:15px;--chev-w:12px;--chev-h:20px;--chev-dy:1px;--step-w:16px;--step-h:12px}
 .addon:hover{box-shadow:inset 0 0 0 1px var(--see-border-hover)}
 .addon:focus-within{box-shadow:inset 0 0 0 1.5px var(--see-blue)}
 .addon .pre,.addon .post{display:flex;align-items:center;background:transparent;
@@ -3579,7 +3582,7 @@ kbd{font-family:inherit;font-size:11px;background:var(--see-surface-subtle);bord
   display:none;gap:4px;padding:4px;background:var(--see-surface);border:1px solid var(--see-line);
   border-radius:calc(var(--r) + 2px);box-shadow:0 8px 24px color-mix(in srgb,var(--see-shadow) 14%,transparent)}
 .time-panel[data-size="small"]{--h:26px;--r:4px}
-.time-panel[data-size="large"]{--h:40px;--r:8px;--font:15px}
+.time-panel[data-size="large"]{--h:42px;--r:8px;--font:15px}
 .time-panel.open{display:flex}
 .time-col{display:flex;flex-direction:column;gap:2px;max-height:calc(var(--h)*6 + 10px);
   overflow-y:auto;scrollbar-width:thin;padding-right:2px}
@@ -9654,11 +9657,22 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
           html+='<span class="em-word'+(prevBox?' em-join':'')+'">'+esc(chars.slice(i,j).join(''))+'</span>';
           prevBox=true;i=j;}}
       return html;};
+    // EM 字形居中偏移（与组件库 SeeUI.emShift 同步 v4.15.60）：实测当前预览字体
+    // 基线与墨迹居中基准之差，纯拉丁文本不校正
+    const emShift=(()=>{const t=prevText.trim()||'示例';
+      if(!/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(t))return 0;
+      try{const ctx=document.createElement('canvas').getContext('2d');
+        ctx.font=prevWeight+' 100px '+prevFont;const m=ctx.measureText('静夜思李白字国');
+        if(m.actualBoundingBoxAscent&&m.fontBoundingBoxAscent)
+          return Math.max(-0.15,Math.min(0.1,(50+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2-(100+m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2)/100));
+      }catch(e){}
+      return -0.05;})();
     // 预览真尺寸：font-size 就是真实 px，不缩小、不封顶；超出预览格在格内滚动
     scaleEl.innerHTML=rows.map(x=>{
       const mul=x.mul;
       const truePx=x.h*previewScale/screenMmPx;
-      const physW=(x.h*previewScale).toFixed(2);
+      const physMm=x.h*previewScale; // 方框实际边长（等尺寸=终端物理字高；等比=按当前距离缩放后的物理边长）
+      const physW=physMm.toFixed(2);
       const prevTitle='真实预览字号 '+truePx.toFixed(1)+'px（物理 '+physW+' mm ÷ 当前屏幕 '+screenMmPx.toFixed(4)+' mm/px）'
         +(mode==='size'?'，与终端物理字高 1:1':'，等比放大 '+(devDmm/appDmm).toFixed(2)+'×保持视角')
         +'；字号不缩小，超出预览格的部分在格内滚动查看';
@@ -9667,7 +9681,8 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const previewHtml=emTextHTML(preview);
       // 每行都加真实徽标+全屏预览钮（小字也有，用户 2026-12-22）；超设备分辨率高1/2才提示格内滚动
       const rowOverCap=(1.25*truePx+33)>currentDeviceCssHeight()/2;
-      const capBadge='<span class="prev-head"><span class="prev-badge">真实 '+truePx.toFixed(1)+'px · 方框边长=真实字号'+(rowOverCap?' · 格内滚动':'')+'</span><button type="button" class="prev-full-btn" data-prev-full data-ms-n="'+x.n+'" title="全屏文章预览（终端设备版面，底部选 ms 级）">'+((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('maximize',{size:16,weight:400}):'')+'全屏预览</button></span>';
+      const badgeText='方框边长 = '+physW+' mm = '+(physMm*PT_PER_MM).toFixed(2)+' pt = 终端CSS '+(physMm/dev.mmPerCssPx).toFixed(1)+'px'+(rowOverCap?' · 格内滚动':'');
+      const capBadge='<span class="prev-head"><span class="prev-badge">'+badgeText+'</span><button type="button" class="prev-full-btn" data-prev-full data-ms-n="'+x.n+'" title="全屏文章预览（终端设备版面，底部选 ms 级）">'+((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('maximize',{size:16,weight:400}):'')+'全屏预览</button></span>';
       const gs=truePx.toFixed(1)+'px';
       const gsq='<span class="gsq" style="width:'+gs+';height:'+gs+'" title="真实大小参照方框：边长 '+gs+' = 真实字号（物理 '+physW+' mm ÷ 当前屏幕 '+screenMmPx.toFixed(4)+' mm/px）"></span>';
       let devCells='';
@@ -9690,7 +9705,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         '<span class="mul fix-cell" style="--fix-left:76px">×'+mul.toFixed(3)+'</span>'+
         '<span class="ang fix-cell fix-l-last" style="--fix-left:148px"><b>'+x.ang.toFixed(1)+'′</b></span>'+
         devCells+(emptyAll?'<span class="emptygrp-cell"></span>':'')+
-        '<span class="prev" title="'+prevTitle+'">'+capBadge+'<span class="prev-view" tabindex="0" aria-label="预览真尺寸 '+truePx.toFixed(1)+'px，方框边长等于真实字号，可在格内滚动"><span class="prev-inner">'+gsq+'<span class="prev-txt" role="img" aria-label="'+esc(preview)+'，中文逐字 EM 方框" style="font-size:'+truePx.toFixed(1)+'px;font-family:'+prevFont+';font-weight:'+prevWeight+'">'+previewHtml+'</span></span></span></span>'+
+        '<span class="prev" title="'+prevTitle+'">'+capBadge+'<span class="prev-view" tabindex="0" aria-label="预览真尺寸 '+truePx.toFixed(1)+'px，'+badgeText+'，可在格内滚动"><span class="prev-inner">'+gsq+'<span class="prev-txt" role="img" aria-label="'+esc(preview)+'，中文逐字 EM 方框" style="font-size:'+truePx.toFixed(1)+'px;font-family:'+prevFont+';font-weight:'+prevWeight+';--em-shift:'+emShift.toFixed(4)+'em">'+previewHtml+'</span></span></span></span>'+
         '<span class="density"><span class="info-tip" tabindex="0" aria-label="信息密度 '+densTotal+'，宽可容纳 '+densCols+' 个字，高可容纳 '+densRows+' 个字">'+densTotal.toLocaleString('en-US')+'<span class="tb">'+densTip+'</span></span></span>'+
       '</div>';
     }).join('');
