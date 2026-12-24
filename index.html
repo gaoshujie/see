@@ -543,6 +543,9 @@
   .sd-wh .uni-field .sd-inline-sel{border:0;border-left:1px solid var(--bd);border-radius:0;height:100%;background:transparent;min-width:50px}
   /* 观看距离推荐：品类标签 + 只读参考值 */
   .sd-rec-tag{margin-left:4px;font-size:9.5px;font-weight:500;color:#94a3b8;background:#f1f5f9;border-radius:4px;padding:1px 4px;vertical-align:1px}
+  /* 物理/逻辑 PPI 只读派生行：复用 .pxlist 读数形式，前组已有 12px 间距故不再叠加 margin-top */
+  .pop-bubble .ppi-list{margin-top:0}
+  #bubble-rd-layout .ppi-list{margin-bottom:12px}
   .sd-dpr-sel{min-width:76px;padding:6px 8px;font-size:12px}
   /* 界面点/CSS px：自动派生，纯文本显示（非输入框） */
   .sd-css-note{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
@@ -4309,6 +4312,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
           <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-rec-dist" title="左右拖动调节"><span data-see-icon="length" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="sd-rec-dist" value="500毫米" data-attached-unit="毫米" min="1" step="10" title="当前设备品类的推荐观看距离（毫米），切换设备时自动填入"></div>
         </div>
       </div>
+      <div class="pxlist ppi-list fa-field" aria-label="像素密度">
+        <div class="pxrow" title="物理分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">物理 PPI</span><span class="v" id="sd-ppi-phys">227.0</span></div>
+        <div class="pxrow" title="逻辑分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">逻辑 PPI</span><span class="v" id="sd-ppi-log">255.4</span></div>
+        <div class="pxrow" title="物理 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k">@1 物理 PPI</span><span class="v" id="sd-ppi-phys-1">113.5</span></div>
+        <div class="pxrow" title="逻辑 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k">@1 逻辑 PPI</span><span class="v" id="sd-ppi-log-1">127.7</span></div>
+      </div>
     </div>
         </div><!-- /bubble-device -->
       </div><!-- /entry-wrap device -->
@@ -4370,6 +4379,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
                 <div class="sd-wh fa-field">
                   <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-rec-dist" title="左右拖动调节"><span data-see-icon="length" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="im-rec-dist" value="500毫米" data-attached-unit="毫米" min="1" step="10" title="该设备品类的推荐观看距离（毫米），切换设备时自动填入"></div>
                 </div>
+              </div>
+              <div class="pxlist ppi-list fa-field" aria-label="像素密度">
+                <div class="pxrow" title="物理分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">物理 PPI</span><span class="v" id="im-ppi-phys">227.0</span></div>
+                <div class="pxrow" title="逻辑分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">逻辑 PPI</span><span class="v" id="im-ppi-log">255.4</span></div>
+                <div class="pxrow" title="物理 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k">@1 物理 PPI</span><span class="v" id="im-ppi-phys-1">113.5</span></div>
+                <div class="pxrow" title="逻辑 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k">@1 逻辑 PPI</span><span class="v" id="im-ppi-log-1">127.7</span></div>
               </div>
             </div>
             <div id="im-print-fields" hidden>
@@ -5052,7 +5067,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
                   </div>
                 </div>
               </div>
-
+              <div class="pxlist ppi-list fa-field" aria-label="像素密度">
+                <div class="pxrow" title="物理分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">物理 PPI</span><span class="v" id="rd-ppi-phys">227.0</span></div>
+                <div class="pxrow" title="逻辑分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">逻辑 PPI</span><span class="v" id="rd-ppi-log">255.4</span></div>
+                <div class="pxrow" title="物理 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k">@1 物理 PPI</span><span class="v" id="rd-ppi-phys-1">113.5</span></div>
+                <div class="pxrow" title="逻辑 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k">@1 逻辑 PPI</span><span class="v" id="rd-ppi-log-1">127.7</span></div>
+              </div>
 </div>
             <div id="rd-im-print-fields" hidden>
               <div class="sd-grp dev-pick">
@@ -8942,10 +8962,40 @@ function devEditRes(p,id){
   devRemember(p);
 }
 
+/* 物理/逻辑 PPI 只读派生：对应分辨率对角像素数 ÷ 屏幕对角线（英寸，exact 全精度）；
+   @1 物理/逻辑 PPI = 对应 PPI ÷ 倍率 DPR。当前/终端/版面三处电子设备面板同口径，
+   各读本面板字段（版面无 DPR 字段，读版面快照保存的 DPR）。改分辨率/物理宽高时
+   几何联动同步缩放对角线，PPI 恒定（像素间距不变）；改对角线、倍率或换预设才变。 */
+function devRefreshPpi(p){
+  const c=devCfg(p),inch=devDiagInches(p);
+  const phys=$(p+'-ppi-phys'),log=$(p+'-ppi-log');
+  const phys1=$(p+'-ppi-phys-1'),log1=$(p+'-ppi-log-1');
+  if(!phys&&!log&&!phys1&&!log1)return;
+  const rw=devNum(c.rw),rh=devNum(c.rh),lw=devNum(c.lw),lh=devNum(c.lh);
+  const dpr=p==='rd'
+    ?((window.SEE_devGeom&&SEE_devGeom.layoutDpr)?SEE_devGeom.layoutDpr():2)
+    :devNum(p+'-dpr');
+  const physPpi=(rw&&rh&&inch)?Math.hypot(rw,rh)/inch:null;
+  const logPpi=(lw&&lh&&inch)?Math.hypot(lw,lh)/inch:null;
+  if(phys)phys.textContent=physPpi?physPpi.toFixed(1):'—';
+  if(log)log.textContent=logPpi?logPpi.toFixed(1):'—';
+  if(phys1)phys1.textContent=(physPpi&&dpr>0)?(physPpi/dpr).toFixed(1):'—';
+  if(log1)log1.textContent=(logPpi&&dpr>0)?(logPpi/dpr).toFixed(1):'—';
+}
+function devRefreshAllPpi(){['sd','im','rd'].forEach(devRefreshPpi);}
+// 字段 input/change 后统一刷新（冒泡到 document 时各面板自身处理已完成几何联动）；
+// 预设/快照等程序化赋值不发事件，打开面板时再刷新一次兜底。
+document.addEventListener('input',devRefreshAllPpi);
+document.addEventListener('change',()=>{devRefreshAllPpi();setTimeout(devRefreshAllPpi,0);}); // 预设 change 后 DPR 才更新，下一拍再刷一次
+document.addEventListener('click',e=>{
+  if(e.target.closest&&e.target.closest('[data-bubble]'))setTimeout(devRefreshAllPpi,0);
+});
+devRefreshAllPpi();
+
 /* 设备几何供版面独立逻辑调用（版面脚本在外层作用域之外，同 SEE_findPreset 先例） */
 window.SEE_devGeom={syncWHFromDiag:devSyncWHFromDiag,editWH:devEditWH,editRes:devEditRes,
   remember:devRemember,diagInches:devDiagInches,setDiag:devSetDiag,
-  whExactCm:devWHExactCm,whDisplay:devWHDisplay};
+  whExactCm:devWHExactCm,whDisplay:devWHDisplay,refreshPpi:devRefreshPpi,refreshAllPpi:devRefreshAllPpi};
 /* ---- 应用媒介信息（终端设备）：物理宽高独立改，同步分辨率与对角线 ---- */
 const imToggle=$('im-dim-toggle'),imExtra=$('im-dim-extra');
 const imNum=id=>{const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)&&v>0?v:null;};
@@ -11482,6 +11532,7 @@ const rdLayoutPrint=()=>rdLayoutMedium()==='print';
 // 换算需要它（逻辑分辨率=CSS px×DPR）。随版面快照保存：种子/全屏联动取
 // 终端 DPR，选版面设备预设取预设 DPR，手动改分辨率/尺寸不动。
 let rdLayoutDpr=2;
+if(window.SEE_devGeom){SEE_devGeom.layoutDpr=()=>rdLayoutDpr;SEE_devGeom.refreshPpi('rd');} // 供版面 @1 PPI 读取（版面无 DPR 字段）
 function rdLayoutShow(){
   const print=rdLayoutMedium()==='print';
   document.querySelectorAll('input[name=rd-im-medium]').forEach(r=>
@@ -11537,7 +11588,7 @@ function rdSyncFromTerminal(keepWH){
     const sel=$('rd-preset');if(sel&&im)sel.value=print?'custom':im.value;
     if(!keepWH){const t=rdTerminalSizeMM();
       if(t&&isFinite(t.w)&&isFinite(t.h)){$('rd-w').value=Math.round(t.w*10)/10;$('rd-h').value=Math.round(t.h*10)/10;}}
-    if(window.SEE_devGeom)SEE_devGeom.remember('rd');
+    if(window.SEE_devGeom){SEE_devGeom.remember('rd');SEE_devGeom.refreshPpi('rd');}
   }finally{rdTermSyncing=false;}
 }
 const rdSeedLayoutFromTerminal=()=>rdSyncFromTerminal();
@@ -11575,7 +11626,7 @@ function rdApplyLayoutSnapshot(layout){
   if(tg){tg.classList.toggle('on',!!layout.dimExpanded);
     tg.setAttribute('aria-expanded',String(!!layout.dimExpanded));}
   rdApplyLayoutSize();
-  if(window.SEE_devGeom)SEE_devGeom.remember('rd');
+  if(window.SEE_devGeom){SEE_devGeom.remember('rd');SEE_devGeom.refreshPpi('rd');}
 }
 function rdApplyDevicePreset(key){
   if(key==='custom')return;
@@ -11588,7 +11639,7 @@ function rdApplyDevicePreset(key){
   const inchEl=$('rd-im-dev-inch');
   inchEl.value=Math.round(inch*0.0254/(LEN5[($('u-rd-im-inch')||{}).value||'inches']||.0254)*10)/10;
   inchEl.dataset.exact=String(inch);
-  if(window.SEE_devGeom)SEE_devGeom.syncWHFromDiag('rd');
+  if(window.SEE_devGeom){SEE_devGeom.syncWHFromDiag('rd');SEE_devGeom.refreshPpi('rd');}
 }
 function rdApplyPrintPreset(key){
   if(key==='custom')return;
