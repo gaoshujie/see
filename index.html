@@ -329,8 +329,8 @@
   .rd-article .rd-para:last-child{margin-bottom:0}
   /* 标题/作者：标题字号=正文×--rd-title-scale（文字细节「标题字号」可调，默认100%即与正文同大同字重（400）、仅居中）；
      与正文的间距跟段间距走（--rd-para，绝对值=段间距×正文字号），段间距0即贴合，无写死间距 */
-  .rd-article .rd-title{text-align:center;font-weight:inherit;font-size:calc(var(--rd-title-scale,1)*1em);margin-bottom:calc(var(--rd-para,0.8)/var(--rd-title-scale,1)*1em)}
-  .rd-article .rd-author{text-align:center;font-size:.62em;color:#777;margin-bottom:calc(var(--rd-para,0.8)/.62*1em)}
+  .rd-article .rd-title{text-align:center;text-indent:0;font-weight:inherit;font-size:calc(var(--rd-title-scale,1)*1em);margin-bottom:calc(var(--rd-para,0.8)/var(--rd-title-scale,1)*1em)}
+  .rd-article .rd-author{text-align:center;text-indent:0;font-size:.62em;color:#777;margin-bottom:calc(var(--rd-para,0.8)/.62*1em)}
   /* 顶部工具栏：浮在画布上，只放文章选择 + 两个设置按钮，整体靠右上角 */
   .rd-toolbar{position:absolute;top:12px;left:16px;right:16px;z-index:8;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;pointer-events:none}
   .rd-toolbar>*{pointer-events:auto}
@@ -403,8 +403,8 @@
   .rd-layout-readout b{color:#64748b;font-weight:400}
   .rd-layout-readout>div{padding:0 2px}
   /* 页边距自适应钮：展开四边钮右侧再一操作钮（26，同展开钮样式），两输入框相应收窄，总宽不变、右缘仍齐面板内容边 */
-  #rd-margin-input{grid-template-columns:1fr 1fr 26px 26px}
-  #rd-margin-input .margin-fit{grid-column:4}
+  #rd-margin-input{grid-template-columns:1fr 1fr auto 26px 26px}
+  #rd-margin-input .margin-fit{grid-column:5}
   #rd-margin-input .margin-fit:disabled{opacity:.4;cursor:default}
   /* 三行读数悬停高亮：同第二 tab .ro-hl，外框指出该行对应的画面区域；最大容纳行另铺 EM 框网格 */
   .rd-ro-hl{position:absolute;display:none;z-index:7;border:2px dashed var(--accent);background:rgba(37,99,235,.06);border-radius:4px;pointer-events:none;box-sizing:border-box}
@@ -1442,9 +1442,9 @@
      拉丁整词一个长框（高 1em、宽=自然宽度、自然字距），空格自然宽；
      横线 0.5px、10% 黑；竖线 1px 网格线居中压字界（v4.15.86），相邻中间只一根线、实色防重合加深。 */
   /* 字形居中校正（与组件库 v4.15.60 同步）：字体 hhea 度量使基线偏低约 .05em，大字墨迹偏下溢出框；整行字形按 --em-shift 平移（render 实测写入），框 ::before 反向平移留在原位 */
-  .sc-row .prev .em-ch,.sc-row .prev .em-word{position:relative;z-index:0;display:inline-block;height:1em;line-height:1;vertical-align:baseline;text-align:left;transform:translateY(var(--em-shift,0))}
+  .sc-row .prev .em-ch,.sc-row .prev .em-word{position:relative;z-index:0;display:inline-block;height:1em;line-height:1;vertical-align:baseline;text-align:left;text-indent:0;letter-spacing:0;margin-right:var(--em-gap,0);transform:translateY(var(--em-shift,0))}
   .sc-row .prev .em-ch{width:1em}
-  .sc-row .prev .em-space{display:inline-block;white-space:pre}
+  .sc-row .prev .em-space{display:inline-block;white-space:pre;text-indent:0;letter-spacing:0;margin-right:var(--em-gap,0)}
   /* 描边不用 border：Chromium/Firefox 会把 0.5px border 计算成 1px；改用 0.5px 背景渐变条真画 0.5px */
   .sc-row .prev .em-ch::before,  .sc-row .prev .em-word::before{content:"";position:absolute;inset:0 -0.5px;z-index:-1;pointer-events:none;background-repeat:no-repeat;transform:translateY(calc(-1*var(--em-shift,0)));
     background-image:linear-gradient(rgb(230,230,230),rgb(230,230,230)),linear-gradient(rgb(230,230,230),rgb(230,230,230)),linear-gradient(rgb(230,230,230),rgb(230,230,230)),linear-gradient(rgb(230,230,230),rgb(230,230,230));
@@ -1481,9 +1481,9 @@
   .true-fullscreen-view .prev-inner{display:inline-flex;align-items:flex-start;gap:8px;white-space:nowrap;padding:3px}
   .true-fullscreen-view .gsq{flex:none;display:inline-block;border:1px solid #1f2937;box-sizing:border-box;background:transparent}
   .true-fullscreen-view .prev-txt{display:inline-block;white-space:nowrap;line-height:1;padding-bottom:.25em}
-  .true-fullscreen-view .em-ch,.true-fullscreen-view .em-word{position:relative;z-index:0;display:inline-block;height:1em;line-height:1;vertical-align:baseline;text-align:left;transform:translateY(var(--em-shift,0))}
+  .true-fullscreen-view .em-ch,.true-fullscreen-view .em-word{position:relative;z-index:0;display:inline-block;height:1em;line-height:1;vertical-align:baseline;text-align:left;text-indent:0;letter-spacing:0;margin-right:var(--em-gap,0);transform:translateY(var(--em-shift,0))}
   .true-fullscreen-view .em-ch{width:1em}
-  .true-fullscreen-view .em-space{display:inline-block;white-space:pre}
+  .true-fullscreen-view .em-space{display:inline-block;white-space:pre;text-indent:0;letter-spacing:0;margin-right:var(--em-gap,0)}
   .true-fullscreen-view .em-ch::before,  .true-fullscreen-view .em-word::before{content:"";position:absolute;inset:0 -0.5px;z-index:-1;pointer-events:none;background-repeat:no-repeat;transform:translateY(calc(-1*var(--em-shift,0)));
     background-image:linear-gradient(rgb(230,230,230),rgb(230,230,230)),linear-gradient(rgb(230,230,230),rgb(230,230,230)),linear-gradient(rgb(230,230,230),rgb(230,230,230)),linear-gradient(rgb(230,230,230),rgb(230,230,230));
     background-size:100% 0.5px,100% 0.5px,1px 100%,1px 100%;background-position:0 0,0 100%,0 0,100% 0}
@@ -1498,13 +1498,13 @@
   .rd-em-wrap{display:inline-flex;align-items:center}
   /* 文章 EM 框（与组件库 .em-ch/.em-word 同步）：中文逐字 1em 方框、英文整词长框，
      横线 0.5px、10% 黑；竖线 1px 网格线居中压字界（v4.15.86），相邻中间只一根线、实色防重合加深；字形按 --em-shift 光学居中 */
-  .rd-article .em-ch,.rd-article .em-word{position:relative;z-index:0;display:inline-block;height:1em;line-height:1;vertical-align:baseline;text-align:left;transform:translateY(var(--em-shift,0))}
+  .rd-article .em-ch,.rd-article .em-word{position:relative;z-index:0;display:inline-block;height:1em;line-height:1;vertical-align:baseline;text-align:left;text-indent:0;letter-spacing:0;margin-right:var(--em-gap,0);transform:translateY(var(--em-shift,0))} /* text-indent:0 同库 v4.15.88：首行缩进只在段首，逐字单元不继承 */
   .rd-article .em-ch{width:1em}
-  .rd-article .em-space{display:inline-block;white-space:pre}
-  .rd-article .em-keep{display:inline-block;white-space:nowrap} /* 标点与相邻字不拆行，防逐字框把，。挤到行首 */
+  .rd-article .em-space{display:inline-block;white-space:pre;text-indent:0;letter-spacing:0;margin-right:var(--em-gap,0)}
+  .rd-article .em-keep{display:inline-block;white-space:nowrap;text-indent:0;letter-spacing:0} /* 标点与相邻字不拆行，防逐字框把，。挤到行首 */
   /* 标点悬挂：行尾闭标点宽度归零、字形溢出到版心右外（页边距里），不占 EM 列、
      不计入版心/最大容纳；版心容器右扩 1em 只为不裁掉悬挂标点，文章宽仍=版心宽 */
-  .rd-article .em-keep.em-hang .em-word{width:0}
+  .rd-article .em-keep.em-hang .em-word{width:0;margin-right:0} /* 悬挂标点不占 EM 列，其字间距边距一并归零 */
   .rd-article .em-keep.em-hang .em-word::before{width:calc(1em + 1px);right:auto}
   .rd-article.em-off .em-ch::before,.rd-article.em-off .em-word::before{display:none} /* 字框关：只隐框线，排版不动（防开关跳动） */
   .rd-article .em-ch::before,  .rd-article .em-word::before{content:"";position:absolute;inset:0 -0.5px;z-index:-1;pointer-events:none;background-repeat:no-repeat;transform:translateY(calc(-1*var(--em-shift,0)));
@@ -1972,7 +1972,7 @@
 
   #bubble-rd-text .rd-preset-btn{width:100%;padding:0}
 </style>
-<style>/* SEE UI v4.15.87 内嵌：单文件预览不加载外部链接；一页只一份 */
+<style>/* SEE UI v4.15.91 内嵌：单文件预览不加载外部链接；一页只一份 */
 /* SEE UI 设计令牌 —— 唯一真源。改颜色/层级只改这里，组件 CSS 不硬编码颜色。
    作用域 .see-ui；宿主可覆盖任意 --see-* 变量换肤。 */
 .see-ui{
@@ -2295,6 +2295,19 @@
 :is(.field,.addon) .stepper .up:focus-visible .ic::before{inset:-2px -2px 0 -2px}
 :is(.field,.addon) .stepper .down:hover .ic::before,
 :is(.field,.addon) .stepper .down:focus-visible .ic::before{inset:0 -2px -2px -2px}
+/* 步进在最右（无单位盒跟随）时悬浮覆盖、不占位（v4.15.91 用户
+   截图页边距 27.65 显示不齐：步进默认隐藏却仍占 20px，窄框里
+   数字被裁；不应该是鼠标滑入出现上下符号时才会被挡住吗）。
+   输入区伸到框右缘（右内距 --pad，同文字距边），平时数字全显；
+   移入/聚焦步进浮现、盖住末尾一截，是唯一遮挡时刻。步进几何
+   不变（宽=步进图标+距右+4、图标距右 --m）。标签拖的步进是
+   白框一段（整框描边连续），不悬浮；步进后跟单位盒时（输入|
+   步进|单位）步进仍占位，单位盒位置不动。 */
+:is(.field,.addon):not(.label-drag)>.stepper:last-child{
+  position:absolute;right:0;top:0;
+  width:calc(var(--step-w) + var(--m) + 4px);flex:none;margin-left:0;
+}
+:is(.field,.addon):not(.label-drag):has(>.stepper:last-child)>:is(input,.adv-input){padding-right:var(--pad)}
 
 /* ---------- 右侧操作区统一移入效果（用户参考图定版） ----------
    单位选择/下拉箭头/图标按钮/文字按钮/时间开关/前后缀下拉同理：
@@ -2595,15 +2608,28 @@
 .wh-pair .wh-lock:focus-visible{outline:2px solid var(--see-blue);outline-offset:2px}
 
 /* 边距 MarginInput（Figma 式）：收起左右/上下两框+联动钮，
-   展开左上/右下四框（钮蓝底）；间隔 8px 同 wh-pair。 */
+   展开左上/右下四框（钮蓝底）；间隔 8px 同 wh-pair。
+   可选单位下拉 .margin-unit（v4.15.90，同段间距尾部单位下拉形，
+   一组边距共一个单位，置于两框之后、联动钮之前）：框内数字是
+   当前单位的显示值，换算口径（% 基准、px 基准）由宿主定，库只
+   派发 unit 变化（detail.unit），宿主改写显示值、实际边距不变。 */
 .margin-input{display:grid;grid-template-columns:1fr 1fr 26px;gap:8px;align-items:start}
+.margin-input.has-unit{grid-template-columns:1fr 1fr auto 26px}
 .margin-input>:is(.field,.addon){min-width:0}
+.margin-input .margin-h{grid-column:1;grid-row:1}
+.margin-input .margin-v{grid-column:2;grid-row:1}
+.margin-input .margin-left{grid-column:1;grid-row:1}
+.margin-input .margin-top{grid-column:2;grid-row:1}
+.margin-input .margin-right{grid-column:1;grid-row:2}
+.margin-input .margin-bottom{grid-column:2;grid-row:2}
+.margin-input .margin-unit{grid-column:3;grid-row:1}
 .margin-input .margin-left,.margin-input .margin-top,.margin-input .margin-right,.margin-input .margin-bottom{display:none}
 .margin-input.expanded .margin-h,.margin-input.expanded .margin-v{display:none}
 .margin-input.expanded .margin-left,.margin-input.expanded .margin-top,.margin-input.expanded .margin-right,.margin-input.expanded .margin-bottom{display:flex}
 .margin-input .margin-link{grid-column:3;grid-row:1;width:26px;height:26px;padding:0;align-self:center;
   border:1.5px solid var(--see-border-hover);background:transparent;color:var(--see-muted);
   border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.margin-input.has-unit .margin-link{grid-column:4}
 .margin-input .margin-link svg{width:16px;height:16px;display:block}
 .margin-input .margin-link:hover{color:var(--see-ink)}
 .margin-input .margin-link.on{background:var(--see-blue-container);border-color:var(--see-blue);color:var(--see-blue)}
@@ -3517,9 +3543,22 @@ a.btn{text-decoration:none}
    （ideographic em box，基线应在 .88em），故整行字形按 --em-shift
    平移（SeeUI.emAlign 按当前字体实测写入，负值上移），框 ::before
    反向平移留在原位；拉丁/连字符同行同移，基线关系不变。 */
-.em-ch,.em-word{position:relative;z-index:0;display:inline-block;height:1em;line-height:1;vertical-align:baseline;text-align:left;transform:translateY(var(--em-shift,0))}
+/* text-indent:0（v4.15.88）：段落首行缩进会被 inline-block 的 EM 单元继承，
+   每字字形在自己 1em 框内再被推走一遍（缩进 270% 时满篇错位）；
+   缩进只作用于段落首行，单元内恒 0。 */
+/* 字间距（v4.15.89）：letter-spacing 不作用于 inline-block 单元之间，
+   只会被单元内部继承——普通字间间距恒 0、标点 .em-word 宽被撑大
+   一份字间距，间距全堆在标点后（用户截图字间距 50% 问不是每个
+   EM 和每个 EM 之间的间距吗）。故单元恒 letter-spacing:0，字间距
+   改单元右外边距 margin-right:var(--em-gap,0)，每两个 EM 框之间
+   恒一份；宿主把字间距写成容器上的 --em-gap（长度，如字号×50% 的
+   px），容器排版宽另加一份 --em-gap 容纳行末单元的尾随边距，
+   否则恰好排满一行时末字被挤到下一行、与最大容纳口径（间距只在
+   框间）不一致。成对包 .em-keep（宿主）自身不加边距，包内单元的
+   边距即字间/标点后间距。 */
+.em-ch,.em-word{position:relative;z-index:0;display:inline-block;height:1em;line-height:1;vertical-align:baseline;text-align:left;text-indent:0;letter-spacing:0;margin-right:var(--em-gap,0);transform:translateY(var(--em-shift,0))}
 .em-ch{width:1em}
-.em-space{display:inline-block;white-space:pre}
+.em-space{display:inline-block;white-space:pre;text-indent:0;letter-spacing:0;margin-right:var(--em-gap,0)}
 .em-ch::before,.em-word::before{content:"";position:absolute;inset:0 -0.5px;z-index:-1;pointer-events:none;background-repeat:no-repeat;transform:translateY(calc(-1*var(--em-shift,0)));
   background-image:linear-gradient(color-mix(in srgb,var(--see-pure-black) 10%,var(--see-surface)),color-mix(in srgb,var(--see-pure-black) 10%,var(--see-surface))),linear-gradient(color-mix(in srgb,var(--see-pure-black) 10%,var(--see-surface)),color-mix(in srgb,var(--see-pure-black) 10%,var(--see-surface))),linear-gradient(color-mix(in srgb,var(--see-pure-black) 10%,var(--see-surface)),color-mix(in srgb,var(--see-pure-black) 10%,var(--see-surface))),linear-gradient(color-mix(in srgb,var(--see-pure-black) 10%,var(--see-surface)),color-mix(in srgb,var(--see-pure-black) 10%,var(--see-surface)));
   background-size:100% 0.5px,100% 0.5px,1px 100%,1px 100%;background-position:0 0,0 100%,0 0,100% 0}
@@ -4146,6 +4185,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .field-with-preset>.field{flex:1;min-width:0}
 .field-with-preset>.preset-btn{flex:0 0 auto;gap:4px}
 .field-with-preset>.preset-btn svg{width:calc(var(--icon)/2)!important;height:var(--icon)!important} /* 旁侧下拉钮箭头半 EM，同按钮规则 */
+
 </style>
 </head>
 <body>
@@ -5011,7 +5051,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
             <!-- 版面尺寸即设备尺寸，厘米值在屏幕尺寸展开物理宽高里调；rd-w/rd-h 隐藏保留供版心计算 --><input type="hidden" id="rd-w" value="286.5"><input type="hidden" id="rd-h" value="179.1">
             <div class="rd-field">
               <div class="rd-lab fa-field"><span>页边距</span><b id="rd-margin-val">左右 3.8 · 上下 8 mm</b></div>
-              <div class="see-ui"><div class="margin-input" id="rd-margin-input" data-margin-input data-size="small" role="group" aria-label="页边距" data-left="3.8" data-top="8" data-right="3.8" data-bottom="8"><span class="addon margin-fld margin-h" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-horizontal" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="h" value="3.8" min="0" max="999" step="0.1" aria-label="左右页边距"></span><span class="addon margin-fld margin-v" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-vertical" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="v" value="8" min="0" max="999" step="0.1" aria-label="上下页边距"></span><span class="addon margin-fld margin-left" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-left" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="left" value="3.8" min="0" max="999" step="0.1" aria-label="左页边距"></span><span class="addon margin-fld margin-top" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-top" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="top" value="8" min="0" max="999" step="0.1" aria-label="上页边距"></span><span class="addon margin-fld margin-right" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-right" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="right" value="3.8" min="0" max="999" step="0.1" aria-label="右页边距"></span><span class="addon margin-fld margin-bottom" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-bottom" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="bottom" value="8" min="0" max="999" step="0.1" aria-label="下页边距"></span><button type="button" class="margin-link" aria-expanded="false" aria-label="展开四边页边距" title="展开四边页边距"><span data-see-icon="margin-all" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button><button type="button" class="margin-link margin-fit" id="rd-margin-fit" aria-label="自适应页边距：版心贴合当前 EM 网格" title="自适应：调整页边距，使版心刚好贴合当前能排下的 EM 网格（列×行）"><span data-see-icon="minimize" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button></div></div>
+              <div class="see-ui"><div class="margin-input has-unit" id="rd-margin-input" data-margin-input data-size="small" role="group" aria-label="页边距" data-left="3.8" data-top="8" data-right="3.8" data-bottom="8" data-unit="mm"><span class="addon margin-fld margin-h" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-horizontal" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="h" value="3.8" min="0" max="999" step="0.1" aria-label="左右页边距"></span><span class="addon margin-fld margin-v" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-vertical" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="v" value="8" min="0" max="999" step="0.1" aria-label="上下页边距"></span><span class="addon margin-fld margin-left" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-left" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="left" value="3.8" min="0" max="999" step="0.1" aria-label="左页边距"></span><span class="addon margin-fld margin-top" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-top" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="top" value="8" min="0" max="999" step="0.1" aria-label="上页边距"></span><span class="addon margin-fld margin-right" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-right" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="right" value="3.8" min="0" max="999" step="0.1" aria-label="右页边距"></span><span class="addon margin-fld margin-bottom" data-size="small"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="margin-bottom" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" data-margin-side="bottom" value="8" min="0" max="999" step="0.1" aria-label="下页边距"></span><span class="addon select-only margin-unit" data-size="small"><select class="addon-select" id="rd-margin-unit" data-margin-unit aria-label="页边距单位" title="页边距单位"><option value="mm">mm</option><option value="%">%</option><option value="px">px</option></select></span><button type="button" class="margin-link" aria-expanded="false" aria-label="展开四边页边距" title="展开四边页边距"><span data-see-icon="margin-all" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button><button type="button" class="margin-link margin-fit" id="rd-margin-fit" aria-label="自适应页边距：版心贴合当前 EM 网格" title="自适应：调整页边距，使版心刚好贴合当前能排下的 EM 网格（列×行）"><span data-see-icon="minimize" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></button></div></div>
             </div>
             <div class="rd-layout-readout" id="rd-layout-readout">—</div>
           </div>
@@ -5069,7 +5109,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
             </div>
             </div><div class="rd-row2 fa-field"><div class="rd-field">
               <div class="rd-lab"><span>段间距</span><b id="rd-para-val" hidden>0.8</b></div>
-              <input type="range" id="rd-para" min="0" max="3" step="0.1" value="0.8" hidden><div class="addon" data-size="small"><span class="pre" data-drag title="按住左右拖动调节"><span data-see-icon="list" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-para-num" value="80" min="0" max="300" step="10"><select class="addon-select" id="rd-para-unit" title="段间距单位"><option value="%">%</option><option value="mm">mm</option><option value="px">px</option></select></div>
+              <input type="range" id="rd-para" min="0" max="3" step="any" value="0.8" hidden><div class="addon" data-size="small"><span class="pre" data-drag title="按住左右拖动调节"><span data-see-icon="list" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-para-num" value="80" min="0" max="300" step="10"><select class="addon-select" id="rd-para-unit" title="段间距单位"><option value="%">%</option><option value="mm">mm</option><option value="px">px</option></select></div>
             </div>
             <div class="rd-field">
               <div class="rd-lab"><span>首行缩进</span><b id="rd-indent-val" hidden>0</b></div>
@@ -5390,7 +5430,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   </div>
 </div>
 
-<script>/* SEE UI v4.15.87 内嵌，同上；一页只一份 */
+<script>/* SEE UI v4.15.91 内嵌，同上；一页只一份 */
 /* SEE UI 行为脚本：图标/字段/选择等。演示区初始化在宿主页面自动跳过（按元素存在守卫）。 */
 /* IIFE 包裹：内部声明不进全局，只暴露 window.SeeUI 一个命名空间，
    避免与宿主同名函数/变量冲突（旧 window.SEE_UI 双命名空间已删，无引用）。 */
@@ -7364,23 +7404,34 @@ function initTrueFullButtons(root){
 /* 边距 MarginInput（Figma 式，v4.15.53）：收起=左右/上下两框
    （改左右同步左=右、改上下同步上=下）；右侧联动钮展开四边
    左/上/右/下逐边改，展开态钮蓝色；收起时右=左、下=上。
-   宿主听 root 的 input/change（detail={left,top,right,bottom}），
+   宿主听 root 的 input/change（detail={left,top,right,bottom,unit}），
    或读 data-left/top/right/bottom。marginHTML(size,values,opts)
-   生成标记，init 自动绑定 [data-margin-input]。 */
+   生成标记，init 自动绑定 [data-margin-input]。
+   可选单位下拉（v4.15.90，同段间距尾部单位下拉形）：opts.units
+   如 ['mm','%','px']、opts.unit 当前单位，一组边距共一个单位；
+   框内与 data-* 都是当前单位的显示值，换算口径（% 的基准、
+   px 的基准、默认单位）由宿主定——切单位时库只派发 root 的
+   input/change（detail.unit=新单位），宿主把显示值换算改写，
+   实际边距不变。无 units 时与旧版逐字同形。 */
 function marginHTML(size,values,opts){
   size=pick(size,['small','medium','large'],'small');
   values=values||{};opts=opts||{};
   const v=k=>{const n=parseFloat(values[k]);return isFinite(n)?n:0;};
   const min=opts.min!=null?' min="'+opts.min+'"':'', max=opts.max!=null?' max="'+opts.max+'"':'';
   const step=' step="'+(opts.step!=null?opts.step:1)+'"';
+  const units=Array.isArray(opts.units)?opts.units.filter(u=>typeof u==='string'&&u):[];
+  const unit=units.indexOf(opts.unit)>=0?opts.unit:units[0];
   const fld=(side,icon,label,val)=>'<span class="field margin-fld margin-'+side+'" data-size="'+size+'"><span class="pre" data-drag title="左右拖动调节">'+iconSVG(icon,{size:16,weight:400})+'</span><input class="adv-input" type="number" data-margin-side="'+side+'" value="'+val+'"'+min+max+step+' aria-label="'+label+'"></span>';
-  return '<div class="margin-input" data-margin-input data-size="'+size+'" role="group" aria-label="'+escHTML(opts.label||'边距')+'" data-left="'+v('left')+'" data-top="'+v('top')+'" data-right="'+v('right')+'" data-bottom="'+v('bottom')+'">'
+  const unitHTML=units.length?'<span class="field select-only margin-unit" data-size="'+size+'"><select class="addon-select" data-margin-unit aria-label="边距单位" title="边距单位">'
+    +units.map(u=>'<option value="'+escHTML(u)+'"'+(u===unit?' selected':'')+'>'+escHTML(u)+'</option>').join('')+'</select></span>':'';
+  return '<div class="margin-input'+(units.length?' has-unit':'')+'" data-margin-input data-size="'+size+'" role="group" aria-label="'+escHTML(opts.label||'边距')+'" data-left="'+v('left')+'" data-top="'+v('top')+'" data-right="'+v('right')+'" data-bottom="'+v('bottom')+'"'+(units.length?' data-unit="'+escHTML(unit)+'"':'')+'>'
     +fld('h','margin-horizontal','左右边距',v('left'))
     +fld('v','margin-vertical','上下边距',v('top'))
     +fld('left','margin-left','左边距',v('left'))
     +fld('top','margin-top','上边距',v('top'))
     +fld('right','margin-right','右边距',v('right'))
     +fld('bottom','margin-bottom','下边距',v('bottom'))
+    +unitHTML
     +'<button type="button" class="margin-link" aria-expanded="false" aria-label="展开四边边距" title="展开四边边距">'+iconSVG('margin-all',{size:16,weight:400})+'</button></div>';
 }
 const boundMargins=new Map();
@@ -7388,8 +7439,11 @@ function setupMarginInput(rootEl){
   if(boundMargins.has(rootEl))return;
   const inp={};rootEl.querySelectorAll('[data-margin-side]').forEach(i=>inp[i.dataset.marginSide]=i);
   const btn=rootEl.querySelector('.margin-link');if(!btn||!inp.left)return;
+  const unitSel=rootEl.querySelector('[data-margin-unit]');
+  if(unitSel)rootEl.classList.add('has-unit'); // 手写标记漏加类时补齐（不用 :has，兼容版 CSS 无 :has）
   const num=i=>{const n=parseFloat(i.value);return isFinite(n)?Math.max(parseFloat(i.min)||0,n):0;};
-  const vals=()=>({left:num(inp.left),top:num(inp.top),right:num(inp.right),bottom:num(inp.bottom)});
+  const vals=()=>({left:num(inp.left),top:num(inp.top),right:num(inp.right),bottom:num(inp.bottom),
+    unit:unitSel?unitSel.value:(rootEl.dataset.unit||undefined)});
   const emit=()=>{const d=vals();['left','top','right','bottom'].forEach(k=>rootEl.dataset[k]=d[k]);
     rootEl.dispatchEvent(new CustomEvent('input',{bubbles:true,detail:d}));
     rootEl.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:d}));};
@@ -7406,8 +7460,12 @@ function setupMarginInput(rootEl){
     else{inp.right.value=num(inp.left);inp.bottom.value=num(inp.top);inp.h.value=num(inp.left);inp.v.value=num(inp.top);}
     emit();};
   btn.addEventListener('click',onBtn);
+  const onUnit=unitSel?()=>{rootEl.dataset.unit=unitSel.value;emit();}:null;
+  if(unitSel)unitSel.addEventListener('change',onUnit);
   boundMargins.set(rootEl,()=>{handlers.forEach(([k,fn])=>inp[k].removeEventListener('input',fn));
-    btn.removeEventListener('click',onBtn);boundMargins.delete(rootEl);});
+    btn.removeEventListener('click',onBtn);
+    if(unitSel)unitSel.removeEventListener('change',onUnit);
+    boundMargins.delete(rootEl);});
 }
 function initMarginInputs(root){const scope=root&&root.querySelectorAll?root:document;
   const els=[...scope.querySelectorAll('[data-margin-input]')];
@@ -7448,12 +7506,13 @@ function destroySeeUI(root){
   }
   return n;
 }
-window.SeeUI = {init:initSeeUI, destroy:destroySeeUI, version:'4.15.87', iconSVG, icons:ICONS, iconWeights:ICON_WEIGHTS, iconGlyphStrokes:ICON_GLYPH_STROKES, fieldHTML, selectHTML, labeledHTML, emTextHTML, emAlign, emShift, setLocked:setFieldLocked, dragValue:bindDragValue, inputSelection:bindInputSelection, lengthUnitGroups:LENGTH_UNIT_GROUPS, physHeightUnit, trueFullscreen:openTrueFullscreen, marginHTML,
+window.SeeUI = {init:initSeeUI, destroy:destroySeeUI, version:'4.15.91', iconSVG, icons:ICONS, iconWeights:ICON_WEIGHTS, iconGlyphStrokes:ICON_GLYPH_STROKES, fieldHTML, selectHTML, labeledHTML, emTextHTML, emAlign, emShift, setLocked:setFieldLocked, dragValue:bindDragValue, inputSelection:bindInputSelection, lengthUnitGroups:LENGTH_UNIT_GROUPS, physHeightUnit, trueFullscreen:openTrueFullscreen, marginHTML,
   color:{parse:parseColor,hsvToRgb,rgbToHsv,rgbToHsl,hslToRgb,rgbToHex}};
 if(document.readyState === 'loading')
   document.addEventListener('DOMContentLoaded', ()=>initSeeUI());
 else initSeeUI();
 })();
+
 </script>
 <script src="cps6-data.js?v=20261220-v450"></script>
 <script>
@@ -11332,6 +11391,11 @@ function rdEnsureLayoutOptions(){
 function rdLayoutMedium(){
   return document.querySelector('input[name=rd-im-medium]:checked')?.value==='print'?'print':'device';
 }
+const rdLayoutPrint=()=>rdLayoutMedium()==='print';
+// 版面 DPR：版面设置无 DPR 字段（2026-12-23 删），但版面电子设备的 CSS px
+// 换算需要它（逻辑分辨率=CSS px×DPR）。随版面快照保存：种子/全屏联动取
+// 终端 DPR，选版面设备预设取预设 DPR，手动改分辨率/尺寸不动。
+let rdLayoutDpr=2;
 function rdLayoutShow(){
   const print=rdLayoutMedium()==='print';
   document.querySelectorAll('input[name=rd-im-medium]').forEach(r=>
@@ -11376,6 +11440,7 @@ function rdSyncFromTerminal(keepWH){
       if(ea&&eb&&document.activeElement!==eb)eb.value=ea.value;
       if(ea&&eb){if(ea.dataset.exactCm)eb.dataset.exactCm=ea.dataset.exactCm;
         if(ea.dataset.prev)eb.dataset.prev=ea.dataset.prev;}});
+    const dprEl=$('im-dpr');if(dprEl&&parseFloat(dprEl.value)>0)rdLayoutDpr=parseFloat(dprEl.value);
     const inch=$('im-dev-inch'),rInch=$('rd-im-dev-inch');
     if(inch&&rInch&&inch.dataset.exact)rInch.dataset.exact=inch.dataset.exact;
     const ex=$('im-dim-extra'),rEx=$('rd-im-dim-extra'),tg=$('rd-im-dim-toggle');
@@ -11396,7 +11461,7 @@ function rdLayoutSnapshot(){
   const fields={};RD_LAYOUT_IDS.forEach(id=>{const el=$(id);fields[id]=el?el.value:'';});
   const prev={};['rd-im-dev-rw','rd-im-dev-rh','rd-im-dev-lw','rd-im-dev-lh','u-rd-im-inch','u-rd-im-wh']
     .forEach(id=>{const el=$(id);if(el&&el.dataset.prev)prev[id]=el.dataset.prev;});
-  return {medium:rdLayoutMedium(),fields,prev,
+  return {medium:rdLayoutMedium(),dpr:rdLayoutDpr,fields,prev,
     exact:{inch:($('rd-im-dev-inch')||{}).dataset?.exact||'',
       cw:($('rd-im-cw')||{}).dataset?.exactCm||'',ch:($('rd-im-ch')||{}).dataset?.exactCm||''},
     dimExpanded:!!($('rd-im-dim-extra')&&$('rd-im-dim-extra').classList.contains('show'))};
@@ -11406,6 +11471,10 @@ function rdApplyLayoutSnapshot(layout){
   rdEnsureLayoutOptions();
   document.querySelectorAll('input[name=rd-im-medium]').forEach(r=>
     r.checked=(r.value===(layout.medium==='print'?'print':'device')));
+  // 旧存档无 dpr：按版面设备预设补，补不到保留当前（种子时已取终端 DPR）
+  const presetDpr=window.SEE_findPreset&&layout.fields?window.SEE_findPreset(layout.fields['rd-im-model']):null;
+  if(parseFloat(layout.dpr)>0)rdLayoutDpr=parseFloat(layout.dpr);
+  else if(presetDpr&&presetDpr.d>0)rdLayoutDpr=presetDpr.d;
   RD_LAYOUT_IDS.forEach(id=>{const el=$(id);
     if(el&&layout.fields&&layout.fields[id]!==undefined)el.value=layout.fields[id];});
   ['rd-im-model','rd-im-print-preset'].forEach(id=>{const el=$(id);
@@ -11426,7 +11495,7 @@ function rdApplyDevicePreset(key){
   if(key==='custom')return;
   const m=window.SEE_findPreset?window.SEE_findPreset(key):null;
   if(!m||m.m==='p'||!m.c)return;
-  const dpr=m.d||1,phys=m.p||m.c;
+  const dpr=m.d||1,phys=m.p||m.c;rdLayoutDpr=dpr;
   $('rd-im-dev-rw').value=phys[0];$('rd-im-dev-rh').value=phys[1];
   $('rd-im-dev-lw').value=m.c[0]*dpr;$('rd-im-dev-lh').value=m.c[1]*dpr;
   const inch=m.i!=null?m.i:Math.hypot(m.c[0],m.c[1])/96;
@@ -11454,10 +11523,12 @@ function rdApplyPrintPreset(key){
   const home=fn=>e=>{if(!rdInFull())fn(e);};
   const markCustom=()=>{const m=$('rd-im-model');if(m)m.value='custom';};
   const done=()=>{rdApplyLayoutSize();render();};
+  // 换版面设备/印刷预设=换版面：默认单位按版面媒介重置、页边距回默认（先 5% 再自适应）
+  // （rdLayoutDefaultsReset，定义在下方字号单位段；用户 2026-12-24）
   const model=$('rd-im-model');
-  if(model)model.addEventListener('change',home(e=>{rdApplyDevicePreset(e.target.value);done();}));
+  if(model)model.addEventListener('change',home(e=>{rdApplyDevicePreset(e.target.value);rdApplyLayoutSize();rdLayoutDefaultsReset();}));
   const pp=$('rd-im-print-preset');
-  if(pp)pp.addEventListener('change',home(e=>{rdApplyPrintPreset(e.target.value);done();}));
+  if(pp)pp.addEventListener('change',home(e=>{rdApplyPrintPreset(e.target.value);rdApplyLayoutSize();rdLayoutDefaultsReset();}));
   // 分辨率独立改一维：对应物理宽/高+另一类分辨率+对角线同步，另一维不动（同终端几何规则，只作用于版面）
   ['rd-im-dev-rw','rd-im-dev-rh','rd-im-dev-lw','rd-im-dev-lh'].forEach(id=>{
     const el=$(id);if(el)el.addEventListener('input',home(()=>{
@@ -11492,7 +11563,7 @@ function rdApplyPrintPreset(key){
       const orig=document.querySelector('input[name=im-medium][value="'+r.value+'"]');
       if(orig&&!orig.checked){orig.checked=true;orig.dispatchEvent(new Event('change',{bubbles:true}));}
       rdSyncFromTerminal();render();
-    }else{rdLayoutShow();done();}
+    }else{rdLayoutShow();rdApplyLayoutSize();rdLayoutDefaultsReset();}
   }));
   const tg=$('rd-im-dim-toggle');
   if(tg)tg.addEventListener('click',()=>{
@@ -11547,27 +11618,236 @@ function mmPerCssPx(){
 // 字号中央状态（物理毫米）：顶部字号条与文字细节面板两处双向同步到这里
 let sizeMM=4.2;
 function sizeMm(){return sizeMM;}                       // render 读取的当前字号（mm）
-// 字号单位 px = 终端 CSS px，仅终端为电子媒介时可选（用户 2026-12-23）；印刷媒介无 px。
-// 换算：终端物理宽(mm) ÷ 终端 CSS 宽(逻辑宽/DPR) = 每终端 CSS px 的毫米，同字阶徽标「终端CSS px」口径。
-function rdTermMmPerCssPx(){
-  const t=rdTerminalSizeMM();if(!t||!(t.w>0))return 25.4/96;
-  const lw=parseFloat(($('im-dev-lw')||{}).value)||0;
-  const dpr=parseFloat(($('im-dpr')||{}).value)||1;
-  const cssW=lw/dpr;
+// 默认单位按版面媒介判（用户 2026-12-24 更正：看版面设置里的媒介，不是
+// 终端设备；字号页版面与终端独立，终端怎么变都不动这里的单位）：
+// 字号电子媒介 px、印刷媒介 pt；页边距/段间距电子 px、印刷 mm；印刷无 px
+// 选项（字号/页边距/段间距一律）。px = 版面电子设备的 CSS px，换算：
+// 版面物理宽(mm) ÷ 版面 CSS 宽(逻辑宽/版面DPR) = 每 CSS px 的毫米。
+// 全屏预览版面=终端设备，此时版面媒介即终端媒介、px 即终端 CSS px。
+function rdLayoutMmPerCssPx(){
+  if(rdLayoutPrint())return 25.4/96; // 印刷无 px，此值不会被用到，仅兜底
+  const t=rdLayoutSizeMM();if(!t||!(t.w>0))return 25.4/96;
+  const lw=parseFloat(($('rd-im-dev-lw')||{}).value)||0;
+  const cssW=lw/(rdLayoutDpr||1);
   return cssW>0?t.w/cssW:25.4/96;
 }
-const rdTermPrint=()=>document.querySelector('input[name=im-medium]:checked')?.value==='print';
-function toUnit(mm,unit){return unit==='pixels'?mm/rdTermMmPerCssPx():mm/1000/(LEN5[unit]||.01);} // mm → 指定单位的数值
-function fromUnit(v,unit){return unit==='pixels'?v*rdTermMmPerCssPx():v*(LEN5[unit]||.01)*1000;} // 指定单位数值 → mm
-// 媒介切换同步两处字号单位选项：电子有 px、印刷移除 px；已选 px 切印刷回 mm，物理字号不变
+function toUnit(mm,unit){return unit==='pixels'?mm/rdLayoutMmPerCssPx():mm/1000/(LEN5[unit]||.01);} // mm → 指定单位的数值
+function fromUnit(v,unit){return unit==='pixels'?v*rdLayoutMmPerCssPx():v*(LEN5[unit]||.01)*1000;} // 指定单位数值 → mm
+// 换版面（媒介/设备预设/印刷预设）默认单位重置（用户 2026-12-24）：
+// 字号两处与页边距统一回版面媒介默认单位（字号电子 px/印刷 pt、页边距
+// 电子 px/印刷 mm），页边距同时回默认：先左右各版面宽 5%、上下各版面
+// 高 5% 定能排的列/行，再自适应贴合 EM 网格并居中，最终边距为初值。
+// 之后手动改单位保留到下一次换版面；只改版面字段数值（分辨率/
+// 尺寸/纸张）不重置，只按新版面重算 px 显示。字号物理毫米不变、只换
+// 显示数字，换算数据必须对。
+let sizeUnitManual={bar:false,panel:false}; // 两处字号是否手动选过单位（没选过跟版面媒介默认）
+const rdDefaultSizeUnit=()=>rdLayoutPrint()?'points':'pixels';
+// 版面/终端身份键：全屏快照还原时比对——终端在别处变过（与全屏快照存的
+// 版面身份不同）同换版面口径重置默认单位+页边距默认（5% 后自适应）；字号页快照不比对
+// （版面独立，终端变更不影响）。
+function rdDeviceKey(p){
+  const v=id=>{const el=$(id);return el?el.value:'';};
+  const exact=(id,key)=>{const el=$(id);return el&&el.dataset&&el.dataset[key]?el.dataset[key]:v(id);};
+  const print=p==='rd-im'?rdLayoutPrint()
+    :document.querySelector('input[name=im-medium]:checked')?.value==='print';
+  return [print?'print':'device',v(p+'-model'),v(p+'-print-preset'),
+    v(p+'-dev-rw'),v(p+'-dev-rh'),v(p+'-dev-lw'),v(p+'-dev-lh'),
+    exact(p+'-dev-inch','exact'),p==='rd-im'?String(rdLayoutDpr):v('im-dpr'),
+    exact(p+'-cw','exactCm'),exact(p+'-ch','exactCm'),
+    v(p+'-paper-w'),v(p+'-paper-h')].join('|');
+}
+const rdLayoutKey=()=>rdDeviceKey('rd-im');
+const rdTerminalKey=()=>rdDeviceKey('im');
+// 段间距三单位互通（用户 2026-12-24 确认）：% = 字号×百分比，mm = 实际距离，
+// px = 版面 CSS px（同字号 px 口径，按版面设备换算；版面印刷时无 px）。
+// 切单位实际间距不变，只换显示数字；选 % 跟字号走，选 mm/px 钉住该单位的数。
+// 内部倍数仍存隐藏滑杆 rd-para（0–3，即 0–300%），--rd-para 渲染口径不变。
+let paraUnit='%';
+let paraPinned=null; // mm 模式钉 mm 数、px 模式钉 px 数、% 模式为 null
+let paraUnitManual=false; // 是否手动选过单位（没选过跟版面媒介默认：电子 px、印刷 mm）
+const paraRatio=()=>{const r=parseFloat(($('rd-para')||{}).value);return isFinite(r)?Math.max(0,Math.min(3,r)):0.8;};
+const paraActualMm=()=>paraRatio()*sizeMM;
+function paraDisplayValue(unit){
+  unit=unit||paraUnit;const mm=paraActualMm();
+  return unit==='mm'?mm:unit==='px'?mm/rdLayoutMmPerCssPx():paraRatio()*100;
+}
+function paraFmt(v){
+  let t=(Math.round(v*100)/100).toFixed(2);
+  if(t.includes('.'))t=t.replace(/0+$/,'').replace(/\.$/,'');
+  return t;
+}
+function paraSyncField(rewrite){
+  const num=$('rd-para-num'),sel=$('rd-para-unit');if(!num||!sel)return;
+  if(paraUnit==='px'&&rdLayoutPrint()){paraPinned=paraActualMm();paraUnit='mm';} // 印刷无 px：回 mm，实际不变
+  sel.value=paraUnit;
+  const max=paraUnit==='%'?300:paraUnit==='mm'?3*sizeMM:3*sizeMM/rdLayoutMmPerCssPx();
+  num.min='0';num.max=String(Math.round(max*1e6)/1e6);
+  num.step=paraUnit==='%'?'10':paraUnit==='mm'?'0.1':'1';
+  num.title=paraUnit==='%'?'百分比（字号的百分之几）':paraUnit==='mm'?'毫米（实际段间距）':'版面 CSS px（按版面设备换算）';
+  const drag=num.closest('.addon')&&num.closest('.addon').querySelector('.pre[data-drag]');
+  if(drag)drag.dataset.dragStep=num.step;
+  if(rewrite!==false)num.value=paraFmt(paraDisplayValue());
+}
+function paraApplyRatio(ratio){
+  const r=$('rd-para');if(r)r.value=String(Math.max(0,Math.min(3,ratio)));
+}
+function paraRefreshFromPinned(){
+  // 切印刷先按切换前实际量回 mm，再刷新；否则 px 会先按纸张宽重算、实际间距被改掉
+  if(paraUnit==='px'&&rdLayoutPrint()){paraPinned=paraActualMm();paraUnit='mm';}
+  if(paraUnit==='mm'&&isFinite(paraPinned)){
+    paraPinned=Math.max(0,Math.min(3*sizeMM,paraPinned));
+    paraApplyRatio(sizeMM>0?paraPinned/sizeMM:0);
+  }else if(paraUnit==='px'&&isFinite(paraPinned)){
+    const maxPx=3*sizeMM/rdLayoutMmPerCssPx();
+    paraPinned=Math.max(0,Math.min(maxPx,paraPinned));
+    paraApplyRatio(sizeMM>0?paraPinned*rdLayoutMmPerCssPx()/sizeMM:0);
+  }
+  paraSyncField(true);
+}
+function paraSetFromDisplay(v){
+  if(!isFinite(v))return;
+  if(paraUnit==='%'){paraPinned=null;paraApplyRatio(v/100);}
+  else if(paraUnit==='mm'){
+    paraPinned=Math.max(0,Math.min(3*sizeMM,v));
+    paraApplyRatio(sizeMM>0?paraPinned/sizeMM:0);
+  }else{
+    const maxPx=3*sizeMM/rdLayoutMmPerCssPx();
+    paraPinned=Math.max(0,Math.min(maxPx,v));
+    paraApplyRatio(sizeMM>0?paraPinned*rdLayoutMmPerCssPx()/sizeMM:0);
+  }
+  paraSyncField(false); // 输入/步进/拖动中不回写显示，只同步范围/步长
+}
+function paraSwitchUnit(next){
+  if(['%','mm','px'].indexOf(next)<0)return;
+  if(next==='px'&&rdLayoutPrint())next='mm';
+  const mm=paraActualMm(); // 先按当前实际量换算，切单位间距不变
+  paraUnit=next;
+  paraPinned=next==='mm'?mm:next==='px'?mm/rdLayoutMmPerCssPx():null;
+  paraSyncField(true);
+}
+// 页边距三单位互通（用户 2026-12-24，同段间距加单位）：% = 版面宽/高
+// 百分比（左右按版面宽、上下按版面高，同默认 5% 口径），mm = 实际距离，
+// px = 版面 CSS px（同字号/段间距 px，按版面设备换算）。切单位实际边距
+// 不变，只换显示数字；选 % 跟版面尺寸走、选 px 跟版面设备走、选 mm 钉实际。
+// 版面电子媒介默认 px、印刷默认 mm 且无 px 选项（用户 2026-12-24）：
+// 没手动选过单位时跟版面媒介默认，手动选了记住到下一次换版面（换版面
+// 统一回默认单位、页边距回默认（先 5% 再自适应），见 rdLayoutDefaultsReset）。
+// 实际毫米值存 marginMm（渲染/版心/自适应口径不变），框内与 data-* 是
+// 当前单位显示值（marginPinned 钉住显示数，基准变化时内部毫米重算）。
+let marginAuto=true;             // 页边距仍是默认初值（未手动改过）
+let marginDefaultPending=true;   // 下一次渲染按当前版面/字号生成默认初值
+let marginDefaultKey=null;       // 已生成默认初值的版面尺寸键（刷新/改字号不重算）
+let marginUnit='mm';            // 当前生效单位
+let marginUnitWanted=null;      // 手动选的单位（印刷暂回 mm 时保留）
+let marginUnitManual=false;     // 是否手动选过单位（没选过跟媒介默认）
+let marginMm={left:3.8,top:8,right:3.8,bottom:8};
+let marginPinned={left:3.8,top:8,right:3.8,bottom:8};
+const marginSides=['left','top','right','bottom'];
+function marginBase(side){return (side==='left'||side==='right')?(parseFloat(($('rd-w')||{}).value)||75):(parseFloat(($('rd-h')||{}).value)||160);}
+function marginMmToDisplay(mm,side,unit){unit=unit||marginUnit;return unit==='%'?mm/marginBase(side)*100:unit==='px'?mm/rdLayoutMmPerCssPx():mm;}
+function marginDisplayToMm(v,side,unit){unit=unit||marginUnit;return unit==='%'?v/100*marginBase(side):unit==='px'?v*rdLayoutMmPerCssPx():v;}
+function marginFmt(v){const d=marginUnit==='mm'?3:2;let t=v.toFixed(d);if(t.includes('.'))t=t.replace(/0+$/,'').replace(/\.$/,'');return t;} // mm 三位（自适应 0.001 口径）、%/px 两位，防框宽裁字；钉住值全精度不变
+function marginInputs(){const root=$('rd-margin-input'),inp={};if(root)root.querySelectorAll('[data-margin-side]').forEach(i=>inp[i.dataset.marginSide]=i);return inp;}
+function marginSyncInputs(rewrite){
+  const inp=marginInputs(),sel=$('rd-margin-unit');
+  if(sel&&sel.value!==marginUnit)sel.value=marginUnit;
+  const step=marginUnit==='%'?'0.5':marginUnit==='px'?'1':'0.1';
+  const max=marginUnit==='%'?'100':marginUnit==='px'?'9999':'999';
+  Object.keys(inp).forEach(k=>{const i=inp[k];i.min='0';i.max=max;i.step=step;
+    i.title=marginUnit==='%'?'百分比（左右按版面宽、上下按版面高）':marginUnit==='px'?'版面 CSS px（按版面设备换算）':'毫米（实际页边距）';
+    const fld=i.closest('.addon,.field'),drag=fld&&fld.querySelector('.pre[data-drag]');
+    if(drag)drag.dataset.dragStep=step;
+    if(rewrite!==false){const side=k==='h'?'left':k==='v'?'top':k;i.value=marginFmt(marginPinned[side]);}});
+  const root=$('rd-margin-input');
+  if(root){root.dataset.unit=marginUnit;marginSides.forEach(s=>root.dataset[s]=marginFmt(marginPinned[s]));}
+}
+function marginSetMm(mmObj){
+  marginSides.forEach(s=>{marginMm[s]=Math.max(0,mmObj[s]||0);marginPinned[s]=marginMmToDisplay(marginMm[s],s);});
+  marginSyncInputs(true);
+}
+function marginSwitchUnit(next,manual){
+  if(['mm','%','px'].indexOf(next)<0)return;
+  if(manual){marginUnitManual=true;marginUnitWanted=next;}
+  if(next==='px'&&rdLayoutPrint())next='mm'; // 印刷无 px：回 mm，实际不变
+  marginUnit=next;
+  marginSides.forEach(s=>marginPinned[s]=marginMmToDisplay(marginMm[s],s,next));
+  marginSyncInputs(true);
+}
+function marginSyncUnitDefault(){
+  const sel=$('rd-margin-unit');
+  if(sel){const px=[...sel.options].find(o=>o.value==='px');
+    if(rdLayoutPrint()){if(px)px.remove();}
+    else if(!px){const o=document.createElement('option');o.value='px';o.textContent='px';sel.appendChild(o);}}
+  const wanted=marginUnitManual?marginUnitWanted:(rdLayoutPrint()?'mm':'px');
+  const eff=(wanted==='px'&&rdLayoutPrint())?'mm':wanted;
+  if(eff!==marginUnit)marginSwitchUnit(eff,false);else marginSyncInputs(true);
+}
+function marginManual(){marginAuto=false;marginDefaultPending=false;marginDefaultKey=null;}
+function marginRecompute(wmm,hmm){
+  if(marginAuto){
+    const key=wmm.toFixed(4)+'x'+hmm.toFixed(4);
+    if(marginDefaultPending||marginDefaultKey!==key){
+      // 默认初值（用户 2026-12-24）：先左右各版面宽 5%、上下各版面高 5%
+      // （取 0.1mm）定版心能排的列/行，再把 EM 网格贴合版心并居中，
+      // 不足一格的余量均分到左右/上下，最终边距即首次显示的边距。
+      // 只在换设备/版面（pending）或版面尺寸变化时生成；之后改字号/
+      // 字间距/行高不自动改边距，仍可用自适应钮手动贴合。版心不足一个
+      // EM 框时无法贴合，保留 5%。向下取 0.001mm 同手动自适应口径，
+      // 版心只比网格大不到 0.002mm，不会因取整少一列/一行。
+      const lr=Math.round(wmm*0.05*10)/10,tb=Math.round(hmm*0.05*10)/10;
+      const coreW=Math.max(0,wmm-lr*2),coreH=Math.max(0,hmm-tb*2);
+      const mm=sizeMm(),ls=parseFloat(($('rd-ls')||{}).value)||0,lh=parseFloat(($('rd-lh')||{}).value)||1;
+      const cellW=mm*(1+ls),cellH=mm*lh;
+      const cols=cellW>0&&coreW>=mm?Math.floor((coreW-mm)/cellW+1e-9)+1:0;
+      const rows=cellH>0&&coreH>=mm?Math.floor((coreH-mm)/cellH+1e-9)+1:0;
+      const fitW=cols>0?mm+(cols-1)*cellW:coreW,fitH=rows>0?mm+(rows-1)*cellH:coreH;
+      const dx=cols>0&&rows>0?Math.max(0,(coreW-fitW)/2):0;
+      const dy=cols>0&&rows>0?Math.max(0,(coreH-fitH)/2):0;
+      const floor3=v=>Math.floor(v*1000)/1000;
+      marginMm={left:floor3(lr+dx),right:floor3(lr+dx),top:floor3(tb+dy),bottom:floor3(tb+dy)};
+      marginDefaultPending=false;marginDefaultKey=key;
+    }
+    marginSides.forEach(s=>marginPinned[s]=marginMmToDisplay(marginMm[s],s));
+    marginSyncInputs(true);return;
+  }
+  if(marginUnit==='%')marginSides.forEach(s=>marginMm[s]=Math.max(0,marginPinned[s]/100*((s==='left'||s==='right')?wmm:hmm)));
+  else if(marginUnit==='px'){const f=rdLayoutMmPerCssPx();marginSides.forEach(s=>marginMm[s]=Math.max(0,marginPinned[s]*f));}
+  else marginSides.forEach(s=>marginMm[s]=Math.max(0,marginPinned[s]));
+}
+function marginLabelText(){
+  const d=s=>String(Math.round(marginPinned[s]*10)/10),u=' '+marginUnit;
+  return (marginPinned.left===marginPinned.right&&marginPinned.top===marginPinned.bottom)
+    ?(marginPinned.left===marginPinned.top?d('left')+u:'左右 '+d('left')+' · 上下 '+d('top')+u)
+    :('左'+d('left')+' 上'+d('top')+' 右'+d('right')+' 下'+d('bottom')+u);
+}
+// 同步两处字号单位（按版面媒介）：电子有 px、印刷移除 px；没手动选过
+// （或刚换版面、手动标记已清）统一用版面媒介默认单位（字号电子 px、
+// 印刷 pt），手动选过保留；物理字号不变，只换显示数字。
 function syncSizeUnits(){
-  const print=rdTermPrint();
-  ['u-rd-size','u-rd-size2'].forEach(id=>{
+  const print=rdLayoutPrint();
+  [['u-rd-size','bar'],['u-rd-size2','panel']].forEach(([id,key])=>{
     const sel=$(id);if(!sel)return;
     const px=[...sel.options].find(o=>o.value==='pixels');
-    if(print){if(px)px.remove();if(sel.value==='pixels'||!sel.value)sel.value='millimeters';}
+    if(print){if(px)px.remove();}
     else if(!px){const o=document.createElement('option');o.value='pixels';o.textContent='px';sel.appendChild(o);}
+    if(!sizeUnitManual[key])sel.value=rdDefaultSizeUnit();
+    else if(print&&sel.value==='pixels')sel.value='points'; // 手动 px 在印刷下不可用，回 pt
   });
+  // 段间距 px 同规则：版面电子有 px、印刷移除 px（已选 px 回 mm，实际间距不变）
+  const psel=$('rd-para-unit');
+  if(psel){
+    const px=[...psel.options].find(o=>o.value==='px');
+    if(print){if(px)px.remove();}
+    else if(!px){const o=document.createElement('option');o.value='px';o.textContent='px';psel.appendChild(o);}
+  }
+  marginSyncUnitDefault(); // 页边距单位：版面电子默认 px、印刷默认 mm（手动选过记住到下一次换版面）
+  // 段间距默认单位同口径（电子全 px、印刷无 px）：没手动选过统一电子 px/
+  // 印刷 mm，实际间距不变只换显示；手动选过保留（印刷下手动 px 回 mm）
+  if(!paraUnitManual){
+    const want=print?'mm':'px';
+    if(paraUnit!==want)paraSwitchUnit(want);
+  }
+  paraRefreshFromPinned();
 }
 // 统一设置字号：source 为触发源('bar'|'panel'|'preset'...)，避免回写自身打断输入
 function setSizeMM(mm,source){
@@ -11575,6 +11855,7 @@ function setSizeMM(mm,source){
   if(source!=='bar')$('rd-size').value=toUnit(sizeMM,$('u-rd-size').value).toFixed(3);
   if(source!=='panel')$('rd-size2').value=toUnit(sizeMM,$('u-rd-size2').value).toFixed(3);
   const m2=$('rd-size-mm2');if(m2)m2.textContent=sizeMM.toFixed(2)+' mm';
+  paraRefreshFromPinned(); // % 跟字号走；mm/px 钉住显示数，内部倍数按新字号重算
   render();
 }
 // 传统中文字号预设（号数 → 点数 pt，印刷行业常用值）
@@ -11670,7 +11951,7 @@ function rdHangApply(){
   const emPx=parseFloat(getComputedStyle(art).fontSize)||0;
   if(!(emPx>0))return;
   const coreRight=content.getBoundingClientRect().right-emPx; // 容器右扩了 1em 悬挂区，版心右缘在其左 1em
-  const ls=parseFloat(getComputedStyle(art).letterSpacing)||0;
+  const ls=parseFloat(getComputedStyle(art).getPropertyValue('--em-gap'))||0; // 字间距=EM 框间边距 px（v4.15.89），非 letter-spacing
   art.querySelectorAll('.em-keep').forEach(k=>{
     const word=k.querySelector('.em-word'),first=k.firstElementChild,prev=k.previousElementSibling;
     if(!word||!first||!prev||first===word)return;
@@ -11709,25 +11990,14 @@ function clampPan(){
   sheet.style.transform='translate(-50%,-50%) translate('+pan.x+'px,'+pan.y+'px)';
   mon.classList.toggle('can-pan',hiX-loX>1||hiY-loY>1);
 }
-// 页边距默认值：左右各为版面宽的 5%、上下各为版面高的 5%（取 0.1mm）。
-// 未手动改过页边距时随版面尺寸（预设/终端设备/宽高）自动保持 5%；手动改过即停随，按用户值走。
-let marginAuto=true;
 let rdCornerMetrics=null; // 三行读数悬停高亮用：render 每次算好列/行/EM 框像素尺寸存这里，悬停只定位不重算口径
 const mgFmt=v=>String(Math.round(v*10)/10);
-function applyMarginDefault(wmm,hmm){
-  if(!marginAuto)return;
-  const rootEl=$('rd-margin-input');if(!rootEl)return;
-  const lr=Math.round(wmm*0.05*10)/10, tb=Math.round(hmm*0.05*10)/10;
-  const vals={h:lr,v:tb,left:lr,right:lr,top:tb,bottom:tb};
-  rootEl.querySelectorAll('[data-margin-side]').forEach(i=>{i.value=vals[i.dataset.marginSide];});
-  rootEl.dataset.left=lr;rootEl.dataset.right=lr;rootEl.dataset.top=tb;rootEl.dataset.bottom=tb;
-}
 function render(){
   if(!$('rd-article'))return;
   const mm=sizeMm(), mmp=mmPerCssPx(), cssPx=mm/mmp;
   const wmm=parseFloat($('rd-w').value)||75, hmm=parseFloat($('rd-h').value)||160;
-  applyMarginDefault(wmm,hmm);
-  const mgEl=$('rd-margin-input'), mg={left:parseFloat(mgEl.dataset.left)||0,top:parseFloat(mgEl.dataset.top)||0,right:parseFloat(mgEl.dataset.right)||0,bottom:parseFloat(mgEl.dataset.bottom)||0};
+  marginRecompute(wmm,hmm); // 默认初值先 5% 再自适应 / % 钉百分比跟版面 / px 钉 px 数跟版面设备 / mm 钉实际
+  const mg=marginMm;
   const sheetW=wmm/mmp, sheetH=hmm/mmp;
   const art=$('rd-article'),sheet=$('rd-sheet'),content=$('rd-content');
   // 版面矩形 + 版心（版面 − 页边距）
@@ -11736,13 +12006,18 @@ function render(){
   content.style.left=(mg.left/mmp).toFixed(2)+'px';
   content.style.top=(mg.top/mmp).toFixed(2)+'px';
   const coreWPx=Math.max(1,sheetW-(mg.left+mg.right)/mmp);
+  const lsVal=parseFloat($('rd-ls').value)||0;
   content.style.width=(coreWPx+cssPx).toFixed(2)+'px'; // 右扩 1em 只容悬挂标点，不算版心
-  art.style.width=coreWPx.toFixed(2)+'px'; // 文章排版宽恒=版心宽，悬挂标点溢出到右扩区
+  // 字间距=每个 EM 框右外边距（--em-gap，同库 v4.15.89）：排版宽=版心宽+一份
+  // 字间距，容纳行末单元尾随边距，恰好排满一行不挤末字（间距只在框间，
+  // 最大容纳口径不变）；末字框右缘仍贴版心右缘，悬挂标点溢出到右扩区
+  art.style.width=(coreWPx+lsVal*cssPx).toFixed(2)+'px';
   content.style.height=Math.max(1,sheetH-(mg.top+mg.bottom)/mmp).toFixed(2)+'px';
   // 文字样式（字号 = 物理高度 1:1）
   art.style.fontSize=cssPx+'px';
   art.style.lineHeight=$('rd-lh').value;
-  art.style.letterSpacing=($('rd-ls').value)+'em';
+  art.style.letterSpacing='0'; // 字间距走 --em-gap 边距，letter-spacing 不作用于 EM 单元之间（v4.15.89）
+  art.style.setProperty('--em-gap',(lsVal*cssPx)+'px');
   art.style.textAlign=state.align;
   art.style.fontWeight=state.weight;
   art.style.fontFamily=$('rd-font').value;
@@ -11757,7 +12032,7 @@ function render(){
   art.style.marginTop=(-(Math.max(1,parseFloat($('rd-lh').value)||1)-1)/2*cssPx*firstScale)+'px';
   const tm=$('rd-title-mm');if(tm)tm.textContent=(mm*tScale).toFixed(2)+' mm';
   // 标签数值
-  $('rd-margin-val').textContent=(mg.left===mg.right&&mg.top===mg.bottom)?(mg.left===mg.top?mgFmt(mg.left)+' mm':'左右 '+mgFmt(mg.left)+' · 上下 '+mgFmt(mg.top)+' mm'):('左'+mgFmt(mg.left)+' 上'+mgFmt(mg.top)+' 右'+mgFmt(mg.right)+' 下'+mgFmt(mg.bottom)+' mm');
+  $('rd-margin-val').textContent=marginLabelText();
   $('rd-lh-val').textContent=parseFloat($('rd-lh').value).toFixed(2);
   $('rd-ls-val').textContent=parseFloat($('rd-ls').value).toFixed(2)+' em';
   $('rd-para-val').textContent=parseFloat($('rd-para').value).toFixed(1)+' em';
@@ -11777,7 +12052,7 @@ function render(){
   // 最大容纳同信息密度口径：首框贴版心左上边，字间距/行高只在框间/行间（首行顶头，不预留整行高）；
   // 列=1+floor((版心宽-字宽)/(字宽+字间距))、行=1+floor((版心高-字高)/行高)，乘积=能排下的完整 EM 框数。
   const coreW=Math.max(0,wmm-mg.left-mg.right),coreH=Math.max(0,hmm-mg.top-mg.bottom);
-  const lsVal=parseFloat($('rd-ls').value)||0,lhVal=parseFloat($('rd-lh').value)||1;
+  const lhVal=parseFloat($('rd-lh').value)||1;
   const cellW=mm*(1+lsVal),cellH=mm*lhVal;
   const cols=cellW>0&&coreW>=mm?Math.floor((coreW-mm)/cellW+1e-9)+1:0,rows=cellH>0&&coreH>=mm?Math.floor((coreH-mm)/cellH+1e-9)+1:0;
   const maxEm=cols*rows;
@@ -11821,22 +12096,50 @@ $('rd-size2').addEventListener('input',e=>{
   });
   window.addEventListener('mouseup',()=>{if(!dragging)return;dragging=false;document.body.classList.remove('dragging-range');});
 })();
+// 换版面重置默认单位（用户 2026-12-24）：版面媒介/设备预设/印刷预设变了
+// 就清两处字号与页边距的手动单位标记、页边距回默认（先 5% 再自适应），再按版面媒介
+// 统一默认单位（字号电子 px/印刷 pt、页边距电子 px/印刷 mm）并重算显示
+// （字号物理毫米不变）。调用时机：字号页版面设置里换媒介/设备/预设；
+// 全屏内版面=终端，换终端媒介/设备/预设同样走这里（先同步版面再重置）。
+// 字号页改终端设备不触发——版面独立，单位只看版面媒介。
+function rdLayoutDefaultsReset(){
+  if(rdInFull())rdSyncFromTerminal();
+  sizeUnitManual={bar:false,panel:false};
+  marginUnitManual=false;marginUnitWanted=null;marginAuto=true;marginDefaultPending=true;marginDefaultKey=null;
+  paraUnitManual=false;
+  // 段间距实际量不变：px/mm 钉住数按新版面重算（单位已是默认 px 时
+  // syncSizeUnits 不切单位，不重算会沿用旧设备 px 数、实际间距被改掉）
+  if(paraUnit==='px')paraPinned=paraActualMm()/rdLayoutMmPerCssPx();
+  else if(paraUnit==='mm')paraPinned=paraActualMm();
+  syncSizeUnits();setSizeMM(sizeMM,'layout'); // render 内 marginRecompute 先 5% 再自适应生成边距初值
+}
+// 版面字段数值改动（分辨率/尺寸/纸张/DPR 等）不重置默认单位，只按新版面
+// 重算 px 显示与实际边距；全屏内终端字段改动同理（版面已由上方监听同步）。
+// 结果存进当前快照：全屏终端控件在舞台外，舞台保存监听收不到，手动存。
+function rdLayoutFieldRefresh(){
+  syncSizeUnits();setSizeMM(sizeMM,'layout');
+  if(rdInFull()){try{rdSave(LS_FS,false);}catch(e){}}
+}
 document.addEventListener('change',e=>{
   const id=e.target&&e.target.id||'';
-  if(e.target.name==='im-medium'||/^(im-dev-|u-im-inch|im-dpr|im-model)/.test(id)){
-    syncSizeUnits();setSizeMM(sizeMM,'term');
+  if(e.target.name==='im-medium'||id==='im-model'||id==='im-print-preset'){
+    if(rdInFull()){rdLayoutDefaultsReset();try{rdSave(LS_FS,false);}catch(err){}}
+    return; // 字号页终端变更不影响版面单位
   }
+  if(rdInFull()&&/^(im-|u-im-)/.test(id))rdLayoutFieldRefresh();
+  else if(!rdInFull()&&(/^(rd-im-|u-rd-im-)/.test(id)||e.target.name==='rd-im-medium'))rdLayoutFieldRefresh();
 });
 document.addEventListener('input',e=>{
   const id=e.target&&e.target.id||'';
-  if(/^(im-dev-|im-dpr)/.test(id)&&($('u-rd-size').value==='pixels'||$('u-rd-size2').value==='pixels'))
-    setSizeMM(sizeMM,'term');
+  if(rdInFull()&&/^(im-dev-|im-cw|im-ch|im-paper-)/.test(id))rdLayoutFieldRefresh();
+  else if(!rdInFull()&&/^(rd-im-dev-|rd-im-cw|rd-im-ch|rd-im-paper-)/.test(id))rdLayoutFieldRefresh();
 });
 syncSizeUnits();
 // 两处单位切换：保持物理尺寸不变，只换算各自输入框的显示值
 [['u-rd-size','rd-size','bar'],['u-rd-size2','rd-size2','panel']].forEach(([uid,iid,src])=>{
   $(uid).addEventListener('change',e=>{
     const nu=e.target.value;
+    sizeUnitManual[src]=true; // 手动选过：保留到下一次换版面
     $(iid).value=toUnit(sizeMM,nu).toFixed(3);
     setSizeMM(sizeMM,src);   // 同步另一处，不动自身
   });
@@ -11923,21 +12226,41 @@ $('rd-preset').addEventListener('change',e=>{
   }
   render();
 }));
-// 页边距 MarginInput（与组件库 setupMarginInput 同步 v4.15.53）：小号带图标框、图标可拖（库 init 绑 .pre[data-drag]）；收起左右/上下联动，联动钮展开四边
+// 页边距 MarginInput（组件库 v4.15.90）：小号带图标框、图标可拖（库 init 绑
+// .pre[data-drag]）；收起左右/上下联动，联动钮展开四边；单位下拉一组共一个
+// 单位（同段间距），框内是当前单位显示值，实际毫米存 marginMm（见上）。
 (function(){
   const rootEl=$('rd-margin-input');if(!rootEl)return;
-  const inp={};rootEl.querySelectorAll('[data-margin-side]').forEach(i=>inp[i.dataset.marginSide]=i);
-  const btn=rootEl.querySelector('.margin-link');
+  const inp=marginInputs();
   const num=i=>{const n=parseFloat(i.value);return isFinite(n)?Math.max(0,n):0;};
-  const emit=()=>{['left','top','right','bottom'].forEach(k=>rootEl.dataset[k]=num(inp[k]));render();};
-  inp.h.addEventListener('input',()=>{marginAuto=false;inp.left.value=num(inp.h);inp.right.value=num(inp.h);emit();});
-  inp.v.addEventListener('input',()=>{marginAuto=false;inp.top.value=num(inp.v);inp.bottom.value=num(inp.v);emit();});
-  ['left','top','right','bottom'].forEach(side=>inp[side].addEventListener('input',()=>{
-    marginAuto=false;inp[side==='left'||side==='right'?'h':'v'].value=num(inp[side]);emit();}));
+  const setSide=(side,display)=>{marginPinned[side]=display;marginMm[side]=Math.max(0,marginDisplayToMm(display,side));};
+  inp.h.addEventListener('input',()=>{marginManual();const v=num(inp.h);
+    setSide('left',v);setSide('right',v);inp.left.value=marginFmt(v);inp.right.value=marginFmt(v);render();});
+  inp.v.addEventListener('input',()=>{marginManual();const v=num(inp.v);
+    setSide('top',v);setSide('bottom',v);inp.top.value=marginFmt(v);inp.bottom.value=marginFmt(v);render();});
+  marginSides.forEach(side=>inp[side].addEventListener('input',()=>{marginManual();
+    const v=num(inp[side]);setSide(side,v);
+    inp[side==='left'||side==='right'?'h':'v'].value=marginFmt(v);render();}));
+  Object.values(inp).forEach(i=>{
+    i.addEventListener('blur',()=>marginSyncInputs(true)); // 失焦按当前单位格式化显示
+    i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.blur();}});
+  });
   // 展开/收起由组件库 setupMarginInput 单源绑定（init 自动绑 [data-margin-input]）：
-  // 页面再绑一次会同一次点击 toggle 两遍、展开了又收起。库 emit 在 root 上派发 input，
-  // 页面只听这个重渲染（收起时右=左/下=上已由库写入 dataset），不改 marginAuto。
-  rootEl.addEventListener('input',e=>{if(e.target===rootEl)render();});
+  // 页面再绑一次会同一次点击 toggle 两遍。库在 root 派发 input；只有展开态
+  // 真变化时才同步（收起右=左/下=上），输入/切单位的 emit 只重渲染，
+  // 不回写正在输入的框（防小数输入被格式化打断）。
+  let lastExpanded=rootEl.classList.contains('expanded');
+  rootEl.addEventListener('input',e=>{
+    if(e.target!==rootEl)return;
+    const open=rootEl.classList.contains('expanded');
+    if(open!==lastExpanded){lastExpanded=open;
+      if(!open){marginPinned.right=marginPinned.left;marginMm.right=marginMm.left;
+        marginPinned.bottom=marginPinned.top;marginMm.bottom=marginMm.top;
+        marginSyncInputs(true);}}
+    render();
+  });
+  const unitSel=$('rd-margin-unit');
+  if(unitSel)unitSel.addEventListener('change',e=>{marginSwitchUnit(e.target.value,true);render();});
   // 自适应：版心收紧到刚好贴合当前能排下的 EM 网格（列×行，含字间距/行高）；
   // 不足一格的余量均分到左右/上下页边距（版心中心不动、四边差值保留），列/行/最大容纳不变。
   // 页边距向下取 0.001mm：版心只比网格大不到 0.002mm，不会因取整少一列/一行。
@@ -11946,11 +12269,11 @@ $('rd-preset').addEventListener('change',e=>{
     const m=rdCornerMetrics;if(!m||!(m.cols>0&&m.rows>0))return;
     const dx=Math.max(0,(m.coreW-m.fitW)/2),dy=Math.max(0,(m.coreH-m.fitH)/2);
     const floor3=v=>Math.floor(v*1000)/1000;
-    marginAuto=false;
-    inp.left.value=floor3(num(inp.left)+dx);inp.right.value=floor3(num(inp.right)+dx);
-    inp.top.value=floor3(num(inp.top)+dy);inp.bottom.value=floor3(num(inp.bottom)+dy);
-    inp.h.value=num(inp.left);inp.v.value=num(inp.top);
-    emit();
+    marginManual();
+    marginSetMm({left:floor3(marginMm.left+dx),right:floor3(marginMm.right+dx),
+      top:floor3(marginMm.top+dy),bottom:floor3(marginMm.bottom+dy)});
+    render();
+    rootEl.dispatchEvent(new Event('input',{bubbles:true})); // 点击不冒泡到舞台保存监听，派发 input 让快照存上自适应结果
   });
 })();
 $('rd-article-sel').addEventListener('change',e=>{loadArticle(e.target.value);render();});
@@ -11972,7 +12295,32 @@ function bindPercent(rid,nid,attached){
   n.addEventListener('input',e=>{const v=parseFloat(e.target.value);if(isFinite(v))r.value=v/100;render();});
 }
 bindPercent('rd-lh','rd-lh-num',1);bindPercent('rd-ls','rd-ls-num',1);
-bindPercent('rd-para','rd-para-num');bindPercent('rd-indent','rd-indent-num',1);
+// 段间距三单位互通绑定：数字框按当前单位读，单位下拉切单位只换显示；
+// 步进/拖图标由库按 num.step/dragStep 写值后派发 input，这里统一换算回内部倍数
+function bindPara(){
+  const r=$('rd-para'),n=$('rd-para-num'),sel=$('rd-para-unit');
+  if(!r||!n||!sel)return;
+  paraSyncField(true);
+  r.addEventListener('input',()=>{
+    if(paraUnit==='mm')paraPinned=paraActualMm();
+    else if(paraUnit==='px')paraPinned=paraActualMm()/rdLayoutMmPerCssPx();
+    paraSyncField(true);render();
+  });
+  n.addEventListener('input',e=>{paraSetFromDisplay(parseFloat(e.target.value));render();});
+  n.addEventListener('blur',()=>paraSyncField(true));
+  n.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();paraSyncField(true);n.blur();}
+    else if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+      e.preventDefault();
+      const step=parseFloat(n.step)>0?parseFloat(n.step):1,d=e.key==='ArrowUp'?1:-1;
+      const v=parseFloat(n.value)||0,q=v/step,rr=Math.round(q);
+      const nv=(Math.abs(q-rr)<1e-9?(rr+d)*step:(d>0?Math.ceil(q):Math.floor(q))*step);
+      n.value=paraFmt(nv);paraSetFromDisplay(nv);paraSyncField(true);render();
+    }
+  });
+  sel.addEventListener('change',e=>{paraUnitManual=true;paraSwitchUnit(e.target.value);render();});
+}
+bindPara();bindPercent('rd-indent','rd-indent-num',1);
 // 字重 / 对齐 pill
 function bindPills(boxId,attr,stateKey){
   const box=$(boxId);if(!box)return;
@@ -12116,9 +12464,11 @@ function rdSnapshot(withPreset){
   });
   const mg=$('rd-margin-input');
   const artClone=$('rd-article').cloneNode(true);rdEmUnwrap(artClone); // 存档只存纯文字，框由 emBox 状态还原时重套
-  return {fields,layout:rdLayoutSnapshot(),article:artClone.innerHTML,emBox:rdEmBox,hang:rdHang,sizeMM,weight:state.weight,align:state.align,marginAuto,
+  return {fields,layout:rdLayoutSnapshot(),article:artClone.innerHTML,emBox:rdEmBox,hang:rdHang,sizeMM,para:{unit:paraUnit,pinned:paraPinned,manual:paraUnitManual},weight:state.weight,align:state.align,marginAuto,marginDefaultKey,
+    sizeUnitManual:{bar:!!sizeUnitManual.bar,panel:!!sizeUnitManual.panel},layoutKey:rdLayoutKey(),
     pan:{x:pan.x,y:pan.y},panTouched,
-    margin:mg?{left:mg.dataset.left,top:mg.dataset.top,right:mg.dataset.right,bottom:mg.dataset.bottom,expanded:mg.classList.contains('expanded')}:null};
+    margin:mg?{left:marginMm.left,top:marginMm.top,right:marginMm.right,bottom:marginMm.bottom,expanded:mg.classList.contains('expanded')}:null,
+    marginUnit:{unit:marginUnit,wanted:marginUnitWanted,manual:marginUnitManual,pinned:{left:marginPinned.left,top:marginPinned.top,right:marginPinned.right,bottom:marginPinned.bottom}}};
 }
 function rdRestore(snap,applyPreset){
   const stage=$('rd-stage-wrap');if(!stage||!snap)return;
@@ -12150,13 +12500,27 @@ function rdRestore(snap,applyPreset){
   [['rd-lh','rd-lh-num'],['rd-ls','rd-ls-num'],['rd-indent','rd-indent-num']].forEach(([rid,nid])=>{
     const r=$(rid),n=$(nid),v=n?parseFloat(n.value):NaN;if(r&&isFinite(v))r.value=v/100;});
   const mg=$('rd-margin-input');
-  // 旧存档无 marginAuto：四边恰为旧默认 8mm 视为未手动改过，迁到 5% 默认；其余按用户值保留
+  // 旧存档无 marginAuto：四边恰为旧默认 8mm 视为未手动改过，迁到新默认
+  // （先 5% 再自适应）；旧存档 marginAuto=true 但无 marginDefaultKey 同样
+  // 重新生成一次。新存档带 key 且版面尺寸未变时保留已生成的最终边距，
+  // 刷新或后来改字号都不会把初值再算一遍；其余按用户值保留。
   marginAuto=snap.marginAuto!==undefined?!!snap.marginAuto:
     !!(snap.margin&&['left','top','right','bottom'].every(s=>parseFloat(snap.margin[s])===8));
-  if(mg&&snap.margin){['left','top','right','bottom'].forEach(s=>mg.dataset[s]=snap.margin[s]);
+  marginDefaultKey=marginAuto&&typeof snap.marginDefaultKey==='string'?snap.marginDefaultKey:null;
+  marginDefaultPending=marginAuto&&!marginDefaultKey;
+  if(mg&&snap.margin){marginSides.forEach(s=>marginMm[s]=parseFloat(snap.margin[s])||0);
     mg.classList.toggle('expanded',!!snap.margin.expanded);
     const lb=mg.querySelector('.margin-link');
     if(lb){lb.classList.toggle('on',!!snap.margin.expanded);lb.setAttribute('aria-expanded',String(!!snap.margin.expanded));}}
+  // 页边距单位/钉住值还原：旧存档无 marginUnit 视为没手动选过，按版面媒介
+  // 默认（电子 px、印刷 mm，syncSizeUnits 里生效），实际毫米不变、只换显示
+  if(snap.marginUnit){marginUnitManual=!!snap.marginUnit.manual;marginUnitWanted=snap.marginUnit.wanted||null;
+    marginUnit=['mm','%','px'].indexOf(snap.marginUnit.unit)>=0?snap.marginUnit.unit:'mm';
+    if(snap.marginUnit.pinned)marginSides.forEach(s=>{const v=parseFloat(snap.marginUnit.pinned[s]);if(isFinite(v))marginPinned[s]=v;});
+    else marginSides.forEach(s=>marginPinned[s]=marginMmToDisplay(marginMm[s],s));
+  }else{marginUnitManual=false;marginUnitWanted=null;marginUnit='mm';
+    marginSides.forEach(s=>marginPinned[s]=marginMm[s]);}
+  marginSyncInputs(true);
   if(typeof snap.article==='string'){$('rd-article').innerHTML=snap.article;
     // 旧存档标题/作者带写死内联间距（.35em/1.2em）：迁到类，间距改跟段间距、标题字号可调
     $('rd-article').querySelectorAll('p:not(.rd-para):not(.rd-title):not(.rd-author)').forEach((p,i)=>{
@@ -12172,8 +12536,32 @@ function rdRestore(snap,applyPreset){
   stage.querySelectorAll('.rd-toolbtn.open').forEach(n=>n.classList.remove('open'));
   if(rdInFull())rdSyncFromTerminal(); // 全屏：版面=终端设备（原定联动）
   else rdApplyLayoutSnapshot(snap.layout); // 字号页：还原自己的版面（旧存档无 layout 时首次取终端）
-  syncSizeUnits(); // 存档单位 px 而终端已是印刷：移除 px 并回 mm，物理字号不变
-  setSizeMM(isFinite(snap.sizeMM)?snap.sizeMM:4.2,'restore');
+  // px 钉住值按实际毫米重算：旧存档 px 按终端换算、新口径按版面设备换算，
+  // 直接沿用旧数字会改实际边距；重算后实际不变、只换显示数字
+  if(marginUnit==='px'&&!rdLayoutPrint())
+    marginSides.forEach(s=>marginPinned[s]=marginMmToDisplay(marginMm[s],s));
+  // 段间距单位/钉住值还原：旧存档无 para 时以隐藏倍数为准（旧 mm/px 只是标签、数字未换算），
+  // 按存档单位重算显示；先定字号再算钉住值，避免按旧字号误钳
+  sizeMM=Math.max(0.1,Math.min(2000,isFinite(snap.sizeMM)?snap.sizeMM:4.2));
+  const savedUnit=(snap.para&&snap.para.unit)||(snap.fields&&snap.fields['rd-para-unit']&&snap.fields['rd-para-unit'].v)||'%';
+  paraUnit=['%','mm','px'].indexOf(savedUnit)>=0?savedUnit:'%';
+  paraUnitManual=!!(snap.para&&snap.para.manual); // 旧存档无标记：没手动选过，syncSizeUnits 按版面媒介默认（电子 px/印刷 mm）
+  if(paraUnit==='px')paraPinned=paraActualMm()/rdLayoutMmPerCssPx(); // 同页边距：按实际量重算，防旧终端口径数字改实际间距
+  else if(snap.para&&isFinite(snap.para.pinned))paraPinned=snap.para.pinned;
+  else if(paraUnit==='mm')paraPinned=paraActualMm();
+  else paraPinned=null;
+  // 字号手动单位标记还原：旧存档无标记视为没手动选过，按版面媒介默认
+  // （电子 px、印刷 pt）。全屏还原时终端身份与快照存的版面身份不同（终端
+  // 在别处变过）同换版面口径：两处字号+页边距统一回默认单位、页边距回
+  // 默认（先 5% 再自适应）；字号页还原不比对（版面独立，终端变更不影响），手动单位照常保留。
+  sizeUnitManual=snap.sizeUnitManual?{bar:!!snap.sizeUnitManual.bar,panel:!!snap.sizeUnitManual.panel}:{bar:false,panel:false};
+  if(rdInFull()&&snap.layoutKey!==rdTerminalKey()){
+    sizeUnitManual={bar:false,panel:false};
+    marginUnitManual=false;marginUnitWanted=null;marginAuto=true;marginDefaultPending=true;marginDefaultKey=null;
+    paraUnitManual=false;
+  }
+  syncSizeUnits(); // 按上口径定单位；存档 px 而版面已是印刷时移除 px（字号回 pt、页边距回 mm），物理量不变
+  setSizeMM(sizeMM,'restore');
 }
 const rdSave=(key,withPreset)=>{try{localStorage.setItem(key,JSON.stringify(rdSnapshot(withPreset)));}catch(e){}};
 const rdLoad=key=>{try{return JSON.parse(localStorage.getItem(key)||'null');}catch(e){return null;}};
@@ -12206,6 +12594,7 @@ rdSyncPresetOptions();
   if(s){$('rd-w').value=Math.round(s.w*10)/10;$('rd-h').value=Math.round(s.h*10)/10;}
 })();
 rdSeedLayoutFromTerminal();              // 首次默认：版面取当前终端设备数据
+syncSizeUnits();                         // 默认单位按版面媒介定（字号电子 px/印刷 pt、页边距电子 px/印刷 mm）
 loadArticle('story');setSizeMM(sizeMM,'init');
 rdFactorySnap=rdSnapshot(true);          // 出厂默认（全屏无存档时用，不继承本页改动）
 const _rdSaved=rdLoad(LS_RD);
