@@ -1453,12 +1453,12 @@
   .sc-row .rpx{color:var(--txt);font-weight:400}
   .sc-row .ang b{color:var(--txt)}
   /* 预览真尺寸：字号不缩小、不封顶；列宽固定，超出部分只在预览格内部滚动，
-     整表不被撑宽、数据列始终可见。最大行高=当前设备分辨率高的 1/2（÷3 太低改 ÷2）：
+     整表不被撑宽、数据列始终可见。最大行高=当前设备分辨率高的 2/3（÷3→÷2→2/3，用户 2026-12-25）：
      行上下内边距共 8px，故预览块（徽标+视窗）封顶
-     calc(var(--true-device-height,100vh)/2 - 8px)，整行不超 1/2；
+     calc(var(--true-device-height,100vh)*2/3 - 8px)，整行不超 2/3；
      不超过完整展示，超过才格内滚动。--true-device-height 由 render
      按当前设备参数写入（逻辑分辨率高÷DPR，取不到 screen.height）。 */
-  .sc-row .prev{font-size:12px;color:#1f2937;line-height:1.15;display:flex;flex-direction:column;gap:3px;min-width:0;padding-left:calc(2em - 3px); /* 2em 内缩抵 prev-inner 防裁 3px，方框起始恰 2em 与表头对齐 */max-height:calc(var(--true-device-height,100vh)/2 - 8px)}
+  .sc-row .prev{font-size:12px;color:#1f2937;line-height:1.15;display:flex;flex-direction:column;gap:3px;min-width:0;padding-left:calc(2em - 3px); /* 2em 内缩抵 prev-inner 防裁 3px，方框起始恰 2em 与表头对齐 */max-height:calc(var(--true-device-height,100vh)*2/3 - 8px)}
   .sc-row .prev .prev-badge{flex:none;align-self:flex-start;margin-left:3px;display:inline-flex;align-items:center;height:16px;font-size:10px;font-weight:400;line-height:1;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:2px;padding:0 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
   /* display:block 去掉行内 strut 撑高；内容四周留 3px 内边距（见 prev-inner），
      否则参照方框贴着滚动视窗左上角，4px 圆角裁切把方框角遮掉（实测 dx=0,dy=0） */
@@ -1470,9 +1470,11 @@
   .sc-row .prev .prev-inner{display:inline-flex;align-items:flex-start;gap:8px;white-space:nowrap;padding:3px}
   /* 真实大小参照方框：边长 = 真实字号 px，与预览文字同为真尺寸、不封顶 */
   .sc-row .prev .gsq{flex:none;display:inline-block;border:1px solid #1f2937;box-sizing:border-box;background:transparent}
-  /* padding-bottom .25em：拉丁 p 下伸部墨迹在 EM 框底之下，不留空间会撑高
-     可滚动区、装得下也出竖滚动条（与组件库 .em-text 同步，v4.11.2） */
-  .sc-row .prev .prev-txt{display:inline-block;white-space:nowrap;line-height:1;padding-bottom:.25em}
+  /* 底部 .25em 下伸墨迹空间只在含下伸字符时留（.has-descender，render
+     按预览文字判定，与组件库 .em-text 同步 v4.15.102）：无下伸不留，
+     否则预留随字号放大、大字号行底部空白与字号成比例（间距有的大有的小） */
+  .sc-row .prev .prev-txt{display:inline-block;white-space:nowrap;line-height:1;overflow:hidden} /* overflow:hidden 收住墨迹界（与库 .em-text 同步 v4.15.104）：墨迹界探出框底约 .06em，不收则装得下也出竖滚动条 */
+  .sc-row .prev .prev-txt.has-descender{padding-bottom:.25em}
   /* EM 框（与组件库 .em-ch/.em-word 同步，v4.11.1）：方块字逐字 1em×1em 方框，
      拉丁整词一个长框（高 1em、宽=自然宽度、自然字距），空格自然宽；
      横线 0.5px、10% 黑；竖线 1px 网格线居中压字界（v4.15.86），相邻中间只一根线、实色防重合加深。 */
@@ -1515,7 +1517,8 @@
   .true-fullscreen-view{flex:1;min-height:0;overflow:auto;padding:16px}
   .true-fullscreen-view .prev-inner{display:inline-flex;align-items:flex-start;gap:8px;white-space:nowrap;padding:3px}
   .true-fullscreen-view .gsq{flex:none;display:inline-block;border:1px solid #1f2937;box-sizing:border-box;background:transparent}
-  .true-fullscreen-view .prev-txt{display:inline-block;white-space:nowrap;line-height:1;padding-bottom:.25em}
+  .true-fullscreen-view .prev-txt{display:inline-block;white-space:nowrap;line-height:1;overflow:hidden} /* 同上收住墨迹界 v4.15.104 */
+  .true-fullscreen-view .prev-txt.has-descender{padding-bottom:.25em}
   .true-fullscreen-view .em-ch,.true-fullscreen-view .em-word{position:relative;z-index:0;display:inline-block;height:1em;line-height:1;vertical-align:baseline;text-align:left;text-indent:0;letter-spacing:0;margin-right:var(--em-gap,0);transform:translateY(var(--em-shift,0))}
   .true-fullscreen-view .em-ch{width:1em}
   .true-fullscreen-view .em-space{display:inline-block;white-space:pre;text-indent:0;letter-spacing:0;margin-right:var(--em-gap,0)}
@@ -2008,7 +2011,7 @@
 
   #bubble-rd-text .rd-preset-btn{width:100%;padding:0}
 </style>
-<style>/* SEE UI v4.15.101 内嵌：单文件预览不加载外部链接；一页只一份 */
+<style>/* SEE UI v4.15.105 内嵌：单文件预览不加载外部链接；一页只一份 */
 /* SEE UI 设计令牌 —— 唯一真源。改颜色/层级只改这里，组件 CSS 不硬编码颜色。
    作用域 .see-ui；宿主可覆盖任意 --see-* 变量换肤。 */
 .see-ui{
@@ -3515,13 +3518,17 @@ a.btn{text-decoration:none}
    整表不撑宽、行高封顶视窗高。参照方块边长=真实字号。内容四周 3px 内边距不可省：
    方块贴滚动视窗角时会被视窗 4px 圆角裁掉角（实测 dx=0,dy=0 缺角）。
    视窗高随内容：装得下无滚动条，整块（徽标+视窗）超当前设备分辨率
-   高的 1/2 才封顶格内滚动（v4.15.51 用户：÷3 太低改 ÷2）。设备分辨率高（CSS px）由宿主设
+   高的 2/3 才封顶格内滚动（v4.15.51 ÷3 改 ÷2；v4.15.103 用户改 2/3）。设备分辨率高（CSS px）由宿主设
    --true-device-height（如逻辑分辨率高÷DPR），未设兜底 100vh。
-   关键是 .em-text
-   底部留 .25em descender 空间——拉丁 p 等下伸部墨迹在 EM 框底之下（实测溢出约
-   .14–.22em），不留则可滚动区被墨迹撑高、装得下也出竖滚动条（字阶页实查）。
-   inner 顶对齐：参照方块顶与 EM 框顶齐平，descender 空间只在文字下方。 */
-.true-preview{display:flex;flex-direction:column;gap:3px;min-width:0;max-height:calc(var(--true-device-height,100vh)/2);color:var(--see-ink);line-height:1.15}
+   .em-text 底部 descender 空间只在文字含下伸字符（p 等）时留 .25em
+   （.has-descender，emAlign 按文字判定，v4.15.102）：下伸墨迹在 EM 框底
+   之下（实测溢出约 .14–.22em），不留则可滚动区被墨迹撑高、装得下也出
+   竖滚动条；无下伸字符（纯中文等）不留，否则预留随字号放大、大字号行
+   底部多出一截与字号成比例的空白（用户 2026-12-25 截图：间距有的大有
+   的小）。无下伸时字形墨迹界仍探出框底约 .06em，由 .em-text
+   overflow:hidden 收住（v4.15.104），不靠预留空间。inner 顶对齐：
+   参照方块顶与 EM 框顶齐平。 */
+.true-preview{display:flex;flex-direction:column;gap:3px;min-width:0;max-height:calc(var(--true-device-height,100vh)*2/3);color:var(--see-ink);line-height:1.15}
 .true-preview-badge{flex:none;align-self:flex-start;display:inline-flex;align-items:center;height:16px;font-size:10px;font-weight:400;line-height:1;color:var(--see-muted);background:var(--see-surface-subtle);border:1px solid var(--see-line);border-radius:2px;padding:0 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .true-preview-view{display:block;min-width:0;min-height:0;max-width:100%;overflow:auto;scrollbar-width:thin;border-radius:4px}
 .true-preview-view:focus-visible{outline:2px solid var(--see-blue);outline-offset:-2px}
@@ -3577,7 +3584,8 @@ a.btn{text-decoration:none}
 .preview-pop-row+.preview-pop-row{margin-top:10px}
 .preview-pop-row>:is(.field,.addon,.field-with-preset){width:100%;font-weight:400}
 .preview-pop-actions{display:flex;justify-content:flex-end;margin-top:10px}
-.em-text{display:inline-block;white-space:nowrap;line-height:1;padding-bottom:.25em;font-family:var(--preview-font,inherit);font-weight:var(--preview-weight,400)}
+.em-text{display:inline-block;white-space:nowrap;line-height:1;overflow:hidden;font-family:var(--preview-font,inherit);font-weight:var(--preview-weight,400)} /* overflow:hidden 收住字形墨迹界：墨迹界探出 EM 框底约 .06em（随字号放大），不收则可滚动区被撑高、装得下也出竖滚动条（v4.15.104，用户截图问能完全显示为什么还有上下滚动条）；可见字形在框内不裁，下伸尾巴靠 .has-descender 的 .25em 内边距在框内 */
+.em-text.has-descender{padding-bottom:.25em} /* 含下伸字符才留墨迹空间，见上方真尺寸预览注 */
 /* EM 框：方块字逐字 1em×1em 方框（.em-ch），拉丁等非方块字整词一个长框
    （.em-word，高 1em、宽=自然宽度、自然字距），空格自然宽（.em-space）。
    横线恒定 0.5px、10% 黑，不随字号放大。0.5px border 会被浏览器计算成 1px，
@@ -5561,7 +5569,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 </div>
 
 <script>
-/* SEE UI v4.15.101 — generated by scripts/build.mjs, do not edit */
+/* SEE UI v4.15.105 — generated by scripts/build.mjs, do not edit */
 /* SEE UI 行为脚本：图标/字段/选择等。演示区初始化在宿主页面自动跳过（按元素存在守卫）。 */
 /* IIFE 包裹：内部声明不进全局，只暴露 window.SeeUI 一个命名空间，
    避免与宿主同名函数/变量冲突（旧 window.SEE_UI 双命名空间已删，无引用）。 */
@@ -5919,9 +5927,14 @@ function emShift(fontFamily,fontWeight){
 }
 /* 给 .em-text 容器写入 --em-shift（按其计算字体/字重）；纯拉丁文本
    不校正（拉丁字形本就坐在基线上，EM 框只是参照）。宿主动态换字体/
-   文字后重调；init 自动处理页面已有 .em-text。 */
+   文字后重调；init 自动处理页面已有 .em-text。
+   含下伸字符（g/j/p/q/y/Q 及 ,;()[]{}_ 等墨迹探到基线下的）才加
+   .has-descender 留 .25em 底部空间（v4.15.102）；无下伸不留，免得
+   预留随字号放大、大字号行底部空白与字号成比例。 */
+const EM_DESCENDER=/[gjpqyQ,;()\[\]{}_]/;
 function emAlign(el){
   if(!el||!el.style||typeof el.style.setProperty!=='function')return;
+  if(el.classList)el.classList.toggle('has-descender',EM_DESCENDER.test(el.textContent||''));
   if(!/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(el.textContent||'')){
     el.style.removeProperty('--em-shift');return;
   }
@@ -7667,7 +7680,7 @@ function destroySeeUI(root){
   }
   return n;
 }
-window.SeeUI = {init:initSeeUI, destroy:destroySeeUI, version:'4.15.101', iconSVG, icons:ICONS, iconWeights:ICON_WEIGHTS, iconGlyphStrokes:ICON_GLYPH_STROKES, fieldHTML, selectHTML, labeledHTML, emTextHTML, emAlign, emShift, setLocked:setFieldLocked, dragValue:bindDragValue, inputSelection:bindInputSelection, lengthUnitGroups:LENGTH_UNIT_GROUPS, physHeightUnit, trueFullscreen:openTrueFullscreen, marginHTML,
+window.SeeUI = {init:initSeeUI, destroy:destroySeeUI, version:'4.15.105', iconSVG, icons:ICONS, iconWeights:ICON_WEIGHTS, iconGlyphStrokes:ICON_GLYPH_STROKES, fieldHTML, selectHTML, labeledHTML, emTextHTML, emAlign, emShift, setLocked:setFieldLocked, dragValue:bindDragValue, inputSelection:bindInputSelection, lengthUnitGroups:LENGTH_UNIT_GROUPS, physHeightUnit, trueFullscreen:openTrueFullscreen, marginHTML,
   color:{parse:parseColor,hsvToRgb,rgbToHsv,rgbToHsl,hslToRgb,rgbToHex}};
 if(document.readyState === 'loading')
   document.addEventListener('DOMContentLoaded', ()=>initSeeUI());
@@ -10561,7 +10574,6 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       try{localStorage.setItem(LS_PREVDEV,previewDevId);}catch(e){}}
     const previewScale=prevDev?(groupDistCm(prevDev)/appDistCm):1;
     const prevDevName=prevDev?deviceName(prevDev):'无';
-    const prevDevCssName=prevDev?(prevDev.builtin==='terminal'?'终端':prevDevName+' '):'终端';
     const prevDevMmPerCss=prevDev?groupScreen(prevDev).mmPerCssPx:dev.mmPerCssPx;
     const screenMmPx=screenMmPerCssPx();
 
@@ -10576,7 +10588,6 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     // 上限：电子媒介按终端设备逻辑分辨率短边（shortPx，如 MacBook Pro 2017 的 1800px），
     //       实际字号 @DPR 物理像素不得超过它；印刷媒介无像素概念，按纸张物理短边(shortMM)截止。
     const dpr=dev.dpr||1;
-    const CAP_RATIO=0.9; // 上限行 = 终端设备短边 × 90%（原为 100% 即 shortPx）
     const rows=[];
     // 齐奏 1:1（r=1）时字高不随层级变化，只输出基准行（否则会生成 300 行相同的行）
     if(r<=1.0001){
@@ -10588,11 +10599,11 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const ang=2*Math.atan(h/(2*appDmm))/radPerArcmin;   // 终端设备距离处的张角
       const px=h/dev.mmPerCssPx;                          // CSS 字号 = @1x 一倍图
       const rpx=px*dpr;                                   // 实际字号 = 物理像素
-      const capLimit=dev.shortPx*CAP_RATIO; // 终端设备短边的 90%（@DPR 物理像素）
-      const capMM=dev.shortMM*CAP_RATIO;    // 纸张短边的 90%（印刷媒介 / 无逻辑分辨率时的回退）
+      const capLimit=dev.shortPx; // 终端设备短边本身（@DPR 物理像素）
+      const capMM=dev.shortMM;    // 纸张短边本身（印刷媒介 / 无逻辑分辨率时的回退）
       const over=isPrint ? h>capMM : (dev.shortPx>0 ? rpx>capLimit : h>capMM);
       if(over && n>0){
-        // 追加「上限行」：字号恰好等于短边的 90%（电子=终端短边 / 印刷=纸张短边），作为表格最后一行
+        // 追加「上限行」：字号恰好等于短边本身（电子=终端短边 / 印刷=纸张短边），作为表格最后一行
         const capH=isPrint ? capMM : (dev.shortPx>0 ? capLimit*dev.mmPerCssPx/dpr : capMM);
         const capPx=capH/dev.mmPerCssPx,capRpx=capPx*dpr;
         const capAng=2*Math.atan(capH/(2*appDmm))/radPerArcmin;
@@ -10719,7 +10730,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(scaleWrap)scaleWrap.style.setProperty('--sc-minw',scMinwStr);
     if(head)head.querySelectorAll('.sc-head-groups,.sc-head-cols').forEach(el=>el.style.gridTemplateColumns=gridCols);
     scaleEl.style.setProperty('--sc-cols',gridCols);
-    scaleEl.style.setProperty('--true-device-height',currentDeviceCssHeight()+'px'); // 最大行高=设备分辨率高/2
+    scaleEl.style.setProperty('--true-device-height',currentDeviceCssHeight()+'px'); // 最大行高=当前设备分辨率高×2/3
     // EM 框分词（与组件库 SeeUI.emTextHTML 同步 v4.15.86）：
     // 方块字逐字 1em 方框，拉丁整词长框自然字距，空格自然宽，字间只一根1px线压字界
     const emTextHTML=text=>{
@@ -10747,7 +10758,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     scaleEl.innerHTML=rows.map(x=>{
       const mul=x.mul;
       const truePx=x.h*previewScale/screenMmPx;
-      const physMm=x.h*previewScale; // 方框实际边长=所选预览设备距离下的物理字高
+      const physMm=x.h*previewScale; // 字框边长=所选预览设备距离下的物理字高
       const physW=physMm.toFixed(2);
       const prevTitle='真实预览字号 '+truePx.toFixed(1)+'px（物理 '+physW+' mm ÷ 当前屏幕 '+screenMmPx.toFixed(4)+' mm/px）'
         +'，按'+prevDevName+'距离 '+(prevDev?fmt(groupDistCm(prevDev)*10):'—')+'mm 的物理字高 1:1'
@@ -10755,10 +10766,11 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const preview=prevText.trim()||'示例';
       // EM 框与组件库 SeeUI.emTextHTML 同步（v4.11.1）：中文逐字方框、英文整词长框、空格自然宽
       const previewHtml=emTextHTML(preview);
-      // 每行都加真实徽标+全屏预览钮（小字也有，用户 2026-12-22）；超设备分辨率高1/2才提示格内滚动
-      const rowOverCap=(1.25*truePx+33)>currentDeviceCssHeight()/2;
+      // 每行都加真实徽标+全屏预览钮（小字也有，用户 2026-12-22）；超当前设备分辨率高2/3才提示格内滚动
+      const prevHasDesc=/[gjpqyQ,;()\[\]{}_]/.test(preview); // 含下伸字符才留 .25em 底部墨迹空间（库 .em-text.has-descender 同口径）
+      const rowOverCap=(((prevHasDesc?1.25:1)*truePx)+33)>currentDeviceCssHeight()*2/3;
       const prevIsPrint=!!(prevDev&&groupScreen(prevDev)&&groupScreen(prevDev).mode==='print');
-      const badgeText='方框边长 = '+physW+' mm = '+(physMm*PT_PER_MM).toFixed(2)+' pt'+(prevIsPrint?'':' = '+prevDevCssName+'CSS '+(physMm/prevDevMmPerCss).toFixed(1)+'px')+(rowOverCap?' · 格内滚动':'');
+      const badgeText='字框 = '+physW+' mm = '+(physMm*PT_PER_MM).toFixed(2)+' pt'+(prevIsPrint?'':' = '+(physMm/prevDevMmPerCss).toFixed(1)+'px(CSS)')+(rowOverCap?' · 格内滚动':'');
       const capBadge='<span class="prev-head"><span class="prev-badge">'+badgeText+'</span><button type="button" class="prev-full-btn" data-prev-full data-ms-n="'+x.n+'" title="全屏文章预览（预览设备：'+esc(prevDevName)+'版面，底部选 ms 级）">'+((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('maximize',{size:16,weight:400}):'')+'全屏预览</button></span>';
       const gs=truePx.toFixed(1)+'px';
       const gsq='<span class="gsq" style="width:'+gs+';height:'+gs+'" title="真实大小参照方框：边长 '+gs+' = 真实字号（物理 '+physW+' mm ÷ 当前屏幕 '+screenMmPx.toFixed(4)+' mm/px）"></span>';
@@ -10783,7 +10795,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         '<span class="mul fix-cell" style="--fix-left:76px">×'+mul.toFixed(3)+'</span>'+
         '<span class="ang fix-cell fix-l-last" style="--fix-left:148px"><b>'+x.ang.toFixed(1)+'′</b></span>'+
         devCells+(emptyAll?'<span class="emptygrp-cell"></span>':'')+
-        '<span class="prev" title="'+prevTitle+'">'+capBadge+'<span class="prev-view" tabindex="0" aria-label="预览真尺寸 '+truePx.toFixed(1)+'px，'+badgeText+'，可在格内滚动"><span class="prev-inner">'+gsq+'<span class="prev-txt" role="img" aria-label="'+esc(preview)+'，中文逐字 EM 方框" style="font-size:'+truePx.toFixed(1)+'px;font-family:'+prevFont+';font-weight:'+prevWeight+';--em-shift:'+emShift.toFixed(4)+'em">'+previewHtml+'</span></span></span></span>'+
+        '<span class="prev" title="'+prevTitle+'">'+capBadge+'<span class="prev-view" tabindex="0" aria-label="预览真尺寸 '+truePx.toFixed(1)+'px，'+badgeText+'，可在格内滚动"><span class="prev-inner">'+gsq+'<span class="prev-txt'+(prevHasDesc?' has-descender':'')+'" role="img" aria-label="'+esc(preview)+'，中文逐字 EM 方框" style="font-size:'+truePx.toFixed(1)+'px;font-family:'+prevFont+';font-weight:'+prevWeight+';--em-shift:'+emShift.toFixed(4)+'em">'+previewHtml+'</span></span></span></span>'+
         '<span class="density"><span class="info-tip" tabindex="0" aria-label="信息密度 '+densTotal+'，宽可容纳 '+densCols+' 个字，高可容纳 '+densRows+' 个字">'+densTotal.toLocaleString('en-US')+'<span class="tb">'+densTip+'</span></span></span>'+
       '</div>';
     }).join('');
