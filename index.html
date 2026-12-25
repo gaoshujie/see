@@ -1309,25 +1309,30 @@
     font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden}
   .sc-head-groups .hg-name i{width:8px;height:8px;border-radius:50%;flex:none}
   .sc-head-groups .hg-name small{font-size:12px;font-weight:500;opacity:.75}
-  /* 组头设备信息（库 .tbl-group-model/.tbl-group-tag/.tbl-group-meta v4.15.21 同步）：
-     无圆点两行——第一行型号+线形小标签（当前/终端设备），第二行分辨率|尺寸（分隔线代逗号） */
-  .sc-head-groups .hg-model{flex:0 1 auto;font-size:12px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .sc-head-groups .hg-tag{flex:none;padding:0 5px;border:1px solid currentColor;border-radius:4px;background:transparent;font-size:12px;font-weight:600;line-height:16px}
-  /* 组头可点击选择（库 .tbl-group-pick v4.15.22 同步）：两行整块按钮热区
-     （型号行+分辨率行，箭头右侧垂直居中两行），点击弹框选设备；悬停两行同时灰底 */
-  .sc-head-groups .hg-pick{position:relative;display:grid;grid-template-columns:minmax(0,max-content) auto;justify-content:start;align-items:center;column-gap:6px;row-gap:1px;flex:1 1 100%;min-width:0;margin:-2px -5px;padding:2px 23px 2px 5px;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .12s}
+  /* 组头设备信息（库 .tbl-group-model/.tbl-group-tag/.tbl-group-meta v4.15.99 同步）：
+     无圆点两行——第一行型号独占整行，第二行头一个位置线形小标签
+     （当前/终端设备），其后分辨率|尺寸（分隔线代逗号，标签间隙 6） */
+  .sc-head-groups .hg-model{grid-area:model;flex:0 1 auto;font-size:12px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .sc-head-groups .hg-tag{grid-area:tag;flex:none;margin-right:6px;padding:0 5px;border:1px solid currentColor;border-radius:4px;background:transparent;font-size:12px;font-weight:600;line-height:16px}
+  /* 组头可点击编辑（库 .tbl-group-pick v4.15.99 同步）：两行整块按钮热区
+     （型号行+标签/分辨率行），默认无下拉箭头且不预留图标位（右
+     padding 与左同为 5，型号整宽）；悬停/聚焦/展开右 padding 扩到
+     27 给编辑图标让位（16×16，right:5，图标距块右缘 8），点击弹框
+     编辑/选择设备；悬停两行灰底 */
+  .sc-head-groups .hg-pick{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"model model" "tag meta";justify-content:start;align-items:center;column-gap:0;row-gap:1px;flex:1 1 100%;min-width:0;margin:-2px -5px;padding:2px 5px;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .12s,padding-right .12s}
+  .sc-head-groups .hg-pick:hover,.sc-head-groups .hg-pick:focus-visible,.sc-head-groups .hg-pick[aria-expanded="true"]{padding-right:27px}
   .sc-head-groups .hg-pick:hover,.sc-head-groups .hg-pick[aria-expanded="true"]{background:var(--hg-pick-hover,#eef1f6)}
   .sc-head-groups .hg-pick:focus-visible{outline:2px solid currentColor;outline-offset:1px}
-  .sc-head-groups .hg-chev{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:inline-flex}
-  .sc-head-groups .hg-chev .ic,.sc-head-groups .hg-chev svg{width:12px;height:12px;display:block;opacity:.65;transition:transform .12s}
-  .sc-head-groups .hg-pick[aria-expanded="true"] .hg-chev{transform:translateY(-50%) rotate(180deg)}
+  .sc-head-groups .hg-edit{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:inline-flex;opacity:0;transition:opacity .12s .05s}
+  .sc-head-groups .hg-edit .ic,.sc-head-groups .hg-edit svg{width:16px;height:16px;display:block}
+  .sc-head-groups .hg-pick:hover .hg-edit,.sc-head-groups .hg-pick:focus-visible .hg-edit,.sc-head-groups .hg-pick[aria-expanded="true"] .hg-edit{opacity:.75}
   /* 指标列文字光学居中起始（库 .tbl-col-center 同步）：数据左对齐，
      起始位=列宽一半再往左移 2em；整表文字统一 12px，列名/数值
      同字号同起始，88 列宽起始 44−24=20。三列列宽统一 88
      （库 --see-tbl-metric-col，物理/CSS/实际、印刷 pt 同列），
      首列不另加宽；设备块占满两整列 180、块内 6/8 */
   .sc-head-cols .hg-dev,#sc-scale .sc-row .mm,#sc-scale .sc-row .px,#sc-scale .sc-row .rpx,#sc-scale .sc-row .pt{padding-left:calc(50% - 2*12px);text-align:left}
-  .sc-head-groups .hg-meta{display:flex;align-items:center;grid-column:1/-1;min-width:0;font-size:12px;font-weight:500;opacity:.78;
+  .sc-head-groups .hg-meta{grid-area:meta;display:flex;align-items:center;min-height:18px;min-width:0;font-size:12px;font-weight:500;opacity:.78;
     font-variant-numeric:tabular-nums;overflow:hidden;white-space:nowrap}
   /* 分隔线代逗号（库 .tbl-group-sep 同步）：1px 竖线、高=该行文字 0.8em、距左右文字各 4px */
   .sc-head-groups .hg-sep{flex:none;width:1px;height:.8em;margin:0 4px;background:currentColor;opacity:.5}
@@ -1390,17 +1395,20 @@
   .sc-scale-head .hg-dev .hd-val{color:#334155}
   /* 实时预览：自定义下拉（文字 + 三角），整块可点，左对齐 */
   .sc-scale-head .hg-prev{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding-left:2em} /* 预览列左内缩 2em（库 .tbl-col-inset 同步），与示例同起始 */
-  .sc-scale-head .em-toggle{margin-left:auto;flex:none}
-  /* 预览控制（库 .preview-controls 同步 v4.15.42：示例文字确定后生效、开关间距4、弹框不加粗）：列末尾顺序先预览字框开关（无外框）再「字体设置」再「预览文字设置」，两钮小号线框在列最右侧 */
-  .preview-controls{display:inline-flex;align-items:center;gap:8px;min-width:0}
+  .sc-scale-head .prev-dev-sel{flex:none}
+  .prev-dev-name{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+  .prev-dev-sel .prev-menu{left:0;right:auto;min-width:220px}
+  .prev-dev-opt{gap:8px}
+  .prev-dev-opt .pd-dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .prev-dev-opt .pd-meta{margin-left:auto;color:#94a3b8;font-size:11px;font-weight:400}
+  /* 预览控制（库 .preview-controls 同步 v4.15.96：示例文字确定后生效、推荐旁侧下拉填回、em框开关入弹框）：列头「预览：设备名」下拉选预览设备，列末尾统一「预览设置」一钮（字体/字重/示例文字/em框同一弹框），蓝色文字按钮（库 .btn.text，v4.15.101：无框无底、蓝字、悬停浅蓝底框）在列最右侧 */
+  .preview-controls{display:inline-flex;align-items:center;gap:8px;min-width:0;margin-left:auto}
   .preview-controls .btn{font-size:12px}
   .preview-controls .pop{left:auto;right:0;width:248px}
   .preview-pop-row{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:400;color:var(--txt)}
   .preview-pop-row+.preview-pop-row{margin-top:10px}
-  .preview-pop-row .addon{width:100%;font-weight:400}
+  .preview-pop-row>:is(.addon,.field-with-preset){width:100%;font-weight:400}
   .preview-pop-actions{display:flex;justify-content:flex-end;margin-top:10px}
-  /* EM 框开关关：只隐框，文字/参照方块/真尺寸不变 */
-  #sc-scale.em-off .prev .em-ch::before,#sc-scale.em-off .prev .em-word::before{display:none}
   .prev-sel{position:relative;display:inline-flex}
   /* 预览菜单同库 .menu 数值（浅色/悬停灰/选中蓝浅底），定位由页面承接 */
   .prev-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:95;background:#fff;border:1px solid #e2e6ee;border-radius:8px;box-shadow:0 8px 24px rgba(17,24,39,.12);padding:4px;min-width:132px}
@@ -1411,7 +1419,7 @@
   /* 操作指示：空心线性下拉箭头（全站图标统一） */
   .tri-box{display:inline-flex;align-items:center;justify-content:center;flex:none}
   .tri-box .ic,.tri-box svg{width:12px;height:12px;display:block;color:#6b7280;transition:color .12s,transform .12s}
-  /* 表头下拉入口统一形式（比例 / 当前设备距离 / 终端设备距离 / 等尺寸预览，同一套）：
+  /* 表头下拉入口统一形式（比例 / 当前设备距离 / 终端设备距离 / 预览，同一套）：
      默认纯文字+灰色下拉箭头；悬停/展开/键盘聚焦显示灰底圆角 pill、箭头变蓝；展开时箭头翻转。
      距离曾单独用白底悬停（旧分组框时代），双行表头后底色已是白色，白底等于没有悬停效果——删特例，四处一致。 */
   .sc-th-btn,.prev-sel-btn{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:6px;padding:3px 7px;margin:-3px -7px;background:transparent;color:var(--txt);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .12s}
@@ -1608,7 +1616,7 @@
   .h-dist .dist-inline{display:inline-flex;align-items:center;gap:2px}
   .h-dist .dist-unit{font-size:9px;color:var(--muted)}
   /* 设备设置面板 */
-  .sc-devset-pop{position:fixed;z-index:96;top:0;left:0;width:376px;max-width:calc(100vw - 24px);background:#fff;border:1px solid #e2e6ee;border-radius:8px;box-shadow:0 8px 24px rgba(17,24,39,.12);padding:12px 13px 13px}
+  .sc-devset-pop{position:fixed;z-index:96;top:0;left:0;width:376px;max-width:calc(100vw - 24px);max-height:calc(100vh - 72px);overflow-y:auto;background:#fff;border:1px solid #e2e6ee;border-radius:8px;box-shadow:0 8px 24px rgba(17,24,39,.12);padding:12px 13px 13px}
   .sc-devset-pop[hidden]{display:none}
   /* 表头设备选择弹框：锚定设备块下方；当前/终端借用右上角设备面板
      （预设+自定义参数全套，同一节点搬入搬回），自定义组在此生成表单 */
@@ -1638,7 +1646,7 @@
   .ds-del:hover{background:#fee2e2;color:#dc2626}
   .ds-del:disabled{opacity:.28;cursor:not-allowed;background:transparent;color:#94a3b8}
   /* 列显隐浮层 */
-  .sc-col-pop{position:fixed;z-index:99;top:0;left:0;width:150px;background:#fff;border:1px solid #e2e6ee;border-radius:8px;padding:9px 10px;box-shadow:0 8px 24px rgba(17,24,39,.12)}
+  .sc-col-pop{position:fixed;z-index:99;top:0;left:0;width:150px;max-height:calc(100vh - 72px);overflow-y:auto;background:#fff;border:1px solid #e2e6ee;border-radius:8px;padding:9px 10px;box-shadow:0 8px 24px rgba(17,24,39,.12)}
   .sc-col-pop[hidden]{display:none}
   .sc-col-pop-t{font-size:11px;font-weight:700;color:var(--txt);margin-bottom:6px}
   .sc-col-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--txt);padding:3px 0;cursor:pointer}
@@ -1653,8 +1661,8 @@
   .sc-devset-add button .ic{width:13px;height:13px;display:block;filter:brightness(0) invert(1)}
   .sc-devset-add button:hover{filter:brightness(1.06)}
   .sc-devset-add button#sc-devset-add-btn{width:100%;height:31px}
-  /* 添加设备二级弹窗 */
-  .sc-devadd-pop{position:fixed;z-index:100;top:0;left:0;width:330px;max-width:calc(100vw - 24px);background:#fff;border:1px solid #e2e6ee;border-radius:8px;box-shadow:0 8px 24px rgba(17,24,39,.12);padding:13px 14px 14px}
+  /* 添加设备二级弹窗：从表格设备组面板左侧弹出（顶对齐），不再向下叠出视口 */
+  .sc-devadd-pop{position:fixed;z-index:100;top:0;left:0;width:330px;max-width:calc(100vw - 24px);max-height:calc(100vh - 72px);overflow-y:auto;background:#fff;border:1px solid #e2e6ee;border-radius:8px;box-shadow:0 8px 24px rgba(17,24,39,.12);padding:13px 14px 14px}
   .sc-devadd-pop[hidden]{display:none}
   .da-tabs{display:flex;gap:4px;margin:9px 0 10px;border-bottom:1px solid var(--line)}
   .da-tab{border:0;background:transparent;color:var(--muted);font:inherit;font-size:11px;font-weight:600;padding:6px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -1662,6 +1670,8 @@
   .da-tab.on{color:var(--accent);border-bottom-color:var(--accent)}
   .da-pane{display:flex;flex-direction:column;gap:8px}
   .da-pane[hidden]{display:none}
+  .da-subpane{display:flex;flex-direction:column;gap:8px}
+  .da-subpane[hidden]{display:none}
   .da-field{display:flex;flex-direction:column;gap:3px}
   .da-field>span{font-size:10px;color:var(--muted)}
   /* 添加设备表单调用库 .addon 中号（数值带前置图标拖动） */
@@ -1998,7 +2008,7 @@
 
   #bubble-rd-text .rd-preset-btn{width:100%;padding:0}
 </style>
-<style>/* SEE UI v4.15.94 内嵌：单文件预览不加载外部链接；一页只一份 */
+<style>/* SEE UI v4.15.101 内嵌：单文件预览不加载外部链接；一页只一份 */
 /* SEE UI 设计令牌 —— 唯一真源。改颜色/层级只改这里，组件 CSS 不硬编码颜色。
    作用域 .see-ui；宿主可覆盖任意 --see-* 变量换肤。 */
 .see-ui{
@@ -2977,8 +2987,8 @@ a.btn{text-decoration:none}
 .btn.white-shadow.secondary:disabled{background:var(--see-surface);border-color:transparent;box-shadow:none;color:var(--see-disabled-text)}
 .btn-group .btn.white-shadow{box-shadow:none}
 /* 文字按钮 */
-.btn.text{color:var(--see-blue);padding:0 6px}
-.btn.text:hover:not(:disabled):not(.loading){background:color-mix(in srgb,var(--see-blue) 8%,transparent)}
+.btn.text{color:var(--see-blue);padding:0 6px;border-color:transparent} /* 文字按钮无框：边框恒透明，宿主旧 .btn:hover 蓝边不得漏入，悬停只出浅蓝底框 */
+.btn.text:hover:not(:disabled):not(.loading){background:color-mix(in srgb,var(--see-blue) 8%,transparent);border-color:transparent}
 .btn.text:active:not(:disabled):not(.loading){background:color-mix(in srgb,var(--see-blue) 14%,transparent)}
 .btn.text.neutral{color:var(--see-muted)}
 .btn.text.neutral:hover:not(:disabled):not(.loading){color:var(--see-ink);background:color-mix(in srgb,var(--see-muted) 10%,transparent)}
@@ -3447,30 +3457,41 @@ a.btn{text-decoration:none}
 .tbl-group-name{display:flex;align-items:center;flex-wrap:wrap;column-gap:6px;row-gap:1px;min-width:0;padding:var(--see-space-sm) var(--see-space-md);border-radius:7px;font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;color:var(--see-ink-soft)}
 .tbl-group-name i{width:8px;height:8px;border-radius:50%;flex:none}
 .tbl-group-name small{font-size:12px;font-weight:500;color:var(--see-muted)}
-/* 组头设备信息（字阶页 2026-12-22）：无圆点，两行——第一行型号+线形小标签
-   （当前设备/终端设备，描边随组色），第二行分辨率|尺寸（分隔线
-   .tbl-group-sep：1px 竖线、高=该行文字 0.8em、距左右文字各 4px，
-   不用逗号，用户 2026-12-22 截图）。不挤压列宽；型号过长省略、
+/* 组头设备信息（字阶页 2026-12-22，v4.15.99 标签下移）：无圆点，
+   两行——第一行型号独占整行（尽量完整显示），第二行头一个位置放
+   线形小标签（当前设备/终端设备，描边随组色），其后分辨率|尺寸
+   （分隔线 .tbl-group-sep：1px 竖线、高=该行文字 0.8em、距左右
+   文字各 4px，不用逗号，用户 2026-12-22 截图；标签与分辨率间隙
+   6）。自加设备无标签，分辨率从第二行头开始。meta 最小高 18
+   （=标签高）使有/无标签组头等高。不挤压列宽；型号过长省略、
    完整信息宿主放 title。 */
-.tbl-group-name .tbl-group-model{flex:0 1 auto;font-size:12px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.tbl-group-name .tbl-group-tag{flex:none;padding:0 5px;border:1px solid currentColor;border-radius:4px;background:transparent;font-size:12px;font-weight:600;line-height:16px}
-.tbl-group-name .tbl-group-meta{display:flex;align-items:center;grid-column:1/-1;min-width:0;font-size:12px;font-weight:500;color:var(--see-muted);font-variant-numeric:tabular-nums;overflow:hidden;white-space:nowrap}
+.tbl-group-name .tbl-group-model{grid-area:model;flex:0 1 auto;font-size:12px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tbl-group-name .tbl-group-tag{grid-area:tag;flex:none;margin-right:6px;padding:0 5px;border:1px solid currentColor;border-radius:4px;background:transparent;font-size:12px;font-weight:600;line-height:16px}
+.tbl-group-name .tbl-group-meta{grid-area:meta;display:flex;align-items:center;min-height:18px;min-width:0;font-size:12px;font-weight:500;color:var(--see-muted);font-variant-numeric:tabular-nums;overflow:hidden;white-space:nowrap}
 .tbl-group-name .tbl-group-sep{flex:none;width:1px;height:.8em;margin:0 4px;background:currentColor;opacity:.5}
-/* 组头可点击选择（字阶页 2026-12-22）：两行（型号行+分辨率行）整块
-   是按钮热区，点击弹框选设备，免去右上角找入口；悬停/展开两行同时
-   灰底 pill（同 .th-btn，用户：只上一行太小）。下拉箭头在热区右侧
-   垂直居中两行（absolute top:50%），右 padding 预留箭头位防文字压箭头，
-   grid 两列（型号 minmax(0,max-content) 截断、标签 auto）防标签被挤下行；
+/* 组头可点击编辑（字阶页 2026-12-22，v4.15.97 改入口图标，
+   v4.15.98 默认不预留图标位，v4.15.99 标签移第二行头）：两行
+   （型号行+分辨率行）整块是按钮热区，点击弹框编辑/选择设备，免去
+   右上角找入口；悬停/展开两行同时灰底 pill（同 .th-btn，用户：
+   只上一行太小）。默认不显示下拉箭头，悬停/键盘聚焦/展开时在热区
+   右侧垂直居中两行显示编辑图标（iconSVG('edit') 16×16，absolute
+   top:50%，right:5）。默认图标隐藏且不预留位：右 padding 与左同为
+   5，型号独占第一行整宽尽量完整；悬停/聚焦/展开时右 padding 扩到
+   27=5+16+6 给图标让位（padding 过渡，型号/meta 相应截断），
+   图标距块右缘 8。
+   grid 区域 "model model" / "tag meta"（标签列 auto、meta 列
+   minmax(0,1fr) 截断；无标签时标签列宽 0，meta 仍从行头开始）；
    有色浅底宿主经 --see-group-pick-hover 传同色深一档（颜色规范），
    不传则中性灰底；
    负 margin 抵消 padding，文字位置不跳。弹框内容与选择逻辑由宿主
    承接（复用现有设备面板），库只给入口形式。 */
-.tbl-group-name .tbl-group-pick{position:relative;display:grid;grid-template-columns:minmax(0,max-content) auto;justify-content:start;align-items:center;column-gap:6px;row-gap:1px;flex:1 1 100%;min-width:0;margin:-2px -5px;padding:2px 17px 2px 5px;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .12s}
+.tbl-group-name .tbl-group-pick{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"model model" "tag meta";justify-content:start;align-items:center;column-gap:0;row-gap:1px;flex:1 1 100%;min-width:0;margin:-2px -5px;padding:2px 5px;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .12s,padding-right .12s}
+.tbl-group-name .tbl-group-pick:hover,.tbl-group-name .tbl-group-pick:focus-visible,.tbl-group-name .tbl-group-pick[aria-expanded="true"]{padding-right:27px}
 .tbl-group-name .tbl-group-pick:hover,.tbl-group-name .tbl-group-pick[aria-expanded="true"]{background:var(--see-group-pick-hover,var(--see-surface-muted))}
 .tbl-group-name .tbl-group-pick:focus-visible{outline:2px solid currentColor;outline-offset:1px}
-.tbl-group-name .tbl-group-chev{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:inline-flex}
-.tbl-group-name .tbl-group-chev .ic,.tbl-group-name .tbl-group-chev svg{width:6px!important;height:12px!important;display:block;opacity:.65;transition:transform .12s}
-.tbl-group-name .tbl-group-pick[aria-expanded="true"] .tbl-group-chev{transform:translateY(-50%) rotate(180deg)}
+.tbl-group-name .tbl-group-edit{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:inline-flex;opacity:0;transition:opacity .12s .05s}
+.tbl-group-name .tbl-group-edit .ic,.tbl-group-name .tbl-group-edit svg{width:16px!important;height:16px!important;display:block}
+.tbl-group-name .tbl-group-pick:hover .tbl-group-edit,.tbl-group-name .tbl-group-pick:focus-visible .tbl-group-edit,.tbl-group-name .tbl-group-pick[aria-expanded="true"] .tbl-group-edit{opacity:.75}
 /* 组头块占满本组两整列（grid-column:span 2，左右边压两列外边，
    禁止 margin-left 内缩——2026-12-22 实查块只占一列多）。块内
    内边距按间距规范紧凑容器档：上下 --see-space-sm(6)、左右
@@ -3536,10 +3557,13 @@ a.btn{text-decoration:none}
 .switch-btn:hover:not(:disabled) .switch{background:var(--see-border-hover)}
 .switch-btn.on:hover:not(:disabled) .switch{background:var(--see-accent-bg-hover)}
 /* 预览控制（v4.15.38，v4.15.39 改小按钮+弹框不常驻占地，v4.15.40
-   两钮为小号线框按钮「字体设置」「预览文字设置」、无下拉箭头，
-   不是下拉选项卡样式；v4.15.41 列末尾顺序：先预览字框开关（无外框），
-   再字体设置，再预览文字设置，两钮在列最右侧）：点开 .pop 弹框在里面调整——字体/
-   字重下拉、示例文字输入均为小号 .addon/.addon.select-only 整行宽；
+   小号线框按钮、无下拉箭头，不是下拉选项卡样式；v4.15.41 列末尾
+   顺序：先预览字框开关（无外框），再设置钮，设置钮在列最右侧；
+   v4.15.95 设置统一：原「字体设置」「预览文字设置」两钮合为一个
+   「设置」钮、同一弹框；v4.15.96 示例文字后加「推荐」旁侧下拉
+   （.field-with-preset 选常用值填回输入框）、em 框开关同入弹框）：
+   点开 .pop 弹框在里面调整——字体/字重下拉、示例文字输入均为
+   小号 .addon/.addon.select-only 整行宽；
    选中字体/字重经 --preview-font/--preview-weight 传给 .em-text，
    示例文字输入不实时生效：弹框内「确定」按钮（.preview-pop-actions
    右对齐小号主按钮）点后宿主才以 emTextHTML 重渲染，Enter 同确定，
@@ -3551,7 +3575,7 @@ a.btn{text-decoration:none}
 .preview-controls .pop{left:auto;right:0;width:248px}
 .preview-pop-row{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:400;color:var(--see-ink)}
 .preview-pop-row+.preview-pop-row{margin-top:10px}
-.preview-pop-row :is(.field,.addon){width:100%;font-weight:400}
+.preview-pop-row>:is(.field,.addon,.field-with-preset){width:100%;font-weight:400}
 .preview-pop-actions{display:flex;justify-content:flex-end;margin-top:10px}
 .em-text{display:inline-block;white-space:nowrap;line-height:1;padding-bottom:.25em;font-family:var(--preview-font,inherit);font-weight:var(--preview-weight,400)}
 /* EM 框：方块字逐字 1em×1em 方框（.em-ch），拉丁等非方块字整词一个长框
@@ -4224,7 +4248,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 /* 旁单列常用值下拉：基础输入组合 + 框外独立钮，间隔 4（spacing 档）；
    菜单单列复用 unit-menu，选中填回输入框。 */
 .field-with-preset{display:flex;align-items:center;gap:4px;width:100%}
-.field-with-preset>.field{flex:1;min-width:0}
+.field-with-preset>:is(.field,.addon){flex:1;min-width:0}
 .field-with-preset>.preset-btn{flex:0 0 auto;gap:4px}
 .field-with-preset>.preset-btn svg{width:calc(var(--icon)/2)!important;height:var(--icon)!important} /* 旁侧下拉钮箭头半 EM，同按钮规则 */
 </style>
@@ -4941,7 +4965,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     <!-- 表格设备组设置面板：由表头齿轮入口弹出，多选要在表格中对比的设备 -->
     <div class="sc-devset-pop see-ui" id="sc-devset-pop" hidden>
       <div class="sc-devset-h">表格设备组</div>
-      <div class="sc-devset-sub">勾选的设备各展开一组「物理字高 / CSS 字号 / 实际字号」，距离在表头设备块里调整。按同一视角换算：视角相同，距离与屏幕不同，字号不同。点每组右侧「列」可设置显示哪几列；× 可移除该组（当前设备不可移除）。</div>
+      <div class="sc-devset-sub">勾选的设备各展开一组「物理字高 / CSS 字号 / 实际字号」（印刷媒介为「物理字高 / 字号 pt」），距离在表头设备块里调整。按同一视角换算：视角相同，距离与屏幕不同，字号不同。点每组右侧「列」可设置显示哪几列；× 可移除该组（当前设备不可移除）。</div>
       <div class="sc-devset-list" id="sc-devset-list"></div>
       <div class="sc-devset-add">
         <button type="button" id="sc-devset-add-btn">＋ 添加设备</button>
@@ -4960,7 +4984,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     <!-- 添加设备二级弹窗：预设选择 / 手动输入 两个 tab -->
     <div class="sc-devadd-pop see-ui" id="sc-devadd-pop" hidden>
       <div class="sc-devset-h">添加设备</div>
-      <div class="sc-devset-sub">从预设库选一款设备，或手动输入屏幕参数。添加后可在上方改名、改观看距离。</div>
+      <div class="sc-devset-sub">从预设库选一款电子设备或印刷媒介（纸张 / 名片 / 海报等），或手动输入参数。添加后可在上方改名、改观看距离。</div>
+      <div class="seg" data-size="small" id="da-medium-radio" role="radiogroup" aria-label="媒介类型" style="width:100%;margin-top:9px">
+        <label class="on"><input type="radio" name="da-medium" value="device" checked>电子媒介</label>
+        <label><input type="radio" name="da-medium" value="print">印刷媒介</label>
+      </div>
       <div class="da-tabs">
         <button type="button" class="da-tab on" data-tab="preset">预设库</button>
         <button type="button" class="da-tab" data-tab="manual">手动输入</button>
@@ -4969,11 +4997,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <button type="button" id="da-restore-terminal">＋ 恢复终端设备（基准组）</button>
       </div>
       <div class="da-pane" data-pane="preset">
-        <label class="da-field"><span>设备型号</span><span class="addon select-only" data-size="medium"><select id="da-preset-sel" class="addon-select" title="从预设库选一款设备"></select></span></label>
+        <label class="da-field"><span id="da-preset-lab">设备型号</span><span class="addon select-only" data-size="medium"><select id="da-preset-sel" class="addon-select" title="从预设库选一款电子设备或印刷媒介"></select></span></label>
         <div class="da-preview" id="da-preset-info">—</div>
       </div>
       <div class="da-pane" data-pane="manual" hidden>
-        <label class="da-field"><span>设备名称</span><span class="addon" data-size="medium" style=""><input class="adv-input" type="text" id="da-name" placeholder="如：我的显示器"></span></label>
+        <label class="da-field"><span>设备名称</span><span class="addon" data-size="medium" style=""><input class="adv-input" type="text" id="da-name" placeholder="如：我的显示器 / 我的画册"></span></label>
+        <div class="da-subpane" id="da-elec-fields">
         <div class="da-grid2">
           <label class="da-field"><span>逻辑宽 (CSS px)</span><span class="addon" data-size="medium" style=""><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="w" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="da-cw" min="1" placeholder="如 1440"></span></label>
           <label class="da-field"><span>逻辑高 (CSS px)</span><span class="addon" data-size="medium" style=""><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="h" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="da-ch" min="1" placeholder="如 900"></span></label>
@@ -4985,6 +5014,16 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <div class="da-grid2">
           <label class="da-field"><span>物理宽 (px, 选填)</span><span class="addon" data-size="medium" style=""><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="w" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="da-pw" min="1" placeholder="默认=逻辑宽×DPR"></span></label>
           <label class="da-field"><span>物理高 (px, 选填)</span><span class="addon" data-size="medium" style=""><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="h" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="da-ph" min="1" placeholder="默认=逻辑高×DPR"></span></label>
+        </div>
+        </div>
+        <div class="da-subpane" id="da-print-fields" hidden>
+          <div class="da-grid2">
+            <label class="da-field"><span>纸张宽 (mm)</span><span class="addon" data-size="medium"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="w" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="da-paper-w" min="1" step="0.1" placeholder="如 210"></span></label>
+            <label class="da-field"><span>纸张高 (mm)</span><span class="addon" data-size="medium"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="h" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="da-paper-h" min="1" step="0.1" placeholder="如 297"></span></label>
+          </div>
+          <div class="da-grid2">
+            <label class="da-field"><span>印刷精度 DPI</span><span class="addon" data-size="medium"><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="grid" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="da-dpi" min="1" step="1" value="300" placeholder="如 300"></span></label>
+          </div>
         </div>
         <label class="da-field"><span>观看距离 (选填)</span><span class="addon" data-size="medium" style=""><span class="pre" data-drag title="左右拖动调节"><span data-see-icon="length" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="da-dist" min="50" step="10" placeholder="留空用品类推荐"><button type="button" class="unit-box" data-unit="millimeters" aria-label="选择距离单位" data-unit-groups='[{"label":"公制","options":[{"value":"millimeters","label":"毫米 mm","face":"mm","factor":1,"step":10,"decimals":0},{"value":"centimeters","label":"厘米 cm","face":"cm","factor":10,"step":1,"decimals":1},{"value":"meters","label":"米 m","face":"m","factor":1000,"step":0.01,"decimals":3},{"value":"kilometers","label":"千米 km","face":"km","factor":1000000,"step":0.0001,"decimals":6}]},{"label":"英制 · 印刷","options":[{"value":"points","label":"点 pt","face":"pt","factor":0.352778,"step":10,"decimals":0},{"value":"picas","label":"皮卡 pc","face":"pc","factor":4.23333,"step":1,"decimals":1},{"value":"inches","label":"英寸 in","face":"in","factor":25.4,"step":0.5,"decimals":2},{"value":"feet","label":"英尺 ft","face":"ft","factor":304.8,"step":0.1,"decimals":3},{"value":"yards","label":"码 yd","face":"yd","factor":914.4,"step":0.1,"decimals":3},{"value":"miles","label":"英里 mi","face":"mi","factor":1609344,"step":0.0001,"decimals":6}]}]'><span class="unit-label">mm</span></button></span></label>
       </div>
@@ -5522,7 +5561,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 </div>
 
 <script>
-/* SEE UI v4.15.94 — generated by scripts/build.mjs, do not edit */
+/* SEE UI v4.15.101 — generated by scripts/build.mjs, do not edit */
 /* SEE UI 行为脚本：图标/字段/选择等。演示区初始化在宿主页面自动跳过（按元素存在守卫）。 */
 /* IIFE 包裹：内部声明不进全局，只暴露 window.SeeUI 一个命名空间，
    避免与宿主同名函数/变量冲突（旧 window.SEE_UI 双命名空间已删，无引用）。 */
@@ -6344,14 +6383,14 @@ function setupUnitMenu(field,ctx,opts){
   listen(ctx,button,'keydown',e=>{
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open();
       const c=menu.querySelector('[data-unit].on')||menu.querySelector('[data-unit]');c&&c.focus();}
-    else if(e.key==='Escape'&&menu.classList.contains('open')){e.preventDefault();close();}});
+    else if(e.key==='Escape'&&menu.classList.contains('open')){e.preventDefault();e.stopPropagation();close();}});
   listen(ctx,menu,'keydown',e=>{
     const list=[...menu.querySelectorAll('[data-unit]')],i=list.indexOf(document.activeElement);
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
       const n=e.key==='ArrowDown'?list[Math.min(list.length-1,i+1)]:list[Math.max(0,i-1)];n&&n.focus();}
     else if(e.key==='Enter'||e.key===' '){const b=document.activeElement;
       if(b&&b.dataset&&b.dataset.unit){e.preventDefault();b.click();}}
-    else if(e.key==='Escape'){e.preventDefault();close();button.focus();}
+    else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();button.focus();}
     else if(e.key==='Tab')close();});
   listen(ctx,document,'click',e=>{
     if(field.contains(e.target)||menu.contains(e.target))return;
@@ -7029,13 +7068,13 @@ function setupInputGroup(field,ctx){
 }
 
 function setupPreset(field,ctx){
-  const btn=field.querySelector('.preset-btn'),input=field.querySelector('.field input');
+  const btn=field.querySelector('.preset-btn'),input=field.querySelector(':is(.field,.addon) input');
   if(!btn||!input)return;
   let options=[];
   try{options=JSON.parse(field.dataset.presets||'[]');}catch(_){options=[];}
   if(!Array.isArray(options)||!options.length)return;
   setupUnitMenu(field,ctx,{button:btn,input,
-    groups:[{label:'',options}],ariaLabel:'选择常用值',
+    groups:[{label:'',options}],ariaLabel:field.dataset.presetLabel||btn.getAttribute('aria-label')||'选择常用值',
     current:()=>input.value,
     onSelect:next=>{input.value=String(next.value);
       input.dispatchEvent(new Event('input',{bubbles:true}));
@@ -7628,7 +7667,7 @@ function destroySeeUI(root){
   }
   return n;
 }
-window.SeeUI = {init:initSeeUI, destroy:destroySeeUI, version:'4.15.94', iconSVG, icons:ICONS, iconWeights:ICON_WEIGHTS, iconGlyphStrokes:ICON_GLYPH_STROKES, fieldHTML, selectHTML, labeledHTML, emTextHTML, emAlign, emShift, setLocked:setFieldLocked, dragValue:bindDragValue, inputSelection:bindInputSelection, lengthUnitGroups:LENGTH_UNIT_GROUPS, physHeightUnit, trueFullscreen:openTrueFullscreen, marginHTML,
+window.SeeUI = {init:initSeeUI, destroy:destroySeeUI, version:'4.15.101', iconSVG, icons:ICONS, iconWeights:ICON_WEIGHTS, iconGlyphStrokes:ICON_GLYPH_STROKES, fieldHTML, selectHTML, labeledHTML, emTextHTML, emAlign, emShift, setLocked:setFieldLocked, dragValue:bindDragValue, inputSelection:bindInputSelection, lengthUnitGroups:LENGTH_UNIT_GROUPS, physHeightUnit, trueFullscreen:openTrueFullscreen, marginHTML,
   color:{parse:parseColor,hsvToRgb,rgbToHsv,rgbToHsl,hslToRgb,rgbToHex}};
 if(document.readyState === 'loading')
   document.addEventListener('DOMContentLoaded', ()=>initSeeUI());
@@ -8863,7 +8902,7 @@ function applyImModel(key){
   if(typeof drawMonitor==='function')drawMonitor();
 }
 // 设备品类 → 推荐观看距离（毫米）。切换设备预设时用它覆盖对应距离输入框。
-// 手机/手表 300、平板 400、电脑 500、电视 2700、投影 3000；虚拟画布（幻灯片/社媒/印刷）不覆盖。
+// 手机/手表 300、平板 400、电脑 500、电视 2700、投影 3000、印刷=纸张对角线×1.15；虚拟画布（幻灯片/社媒）不覆盖。
 function recDistForPreset(key){
   if(!key||key==='custom')return null;
   const m=(typeof findPreset==='function')?findPreset(key):null;
@@ -8875,6 +8914,8 @@ function recDistForPreset(key){
   if(g.indexOf('电视')>=0||g.indexOf('投影')>=0)return m.t==='projector'?3000:2700;
   if(m.t==='phone')return 300;
   if(m.t==='computer')return 500;
+  // 印刷媒介：舒适视距 ≈ 纸张对角线 × 1.15（KD.print 0.9–1.4 中值），毫米
+  if(m.m==='p'&&m.w&&m.h)return Math.round(Math.hypot(m.w,m.h)*10*1.15);
   return null;
 }
 // 切设备：把推荐值（毫米）按当前单位换算写入距离输入框，并同步气泡里的推荐框
@@ -10007,7 +10048,7 @@ window.closeAllBubbles=function(ev){
     if(willOpen&&target&&(target.id==='bubble-scale-ratio'||target.id==='bubble-cps-preset'||target.id==='bubble-c6-rec')){
       target.classList.remove('anchored');
       target.classList.toggle('up',target.id==='bubble-c6-rec'||!!document.querySelector('.sc-table-bar.floating'));
-      target.style.top='';target.style.left='';target.style.right='';target.style.bottom='';target.style.height='';
+      target.style.top='';target.style.left='';target.style.right='';target.style.bottom='';target.style.height='';target.style.maxHeight='';target.style.overflowY='';
       if(target.id==='bubble-cps-preset'&&window.SEE_syncCpsPresets)window.SEE_syncCpsPresets();
     }
     if(willOpen){target.classList.add((target.id==='bubble-scale-ratio'||target.id==='bubble-cps-preset'||target.id==='bubble-c6-rec')?'open':'show');btn.setAttribute('aria-expanded','true');}
@@ -10251,9 +10292,10 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     return {mode:'device', shortMM:Math.min(wmm,hmm), shortPx:Math.min(lw,lh), mmPerCssPx, dpr, label, wmm, hmm,
       cssW, cssH:lh/dpr, diagIn:inchRaw};
   }
-  // 展示模式：等比(angle) / 等尺寸(size)。状态独立于表头 DOM（表头每次 render 重建）
-  let previewMode='size';
-  function showMode(){return previewMode;}
+  // 预览设备：预览区按所选设备（只限表格设备组中勾选的设备）的观看距离算物理字高，
+  // 1:1 显示在当前屏幕（选终端=原等尺寸，选当前=原等比）。状态独立于表头 DOM，持久化设备 id。
+  const LS_PREVDEV='vac_sc_preview_device_v1';
+  let previewDevId='terminal';try{previewDevId=localStorage.getItem(LS_PREVDEV)||'terminal';}catch(e){}
 
   /* ===== 多设备组模型 =====
      每个设备组 = { id, name, presetKey|null, distManual|null, color, builtin }
@@ -10263,17 +10305,17 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
      选中状态、距离手动值、自定义设备均持久化到 localStorage（静态托管无后端）。 */
   const DEV_COLORS=['#7c3aed','#0891b2','#ea580c','#16a34a','#db2777','#0f766e','#b45309','#4f46e5'];
   const LS_DEV='vac_sc_devices_v1';
-  const LS_EM='vac_sc_embox_v1';
-  let emBoxOn=true;try{emBoxOn=localStorage.getItem(LS_EM)!=='0';}catch(e){}
-  // 预览字体/字重/示例文字（表头右侧控制条，库 .preview-controls）：状态独立于表头 DOM，持久化
+  // 预览字体/字重/示例文字/em框（表头右侧控制条，库 .preview-controls）：状态独立于表头 DOM，持久化
   const PREV_FONTS=[["系统黑体", "system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif"], ["苹方", "'PingFang SC','Hiragino Sans GB',sans-serif"], ["微软雅黑", "'Microsoft YaHei','PingFang SC',sans-serif"], ["Noto Sans SC", "'Noto Sans SC','Source Han Sans SC',sans-serif"], ["宋体", "'Songti SC',SimSun,serif"], ["Noto Serif SC", "'Noto Serif SC','Songti SC',serif"], ["楷体", "'Kaiti SC',KaiTi,serif"], ["仿宋", "FangSong,'STFangsong',serif"]];
+  const PREV_TEXT_PRESETS=['示例','静夜思-李白','床前明月光，疑是地上霜','春眠不觉晓，处处闻啼鸟','天地玄黄，宇宙洪荒','永和九年，岁在癸丑','字形结构与笔画密度','鬱鬱蔥蔥，龘龘龘龘','中文 English 123','，。！？；：“”《》'];
   const LS_PREV='vac_sc_preview_v1';
-  let prevFont=PREV_FONTS[0][1],prevWeight='400',prevText='示例';
+  let prevFont=PREV_FONTS[3][1],prevWeight='400',prevText='示例',prevEmBox=false; // 默认：Noto Sans SC、常规 400、示例、em框关（手动改过的值由 localStorage 覆盖）
   try{const sv=JSON.parse(localStorage.getItem(LS_PREV)||'null');
     if(sv){if(PREV_FONTS.some(f=>f[1]===sv.font))prevFont=sv.font;
       if(['400','500','700','900'].includes(String(sv.weight)))prevWeight=String(sv.weight);
-      if(typeof sv.text==='string')prevText=sv.text.slice(0,20);}}catch(e){}
-  let prevPopOpen=null; // 预览弹框开合（'font'|'text'|null），跨 render 保持
+      if(typeof sv.text==='string')prevText=sv.text.slice(0,20);
+      if(typeof sv.em==='boolean')prevEmBox=sv.em;}}catch(e){}
+  let prevPopOpen=null; // 预览设置弹框开合（'settings'|null），跨 render 保持
   // 信息密度排版参数：行高默认 150%、字间距默认 0%（同字号尺寸预览页形式），持久化
   const LS_DENSITY='vac_sc_density_v1';
   let densLine=150,densLetter=0,densityPopOpen=false;
@@ -10283,7 +10325,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   const saveDensity=()=>{try{localStorage.setItem(LS_DENSITY,JSON.stringify({line:densLine,letter:densLetter}));}catch(e){}};
   const densFmt=v=>String(Math.round(v*10)/10);
   const densHeadTip=()=>'首字贴终端左上边，字间距/行高只在字与字、行与行之间：宽=1＋（终端宽－字号）÷（字号＋字间距）、高=1＋（终端高－字号）÷行高，各向下取整（半个字不算）后相乘：整屏能容纳的完整字符数。当前行高 '+densFmt(densLine)+'%、字间距 '+densFmt(densLetter)+'%，点右侧箭头调整。悬停每行数值看宽、高各容纳多少。';
-  const savePrev=()=>{try{localStorage.setItem(LS_PREV,JSON.stringify({font:prevFont,weight:prevWeight,text:prevText}));}catch(e){}};
+  const savePrev=()=>{try{localStorage.setItem(LS_PREV,JSON.stringify({font:prevFont,weight:prevWeight,text:prevText,em:prevEmBox}));}catch(e){}};
   // 每组显示哪些指标列：距离列恒定；mm=物理字高、px=CSS字号(印刷为字号pt)、rpx=实际字号
   // 默认不显示「实际字号」：程序/设计通常以 CSS 字号为准
   function defaultCols(){return {mm:true,px:true,rpx:false};}
@@ -10317,7 +10359,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const ti=devGroups.findIndex(g=>g.id==='terminal');
       if(ti>=0)devGroups.splice(ti,0,nd);else devGroups.push(nd);
     });
-    // 内置组的勾选/距离/列配置（用 id 覆盖）；当前/终端默认显示，用户均可关闭（切等比时自动恢复，见 prev-opt）
+    // 内置组的勾选/距离/列配置（用 id 覆盖）；当前/终端默认显示，用户均可关闭
     if(saved&&Array.isArray(saved.state))saved.state.forEach(s=>{
       const g=devGroups.find(x=>x.id===s.id);if(!g)return;
       if(typeof s.on==='boolean')g.on=s.on;                        // 默认勾选；用户关闭后尊重其选择（不可删≠不可关）
@@ -10341,10 +10383,26 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       }));
     }catch(e){}
   }
+  // 该组是否为印刷媒介：终端走 im-medium；添加的印刷预设（m:'p'）/手动印刷（manual-print）
+  function isPrintGroup(g){
+    if(g.presetKey==null){const d=tmMedium();return !!(d&&d.mode==='print');}
+    if(g.presetKey==='manual-print')return true;
+    const m=findPreset(g.presetKey);return !!(m&&m.m==='p');
+  }
   // 设备组屏幕参数：mmPerCssPx(电子媒介) + dpr + 名称。返回 null 表示该组暂时无效
+  // 印刷组无 CSS px/DPR：mmPerCssPx 取 CSS 标准 25.4/96（仅预览徽标换算用），列型走 pt
   function groupScreen(g){
-    if(g.presetKey==null){const d=tmMedium();return d?{mmPerCssPx:d.mmPerCssPx,dpr:d.dpr,label:d.label}:null;}
-    if(g.presetKey==='current')return{mmPerCssPx:screenMmPerCssPx(),dpr:parseFloat($('sd-dpr').value)||1,label:'当前设备'};
+    if(g.presetKey==null){const d=tmMedium();return d?{mode:d.mode,mmPerCssPx:d.mmPerCssPx,dpr:d.dpr,label:d.label,wmm:d.wmm,hmm:d.hmm,dpi:d.dpi}:null;}
+    if(g.presetKey==='current'){const rw=parseFloat($('sd-rw').value)||1,rh=parseFloat($('sd-rh').value)||1;
+      const inch=devDiagInches('sd')||0,ratio=rw/rh,diagMM=inch*25.4;
+      const wmm=diagMM*ratio/Math.sqrt(1+ratio*ratio);
+      return{mode:'device',mmPerCssPx:screenMmPerCssPx(),dpr:parseFloat($('sd-dpr').value)||1,label:'当前设备',wmm,hmm:wmm/ratio};}
+    if(g.presetKey==='manual-print'){
+      const sc=g.screen;if(!sc||!(sc.wmm>0)||!(sc.hmm>0))return null;
+      return{mode:'print',mmPerCssPx:25.4/96,dpr:1,label:g.name,wmm:sc.wmm,hmm:sc.hmm,dpi:sc.dpi||300};
+    }
+    {const m=findPreset(g.presetKey);
+     if(m&&m.m==='p')return{mode:'print',mmPerCssPx:25.4/96,dpr:1,label:m.label,wmm:m.w*10,hmm:m.h*10,dpi:m.dpi||300};}
     let cw,ch,dpr,phys,inch,label;
     if(g.presetKey==='manual'){
       const sc=g.screen;if(!sc||!sc.c||!sc.c[0]||!sc.c[1])return null;
@@ -10353,14 +10411,14 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       inch=sc.i||(Math.hypot(phys[0],phys[1])/96);
       label=g.name;
     }else{
-      const m=findPreset(g.presetKey);if(!m||m.m==='p'||!m.c)return null;   // 印刷类预设不走电子屏幕换算
+      const m=findPreset(g.presetKey);if(!m||!m.c)return null;
       cw=m.c[0];ch=m.c[1];dpr=m.d||1;phys=m.p||[cw,ch];
       inch=m.i!=null?m.i:Math.hypot(cw,ch)/96;
       label=m.label;
     }
     const rw=phys[0],rh=phys[1],ratio=rw/rh,diagMM=inch*25.4;
     const wmm=diagMM*ratio/Math.sqrt(1+ratio*ratio);
-    return{mmPerCssPx:wmm/(cw),dpr,label};
+    return{mode:'device',mmPerCssPx:wmm/(cw),dpr,label,wmm,hmm:wmm/ratio};
   }
 
   // 表头设备信息：型号 + 逻辑分辨率 + 尺寸，取现有设备参数实时同步
@@ -10384,9 +10442,13 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const sc=g.screen||{},c=sc.c||[0,0],dpr=sc.d||1;
       return {model:'自定义',meta:meta(c[0]*dpr,c[1]*dpr,sc.i||0)};
     }
+    if(g.presetKey==='manual-print'){
+      const sc=g.screen||{};
+      return {model:'自定义印刷',meta:fmt(sc.wmm||0)+'×'+fmt(sc.hmm||0)+'mm · '+(sc.dpi||300)+' DPI'};
+    }
     const m=findPreset(g.presetKey);
     if(!m)return {model:'自定义',meta:''};
-    if(m.m==='p')return {model:m.label,meta:m.w+'×'+m.h+'cm'};
+    if(m.m==='p')return {model:m.label,meta:fmt(m.w*10)+'×'+fmt(m.h*10)+'mm · '+(m.dpi||300)+' DPI'};
     const dpr=m.d||1;
     return {model:m.label,meta:meta(m.c[0]*dpr,m.c[1]*dpr,m.i!=null?m.i:Math.hypot(m.c[0],m.c[1])/96)};
   }
@@ -10396,6 +10458,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(g.presetKey==null)return Math.max(1,distInputCm($('tm-dist'))||30);
     if(g.distManual!=null&&g.distManual>0)return g.distManual;
     if(g.presetKey==='current')return getDevDist();
+    if(g.presetKey==='manual-print'&&g.screen)return Math.hypot(g.screen.wmm||0,g.screen.hmm||0)*1.15/10||50;
     const mm=recDistForPreset(g.presetKey);
     return mm!=null?mm/10:50;
   }
@@ -10475,11 +10538,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     // 终端设备距离（人距终端设备）= 表头 tm-dist：决定表格里的物理字高/CSS 字号/视角
     const appDistCm=Math.max(1,distInputCm($('tm-dist'))||30);
     const appDmm=appDistCm*10;
-    // 屏幕距离（人距当前设备）：只在「等比预览」时用于缩放预览字号；调距入口在当前设备块的距离行
-    const devDistCm=getDevDist();
-    const devDmm=devDistCm*10;
     const r=ratioValue(), dev=tmMedium();
-    const mode=showMode();
     if(!dev)return;
     const isPrint=dev.mode==='print';
     const PT_PER_MM=72/25.4;                        // 1pt = 25.4/72 mm，印刷字号用物理单位 pt
@@ -10491,10 +10550,19 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const hApp=2*appDmm*Math.tan(theta/2);       // 表格基准字高（不随预览模式变化）
     const pxBase=hApp/dev.mmPerCssPx;
     // 实时预览：渲染在电脑屏幕上，用「电脑屏幕每 CSS px 毫米」换算。
-    //   等尺寸 = 预览物理高度就是表格物理字高 h（1:1），不随应用媒介/距离变化。
-    //   等比   = 把字从「人距终端设备」搬到「人距当前设备」处保持视角 → 物理高度 × devDmm/appDmm
-    //            （同第二页 dispHmm = imgHmm × sdDist/imDist）。
-    const previewScale=mode==='angle'?(devDmm/appDmm):1;
+    //   预览设备决定物理字高：同视角下 phys = h × 所选设备距离/终端距离
+    //   （选终端=1:1 等尺寸，选当前=原等比，选已添加设备=该设备距离下的物理字高）。
+    //   候选=表格设备组中勾选的设备（与表头设备块同一集合，未勾选的不列入）；
+    //   所选被取消勾选/被删/无效时回退已勾选的终端，无终端则第一个已勾选；
+    //   一个都没勾选时无预览设备（按终端距离基准显示，标签显示「无」）。
+    const prevDevs=activeGroups();
+    const prevDev=prevDevs.find(g=>g.id===previewDevId)||prevDevs.find(g=>g.builtin==='terminal')||prevDevs[0]||null;
+    if(prevDev&&previewDevId!==prevDev.id){previewDevId=prevDev.id;
+      try{localStorage.setItem(LS_PREVDEV,previewDevId);}catch(e){}}
+    const previewScale=prevDev?(groupDistCm(prevDev)/appDistCm):1;
+    const prevDevName=prevDev?deviceName(prevDev):'无';
+    const prevDevCssName=prevDev?(prevDev.builtin==='terminal'?'终端':prevDevName+' '):'终端';
+    const prevDevMmPerCss=prevDev?groupScreen(prevDev).mmPerCssPx:dev.mmPerCssPx;
     const screenMmPx=screenMmPerCssPx();
 
     // 比例 badge
@@ -10535,7 +10603,22 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     }
     // 当前选中的设备组（终端恒定 + 用户勾选），每组带各自的屏幕参数与观看距离
     const groups=activeGroups().map(g=>({g,scr:groupScreen(g),dist:groupDistCm(g)}));
-    window.__scFull={rows:rows.map(x=>({n:x.n,h:x.h,ang:x.ang,capped:!!x.capped})),distCm:appDistCm,devW:dev.wmm,devH:dev.hmm,devLabel:dev.label||'终端设备'};
+    // 全屏预览默认设备=所选预览设备（用户 2026-12-25）：版面尺寸/距离/字号物理高
+    // 都按它（字号=终端距离字高×预览距离/终端距离，同预览列徽标口径）；无勾选时回退终端。
+    const prevScr=prevDev?groupScreen(prevDev):dev;
+    const prevDistCm=prevDev?groupDistCm(prevDev):appDistCm;
+    const prevDesc={id:prevDev?prevDev.id:'terminal',name:prevDev?prevDevName:'终端设备',
+      model:prevDev?groupInfo(prevDev).model:(dev.label||'终端设备'),
+      builtin:prevDev?(prevDev.builtin||null):'terminal',presetKey:prevDev?prevDev.presetKey:null,
+      mode:prevScr?prevScr.mode:dev.mode,distCm:prevDistCm,scale:previewScale,
+      wmm:(prevScr&&prevScr.wmm)||dev.wmm,hmm:(prevScr&&prevScr.hmm)||dev.hmm,
+      dpr:prevScr?prevScr.dpr:1,screen:prevDev&&prevDev.screen?JSON.parse(JSON.stringify(prevDev.screen)):null};
+    const prevKeyFields=prevDesc.builtin==='terminal'?['im-model','im-dev-rw','im-dev-rh','im-dev-lw','im-dev-lh','im-dev-inch','im-dpr','im-print-preset','im-paper-w','im-paper-h']
+      :prevDesc.builtin==='current'?['sd-model','sd-rw','sd-rh','sd-lw','sd-lh','sd-inch','sd-dpr']:[];
+    prevDesc.key=[prevDesc.id,prevDesc.presetKey,prevDesc.mode,prevDesc.wmm.toFixed(3),prevDesc.hmm.toFixed(3),prevDesc.dpr,
+      JSON.stringify(prevDesc.screen),prevKeyFields.map(id=>{const el=$(id);return el?el.value:'';}).join(',')].join('|');
+    window.__scFull={rows:rows.map(x=>({n:x.n,h:x.h,ang:x.ang,capped:!!x.capped})),distCm:prevDistCm,termDistCm:appDistCm,
+      scale:previewScale,devW:prevDesc.wmm,devH:prevDesc.hmm,devLabel:prevDesc.name,preview:prevDesc};
     document.dispatchEvent(new Event('sc-full-data'));
     // 同视角换算：每行视角 θ 共用（x.ang，单位角分）。某设备组在该 θ 下的物理字高 = 2·D·tan(θ/2)，
     // 其中 D = 该组观看距离(mm)。终端组 D=appDmm，算出的正是 x.h，故终端组数值与原表完全一致。
@@ -10551,23 +10634,19 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const ratioBtn='<button type="button" class="sc-th-btn" data-role="ratio" aria-haspopup="true" aria-expanded="false" title="点击调整层级比例（与底部悬浮条同步）">比例 <span class="tri-box">'+ICONS.chev+'</span></button>';
     const pxTip='<span class="tb">@1x 一倍图：CSS 逻辑像素 1:1 时的字号</span>';
     const rpxTip='<span class="tb">@DPR 物理像素：实际屏幕物理像素字号</span>';
-    const modeHead='<span class="h-prev hg-prev"><span class="prev-sel">'
-      +'<button type="button" class="prev-sel-btn" data-role="prev" aria-haspopup="true" aria-expanded="false" title="等尺寸预览=按终端物理字高在当前屏幕 1:1 显示；等比预览=按当前设备距离缩放保持视角。预览文字前的方框是真实大小参照，边长=真实字号；中文每字背后有 em 方框（边长=真实字号），英文整词一个长框（高=真实字号），描边 0.5px、10% 黑">'
-      +'<span class="prev-sel-label">'+(mode==='size'?'等尺寸预览':'等比预览')+'</span><span class="tri-box">'+ICONS.chev+'</span></button>'
-      +'<span class="prev-menu">'
-      +'<button type="button" class="prev-opt'+(mode==='size'?' on':'')+'" data-mode="size">等尺寸预览</button>'
-      +'<button type="button" class="prev-opt'+(mode==='angle'?' on':'')+'" data-mode="angle">等比预览</button>'
-      +'</span></span><button type="button" class="switch-btn em-toggle'+(emBoxOn?' on':'')+'" data-role="embox" role="switch" aria-checked="'+emBoxOn+'" title="显示/隐藏文字后面的预览字框（中文逐字方框、英文整词长框）">预览字框<span class="switch" aria-hidden="true"></span></button><span class="preview-controls">'
-      +'<span class="pop-wrap"><button type="button" class="btn outline prev-pop-btn" data-pop="font" aria-haspopup="true" aria-expanded="'+(prevPopOpen==='font')+'" title="调整预览字体与字重">字体设置</button>'
-      +'<span class="pop preview-pop'+(prevPopOpen==='font'?' open':'')+'">'
+    const prevDevOpts=prevDevs.map(g=>{const on=!!prevDev&&g.id===prevDev.id,model=groupInfo(g).model;
+      return '<label class="chk prev-opt prev-dev-opt'+(on?' on':'')+'"><input type="radio" name="sc-prev-dev" value="'+g.id+'"'+(on?' checked':'')+'><span class="pd-dot" style="background:'+g.color+'"></span><span>'+esc(deviceName(g))+'</span>'+(model&&model!==deviceName(g)?'<span class="pd-meta">'+esc(model)+'</span>':'')+'</label>';}).join('')||'<span class="prev-opt" style="cursor:default;color:var(--muted)">未勾选设备（在表格设备组里勾选）</span>';
+    const modeHead='<span class="h-prev hg-prev">'
+      +'<span class="prev-sel prev-dev-sel"><button type="button" class="prev-sel-btn" data-role="prevdev" aria-haspopup="true" aria-expanded="false" aria-label="预览，当前预览设备：'+esc(prevDevName)+'，点击切换" title="预览设备：'+esc(prevDevName)+'。点击切换，只列表格设备组中勾选的设备，单选其一，预览区按该设备距离的物理字高在当前屏幕 1:1 显示">预览：<span class="prev-dev-name">'+esc(prevDevName)+'</span><span class="tri-box">'+ICONS.chev+'</span></button>'
+      +'<span class="prev-menu" role="radiogroup" aria-label="选择预览设备">'+prevDevOpts+'</span></span><span class="preview-controls">'
+      +'<span class="pop-wrap"><button type="button" class="btn text prev-pop-btn" data-pop="settings" aria-haspopup="true" aria-expanded="'+(prevPopOpen==='settings')+'" title="预览设置：字体、字重、示例文字与 em 框">预览设置</button>'
+      +'<span class="pop preview-pop'+(prevPopOpen==='settings'?' open':'')+'">'
       +'<label class="preview-pop-row">字体<span class="addon select-only" data-size="small"><select class="addon-select prev-font-sel" aria-label="预览字体">'
       +PREV_FONTS.map(f=>'<option value="'+esc(f[1])+'"'+(f[1]===prevFont?' selected':'')+'>'+f[0]+'</option>').join('')+'</select></span></label>'
       +'<label class="preview-pop-row">字重<span class="addon select-only" data-size="small"><select class="addon-select prev-weight-sel" aria-label="预览字重">'
       +[['400','常规 400'],['500','中 500'],['700','粗 700'],['900','特粗 900']].map(w=>'<option value="'+w[0]+'"'+(w[0]===prevWeight?' selected':'')+'>'+w[1]+'</option>').join('')+'</select></span></label>'
-      +'</span></span>'
-      +'<span class="pop-wrap"><button type="button" class="btn outline prev-pop-btn" data-pop="text" aria-haspopup="true" aria-expanded="'+(prevPopOpen==='text')+'" title="修改预览示例文字">预览文字设置</button>'
-      +'<span class="pop preview-pop'+(prevPopOpen==='text'?' open':'')+'">'
-      +'<label class="preview-pop-row">示例文字<span class="addon" data-size="small"><input class="adv-input prev-text-input" type="text" value="'+esc(prevText)+'" maxlength="20" placeholder="示例文字" aria-label="示例文字"></span></label><span class="preview-pop-actions"><button type="button" class="btn primary prev-text-confirm">确定</button></span>'
+      +'<label class="preview-pop-row">示例文字<span class="field-with-preset" data-size="small" data-preset-label="选择推荐示例文字" data-presets="'+esc(JSON.stringify(PREV_TEXT_PRESETS.map(value=>({value}))))+'"><span class="addon" data-size="small"><input class="adv-input prev-text-input" type="text" value="'+esc(prevText)+'" maxlength="20" placeholder="示例文字" aria-label="示例文字"></span><button type="button" class="btn outline preset-btn prev-text-preset-btn" data-size="small" aria-haspopup="listbox" aria-expanded="false" aria-label="选择推荐示例文字" title="不想自己写时选推荐示例文字，选中填入后点确定生效">推荐</button></span></label>'
+      +'<span class="preview-pop-row"><button type="button" class="switch-btn prev-em-toggle'+(prevEmBox?' on':'')+'" role="switch" aria-checked="'+prevEmBox+'" title="显示/隐藏预览文字的 em 框（中文逐字方框、英文整词长框）">em框<span class="switch" aria-hidden="true"></span></button></span><span class="preview-pop-actions"><button type="button" class="btn primary prev-text-confirm">确定</button></span>'
       +'</span></span></span></span>';
     // 设置齿轮：上移到设备块同一行最右（信息密度列位）；原列改信息密度
     const densityHead='<span class="h-density"><span class="info-tip" tabindex="0">信息密度<span class="tb">'+densHeadTip()+'</span></span>'
@@ -10584,7 +10663,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const visCols=(g)=>{
       const c=g.cols||defaultCols(), out=[];
       if(c.mm!==false)out.push('mm');
-      if(isPrint&&g.presetKey==null){if(c.px!==false)out.push('pt');} // 仅终端印刷组无 CSS px/DPR，换 pt；其余电子组不变
+      if(isPrintGroup(g)){if(c.px!==false)out.push('pt');} // 印刷组（终端/添加的印刷媒介）无 CSS px/DPR，换 pt 且无实际字号列
       else{if(c.px!==false)out.push('px');if(c.rpx===true)out.push('rpx');}
       return out;
     };
@@ -10592,19 +10671,19 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     let devHeads='',grpHeads='';
     groups.forEach((G,i)=>{
       const {g,dist}=G;
-      const isTerm=g.presetKey==null, cls='g'+i;
+      const cls='g'+i;
       const hc={mm:'<span class="h-mm hg-dev '+cls+'">物理字高</span>',
-        pt:'<span class="h-pt hg-dev '+cls+'"><span class="info-tip" tabindex="0">字号'+pxTip+'</span></span>',
+        pt:'<span class="h-pt hg-dev '+cls+'"><span class="info-tip" tabindex="0">字号<span class="tb">印刷字号 pt（1pt = 25.4/72 mm），无 CSS px</span></span></span>',
         px:'<span class="h-px hg-dev '+cls+'"><span class="info-tip" tabindex="0">CSS 字号'+pxTip+'</span></span>',
         rpx:'<span class="h-rpx hg-dev '+cls+'"><span class="info-tip" tabindex="0">实际字号'+rpxTip+'</span></span>'};
       const n=visCols(g).length;
       const info=groupInfo(g);
       const du=distUnitOf(g); // 距离单位（默认毫米），物理字高列随之联动
       grpHeads+='<span class="hg-name" data-gid="'+g.id+'" style="grid-column:span '+n+';background:'+g.color+'14;color:'+g.color+';--hg-pick-hover:'+(g.builtin==='current'?'#fee2e2':g.builtin==='terminal'?'#dbe7ff':'color-mix(in srgb,'+g.color+' 16%,transparent)')+'">'
-        +'<button type="button" class="hg-pick" data-gid="'+g.id+'" aria-haspopup="true" aria-expanded="'+(devPickGid===g.id)+'" title="点击选择'+esc(deviceName(g))+'（'+esc(info.model+' '+info.meta)+'）"><span class="hg-model">'+esc(info.model)+'</span>'
-        +'<span class="hg-tag hg-nm">'+esc(deviceName(g))+'</span>'
-        +'<span class="hg-meta">'+(info.meta+(isTerm?(info.meta?'，':'')+'基准':'')).split('，').map(esc).join('<span class="hg-sep"></span>')+'</span>'
-        +'<span class="hg-chev">'+ICONS.chev+'</span></button>'
+        +'<button type="button" class="hg-pick" data-gid="'+g.id+'" aria-haspopup="true" aria-expanded="'+(devPickGid===g.id)+'" title="点击编辑'+esc(deviceName(g))+'（'+esc(info.model+' '+info.meta)+'）"><span class="hg-model">'+esc(info.model)+'</span>'
+        +(g.builtin?'<span class="hg-tag hg-nm">'+esc(deviceName(g))+'</span>':'') /* 线形小标签只标角色（当前/终端设备）；添加的设备型号本身即名称，不再重复做标签 */
+        +'<span class="hg-meta">'+info.meta.split('，').map(esc).join('<span class="hg-sep"></span>')+'</span>'
+        +'<span class="hg-edit" aria-hidden="true">'+((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('edit',{size:16,weight:400}):ICONS.pencil)+'</span></button>'
         +'<span class="hg-dist"><span class="addon label-drag" data-size="small" style="--hg-label-hover:'+(g.builtin==='current'?'#fee2e2':g.builtin==='terminal'?'#dbe7ff':'color-mix(in srgb,currentColor 16%,transparent)')+'"><span class="drag-label" data-drag-step="'+du.dragStep+'" title="按住左右拖动调节距离">距离</span><input class="adv-input hg-dist-input" type="number" data-gid="'+g.id+'" value="'+(dist*10/du.factor).toFixed(du.decimals)+'" min="'+(50/du.factor)+'" step="'+du.step+'" aria-label="'+esc(deviceName(g))+'距离" title="人距'+esc(deviceName(g))+'距离"><button type="button" class="unit-box" data-unit="'+du.value+'" aria-label="选择距离单位" data-unit-groups=\''+JSON.stringify(DIST_UNITS)+'\'><span class="unit-label">'+du.face+'</span></button></span></span></span>';
       devHeads+=visCols(g).map(k=>hc[k]).join('');
     });
@@ -10620,9 +10699,6 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       +devHeads+emptyHead+modeHead+densityHead+'</div>';
     if(head&&!keepHead&&window.SeeUI)SeeUI.init(head);
     const scaleEl=$('sc-scale');
-    scaleEl.classList.toggle('mode-angle',mode==='angle');
-    scaleEl.classList.toggle('em-off',!emBoxOn);
-    if(head)head.classList.toggle('mode-angle',mode==='angle');
     // 动态网格列：层级/比例/视角(3) + 每组可见列 + [空态:添加(1)] + 预览(1) + 信息密度(1)（齿轮在设备块行最右，不占列）
     const CW={mm:'88px',pt:'88px',px:'88px',rpx:'88px'}; // 指标三列统一 88（库 --see-tbl-metric-col，96 仍太宽改 88）
     const PREV_MIN=340; // 预览列保底宽度；超大字号真尺寸显示、格内滚动，不把整表撑宽
@@ -10666,22 +10742,24 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
           return Math.max(-0.15,Math.min(0.1,(50+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2-(100+m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2)/100));
       }catch(e){}
       return -0.05;})();
+    scaleEl.classList.toggle('em-off',!prevEmBox); // em框关只隐框线，文字位置不动
     // 预览真尺寸：font-size 就是真实 px，不缩小、不封顶；超出预览格在格内滚动
     scaleEl.innerHTML=rows.map(x=>{
       const mul=x.mul;
       const truePx=x.h*previewScale/screenMmPx;
-      const physMm=x.h*previewScale; // 方框实际边长（等尺寸=终端物理字高；等比=按当前距离缩放后的物理边长）
+      const physMm=x.h*previewScale; // 方框实际边长=所选预览设备距离下的物理字高
       const physW=physMm.toFixed(2);
       const prevTitle='真实预览字号 '+truePx.toFixed(1)+'px（物理 '+physW+' mm ÷ 当前屏幕 '+screenMmPx.toFixed(4)+' mm/px）'
-        +(mode==='size'?'，与终端物理字高 1:1':'，等比放大 '+(devDmm/appDmm).toFixed(2)+'×保持视角')
+        +'，按'+prevDevName+'距离 '+(prevDev?fmt(groupDistCm(prevDev)*10):'—')+'mm 的物理字高 1:1'
         +'；字号不缩小，超出预览格的部分在格内滚动查看';
       const preview=prevText.trim()||'示例';
       // EM 框与组件库 SeeUI.emTextHTML 同步（v4.11.1）：中文逐字方框、英文整词长框、空格自然宽
       const previewHtml=emTextHTML(preview);
       // 每行都加真实徽标+全屏预览钮（小字也有，用户 2026-12-22）；超设备分辨率高1/2才提示格内滚动
       const rowOverCap=(1.25*truePx+33)>currentDeviceCssHeight()/2;
-      const badgeText='方框边长 = '+physW+' mm = '+(physMm*PT_PER_MM).toFixed(2)+' pt = 终端CSS '+(physMm/dev.mmPerCssPx).toFixed(1)+'px'+(rowOverCap?' · 格内滚动':'');
-      const capBadge='<span class="prev-head"><span class="prev-badge">'+badgeText+'</span><button type="button" class="prev-full-btn" data-prev-full data-ms-n="'+x.n+'" title="全屏文章预览（终端设备版面，底部选 ms 级）">'+((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('maximize',{size:16,weight:400}):'')+'全屏预览</button></span>';
+      const prevIsPrint=!!(prevDev&&groupScreen(prevDev)&&groupScreen(prevDev).mode==='print');
+      const badgeText='方框边长 = '+physW+' mm = '+(physMm*PT_PER_MM).toFixed(2)+' pt'+(prevIsPrint?'':' = '+prevDevCssName+'CSS '+(physMm/prevDevMmPerCss).toFixed(1)+'px')+(rowOverCap?' · 格内滚动':'');
+      const capBadge='<span class="prev-head"><span class="prev-badge">'+badgeText+'</span><button type="button" class="prev-full-btn" data-prev-full data-ms-n="'+x.n+'" title="全屏文章预览（预览设备：'+esc(prevDevName)+'版面，底部选 ms 级）">'+((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('maximize',{size:16,weight:400}):'')+'全屏预览</button></span>';
       const gs=truePx.toFixed(1)+'px';
       const gsq='<span class="gsq" style="width:'+gs+';height:'+gs+'" title="真实大小参照方框：边长 '+gs+' = 真实字号（物理 '+physW+' mm ÷ 当前屏幕 '+screenMmPx.toFixed(4)+' mm/px）"></span>';
       let devCells='';
@@ -10713,19 +10791,22 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     updateHeadPin();     // 表头吸顶状态（通栏切换）
   }
 
-  // 全屏文章预览：借用字号尺寸预览页舞台（文章/版面/文字细节），默认终端设备版面+距离，
-  // 版面设置改设备=改终端设备（双向同步）；底部选 ms 级，字号由 ms 级决定，退出在最右。
+  // 全屏文章预览：借用字号尺寸预览页舞台（文章/版面/文字细节），默认版面+距离+字号
+  // 都按所选预览设备（预览：××）；选终端时版面设置改设备=改终端设备（双向同步，
+  // 原定联动），选其他设备时全屏内改版面只改全屏版面、不回写终端/当前设备。
+  // 底部选 ms 级，字号由 ms 级×预览距离/终端距离决定，退出在最右。
   // 数据与字号尺寸预览页不共享：进入时保存该页状态、载入全屏自己的状态（无则出厂默认），
   // 退出时保存全屏状态、还原该页状态（SEE_rdEnterFull/SEE_rdExitFull，各自独立 localStorage 键）
   $('sc-scale').addEventListener('click',e=>{
     const btn=e.target.closest('[data-prev-full]');if(!btn)return;
     if(!window.__scFull||!window.__scFull.rows.length)return;
     const stage=$('rd-stage-wrap');if(!stage)return;
+    const fullData=window.__scFull,linkedTerm=!!(fullData.preview&&fullData.preview.builtin==='terminal');
     const home=stage.parentElement,homeNext=stage.nextSibling;
     document.querySelectorAll('.true-fullscreen').forEach(n=>n.remove());
     const ov=document.createElement('div');
     ov.className='true-fullscreen';
-    ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','全屏文章预览');
+    ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','全屏文章预览（'+(fullData.preview?fullData.preview.name:'终端设备')+'）');
     const view=document.createElement('div');view.className='true-fullscreen-view';
     view.appendChild(stage);
     const bar=document.createElement('div');bar.className='fs-msbar';
@@ -10735,7 +10816,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       curN=x.n;const data=window.__scFull;
       list.querySelectorAll('.fs-ms-item').forEach(it=>{const on=+it.dataset.n===x.n;it.classList.toggle('on',on);it.setAttribute('aria-selected',on);});
       const selIt=list.querySelector('.fs-ms-item.on');if(selIt)selIt.scrollIntoView({inline:'center',block:'nearest'});
-      if(window.SEE_rdApply)window.SEE_rdApply(x.h,data.devW,data.devH);
+      if(window.SEE_rdApply)window.SEE_rdApply(x.h*(data.scale||1),data.devW,data.devH);
     };
     const buildItems=()=>{
       const data=window.__scFull;
@@ -10745,7 +10826,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       data.rows.forEach(x=>{
         const it=document.createElement('button');it.type='button';it.className='fs-ms-item';it.dataset.n=x.n;
         it.setAttribute('role','option');
-        it.innerHTML='<b>'+(x.capped?'上限':'ms('+x.n+')')+'</b><span>视角 '+x.ang.toFixed(1)+'′ · 距离 '+distTxt+' · 物理 '+x.h.toFixed(2)+' mm</span>';
+        it.innerHTML='<b>'+(x.capped?'上限':'ms('+x.n+')')+'</b><span>视角 '+x.ang.toFixed(1)+'′ · 距离 '+distTxt+' · 物理 '+(x.h*(data.scale||1)).toFixed(2)+' mm</span>';
         it.addEventListener('click',()=>applyMs(x));
         list.appendChild(it);
       });
@@ -10754,19 +10835,20 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const close=document.createElement('button');close.type='button';close.className='fs-ms-exit';
     close.innerHTML=((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('close',{size:16,weight:400}):'')+'退出全屏';
     bar.append(list,close);ov.append(view,bar);document.body.appendChild(ov);
-    // 版面预设 → 终端设备列表（双向同步，关闭时还原原预设）
+    // 预览设备=终端时才把版面预设换成终端设备列表（双向同步，关闭时还原原预设）；
+    // 预览其他设备时版面设置走自身字段（rd-im-*），不与终端联动
     const preset=$('rd-preset'),imModel=$('im-model');
     const presetHTML=preset?preset.innerHTML:'',presetVal=preset?preset.value:'';
     const presetLab=preset&&preset.closest('.rd-field')?preset.closest('.rd-field').querySelector('.rd-lab span'):null;
     const presetLabTxt=presetLab?presetLab.textContent:'';
     const syncPresetFromTerminal=()=>{if(preset&&imModel)preset.value=imModel.value;};
-    if(preset&&imModel){
+    if(linkedTerm&&preset&&imModel){
       preset.innerHTML=imModel.innerHTML;
       if(presetLab)presetLab.textContent='终端设备';
       syncPresetFromTerminal();
     }
     const onPresetChange=()=>{
-      if(closed||!imModel)return;
+      if(closed||!linkedTerm||!imModel)return;
       syncing=true;
       imModel.value=preset.value;
       imModel.dispatchEvent(new Event('change',{bubbles:true}));
@@ -10776,7 +10858,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(preset)preset.addEventListener('change',onPresetChange);
     // 版面宽高独立改一维 → 只同步终端对应维（另一维不动，对应分辨率+对角线随之同步），标自定义
     const onWH=e=>{
-      if(closed||syncing)return;
+      if(closed||syncing||!linkedTerm)return;
       const dim=e.target.id==='rd-w'?'w':'h';
       const v=parseFloat(e.target.value);
       if(!(v>0))return;
@@ -10797,9 +10879,9 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     };
     ['rd-w','rd-h'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',onWH);});
     // 终端设备在别处变化 → 版面与 ms 条跟随（render 后广播）
-    const onData=()=>{if(closed||syncing)return;syncPresetFromTerminal();buildItems();};
+    const onData=()=>{if(closed||syncing)return;if(linkedTerm)syncPresetFromTerminal();buildItems();};
     document.addEventListener('sc-full-data',onData);
-    if(window.SEE_rdEnterFull)window.SEE_rdEnterFull();
+    if(window.SEE_rdEnterFull)window.SEE_rdEnterFull(fullData.preview);
     buildItems();
     const sel=list.querySelector('.fs-ms-item.on');if(sel)sel.scrollIntoView({inline:'center',block:'nearest'});
     let entered=false;
@@ -10807,8 +10889,8 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       document.removeEventListener('keydown',onKey,true);document.removeEventListener('sc-full-data',onData);
       if(preset)preset.removeEventListener('change',onPresetChange);
       ['rd-w','rd-h'].forEach(id=>{const el=$(id);if(el)el.removeEventListener('input',onWH);});
-      if(preset){preset.innerHTML=presetHTML;preset.value=presetVal;}
-      if(presetLab)presetLab.textContent=presetLabTxt;
+      if(linkedTerm&&preset){preset.innerHTML=presetHTML;preset.value=presetVal;}
+      if(linkedTerm&&presetLab)presetLab.textContent=presetLabTxt;
       if(home){if(homeNext)home.insertBefore(stage,homeNext);else home.appendChild(stage);}
       ov.remove();if(window.SEE_rdExitFull)window.SEE_rdExitFull();else if(window.SEE_rdRender)window.SEE_rdRender();btn.focus();};
     const onFs=()=>{if(document.fullscreenElement===ov)entered=true;else if(entered)cleanup();};
@@ -10985,15 +11067,43 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const w=pop.offsetWidth||296;
     let left=r.left;
     if(left+w>window.innerWidth-12)left=window.innerWidth-w-12;
-    if(left<8)left=8;
+    if(left<12)left=12;
     pop.style.left=left+'px';
-    pop.style.top=Math.max(56,r.bottom+8)+'px';   // 避开顶部固定导航栏
+    // 纵向不许出视口：下方放不下就翻到锚点上方；仍放不下则钳进视口内滚动
+    const topMin=60,bottomGap=12;
+    pop.style.maxHeight=Math.max(160,window.innerHeight-topMin-bottomGap)+'px';
+    pop.style.overflowY='auto';
+    const h=pop.offsetHeight;
+    let top=r.bottom+8;
+    if(top+h>window.innerHeight-bottomGap){
+      const above=r.top-8-h;
+      top=above>=topMin?above:Math.max(topMin,window.innerHeight-bottomGap-h);
+    }
+    pop.style.top=Math.max(topMin,top)+'px';   // 避开顶部固定导航栏
+  }
+  // 添加设备二级弹窗从左侧弹出：贴表格设备组面板左缘（间隙 8）、顶对齐；
+  // 空态入口（无设备组面板）则贴入口左缘。左、上下都钳进视口，超高在框内滚动。
+  function placeDevAddPop(pop,anchor){
+    const host=$('sc-devset-pop');
+    const ref=(host&&!host.hidden)?host.getBoundingClientRect():(anchor?anchor.getBoundingClientRect():null);
+    if(!ref)return;
+    const topMin=60,bottomGap=12;
+    pop.style.maxHeight=Math.max(160,window.innerHeight-topMin-bottomGap)+'px';
+    pop.style.overflowY='auto';
+    const w=pop.offsetWidth||330,h=pop.offsetHeight;
+    let left=ref.left-w-8;
+    if(left<12)left=12;
+    if(left+w>window.innerWidth-12)left=Math.max(12,window.innerWidth-w-12);
+    let top=ref.top;
+    if(top+h>window.innerHeight-bottomGap)top=window.innerHeight-bottomGap-h;
+    pop.style.left=left+'px';
+    pop.style.top=Math.max(topMin,top)+'px';
   }
   // 表头弹层（比例气泡 / 预览下拉 / 设备设置面板）严格互斥：打开任一前先全关
   function closeHeadPops(){
     const rp=$('bubble-scale-ratio');if(rp){
       rp.classList.remove('open');rp.classList.remove('anchored');rp.classList.remove('up');
-      rp.style.top='';rp.style.left='';rp.style.right='';rp.style.bottom='';rp.style.height='';
+      rp.style.top='';rp.style.left='';rp.style.right='';rp.style.bottom='';rp.style.height='';rp.style.maxHeight='';rp.style.overflowY='';
     }
     closePrevMenu();
     if(prevPopOpen){prevPopOpen=null;
@@ -11068,17 +11178,23 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   }
   function devPickCustomHTML(g){
     const sc=g.screen||{},c=sc.c||['',''],p=sc.p||['',''];
-    const opts=CANVASES.filter(gr=>gr.items.some(m=>m.c&&!m.m)).map(gr=>'<optgroup label="'+esc(gr.g)+'">'
-      +gr.items.filter(m=>m.c&&!m.m).map(m=>'<option value="'+m.k+'"'+(g.presetKey===m.k?' selected':'')+'>'+esc(m.label)+'</option>').join('')+'</optgroup>').join('');
+    const opts=CANVASES.filter(gr=>gr.items.some(m=>m.c||m.m==='p')).map(gr=>'<optgroup label="'+esc(gr.g)+'">'
+      +gr.items.filter(m=>m.c||m.m==='p').map(m=>'<option value="'+m.k+'"'+(g.presetKey===m.k?' selected':'')+'>'+esc(m.label)+'</option>').join('')+'</optgroup>').join('');
     const num=(id,label,val,step)=>'<label class="da-field"><span>'+label+'</span><span class="addon" data-size="medium"><input class="adv-input" type="number" id="'+id+'" value="'+(val==null?'':val)+'" min="0" step="'+(step||1)+'"></span></label>';
+    const manualForm=g.presetKey==='manual-print'
+      ?'<label class="da-field"><span>名称</span><span class="addon" data-size="medium"><input class="adv-input" type="text" id="dp-name" value="'+esc(deviceName(g))+'"></span></label>'
+       +'<div class="da-grid2">'+num('dp-paper-w','纸张宽 (mm)',sc.wmm||'',0.1)+num('dp-paper-h','纸张高 (mm)',sc.hmm||'',0.1)+'</div>'
+       +'<div class="da-grid2">'+num('dp-dpi','印刷精度 DPI',sc.dpi||300,1)+'</div>'
+      :'<label class="da-field"><span>设备名称</span><span class="addon" data-size="medium"><input class="adv-input" type="text" id="dp-name" value="'+esc(deviceName(g))+'"></span></label>'
+       +'<div class="da-grid2">'+num('dp-cw','逻辑宽 (CSS px)',c[0])+num('dp-ch','逻辑高 (CSS px)',c[1])+'</div>'
+       +'<div class="da-grid2">'+num('dp-dpr','DPR 倍率',sc.d||1,0.1)+num('dp-inch','屏幕尺寸 (英寸)',sc.i||'',0.1)+'</div>'
+       +'<div class="da-grid2">'+num('dp-pw','物理宽 (px, 选填)',p[0])+num('dp-ph','物理高 (px, 选填)',p[1])+'</div>';
     return '<div class="sc-devpick-form">'
-      +'<label class="da-field"><span>设备型号</span><span class="addon select-only" data-size="medium"><select id="dp-preset" class="addon-select" title="从预设库选一款设备">'+opts
-      +'<option value="manual"'+(g.presetKey==='manual'?' selected':'')+'>自定义（手动参数）</option></select></span></label>'
-      +'<div class="sc-devpick-form" id="dp-manual"'+(g.presetKey==='manual'?'':' hidden')+'>'
-      +'<label class="da-field"><span>设备名称</span><span class="addon" data-size="medium"><input class="adv-input" type="text" id="dp-name" value="'+esc(deviceName(g))+'"></span></label>'
-      +'<div class="da-grid2">'+num('dp-cw','逻辑宽 (CSS px)',c[0])+num('dp-ch','逻辑高 (CSS px)',c[1])+'</div>'
-      +'<div class="da-grid2">'+num('dp-dpr','DPR 倍率',sc.d||1,0.1)+num('dp-inch','屏幕尺寸 (英寸)',sc.i||'',0.1)+'</div>'
-      +'<div class="da-grid2">'+num('dp-pw','物理宽 (px, 选填)',p[0])+num('dp-ph','物理高 (px, 选填)',p[1])+'</div>'
+      +'<label class="da-field"><span>设备 / 印刷媒介</span><span class="addon select-only" data-size="medium"><select id="dp-preset" class="addon-select" title="从预设库选一款电子设备或印刷媒介">'+opts
+      +'<option value="manual"'+(g.presetKey==='manual'?' selected':'')+'>自定义电子设备（手动参数）</option>'
+      +'<option value="manual-print"'+(g.presetKey==='manual-print'?' selected':'')+'>自定义印刷媒介（手动纸张）</option></select></span></label>'
+      +'<div class="sc-devpick-form" id="dp-manual"'+((g.presetKey==='manual'||g.presetKey==='manual-print')?'':' hidden')+'>'
+      +manualForm
       +'</div></div>';
   }
   function openDevPickPop(anchor,gid){
@@ -11115,7 +11231,13 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         if(e.target.value==='manual'){
           const m=findPreset(g.presetKey);
           if(m&&m.c)g.screen={c:[m.c[0],m.c[1]],d:m.d||1,p:m.p||[m.c[0]*(m.d||1),m.c[1]*(m.d||1)],i:m.i||null};
+          else if(g.presetKey!=='manual')g.screen={c:[1440,900],d:1,p:[1440,900],i:null};
           g.presetKey='manual';
+        }else if(e.target.value==='manual-print'){
+          const m=findPreset(g.presetKey);
+          if(m&&m.m==='p')g.screen={wmm:m.w*10,hmm:m.h*10,dpi:m.dpi||300};
+          else if(g.presetKey!=='manual-print')g.screen={wmm:210,hmm:297,dpi:300};
+          g.presetKey='manual-print';
         }else{
           const m=findPreset(e.target.value);if(!m)return;
           g.presetKey=m.k;g.screen=null;g.name=m.label;g.distManual=null;
@@ -11127,12 +11249,17 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     });
     pop.addEventListener('input',e=>{
       const g=devGroups.find(x=>x.id===devPickGid);
-      if(!g||g.presetKey!=='manual'||!e.target.id.startsWith('dp-'))return;
+      if(!g||(g.presetKey!=='manual'&&g.presetKey!=='manual-print')||!e.target.id.startsWith('dp-'))return;
       const v=id=>{const n=parseFloat(($(id)||{}).value);return isFinite(n)&&n>0?n:null;};
-      const cw=v('dp-cw'),ch=v('dp-ch'),dpr=v('dp-dpr')||1,pw=v('dp-pw'),ph=v('dp-ph');
-      g.name=($('dp-name').value||'').trim()||'自定义设备';
-      if(cw&&ch)g.screen={c:[cw,ch],d:dpr,p:(pw&&ph)?[pw,ph]:[cw*dpr,ch*dpr],i:v('dp-inch')};
-      saveDevGroups();render();
+      g.name=($('dp-name').value||'').trim()||(g.presetKey==='manual-print'?'自定义印刷':'自定义设备');
+      if(g.presetKey==='manual-print'){
+        const wmm=v('dp-paper-w'),hmm=v('dp-paper-h');
+        if(wmm&&hmm)g.screen={wmm,hmm,dpi:v('dp-dpi')||300};
+      }else{
+        const cw=v('dp-cw'),ch=v('dp-ch'),dpr=v('dp-dpr')||1,pw=v('dp-pw'),ph=v('dp-ph');
+        if(cw&&ch)g.screen={c:[cw,ch],d:dpr,p:(pw&&ph)?[pw,ph]:[cw*dpr,ch*dpr],i:v('dp-inch')};
+      }
+      saveDevGroups();renderDevSetList();render();
     });
     // 点弹框外部 / Esc 关闭；点右上角入口先把面板搬回（捕获阶段抢在气泡开关前）
     document.addEventListener('click',ev=>{
@@ -11154,14 +11281,15 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const noDel=g.builtin==='current';                 // 当前设备=用户正在观看的设备，绝对不可删
       const dist=fmt(groupDistCm(g)*10);
       const badge=g.builtin==='terminal'?'基准':(g.builtin==='current'?'内置':'');
-      const colN=(g.cols?[g.cols.mm,g.cols.px,g.cols.rpx].filter(Boolean).length:3);
+      const colAvail=isPrintGroup(g)?['mm','px']:['mm','px','rpx'];
+      const colN=g.cols?colAvail.filter(k=>k==='rpx'?g.cols.rpx===true:g.cols[k]!==false).length:colAvail.length;
       return '<div class="ds-row" data-id="'+g.id+'">'
         +'<input type="checkbox" data-act="on" '+(g.on?'checked':'')+' title="在表格中显示这组">'
         +'<span class="ds-dot" style="background:'+g.color+'"></span>'
         +'<span class="ds-name"><span class="addon" data-size="small"><input class="adv-input" type="text" value="'+esc(deviceName(g))+'" data-act="name" title="可重命名此设备（表头标签同步更新）"></span></span>'
         +'<span class="addon" data-size="small" style="width:124px;flex:none"><span class="pre" data-drag title="左右拖动调节">'+SeeUI.iconSVG('length',{size:16,weight:400})+'</span><input class="adv-input ds-dist" type="number" value="'+dist+'" min="50" step="10" data-act="dist" title="观看距离">'+distUnitBtnHTML()+'</span>'
         +(badge?'<span class="ds-badge">'+badge+'</span>':'')
-        +'<button type="button" class="ds-col" data-act="col" title="设置该组在表格显示哪些列">列 '+colN+'/3 ▾</button>'
+        +'<button type="button" class="ds-col" data-act="col" title="设置该组在表格显示哪些列">列 '+colN+'/'+colAvail.length+' ▾</button>'
         // 当前设备是用户正在观看的设备，绝对不可移除：干脆不渲染删除按钮（不留灰叉占位）
         +(noDel?'':'<button type="button" class="ds-del" data-act="del" title="移除此设备">'+ICONS.close+'</button>')
         +'</div>';
@@ -11176,22 +11304,34 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const pop=$('sc-col-pop');if(!pop)return;
     const g=devGroups.find(x=>x.id===gid);if(!g)return;
     colPopGid=gid;
-    pop.querySelectorAll('[data-col]').forEach(cb=>{cb.checked=g.cols?(cb.getAttribute('data-col')==='rpx'?g.cols.rpx===true:g.cols[cb.getAttribute('data-col')]!==false):cb.getAttribute('data-col')!=='rpx';});
+    const print=isPrintGroup(g);
+    pop.querySelectorAll('[data-col]').forEach(cb=>{cb.checked=g.cols?(cb.getAttribute('data-col')==='rpx'?g.cols.rpx===true:g.cols[cb.getAttribute('data-col')]!==false):cb.getAttribute('data-col')!=='rpx';
+      const lab=cb.closest('.sc-col-item');
+      if(lab){lab.style.display=(print&&cb.getAttribute('data-col')==='rpx')?'none':'';
+        if(cb.getAttribute('data-col')==='px')lab.childNodes[1].textContent=print?' 字号 pt':' CSS 字号';}});
     pop.hidden=false;
     placePop(pop,anchor);
   }
   function closeColPop(){const p=$('sc-col-pop');if(p)p.hidden=true;colPopGid=null;}
   function fillDevSetOptions(){
-    const sel=$('da-preset-sel');if(!sel||sel.dataset.filled)return;
-    const groups=(typeof CANVASES!=='undefined')?CANVASES.filter(gr=>gr.items.some(m=>m.c&&!m.m)):[];
+    // 同终端面板：先选媒介，预设只列该媒介的（电子设备 / 印刷预设默认 A4），不混在一个下拉里翻
+    const sel=$('da-preset-sel');if(!sel)return;
+    const print=!!document.querySelector('input[name="da-medium"][value="print"]:checked');
+    const prev=sel.value;
+    const match=m=>print?m.m==='p':(m.c&&!m.m);
+    const groups=(typeof CANVASES!=='undefined')?CANVASES.filter(gr=>gr.items.some(match)):[];
     sel.innerHTML=groups.map(gr=>'<optgroup label="'+esc(gr.g)+'">'
-      +gr.items.filter(m=>m.c&&!m.m).map(m=>'<option value="'+m.k+'">'+esc(m.label)+'</option>').join('')+'</optgroup>').join('');
-    sel.dataset.filled='1';
+      +gr.items.filter(match).map(m=>'<option value="'+m.k+'">'+esc(m.label)+'</option>').join('')+'</optgroup>').join('');
+    sel.value=[...sel.options].some(o=>o.value===prev)?prev:(print?'a4':(sel.options[0]?sel.options[0].value:''));
+    const lab=$('da-preset-lab');if(lab)lab.textContent=print?'印刷预设':'设备型号';
     updatePresetInfo();
   }
   function updatePresetInfo(){
     const sel=$('da-preset-sel'),info=$('da-preset-info');if(!sel||!info)return;
     const m=findPreset(sel.value);if(!m){info.textContent='—';return;}
+    if(m.m==='p'){const rec=recDistForPreset(m.k);
+      info.textContent='印刷媒介 · 纸张 '+fmt(m.w*10)+'×'+fmt(m.h*10)+'mm · '+(m.dpi||300)+' DPI'+(rec?' · 推荐观看距离 '+rec+'mm':'');
+      return;}
     const dpr=m.d||1,phys=m.p||[m.c[0],m.c[1]],inch=m.i!=null?m.i:(Math.hypot(m.c[0],m.c[1])/96);
     info.textContent='逻辑 '+m.c[0]+'×'+m.c[1]+' · 物理 '+phys[0]+'×'+phys[1]+' · DPR '+dpr+' · '+inch.toFixed(1)+'″';
   }
@@ -11250,7 +11390,9 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       g.cols=normCols(Object.assign({},g.cols,{[cb.getAttribute('data-col')]:cb.checked}));
       saveDevGroups();render();renderDevSetList();
       const row=pop.querySelector('.ds-row[data-id="'+colPopGid+'"] .ds-col');
-      if(row){const n=[g.cols.mm,g.cols.px,g.cols.rpx].filter(Boolean).length;row.textContent='列 '+n+'/3 ▾';}
+      if(row){const avail=isPrintGroup(g)?['mm','px']:['mm','px','rpx'];
+        const n=avail.filter(k=>k==='rpx'?g.cols.rpx===true:g.cols[k]!==false).length;
+        row.textContent='列 '+n+'/'+avail.length+' ▾';}
     });
     // 点面板外部收起（与表头其它弹层一致；二级弹窗/列浮层打开时不误关）
     document.addEventListener('click',ev=>{
@@ -11264,15 +11406,17 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const p=$('sc-devadd-pop');if(p)p.hidden=true;
     document.querySelectorAll('.sc-set-btn[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));
   }
+  let anchorRef=null;
   function openDevAddPop(anchor){
     const p=$('sc-devadd-pop');if(!p)return;
+    anchorRef=anchor||null;
     fillDevSetOptions();
     // 默认回到预设 tab
     p.querySelectorAll('.da-tab').forEach(t=>t.classList.toggle('on',t.getAttribute('data-tab')==='preset'));
     p.querySelectorAll('.da-pane').forEach(pn=>pn.hidden=pn.getAttribute('data-pane')!=='preset');
     updatePresetInfo();
     p.hidden=false;
-    if(anchor)placePop(p,anchor);
+    if(anchor)placeDevAddPop(p,anchor);
   }
   function newDevId(){return 'dev_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
   function pushDevice(name,presetKey,screen,distManual){
@@ -11290,9 +11434,20 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const t=tab.getAttribute('data-tab');
       p.querySelectorAll('.da-tab').forEach(x=>x.classList.toggle('on',x===tab));
       p.querySelectorAll('.da-pane').forEach(pn=>pn.hidden=pn.getAttribute('data-pane')!==t);
+      if(anchorRef)placeDevAddPop(p,anchorRef);   // 预设/手动高度不同，切换后重新左侧定位钳制
     }));
     // 预设下拉 → 更新参数预览
     const sel=$('da-preset-sel');if(sel)sel.addEventListener('change',updatePresetInfo);
+    // 媒介切换（同终端面板）：预设列表只列该媒介，手动字段电子/印刷二选一，名称与观看距离共用
+    const daMedium=()=>{const r=p.querySelector('input[name="da-medium"]:checked');return r?r.value:'device';};
+    p.querySelectorAll('input[name="da-medium"]').forEach(r=>r.addEventListener('change',()=>{
+      p.querySelectorAll('#da-medium-radio label').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));
+      const print=daMedium()==='print';
+      if($('da-elec-fields'))$('da-elec-fields').hidden=print;
+      if($('da-print-fields'))$('da-print-fields').hidden=!print;
+      fillDevSetOptions();
+      if(anchorRef)placeDevAddPop(p,anchorRef);
+    }));
     // 取消
     const cancel=$('da-cancel');if(cancel)cancel.addEventListener('click',closeDevAddPop);
     // 确定添加
@@ -11300,9 +11455,18 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const activeTab=p.querySelector('.da-tab.on');
       const tab=activeTab?activeTab.getAttribute('data-tab'):'preset';
       if(tab==='preset'){
-        const key=sel&&sel.value;const m=key&&findPreset(key);if(!m){alert('请选择一个设备');return;}
+        const key=sel&&sel.value;const m=key&&findPreset(key);if(!m){alert('请选择一个设备或印刷媒介');return;}
         const used=devGroups.filter(g=>g.presetKey===key).length;
         pushDevice(m.label+(used?' ('+(used+1)+')':''),key,null,null);
+      }else if(daMedium()==='print'){
+        const name=($('da-name').value||'').trim()||'自定义印刷';
+        const wmm=parseFloat($('da-paper-w').value),hmm=parseFloat($('da-paper-h').value);
+        const dpi=parseFloat($('da-dpi').value)||300;
+        const dist=distInputCm($('da-dist'));
+        if(!(wmm>0&&hmm>0)){alert('请填写纸张的宽和高（毫米）');return;}
+        pushDevice(name,'manual-print',{wmm,hmm,dpi},(isFinite(dist)&&dist>0)?dist:null);
+        ['da-name','da-paper-w','da-paper-h','da-dist'].forEach(id=>{if($(id))$(id).value='';});
+        if($('da-dpi'))$('da-dpi').value='300';
       }else{
         const name=($('da-name').value||'').trim()||'自定义设备';
         const cw=parseFloat($('da-cw').value),ch=parseFloat($('da-ch').value);
@@ -11339,7 +11503,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const rb=e.target.closest('.sc-th-btn[data-role="ratio"]');
       if(rb){e.stopPropagation();openRatioPop(rb);return;}
       // 预览下拉：点击触发块（文字或方块均可）展开/收起；打开前先关掉比例/距离浮层，保证严格互斥
-      const pb=e.target.closest('.prev-sel-btn[data-role="prev"]');
+      const pb=e.target.closest('.prev-sel-btn[data-role="prevdev"]');
       if(pb){
         e.stopPropagation();
         const menu=pb.parentElement.querySelector('.prev-menu');
@@ -11349,12 +11513,18 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         if(willOpen){menu.classList.add('open');pb.setAttribute('aria-expanded','true');}
         return;
       }
+      // em框开关：立即显隐预览列框线（只隐线不拆框，文字不跳），状态持久化
+      const pet=e.target.closest('.prev-em-toggle');
+      if(pet){e.stopPropagation();prevEmBox=!prevEmBox;savePrev();
+        pet.classList.toggle('on',prevEmBox);pet.setAttribute('aria-checked',String(prevEmBox));
+        const sc=$('sc-scale');if(sc)sc.classList.toggle('em-off',!prevEmBox);
+        return;}
       // 示例文字确定：点确定后才同步所有预览行（输入过程不实时变）
       const ptc=e.target.closest('.prev-text-confirm');
       if(ptc){e.stopPropagation();const ti=headEl.querySelector('.prev-text-input');
         if(ti){prevText=ti.value.slice(0,20);savePrev();}
         prevPopOpen=null;render();
-        requestAnimationFrame(()=>{const b=headEl.querySelector('.prev-pop-btn[data-pop="text"]');if(b)b.focus();});
+        requestAnimationFrame(()=>{const b=headEl.querySelector('.prev-pop-btn[data-pop="settings"]');if(b)b.focus();});
         return;}
       // 信息密度箭头：点开/收起行高·字间距弹框（与预览/比例/齿轮互斥）
       const dnb=e.target.closest('.dens-btn');
@@ -11368,37 +11538,22 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         if(dbtn)dbtn.setAttribute('aria-expanded',String(willOpen));
         requestAnimationFrame(()=>{const f=headEl.querySelector(willOpen?'.dens-line':'.dens-btn');if(f)f.focus();});
         return;}
-      // 预览小按钮：点开/收起字体·文字弹框（不常驻占地）
+      // 预览设置按钮：点开/收起统一设置弹框（字体/字重/示例文字/em框）
       const ppb=e.target.closest('.prev-pop-btn');
       if(ppb){e.stopPropagation();
         const which=ppb.getAttribute('data-pop');
         const wasPrev=prevPopOpen;
         closeAllBubbles();closeHeadPops(); // 互斥：先关信息密度等其他弹框（含 DOM 同步）
         prevPopOpen=wasPrev===which?null:which;
-        headEl.querySelectorAll('.preview-pop').forEach((pop,i)=>pop.classList.toggle('open',['font','text'][i]===prevPopOpen));
+        headEl.querySelectorAll('.preview-pop').forEach(pop=>pop.classList.toggle('open',prevPopOpen==='settings'));
         headEl.querySelectorAll('.prev-pop-btn').forEach(b=>b.setAttribute('aria-expanded',String(b.getAttribute('data-pop')===prevPopOpen)));
-        if(prevPopOpen==='text'){const ti=headEl.querySelector('.prev-text-input');if(ti)ti.value=prevText;}
+        if(prevPopOpen==='settings'){const ti=headEl.querySelector('.prev-text-input');if(ti)ti.value=prevText;}
         if(prevPopOpen){const f=headEl.querySelector('.preview-pop.open select,.preview-pop.open input');if(f)f.focus();}
         return;}
-      // 预览选项：切换等尺寸/等比预览
-      const po=e.target.closest('.prev-opt[data-mode]');
-      if(po){e.stopPropagation();previewMode=po.getAttribute('data-mode');
-        if(previewMode==='angle'){ // 等比=等视角以终端为基准：当前+终端两组必须展示，关了/删了都自动开启
-          let cg=devGroups.find(x=>x.builtin==='current');
-          if(!cg){cg=JSON.parse(JSON.stringify(BUILTIN_CURRENT));devGroups.unshift(cg);}
-          let tg=devGroups.find(x=>x.builtin==='terminal');
-          if(!tg){tg=JSON.parse(JSON.stringify(BUILTIN_TERMINAL));devGroups.push(tg);}
-          cg.on=true;tg.on=true;saveDevGroups();renderDevSetList(); // 含被删终端的恢复落盘
-        }
-        closePrevMenu();render();return;}
       // 空态「添加设备」入口：所有组删光时表格里的大按钮
       const ae=e.target.closest('.sc-empty-add[data-role="add-empty"]');
       if(ae){e.stopPropagation();openDevAddPop(ae);return;}
       // 设备设置齿轮：弹出设备组勾选面板
-      const emBtn=e.target.closest('[data-role="embox"]');
-      if(emBtn){e.stopPropagation();emBoxOn=!emBoxOn;try{localStorage.setItem(LS_EM,emBoxOn?'1':'0');}catch(_){}
-        emBtn.classList.toggle('on',emBoxOn);emBtn.setAttribute('aria-checked',String(emBoxOn));
-        const sc=$('sc-scale');if(sc)sc.classList.toggle('em-off',!emBoxOn);return;}
       const setBtn=e.target.closest('.sc-set-btn[data-role="devset"]');
       if(setBtn){e.stopPropagation();toggleDevSetPop(setBtn);return;}
       // 设备块型号行：弹框选设备（当前/终端/自定义一致）
@@ -11461,6 +11616,10 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       }
     });
     headEl.addEventListener('change',e=>{
+      // 预览设备单选：选哪台预览哪台，持久化并整表重算（表头重建，菜单随之关闭）
+      if(e.target.name==='sc-prev-dev'){previewDevId=e.target.value;
+        try{localStorage.setItem(LS_PREVDEV,previewDevId);}catch(_){}
+        closePrevMenu();render();return;}
       // 信息密度行高/字间距：失焦钳制到范围并补 % 显示
       if(e.target.classList.contains('dens-line')||e.target.classList.contains('dens-letter')){
         const isLine=e.target.classList.contains('dens-line');
@@ -11525,7 +11684,8 @@ const LEN5={millimeters:.001,centimeters:.01,meters:1,inches:.0254,points:.0254/
 // 版面设置（字号尺寸预览页）：与终端设备同一结构（电子/印刷媒介+设备+分辨率+屏幕尺寸），
 // 但数据独立：首次打开时默认取终端设备数据并存入本页快照，之后在这里调整只改版面、
 // 终端设备改动也不回写版面，两边不实时相通。字阶页全屏预览借用本舞台时例外：
-// 全屏内版面=终端设备（原定联动），退出全屏还原字号页自己的版面。
+// 全屏版面默认=所选预览设备（用户 2026-12-25）；预览设备是终端时与终端双向联动
+// （原定联动），是其他设备时全屏内改版面只改全屏版面。退出还原字号页自己的版面。
 function rdDeviceSizeMM(key){
   const m=window.SEE_findPreset?window.SEE_findPreset(key):null;if(!m)return null;
   if(m.m==='p')return {w:m.w*10,h:m.h*10};
@@ -11559,6 +11719,10 @@ const RD_TERM_PAIRS=[['im-model','rd-im-model'],['im-dev-rw','rd-im-dev-rw'],['i
   ['im-cw','rd-im-cw'],['im-ch','rd-im-ch'],['u-im-wh','u-rd-im-wh'],['im-print-preset','rd-im-print-preset'],['im-paper-w','rd-im-paper-w'],['im-paper-h','rd-im-paper-h']];
 let rdTermSyncing=false;
 const rdInFull=()=>{const st=$('rd-stage-wrap');return !!(st&&st.closest('.true-fullscreen'));};
+let rdFullDevice=null; // 字阶全屏所选预览设备描述（SEE_rdEnterFull 传入，退出清空）
+const rdFullLinked=()=>!!(rdFullDevice&&rdFullDevice.builtin==='terminal'); // 仅预览终端时与终端联动
+const rdFullName=()=>rdFullDevice?(rdFullDevice.name||'终端设备'):'终端设备';
+const rdEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function rdEnsureLayoutOptions(){
   // 选项列表与终端同源（只补列表，不同步选中值）
   const im=$('im-model'),rm=$('rd-im-model');
@@ -11688,24 +11852,80 @@ function rdApplyPrintPreset(key){
   $('rd-im-paper-w').value=Math.round(m.w*100)/10;
   $('rd-im-paper-h').value=Math.round(m.h*100)/10;
 }
+// 全屏进入时把版面播种为所选预览设备：终端走原同步（联动），当前设备抄 sd-*，
+// 添加的预设走预设应用，手动设备按其 screen 参数填字段，印刷填纸张尺寸。
+// 每次进入都播种（全屏内改过的版面不带到下次，默认始终是预览设备）；
+// 页边距/单位是否重置由 rdRestore 按设备身份键判断（同设备保留）。
+function rdSeedLayoutFromPreview(desc){
+  if(!desc||desc.builtin==='terminal'){rdSyncFromTerminal();return;}
+  if(rdTermSyncing)return;rdTermSyncing=true;
+  try{
+    rdEnsureLayoutOptions();
+    const print=desc.mode==='print';
+    document.querySelectorAll('input[name=rd-im-medium]').forEach(r=>{
+      r.checked=(r.value===(print?'print':'device'));
+      r.closest('label')?.classList.toggle('on',r.checked);});
+    if(print){
+      rdLayoutDpr=1;
+      const rp=$('rd-im-print-preset');
+      if(rp)rp.value=[...rp.options].some(o=>o.value===desc.presetKey)?desc.presetKey:'custom';
+      if(desc.presetKey&&desc.presetKey!=='manual-print')rdApplyPrintPreset(desc.presetKey);
+      $('rd-im-paper-w').value=Math.round(desc.wmm*10)/10;
+      $('rd-im-paper-h').value=Math.round(desc.hmm*10)/10;
+    }else if(desc.presetKey==='current'){
+      const pairs=[['sd-model','rd-im-model'],['sd-rw','rd-im-dev-rw'],['sd-rh','rd-im-dev-rh'],
+        ['sd-lw','rd-im-dev-lw'],['sd-lh','rd-im-dev-lh'],['sd-inch','rd-im-dev-inch'],['u-sd-inch','u-rd-im-inch'],
+        ['sd-cw','rd-im-cw'],['sd-ch','rd-im-ch'],['u-sd-wh','u-rd-im-wh']];
+      pairs.forEach(([a,b])=>{const ea=$(a),eb=$(b);if(ea&&eb)eb.value=ea.value;});
+      const si=$('sd-inch'),ri=$('rd-im-dev-inch');
+      if(si&&ri){if(si.dataset.exact)ri.dataset.exact=si.dataset.exact;else delete ri.dataset.exact;}
+      [['sd-cw','rd-im-cw'],['sd-ch','rd-im-ch']].forEach(([a,b])=>{const ea=$(a),eb=$(b);
+        if(ea&&eb){if(ea.dataset.exactCm)eb.dataset.exactCm=ea.dataset.exactCm;else delete eb.dataset.exactCm;}});
+      rdLayoutDpr=parseFloat(($('sd-dpr')||{}).value)||desc.dpr||1;
+    }else if(desc.presetKey&&desc.presetKey!=='manual'){
+      const rm=$('rd-im-model');if(rm)rm.value=desc.presetKey;
+      rdApplyDevicePreset(desc.presetKey);
+    }else{
+      const sc=desc.screen||{},c=sc.c||[0,0],dpr=sc.d||desc.dpr||1;
+      const phys=(sc.p&&sc.p[0]&&sc.p[1])?sc.p:[c[0]*dpr,c[1]*dpr];
+      const rm=$('rd-im-model');if(rm)rm.value='custom';
+      $('rd-im-dev-rw').value=phys[0];$('rd-im-dev-rh').value=phys[1];
+      $('rd-im-dev-lw').value=c[0]*dpr;$('rd-im-dev-lh').value=c[1]*dpr;
+      const inch=sc.i||(Math.hypot(phys[0],phys[1])/96),inchEl=$('rd-im-dev-inch');
+      inchEl.value=Math.round(inch*0.0254/(LEN5[($('u-rd-im-inch')||{}).value||'inches']||.0254)*10)/10;
+      inchEl.dataset.exact=String(inch);
+      rdLayoutDpr=dpr;
+      if(window.SEE_devGeom)SEE_devGeom.syncWHFromDiag('rd');
+    }
+    rdLayoutShow();
+    rdApplyLayoutSize();
+    if(window.SEE_devGeom)SEE_devGeom.remember('rd');
+  }finally{rdTermSyncing=false;}
+}
 (function(){
-  // 全屏内：版面字段写回终端并走终端原有逻辑（原定联动）；字号页：只改版面自身
+  // 全屏预览终端时：版面字段写回终端并走终端原有逻辑（原定联动）；
+  // 字号页与全屏预览其他设备时：只改版面自身
   RD_TERM_PAIRS.forEach(([a,b])=>{const ea=$(a),eb=$(b);if(!ea||!eb)return;
     ['input','change'].forEach(ev=>eb.addEventListener(ev,()=>{
-      if(rdTermSyncing||!rdInFull())return;
+      if(rdTermSyncing||!rdFullLinked())return;
       if(ea.value!==eb.value)ea.value=eb.value;
       ea.dispatchEvent(new Event(ev,{bubbles:true}));
       rdSyncFromTerminal();render();
     }));});
-  const home=fn=>e=>{if(!rdInFull())fn(e);};
+  const home=fn=>e=>{if(!rdInFull()||!rdFullLinked())fn(e);};
   const markCustom=()=>{const m=$('rd-im-model');if(m)m.value='custom';};
   const done=()=>{rdApplyLayoutSize();render();};
   // 换版面设备/印刷预设=换版面：默认单位按版面媒介重置、页边距回默认（先 5% 再自适应）
   // （rdLayoutDefaultsReset，定义在下方字号单位段；用户 2026-12-24）
+  // 全屏预览其他设备时在版面设置里换设备，左上读数名称跟随新设备（身份键不变，
+  // 下次进入仍播种回所选预览设备）
+  const syncFullName=sel=>{if(rdInFull()&&!rdFullLinked()&&rdFullDevice&&sel){
+    const o=sel.options&&sel.options[sel.selectedIndex];
+    rdFullDevice={...rdFullDevice,name:(o&&o.value!=='custom')?o.textContent:'自定义'};}};
   const model=$('rd-im-model');
-  if(model)model.addEventListener('change',home(e=>{rdApplyDevicePreset(e.target.value);rdApplyLayoutSize();rdLayoutDefaultsReset();}));
+  if(model)model.addEventListener('change',home(e=>{syncFullName(e.target);rdApplyDevicePreset(e.target.value);rdApplyLayoutSize();rdLayoutDefaultsReset();}));
   const pp=$('rd-im-print-preset');
-  if(pp)pp.addEventListener('change',home(e=>{rdApplyPrintPreset(e.target.value);rdApplyLayoutSize();rdLayoutDefaultsReset();}));
+  if(pp)pp.addEventListener('change',home(e=>{syncFullName(e.target);rdApplyPrintPreset(e.target.value);rdApplyLayoutSize();rdLayoutDefaultsReset();}));
   // 分辨率独立改一维：对应物理宽/高+另一类分辨率+对角线同步，另一维不动（同终端几何规则，只作用于版面）
   ['rd-im-dev-rw','rd-im-dev-rh','rd-im-dev-lw','rd-im-dev-lh'].forEach(id=>{
     const el=$(id);if(el)el.addEventListener('input',home(()=>{
@@ -11736,29 +11956,29 @@ function rdApplyPrintPreset(key){
       const sel=$('rd-im-print-preset');if(sel)sel.value='custom';done();}));});
   document.querySelectorAll('input[name=rd-im-medium]').forEach(r=>r.addEventListener('change',()=>{
     if(rdTermSyncing)return;
-    if(rdInFull()){
+    if(rdFullLinked()){
       const orig=document.querySelector('input[name=im-medium][value="'+r.value+'"]');
       if(orig&&!orig.checked){orig.checked=true;orig.dispatchEvent(new Event('change',{bubbles:true}));}
       rdSyncFromTerminal();render();
-    }else{rdLayoutShow();rdApplyLayoutSize();rdLayoutDefaultsReset();}
+    }else{syncFullName(r.value==='print'?$('rd-im-print-preset'):$('rd-im-model'));rdLayoutShow();rdApplyLayoutSize();rdLayoutDefaultsReset();}
   }));
   const tg=$('rd-im-dim-toggle');
   if(tg)tg.addEventListener('click',()=>{
-    if(rdInFull()){const o=$('im-dim-toggle');if(o)o.click();rdSyncFromTerminal();return;}
+    if(rdFullLinked()){const o=$('im-dim-toggle');if(o)o.click();rdSyncFromTerminal();return;}
     const rEx=$('rd-im-dim-extra');if(!rEx)return;
     const on=rEx.classList.toggle('show');
     tg.classList.toggle('on',on);tg.setAttribute('aria-expanded',String(on));
     if(on&&window.SEE_devGeom)SEE_devGeom.syncWHFromDiag('rd');
     rdApplyLayoutSize();
   });
-  // 终端变化只在全屏联动时回写版面；字号页版面不受终端影响
+  // 终端变化只在全屏预览终端（联动）时回写版面；字号页与全屏预览其他设备时版面不受终端影响
   document.addEventListener('input',e=>{const id=e.target&&e.target.id||'';
-    if(rdInFull()&&/^(im-|u-im-)/.test(id))rdSyncFromTerminal();});
+    if(rdFullLinked()&&/^(im-|u-im-)/.test(id))rdSyncFromTerminal();});
   document.addEventListener('change',e=>{const id=e.target&&e.target.id||'';
-    if(rdInFull()&&(/^(im-|u-im-)/.test(id)||e.target.name==='im-medium'))rdSyncFromTerminal();});
+    if(rdFullLinked()&&(/^(im-|u-im-)/.test(id)||e.target.name==='im-medium'))rdSyncFromTerminal();});
   const btn=document.querySelector('#page-read .rd-toolbtn[data-bubble="bubble-rd-layout"]');
   if(btn)btn.addEventListener('click',()=>setTimeout(()=>{
-    if(rdInFull())rdSyncFromTerminal();
+    if(rdFullLinked())rdSyncFromTerminal();
     else{rdEnsureLayoutOptions();rdLayoutShow();}
   },0));
 })();
@@ -12272,7 +12492,7 @@ function render(){
     if(Math.abs(delta)>.01)art.style.marginTop=((parseFloat(art.style.marginTop)||0)-delta)+'px';
   }
   rdHangApply(); // 标点悬挂按本次版心/字号实测重判（不占 EM 列，下列最大容纳口径不变）
-  // 左上角三行读数：终端设备尺寸（全屏版面=终端；字号页版面独立时称版面尺寸）/ 版心尺寸 / 最大容纳。
+  // 左上角三行读数：预览设备尺寸（全屏版面=所选预览设备；字号页版面独立时称版面尺寸）/ 版心尺寸 / 最大容纳。
   // 最大容纳同信息密度口径：首框贴版心左上边，字间距/行高只在框间/行间（首行顶头，不预留整行高）；
   // 列=1+floor((版心宽-字宽)/(字宽+字间距))、行=1+floor((版心高-字高)/行高)，乘积=能排下的完整 EM 框数。
   const coreW=Math.max(0,wmm-mg.left-mg.right),coreH=Math.max(0,hmm-mg.top-mg.bottom);
@@ -12285,7 +12505,7 @@ function render(){
   const fitBtn=$('rd-margin-fit');
   if(fitBtn){fitBtn.disabled=!(cols>0&&rows>0);
     fitBtn.title=cols>0&&rows>0?('自适应：调整页边距，使版心刚好贴合当前 '+cols+'列×'+rows+'行 em 网格（'+maxEm.toLocaleString('en-US')+' 个）'):'自适应：版心不足一个 em 框，无法贴合';}
-  const rdReadoutHTML='<div data-rd-hl="sheet">'+(rdInFull()?'终端设备尺寸':'版面尺寸')+'：<b>'+mgFmt(wmm)+'×'+mgFmt(hmm)+' 毫米</b></div>'+
+  const rdReadoutHTML='<div data-rd-hl="sheet">'+(rdInFull()?rdEsc(rdFullName())+'尺寸':'版面尺寸')+'：<b>'+mgFmt(wmm)+'×'+mgFmt(hmm)+' 毫米</b></div>'+
     '<div data-rd-hl="core">版心尺寸：<b>'+mgFmt(coreW)+'×'+mgFmt(coreH)+' 毫米</b></div>'+
     '<div data-rd-hl="max">最大容纳：<b>'+maxEm.toLocaleString('en-US')+' 个 em 框</b></div>';
   $('rd-corner-readout').innerHTML=rdReadoutHTML;
@@ -12337,10 +12557,11 @@ $('rd-size2').addEventListener('input',e=>{
 // 就清两处字号与页边距的手动单位标记、页边距回默认（先 5% 再自适应），再按版面媒介
 // 统一默认单位（字号电子 px/印刷 pt、页边距电子 px/印刷 mm）并重算显示
 // （字号物理毫米不变）。调用时机：字号页版面设置里换媒介/设备/预设；
-// 全屏内版面=终端，换终端媒介/设备/预设同样走这里（先同步版面再重置）。
+// 全屏预览终端时版面=终端，换终端媒介/设备/预设同样走这里（先同步版面再重置）；
+// 全屏预览其他设备时换版面媒介/设备/预设走同一重置（版面已是该设备，不同步终端）。
 // 字号页改终端设备不触发——版面独立，单位只看版面媒介。
 function rdLayoutDefaultsReset(){
-  if(rdInFull())rdSyncFromTerminal();
+  if(rdFullLinked())rdSyncFromTerminal();
   sizeUnitManual={bar:false,panel:false};
   marginUnitManual=false;marginUnitWanted=null;marginAuto=true;marginDefaultPending=true;marginDefaultKey=null;
   paraUnitManual=false;
@@ -12360,16 +12581,16 @@ function rdLayoutFieldRefresh(){
 document.addEventListener('change',e=>{
   const id=e.target&&e.target.id||'';
   if(e.target.name==='im-medium'||id==='im-model'||id==='im-print-preset'){
-    if(rdInFull()){rdLayoutDefaultsReset();try{rdSave(LS_FS,false);}catch(err){}}
-    return; // 字号页终端变更不影响版面单位
+    if(rdFullLinked()){rdLayoutDefaultsReset();try{rdSave(LS_FS,false);}catch(err){}}
+    return; // 字号页/全屏预览其他设备时终端变更不影响版面单位
   }
-  if(rdInFull()&&/^(im-|u-im-)/.test(id))rdLayoutFieldRefresh();
-  else if(!rdInFull()&&(/^(rd-im-|u-rd-im-)/.test(id)||e.target.name==='rd-im-medium'))rdLayoutFieldRefresh();
+  if(rdFullLinked()&&/^(im-|u-im-)/.test(id))rdLayoutFieldRefresh();
+  else if((!rdInFull()||!rdFullLinked())&&(/^(rd-im-|u-rd-im-)/.test(id)||e.target.name==='rd-im-medium'))rdLayoutFieldRefresh();
 });
 document.addEventListener('input',e=>{
   const id=e.target&&e.target.id||'';
-  if(rdInFull()&&/^(im-dev-|im-cw|im-ch|im-paper-)/.test(id))rdLayoutFieldRefresh();
-  else if(!rdInFull()&&/^(rd-im-dev-|rd-im-cw|rd-im-ch|rd-im-paper-)/.test(id))rdLayoutFieldRefresh();
+  if(rdFullLinked()&&/^(im-dev-|im-cw|im-ch|im-paper-)/.test(id))rdLayoutFieldRefresh();
+  else if((!rdInFull()||!rdFullLinked())&&/^(rd-im-dev-|rd-im-cw|rd-im-ch|rd-im-paper-)/.test(id))rdLayoutFieldRefresh();
 });
 syncSizeUnits();
 // 两处单位切换：保持物理尺寸不变，只换算各自输入框的显示值
@@ -12428,12 +12649,13 @@ $('rd-preset').addEventListener('change',e=>{
   if(s){$('rd-w').value=Math.round(s.w*10)/10;$('rd-h').value=Math.round(s.h*10)/10;pan.x=NaN;pan.y=NaN;}
   render();
 });
-// 手动改版面宽高：字号页只改版面自身（不回写终端）；全屏内才独立改终端物理宽或高一维
+// 手动改版面宽高：字号页与全屏预览其他设备时只改版面自身（不回写终端）；
+// 全屏预览终端时才独立改终端物理宽或高一维
 //（另一维不动，对应分辨率+对角线同步；印刷改纸张对应边），标「自定义」
 ['rd-w','rd-h'].forEach(id=>$(id).addEventListener('input',()=>{
   const v=parseFloat($(id).value),dim=id==='rd-w'?'w':'h';
   const sel=$('rd-preset');if(sel)sel.value='custom';
-  if(v>0&&rdInFull()){
+  if(v>0&&rdFullLinked()){
     rdTermSyncing=true; // 派发终端事件期间不让文档级同步回写版面宽高
     const print=document.querySelector('input[name=im-medium]:checked')?.value==='print';
     if(print){
@@ -12666,7 +12888,7 @@ document.addEventListener('click',ev=>closeAllBubbles(ev));
     const sr=stage.getBoundingClientRect();
     const sheetR=$('rd-sheet').getBoundingClientRect(),coreR=$('rd-content').getBoundingClientRect();
     let x,y,w,h,label;
-    if(curKind==='sheet'){x=sheetR.left-sr.left;y=sheetR.top-sr.top;w=sheetR.width;h=sheetR.height;label=rdInFull()?'终端设备区域':'版面区域';}
+    if(curKind==='sheet'){x=sheetR.left-sr.left;y=sheetR.top-sr.top;w=sheetR.width;h=sheetR.height;label=rdInFull()?rdFullName()+'区域':'版面区域';}
     else if(curKind==='core'){x=coreR.left-sr.left;y=coreR.top-sr.top;w=coreR.width-((rdCornerMetrics&&rdCornerMetrics.emPx)||0);h=coreR.height;label='版心区域';} // 扣右扩 1em 悬挂区
     else{
       const m=rdCornerMetrics||{cols:0,rows:0,maxEm:0,emPx:0,cellWPx:0,cellHPx:0,ls:0,lh:1};
@@ -12722,7 +12944,7 @@ document.querySelectorAll('.topnav .tab').forEach(tab=>{
 });
 window.addEventListener('resize',render);
 // 初始化
-// 供字阶页全屏文章预览调用：字号由 ms 级决定，版面默认终端设备尺寸
+// 供字阶页全屏文章预览调用：字号由 ms 级×预览距离/终端距离决定，版面=所选预览设备尺寸
 window.SEE_rdApply=function(mm,wmm,hmm){
   if(isFinite(wmm)&&wmm>0)$('rd-w').value=Math.round(wmm*10)/10;
   if(isFinite(hmm)&&hmm>0)$('rd-h').value=Math.round(hmm*10)/10;
@@ -12747,6 +12969,7 @@ function rdSnapshot(withPreset){
   const artClone=$('rd-article').cloneNode(true);rdEmUnwrap(artClone); // 存档只存纯文字，框由 emBox 状态还原时重套
   return {fields,layout:rdLayoutSnapshot(),article:artClone.innerHTML,emBox:rdEmBox,hang:rdHang,grid:rdGrid,sizeMM,para:{unit:paraUnit,pinned:paraPinned,manual:paraUnitManual},weight:state.weight,align:state.align,marginAuto,marginDefaultKey,
     sizeUnitManual:{bar:!!sizeUnitManual.bar,panel:!!sizeUnitManual.panel},layoutKey:rdLayoutKey(),
+    fullDevId:rdFullDevice?rdFullDevice.id:null,fullDevKey:rdFullDevice?rdFullDevice.key:null,
     pan:{x:pan.x,y:pan.y},panTouched,
     margin:mg?{left:marginMm.left,top:marginMm.top,right:marginMm.right,bottom:marginMm.bottom,expanded:mg.classList.contains('expanded')}:null,
     marginUnit:{unit:marginUnit,wanted:marginUnitWanted,manual:marginUnitManual,pinned:{left:marginPinned.left,top:marginPinned.top,right:marginPinned.right,bottom:marginPinned.bottom}}};
@@ -12815,7 +13038,7 @@ function rdRestore(snap,applyPreset){
   panTouched=!!snap.panTouched;
   stage.querySelectorAll('.pop-bubble.show').forEach(n=>n.classList.remove('show'));
   stage.querySelectorAll('.rd-toolbtn.open').forEach(n=>n.classList.remove('open'));
-  if(rdInFull())rdSyncFromTerminal(); // 全屏：版面=终端设备（原定联动）
+  if(rdInFull())rdSeedLayoutFromPreview(rdFullDevice); // 全屏：版面播种为所选预览设备（终端走原联动）
   else rdApplyLayoutSnapshot(snap.layout); // 字号页：还原自己的版面（旧存档无 layout 时首次取终端）
   // px 钉住值按实际毫米重算：旧存档 px 按终端换算、新口径按版面设备换算，
   // 直接沿用旧数字会改实际边距；重算后实际不变、只换显示数字
@@ -12832,11 +13055,15 @@ function rdRestore(snap,applyPreset){
   else if(paraUnit==='mm')paraPinned=paraActualMm();
   else paraPinned=null;
   // 字号手动单位标记还原：旧存档无标记视为没手动选过，按版面媒介默认
-  // （电子 px、印刷 pt）。全屏还原时终端身份与快照存的版面身份不同（终端
-  // 在别处变过）同换版面口径：两处字号+页边距统一回默认单位、页边距回
-  // 默认（先 5% 再自适应）；字号页还原不比对（版面独立，终端变更不影响），手动单位照常保留。
+  // （电子 px、印刷 pt）。全屏还原时预览设备身份与快照存的身份不同（换了预览
+  // 设备，或该设备参数在别处变过）同换版面口径：两处字号+页边距统一回默认单位、
+  // 页边距回默认（先 5% 再自适应）；同设备保留。旧快照无身份键时按终端身份兜底
+  // 比对。字号页还原不比对（版面独立，终端变更不影响），手动单位照常保留。
   sizeUnitManual=snap.sizeUnitManual?{bar:!!snap.sizeUnitManual.bar,panel:!!snap.sizeUnitManual.panel}:{bar:false,panel:false};
-  if(rdInFull()&&snap.layoutKey!==rdTerminalKey()){
+  const sameFullDev=snap.fullDevKey!==undefined&&snap.fullDevKey!==null
+    ?snap.fullDevKey===(rdFullDevice?rdFullDevice.key:null)
+    :(rdFullLinked()&&snap.layoutKey===rdTerminalKey());
+  if(rdInFull()&&!sameFullDev){
     sizeUnitManual={bar:false,panel:false};
     marginUnitManual=false;marginUnitWanted=null;marginAuto=true;marginDefaultPending=true;marginDefaultKey=null;
     paraUnitManual=false;
@@ -12855,14 +13082,15 @@ const rdLoad=key=>{try{return JSON.parse(localStorage.getItem(key)||'null');}cat
   stage.addEventListener('mouseup',()=>setTimeout(save,0));
 })();
 let rdHomeSnap=null,rdFactorySnap=null;
-window.SEE_rdEnterFull=function(){
+window.SEE_rdEnterFull=function(desc){
+  rdFullDevice=desc||null; // 本次全屏的预览设备（版面/字号/读数都按它）
   rdHomeSnap=rdSnapshot(false); // 预设下拉进入时已换终端列表，由 cleanup 还原，不进快照
   rdRestore(rdLoad(LS_FS)||rdFactorySnap);
 };
 window.SEE_rdExitFull=function(){
-  rdSave(LS_FS,false);
+  rdSave(LS_FS,false); // 快照带本次预览设备身份，下次同设备保留边距/单位
   if(rdHomeSnap)rdRestore(rdHomeSnap);
-  rdHomeSnap=null;
+  rdHomeSnap=null;rdFullDevice=null;
 };
 // 预设下拉与终端设备同源：先镜像选项，终端列表重填（媒介切换）时跟随；出厂默认=当前终端设备+其物理尺寸
 rdSyncPresetOptions();
