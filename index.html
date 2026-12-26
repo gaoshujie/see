@@ -8583,7 +8583,8 @@ function drawShowTri(sc, ang, sdDistM, imDistM, imgHmm, dispHmm){
   /* 锁位两组都预留（蓝组后面留空位），对齐方式两组一致 */
   const LOCK_W=14;
   [gImg,gDev].forEach(g=>{g.pw=twOf(g.p);g.nw=twOf(g.n);g.w=Math.max(g.pw,g.nw);});
-  const overlap=Math.abs(imgX-devX)<(gImg.w+gDev.w)/2+6;
+  /* 两组文字碰到就错行；错行后蓝字跟蓝箭头、红字跟红箭头 */
+  const overlap=Math.abs(imgX-devX)<(gImg.w+gDev.w)/2;
   /* 锁放最前面：锁位列在名称列之前，蓝行预留空位，红行显示锁 */
   if(!overlap){
     [gImg,gDev].forEach(g=>{
@@ -8596,18 +8597,15 @@ function drawShowTri(sc, ang, sdDistM, imDistM, imgHmm, dispHmm){
       if(g===gDev)sc._lockPos={x:c-g.w/2-LOCK_W,y:labY};
     });
   }else{
-    /* 上下错层：锁位列、名称列、数值列三列对齐，两行同宽 */
-    const pwMax=Math.max(gImg.pw,gDev.pw),nwMax=Math.max(gImg.nw,gDev.nw);
-    const total=LOCK_W+pwMax+6+nwMax;
-    const mid=(imgX+devX)/2;
-    /* 名称列正中间对准两个三角的中点，卡边才挪 */
-    const left=Math.max(2,Math.min(W-total-2,mid-LOCK_W-pwMax/2));
+    /* 上下错层：每行名称正中间对准自己的三角，文字跟着线走；卡边才挪 */
     [[gImg,labY],[gDev,numY]].forEach(([g,rowY])=>{
       const p=sc.E(g.p),n=sc.E(g.n);if(!p||!n)return;
-      p.setAttribute('text-anchor','end');p.setAttribute('x',left+LOCK_W+pwMax);p.setAttribute('y',rowY);
-      n.setAttribute('text-anchor','start');n.setAttribute('x',left+LOCK_W+pwMax+6);n.setAttribute('y',rowY);
+      const total=LOCK_W+g.pw+6+g.nw;
+      const left=Math.max(2,Math.min(W-total-2,g.x-LOCK_W-g.pw/2));
+      p.setAttribute('text-anchor','end');p.setAttribute('x',left+LOCK_W+g.pw);p.setAttribute('y',rowY);
+      n.setAttribute('text-anchor','start');n.setAttribute('x',left+LOCK_W+g.pw+6);n.setAttribute('y',rowY);
+      if(g===gDev)sc._lockPos={x:left,y:rowY};
     });
-    sc._lockPos={x:left,y:numY};
   }
   // 高度：「高度」在视轴上方、数值在下方，两者统一右对齐贴竖线左侧
   /* 两个数值真正碰到的瞬间才错行（蓝上红下），不提前；「高度」二字不跳 */
