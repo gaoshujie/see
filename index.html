@@ -556,9 +556,9 @@
   .cps-factor-btn:hover,.cps-factor.open .cps-factor-btn{border-color:var(--c-primary);background:#fff;box-shadow:var(--shadow-1)}  .cps-factor .pop-bubble{top:calc(100% + 8px);left:0;right:auto;width:330px;z-index:90}
   .cps-factor .pop-bubble::before{left:26px;right:auto}  .cps-factor .sec-title{font-size:13px}
   /* ===== 第六页：CPS 查字（新数据包 u=0.88/K=3.4）===== */
-  #page-cps6 .vd-page{max-width:none;padding:14px 26px 132px}  /* 常驻覆盖率区 */
-  #page-cps6 .c6-cov{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:14px 0}  #page-cps6 .c6-cov-note{font-size:11px;color:var(--c-text-2);line-height:1.6;margin-top:9px;border-top:1px solid var(--line);padding-top:8px}
-  #page-cps6 .c6-cov-note b{color:var(--txt)}  #page-cps6 .c6-chart-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--c-text-2);margin:2px 0 6px}
+  #page-cps6 .vd-page{max-width:none;padding:14px 26px 26px}
+  #page-cps6 .c6-cov{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:14px 0}  
+    #page-cps6 .c6-chart-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--c-text-2);margin:6px 0 2px;padding-left:16px} /* 图例左缘对齐纵轴最左侧数字（卡15+图内边10+轴字6-卡15=16） */
   #page-cps6 .c6-chart-legend span{display:inline-flex;align-items:center;gap:5px}
   #page-cps6 .c6-chart-legend .sw{width:14px;height:2px;border-radius:1px;display:inline-block}
   /* 拆字查字主体：作用域化查字网页样式，融入白天模式 token */
@@ -713,7 +713,7 @@
   #page-cps6 .c6-cov-panel{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0 12px}  /* 两个区块横排：左=覆盖率，右=所需 CPS 视角 */
   #page-cps6 .c6-cov-panel.primary{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 18px;padding:10px 14px}  @media(max-width:900px){#page-cps6 .c6-cov-panel.primary{grid-template-columns:1fr}}
   #page-cps6 .c6-cov-panel .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:5px}  /* ===== 图表标题：纯文字，无框无底 ===== */
-  #page-cps6 .c6-main-title{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--txt);margin:0 0 10px;padding:0;background:transparent;border:0;border-radius:0}
+  #page-cps6 .c6-main-title{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:16px;font-weight:800;color:var(--txt);margin:0 0 10px;padding:0;background:transparent;border:0;border-radius:0}
   /* ===== 图表标题行最右侧操作按钮：语境补偿 / 字体选择 / 逐字查字（仿字号页 rd-toolbtn） ===== */
   #page-cps6 .c6-toptools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
   #page-cps6 .c6-tt-btn{height:34px;padding:0 12px;border:1px solid var(--bd);border-radius:9px;background:rgba(255,255,255,.95);color:var(--txt);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow-1);display:inline-flex;align-items:center;gap:6px}
@@ -736,19 +736,19 @@
   #page-cps6 .c6-weight-opts button:hover{background:var(--fill-hover)}
   #page-cps6 .c6-weight-opts button.on{border-color:var(--accent);background:#eff6ff;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
   /* 图表放大：占满宽度，更高的画布 */
-  #page-cps6 .hz-chart-wrap{position:relative;margin-top:2px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  #page-cps6 .hz-chart-wrap{position:relative;margin-top:2px;background:#fff;border:0;border-radius:10px;padding:8px 10px}
   #page-cps6 .hz-chart-wrap canvas{width:100%;height:auto;display:block;touch-action:none}
   /* 图内信息面板：半透明白底，浮在图表右上角 */
   #page-cps6 .c6-info-panel{position:absolute;top:14px;right:16px;z-index:3;
-    background:rgba(255,255,255,.86);backdrop-filter:blur(3px);border:1px solid rgba(148,163,184,.45);border-radius:9px;
-    padding:10px 12px;min-width:206px;box-shadow:0 3px 14px rgba(15,23,42,.08)}
-  #page-cps6 .c6-info-panel .ip-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:11px;line-height:1.7;color:var(--c-text-2);white-space:nowrap}
+    background:rgba(255,255,255,.8);backdrop-filter:blur(3px);border:1px solid rgba(148,163,184,.45);border-radius:9px;
+    padding:8px 10px;box-shadow:none}
+  #page-cps6 .c6-info-panel .ip-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:11px;line-height:1.55;color:var(--c-text-2);white-space:nowrap}
   #page-cps6 .c6-info-panel .ip-row .k{color:var(--c-text-3)}
   #page-cps6 .c6-info-panel .ip-row .v{font-variant-numeric:tabular-nums;font-weight:700;color:var(--txt)}
-  #page-cps6 .c6-info-panel .ip-cps .v{font-size:14px}
-  #page-cps6 .c6-info-panel .ip-cov{border-top:1px solid rgba(148,163,184,.35);border-bottom:1px solid rgba(148,163,184,.35);margin:5px 0;padding:5px 0}
+  #page-cps6 .c6-info-panel .ip-cps .v{font-size:13px}
+  #page-cps6 .c6-info-panel .ip-cov{border-top:1px solid rgba(148,163,184,.35);border-bottom:1px solid rgba(148,163,184,.35);margin:4px 0;padding:4px 0}
   #page-cps6 .c6-info-panel .ip-cov .k{font-weight:600}
-  #page-cps6 .c6-info-panel .ip-cov .v{font-size:20px;line-height:1.1;color:var(--accent)}
+  #page-cps6 .c6-info-panel .ip-cov .v{font-size:16px;line-height:1.1;color:var(--accent)}
   #page-cps6 .c6-info-panel .ip-hit,.c6-info-panel .ip-miss{cursor:pointer;border-radius:5px;padding:1px 4px;margin:0 -4px;transition:background .15s}
   #page-cps6 .c6-info-panel .ip-hit:hover{background:rgba(26,147,111,.1)}
   #page-cps6 .c6-info-panel .ip-miss:hover{background:rgba(217,119,6,.1)}
@@ -756,21 +756,24 @@
   #page-cps6 .c6-info-panel .ip-miss .v{color:#d97706}
   /* 逐字查字弹窗：复用 hz-modal，作为抽屉式大弹窗 */
   #page-cps6 #c6-lookup-modal .hz-modal-box{max-width:1100px;padding:16px 20px}
-  /* ===== 控制卡片：单一白框（去掉浅灰外套）+ 左右两栏 ===== */
-  #page-cps6 .c6-control-card{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:900;width:min(674px,calc(100vw - 28px));margin:0;
-    background:transparent;border:0;padding:0}
-  #page-cps6 .c6-control-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;column-gap:32px;background:#fff;border:1px solid var(--c-border-strong);border-radius:12px;padding:12px 16px;box-shadow:0 10px 34px rgba(15,23,42,.18)}
+  /* 操作栏：卡片内普通一行（覆盖率滑杆 + CPS视角 + 语境补偿），不悬浮 */
+  #page-cps6 .c6-opbar{display:grid;grid-template-columns:auto auto auto;justify-content:start;align-items:center;column-gap:32px;margin:0 0 10px} /* 输入框定宽不拉满，整组左对齐 */
+  #page-cps6 .c6-opbar .ccol-cov,#page-cps6 .c6-opbar .ccol-cps{display:flex;align-items:center;gap:10px} /* 标签左、输入框右，中号框 */
+  #page-cps6 .c6-opbar .ccol-title{margin:0;flex:none}
+  #page-cps6 .c6-opbar .field.slider-type{flex:none;width:260px}
+  #page-cps6 .c6-opbar .c6-cps-row{flex:none;width:226px} /* 含标签拖「CPS视角」 */
+  #page-cps6 .c6-opbar .sc-tb-drop{height:32px;border-radius:6px} /* 推荐档下拉钮随中号框 */
+  #page-cps6 .c6-opbar .ccol-comp{display:flex;align-items:center}
   #page-cps6 .c6-control-inner .ccol{min-width:0;padding:0}
   #page-cps6 .c6-control-inner .ccol-cps{position:relative}
-  #page-cps6 .c6-control-inner .ccol-cps::before{content:"";position:absolute;left:-16px;top:0;bottom:0;width:1px;background:var(--line)}
   #page-cps6 .ccol-title{font-size:13px;font-weight:800;color:#0f172a;margin:0 0 8px;min-height:20px;letter-spacing:-.1px;line-height:1.3;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-  #page-cps6 .ccol-info{font-size:10px;color:#94a3b8;cursor:help;font-weight:600}
-  /* 覆盖率口径切换：⇄ 文字按钮，紧挨标题，切换字频/字数覆盖率（只影响图表展示） */
-  #page-cps6 .c6-covmode-toggle{display:inline-flex;align-items:center;gap:3px;border:0;background:transparent;color:var(--accent);font-size:11.5px;font-weight:700;cursor:pointer;padding:2px 6px;border-radius:6px;margin-left:6px;white-space:nowrap;transition:background .12s}
-  #page-cps6 .c6-covmode-toggle:hover{background:#eef4ff}
-  @media(max-width:760px){#page-cps6 .c6-control-inner{grid-template-columns:minmax(0,1fr);row-gap:16px}#page-cps6 .c6-control-inner .ccol-cps::before{left:0;right:0;top:-8px;bottom:auto;width:auto;height:1px}}
+  /* 覆盖率口径：标签本身是下拉单选（库菜单形），选字频/字数覆盖率（只影响图表展示） */
+  #page-cps6 .c6-covmode-wrap{position:relative}
+  #page-cps6 .c6-covmode-btn{display:inline-flex;align-items:center;gap:2px;border:0;background:transparent;color:inherit;font:inherit;font-weight:400;cursor:pointer;padding:2px 4px;margin:-2px -4px;border-radius:6px;white-space:nowrap;transition:background .12s}
+  #page-cps6 .c6-covmode-btn:hover{background:#eef4ff}
+  #page-cps6 #c6-covmode-menu{top:calc(100% + 6px);left:-4px;width:auto;min-width:180px}
+  @media(max-width:760px){#page-cps6 .c6-opbar{grid-template-columns:minmax(0,1fr);row-gap:16px}}
   /* 快捷输入：仅文字，蓝色 */
-  #page-cps6 .c6-control-card .quick-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:8px}  /* 推荐四档：同字阶页，收进 CPS 视角框后下拉（库 .pop.menu 向上弹），不再直接铺开 */
   #page-cps6 .c6-cps-row{display:flex;align-items:stretch;gap:4px} /* 标签在上、框+后置下拉钮在下，与左滑杆上下排布一致 */
   #page-cps6 .c6-cps-row .addon{flex:1;min-width:0}
   #page-cps6 #bubble-c6-rec{left:auto;right:0}  /* 具体字符气泡 */
@@ -4694,50 +4697,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <div id="page-cps6" class="page">
   <div class="vd-page">
 
-    <!-- 想看清日常用字多少 / CPS 视角：整块控制卡片 -->
-    <div class="c6-cov-panel c6-control-card">
-      <div class="c6-control-inner see-ui">
-        <div class="ccol ccol-cov">
-          <div class="ccol-title">
-            <span id="c6-cov-mode-title">文字使用频率覆盖率</span>
-            <span class="ccol-info" title="按当前覆盖率口径反推 CPS 视角">&#9432;</span>
-            <button type="button" class="c6-covmode-toggle" id="c6-covmode-toggle" title="切换图表纵轴覆盖率的统计口径">&#8646; <span id="c6-covmode-toggle-label">切换字数覆盖率</span></button>
-          </div>
-          <div class="field slider-type white" data-size="large" data-type="slider" title="点数字直接输入；按住左侧图标左右拖动，或拖滑杆调节覆盖率">
-            <span class="drag" title="按住左右拖动调节覆盖率（Shift 微调）"><span data-see-icon="drag" data-icon-size="24" data-icon-weight="400" aria-hidden="true"></span></span>
-            <input class="slider-val" type="text" id="c6-freqcov-input" value="95.0%" inputmode="decimal" autocomplete="off" aria-label="目标频率覆盖率输入">
-            <span class="slider-divider"></span>
-            <span class="slider-wrap"><input type="range" class="slider" id="c6-freqcov-range" min="0" max="99.95" step="0.1" value="95" aria-label="目标频率覆盖率滑杆"></span>
-          </div>
-        </div>
-        <div class="ccol ccol-cps">
-          <div class="ccol-title">CPS视角</div>
-          <div class="c6-cps-row entry-wrap">
-          <span class="addon white" data-size="large" title="点数字直接输入；按住左侧图标左右拖动调节 CPS 视角">
-            <span class="pre" data-drag title="按住左右拖动调节 CPS 视角"><span data-see-icon="angle" data-icon-size="24" data-icon-weight="400" aria-hidden="true"></span></span>
-            <input class="adv-input" type="text" id="c6-cps-val" value="25.0角分" inputmode="decimal" autocomplete="off" min="1" max="120" step="0.1" data-attached-unit="角分" aria-label="所需CPS视角角分">
-          </span>
-          <button type="button" class="sc-tb-drop entry-set" data-bubble="bubble-c6-rec" title="选择推荐档（阅读频率覆盖率四档）" aria-haspopup="true" aria-expanded="false">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6 -6" /></svg>
-          </button>
-          <div class="pop menu up" id="bubble-c6-rec">
-            <div class="menu-lab">CPS视角预设</div>
-            <div class="c6-rec-item menu-item" role="option" tabindex="-1" data-p="90" title="最小：90% 日常频率覆盖；选后仍可自由调整"><span class="menu-main"><span class="menu-angle" data-tier-angle="90">—</span><span class="menu-sub">最小 · 覆盖阅读总频率 90%</span></span></div>
-            <div class="c6-rec-item menu-item" role="option" tabindex="-1" data-p="95" title="默认：95% 日常频率覆盖，边际收益拐点；选后仍可自由调整"><span class="menu-main"><span class="menu-angle" data-tier-angle="95">—</span><span class="menu-sub">默认 · 覆盖阅读总频率 95%</span></span></div>
-            <div class="c6-rec-item menu-item" role="option" tabindex="-1" data-p="99" title="舒适：99% 日常频率覆盖；选后仍可自由调整"><span class="menu-main"><span class="menu-angle" data-tier-angle="99">—</span><span class="menu-sub">舒适 · 覆盖阅读总频率 99%</span></span></div>
-            <div class="c6-rec-item menu-item" role="option" tabindex="-1" data-p="99.9" title="最大：99.9% 日常频率覆盖；选后仍可自由调整"><span class="menu-main"><span class="menu-angle" data-tier-angle="99.9">—</span><span class="menu-sub">最大 · 覆盖阅读总频率 99.9%</span></span></div>
-          </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- 图表主展示区：曲线为核心，标题栏整合口径/字体/字重/查字入口 -->
     <div class="c6-cov" id="c6-cov-panel">
-      <div class="c6-main-title"><span id="c6-chart-metric-name">文字使用频率覆盖率</span>
+      <div class="c6-main-title"><span id="c6-chart-metric-name">CPS视角与覆盖率</span>
       <!-- 图表标题行最右侧操作按钮：语境补偿 / 字体选择(含字重单选) / 逐字查字 -->
       <div class="c6-toptools" id="c6-toptools">
-        <label class="c6-tt-comp" title="日常文章上下文补偿：默认选中，每字 CPS ×(1-补偿%/100)，条件值；取消选中则不生效"><input type="checkbox" id="c6-comp" checked><span>语境补偿（日常文章）</span></label>
         <div class="c6-tt-font" id="c6-tt-font-wrap">
           <button type="button" class="c6-tt-btn" id="c6-font-btn" data-bubble="bubble-c6-font" title="选择字体与字重">字体选择</button>
           <div class="pop-bubble" id="bubble-c6-font">
@@ -4765,12 +4729,46 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <button type="button" class="c6-tt-btn c6-tt-lookup" id="c6-lookup-open" title="逐字查询每个字的 CPS">逐字查字</button>
       </div>
       </div>
-      <div class="c6-chart-legend" id="c6-chart-legend"></div>
+      <div class="c6-opbar c6-control-inner see-ui">
+        <div class="ccol ccol-cov">
+          <div class="ccol-title c6-covmode-wrap">
+            <button type="button" class="c6-covmode-btn" id="c6-covmode-btn" aria-haspopup="listbox" aria-expanded="false" title="选择覆盖率统计口径"><span id="c6-cov-mode-title">文字使用频率覆盖率</span><span data-see-icon="chevron-down-narrow" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></button>
+            <div class="pop menu" id="c6-covmode-menu" role="listbox">
+              <button type="button" class="on" role="option" aria-selected="true" data-mode="freq">文字使用频率覆盖率</button>
+              <button type="button" role="option" aria-selected="false" data-mode="count">文字使用数量覆盖率</button>
+            </div>
+          </div>
+          <div class="field slider-type white" data-size="medium" data-type="slider" title="点数字直接输入，或拖滑杆调节覆盖率">
+            <input class="slider-val" type="text" id="c6-freqcov-input" value="95.0%" inputmode="decimal" autocomplete="off" aria-label="目标频率覆盖率输入">
+            <span class="slider-divider"></span>
+            <span class="slider-wrap"><input type="range" class="slider" id="c6-freqcov-range" min="0" max="99.95" step="0.1" value="95" aria-label="目标频率覆盖率滑杆"></span>
+          </div>
+        </div>
+        <div class="ccol ccol-cps">
+          <div class="c6-cps-row entry-wrap">
+          <span class="addon label-drag" data-size="medium" title="点数字直接输入调节 CPS 视角">
+            <span class="drag-label" data-drag-step="0.1" title="按住左右拖动调节 CPS 视角">CPS视角</span>
+            <input class="adv-input" type="text" id="c6-cps-val" value="25.0角分" inputmode="decimal" autocomplete="off" min="1" max="120" step="0.1" data-attached-unit="角分" aria-label="所需CPS视角角分">
+          </span>
+          <button type="button" class="sc-tb-drop entry-set" data-bubble="bubble-c6-rec" title="选择推荐档（阅读频率覆盖率四档）" aria-haspopup="true" aria-expanded="false">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6 -6" /></svg>
+          </button>
+          <div class="pop menu" id="bubble-c6-rec">
+            <div class="menu-lab">CPS视角预设</div>
+            <div class="c6-rec-item menu-item" role="option" tabindex="-1" data-p="90" title="最小：90% 日常频率覆盖；选后仍可自由调整"><span class="menu-main"><span class="menu-angle" data-tier-angle="90">—</span><span class="menu-sub">最小 · 覆盖阅读总频率 90%</span></span></div>
+            <div class="c6-rec-item menu-item" role="option" tabindex="-1" data-p="95" title="默认：95% 日常频率覆盖，边际收益拐点；选后仍可自由调整"><span class="menu-main"><span class="menu-angle" data-tier-angle="95">—</span><span class="menu-sub">默认 · 覆盖阅读总频率 95%</span></span></div>
+            <div class="c6-rec-item menu-item" role="option" tabindex="-1" data-p="99" title="舒适：99% 日常频率覆盖；选后仍可自由调整"><span class="menu-main"><span class="menu-angle" data-tier-angle="99">—</span><span class="menu-sub">舒适 · 覆盖阅读总频率 99%</span></span></div>
+            <div class="c6-rec-item menu-item" role="option" tabindex="-1" data-p="99.9" title="最大：99.9% 日常频率覆盖；选后仍可自由调整"><span class="menu-main"><span class="menu-angle" data-tier-angle="99.9">—</span><span class="menu-sub">最大 · 覆盖阅读总频率 99.9%</span></span></div>
+          </div>
+          </div>
+        </div>
+              <div class="ccol ccol-comp"><label class="c6-tt-comp" title="日常文章上下文补偿：默认选中，每字 CPS ×(1-补偿%/100)，条件值；取消选中则不生效"><input type="checkbox" id="c6-comp" checked><span>语境补偿（日常文章）</span></label></div>
+      </div>
       <div class="hz-chart-wrap">
         <canvas id="c6-hz-chart" width="880" height="360"></canvas>
         <div class="c6-info-panel" id="c6-hz-level-cards"></div>
       </div>
-      <div class="c6-cov-note" id="c6-cov-summary"></div>
+      <div class="c6-chart-legend" id="c6-chart-legend"></div>
       <div id="c6-char-pop" role="dialog" aria-label="字符列表">
         <div class="cp-head"><div><div class="cp-title" id="c6-char-pop-title"></div><div class="cp-sub" id="c6-char-pop-sub"></div></div><button type="button" class="cp-close" id="c6-char-pop-close" aria-label="关闭">&times;</button></div>
         <div class="cp-body" id="c6-char-pop-body"></div>
@@ -13015,7 +13013,14 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
   }
   // 覆盖率显示：上限是所选字表频率总和 99.95%（100% 对应全部汉字），接近上限用三位小数，避免 99.95 被 toFixed(1) 进位成 100.0
   const fmtCov=v=>{const c=Math.min(99.95,Math.max(0,v));return c>=99.9?c.toFixed(3):c.toFixed(1);};
+  // 覆盖率口径 UI 同步（标题/下拉标签/菜单选中态）：不依赖数据，本地缺 cps6-data.js 也要能切换
+  function syncCovModeUI(){
+    const name=CHARTMODE==='count'?'文字使用数量覆盖率':'文字使用频率覆盖率';
+    setTxt('c6-cov-mode-title',name);
+    document.querySelectorAll('#c6-covmode-menu [data-mode]').forEach(b=>{const on=b.dataset.mode===CHARTMODE;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+  }
   function renderHz(){
+    syncCovModeUI();
     if(!DB||!g6('c6-hz-level-cards'))return;
     const w=COVW;                      // 覆盖率区判定字重，独立于下方查字区
     const thr=targetCPS();
@@ -13134,21 +13139,6 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
         ctx.restore();
       }
     }
-    // 汇总说明
-    // 图表标题/纵轴说明随口径切换
-    setTxt('c6-chart-metric-name',CHARTMODE==='count'?'文字使用数量覆盖率':'文字使用频率覆盖率');
-    // 底部悬浮卡标题 + 切换按钮文案随口径联动
-    setTxt('c6-cov-mode-title',CHARTMODE==='count'?'文字使用数量覆盖率':'文字使用频率覆盖率');
-    setTxt('c6-covmode-toggle-label',CHARTMODE==='count'?'切换文字使用频率覆盖率':'切换字数覆盖率');
-    const uname=(g6('c6-u-select')&&g6('c6-u-select').selectedOptions[0])?g6('c6-u-select').selectedOptions[0].textContent:'';
-    const comp=useComp();
-    setTxt('c6-cov-summary','');
-    const axisDesc=CHARTMODE==='count'?'字表覆盖率（纵轴=命中字数占全表 8105 字）':'字频率覆盖率（纵轴=累计使用频率占日常全部汉字）';
-    g6('c6-cov-summary').innerHTML='当前：<b>'+uname+' u='+f(S.u,3)+'</b>、MAR <b>'+f(S.mar)+'′</b>、K <b>'+f(K,2)+'</b>、字重 <b>'+WN[w]+' '+w+'</b>，'
-      +'目标 CPS <b>'+f(thr,1)+'′</b>。'+tlab+'累计使用频率 <b>'+freqAll.toFixed(3)+'%</b>（占日常全部汉字）；其中 <b>'+r.cnt+' 字（'+(r.pct*100).toFixed(1)+'%）</b>在此字号下可流畅阅读，按使用频率加权覆盖 <b>'+freqPct.toFixed(1)+'%</b>；'
-      +'目标 CPS 越大（字越大），覆盖越多。四条曲线为四个字重的'+axisDesc+'，判定字重由上方字重按钮切换；图表上方可切换纵轴口径（字频／字表覆盖率），不影响上方反推。'
-      +(comp?'<br><span class="c6-badge">条件值</span> 已计入日常文章逐字语境补偿：每字 CPS ×(1−补偿%/100)，补偿%为条件值带不确定带（如赢 Regular 19.1%），结果属条件口径。'
-             :'<br>语境补偿<b>未计入</b>（孤立 CPS 主数值口径）；勾选标题行右侧「语境补偿」才生效，可看日常文章逐字补偿百分比的条件结果。');
   }
 
   function setChar(ch,fromInput){
@@ -13403,12 +13393,15 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
       if(willOpen){fontBub.classList.add('show');fontBtn.classList.add('open');fontBtn.setAttribute('aria-expanded','true');}
       else{fontBtn.classList.remove('open');fontBtn.setAttribute('aria-expanded','false');}
     });
-    // 底部悬浮卡口径切换：点击在字频覆盖率/字表(字数)覆盖率之间翻转，只改图表展示口径，不动反推
-    const covToggle=g6('c6-covmode-toggle');
-    if(covToggle)covToggle.addEventListener('click',()=>{
-      CHARTMODE=CHARTMODE==='count'?'freq':'count';
-      renderHz();
-    });
+    // 覆盖率口径下拉单选：标签点开菜单选字频/字数覆盖率，只改图表展示口径，不动反推
+    const covBtn=g6('c6-covmode-btn'),covMenu=g6('c6-covmode-menu');
+    if(covBtn&&covMenu){
+      const closeCovMenu=()=>{covMenu.classList.remove('open');covBtn.setAttribute('aria-expanded','false');};
+      covBtn.addEventListener('click',e=>{e.stopPropagation();const open=!covMenu.classList.contains('open');covMenu.classList.toggle('open',open);covBtn.setAttribute('aria-expanded',open?'true':'false');});
+      covMenu.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();CHARTMODE=b.dataset.mode;closeCovMenu();renderHz();}));
+      document.addEventListener('click',e=>{if(covMenu.classList.contains('open')&&!e.target.closest('.c6-covmode-wrap'))closeCovMenu();});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCovMenu();});
+    }
     // 语境补偿开关（默认选中）：初始在本页生效（单字/四字重/全表/覆盖率），取消则完全不生效
     if(g6('c6-comp'))g6('c6-comp').addEventListener('change',()=>{render();renderHz();});
     // 结果输入框：直接改 CPS → 反向回填频率覆盖率（与滑杆反推互为逆操作）
@@ -13469,12 +13462,14 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
 
   // ---------- 初始化 ----------
   function init(){
+    // 控件绑定不依赖数据：本地缺 cps6-data.js 时下拉/标签拖/开关也要能操作（数据部分各自守卫）
+    bind();
+    bindCharPop();
+    syncCovModeUI();
     if(!DB){setTxt('c6-loading','数据载入失败（cps6-data.js 未加载）。');return;}
     g6('c6-chips').innerHTML=EX.map(c=>'<button type="button" class="c6-chip">'+c+'</button>').join(' ');
     g6('c6-stories').innerHTML=STORIES.map(s=>'<button type="button" class="c6-story" data-c="'+s.ch+'"><div class="big">'+s.head+'</div><p>'+s.body+'</p></button>').join('');
     g6('c6-foot').textContent='数据：Noto Sans SC，'+(window.CPS6_META.chars||Object.keys(DB).length)+' 字（通用规范一级 3500 + 扩展新增 '+(Object.keys(DB).length-3500)+'）× 4 字重，版本 '+window.CPS6_META.version+'；字频自统计版：日常全部汉字频率=100%，8105 字合计约 99.95%，剩余约 0.05% 为表外字。公式 CPS = θ × MAR × [1 − u(1 − D)] × K（u、MAR、K 均由当前观看者参数决定，K 默认 3.4）。';
-    bind();
-    bindCharPop();
     renderHz();
     // MAR/u 现由顶部观看者列表统一提供：初始化由观看者模块回调驱动（SEE_applyViewer）
     if(window.SEE_initViewers)window.SEE_initViewers();
