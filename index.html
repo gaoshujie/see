@@ -416,8 +416,11 @@
   .sd-wh .wh-pre:hover{background:#e0ecff;color:var(--accent)}
   .sd-wh .whinp.dragging-h,.sd-wh .uni-field.dragging-h{background:#e0ecff;border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.13)}  /* 观看距离推荐：品类标签 + 只读参考值 */
   .sd-rec-tag{margin-left:4px;font-size:9.5px;font-weight:500;color:#94a3b8;background:#f1f5f9;border-radius:4px;padding:1px 4px;vertical-align:1px}
-  /* 物理/逻辑 PPI 只读派生行：复用 .pxlist 读数形式，前组已有 12px 间距故不再叠加 margin-top */
+  /* 物理/渲染 PPI 只读派生行：复用 .pxlist 读数形式，前组已有 12px 间距故不再叠加 margin-top */
   .pop-bubble .ppi-list{margin-top:0}
+  /* 渲染分辨率只读行（逻辑×DPR，与物理不一致时才显示，位于倍率 DPR 下方） */
+  .render-res-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:var(--fs-xs,12px);color:var(--c-text-2,#475569)}
+  .render-res-row .v{font-weight:600;color:var(--txt);font-variant-numeric:tabular-nums;white-space:nowrap}
   @media(max-width:1120px){.stage{grid-template-columns:1fr}}
 
   /* 侧栏内字段改为纵向单列，节省横向空间 */
@@ -979,7 +982,7 @@
      行上下内边距共 8px，故预览块（徽标+视窗）封顶
      calc(var(--true-device-height,100vh)*2/3 - 8px)，整行不超 2/3；
      不超过完整展示，超过才格内滚动。--true-device-height 由 render
-     按当前设备参数写入（逻辑分辨率高÷DPR，取不到 screen.height）。 */
+     按当前设备参数写入（逻辑分辨率高，取不到 screen.height）。 */
   .sc-row .prev{font-size:12px;color:#1f2937;line-height:1.15;display:flex;flex-direction:column;gap:3px;min-width:0;padding-left:calc(2em - 3px); /* 2em 内缩抵 prev-inner 防裁 3px，方框起始恰 2em 与表头对齐 */max-height:calc(var(--true-device-height,100vh)*2/3 - 8px)}
   .sc-row .prev .prev-badge{flex:none;align-self:flex-start;margin-left:3px;display:inline-flex;align-items:center;height:16px;font-size:10px;font-weight:400;line-height:1;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:2px;padding:0 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
   /* display:block 去掉行内 strut 撑高；内容四周留 3px 内边距（见 prev-inner），
@@ -2987,7 +2990,7 @@ a.btn{text-decoration:none}
    方块贴滚动视窗角时会被视窗 4px 圆角裁掉角（实测 dx=0,dy=0 缺角）。
    视窗高随内容：装得下无滚动条，整块（徽标+视窗）超当前设备分辨率
    高的 2/3 才封顶格内滚动（v4.15.51 ÷3 改 ÷2；v4.15.103 用户改 2/3）。设备分辨率高（CSS px）由宿主设
-   --true-device-height（如逻辑分辨率高÷DPR），未设兜底 100vh。
+   --true-device-height（如逻辑分辨率高），未设兜底 100vh。
    .em-text 底部 descender 空间只在文字含下伸字符（p 等）时留 .25em
    （.has-descender，emAlign 按文字判定，v4.15.102）：下伸墨迹在 EM 框底
    之下（实测溢出约 .14–.22em），不留则可滚动区被墨迹撑高、装得下也出
@@ -3788,9 +3791,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div class="sd-grp">
         <div class="sd-lab">逻辑分辨率</div>
         <div class="sd-wh fa-field">
-          <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-lw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-lw" value="2880" min="1"></div>
+          <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-lw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-lw" value="1440" min="1"></div>
           
-          <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-lh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-lh" value="1800" min="1"></div>
+          <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-lh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-lh" value="900" min="1"></div>
         </div>
       </div>
       <div class="sd-grp">
@@ -3811,7 +3814,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       </div>
       <div class="sd-grp">
         <div class="sd-lab">倍率 DPR</div>
-        <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="sd-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="3">3x</option></select></div>
+        <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="sd-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.6">2.6x</option><option value="2.75">2.75x</option><option value="3">3x</option></select></div>
+      </div>
+      <div class="sd-grp render-res" id="sd-render-grp" hidden>
+        <div class="render-res-row"><span>渲染分辨率</span><span class="v" id="sd-render-val">—</span></div>
       </div>
       <div class="sd-grp">
         <div class="sd-lab">观看距离推荐 <span class="sd-rec-tag">按设备品类</span></div>
@@ -3821,11 +3827,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       </div>
       <div class="pxlist ppi-list fa-field" aria-label="像素密度">
         <div class="pxrow" title="物理分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k" id="sd-ppi-phys-k">物理 PPI</span><span class="v" id="sd-ppi-phys">227.0</span></div>
-        <div class="pxrow" title="逻辑分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">逻辑 PPI</span><span class="v" id="sd-ppi-log">255.4</span></div>
+        <div class="pxrow" title="渲染分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">渲染 PPI</span><span class="v" id="sd-ppi-log">255.4</span></div>
         <div class="pxrow" title="物理 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k" id="sd-ppi-phys-1-k">@1 物理 PPI</span><span class="v" id="sd-ppi-phys-1">113.5</span></div>
-        <div class="pxrow" title="逻辑 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k">@1 逻辑 PPI</span><span class="v" id="sd-ppi-log-1">127.7</span></div>
+        <div class="pxrow" title="渲染 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k">@1 渲染 PPI</span><span class="v" id="sd-ppi-log-1">127.7</span></div>
         <div class="pxrow" title="25.4mm ÷ 物理 PPI（单个物理像素边长）"><span class="k" id="sd-px-phys-k">物理像素尺寸</span><span class="v" id="sd-px-phys">0.1119 mm</span></div>
-        <div class="pxrow" title="25.4mm ÷ 逻辑 PPI（单个逻辑像素边长）"><span class="k">逻辑像素尺寸</span><span class="v" id="sd-px-log">0.0995 mm</span></div>
+        <div class="pxrow" title="25.4mm ÷ 渲染 PPI（单个渲染像素边长）"><span class="k">渲染像素尺寸</span><span class="v" id="sd-px-log">0.0995 mm</span></div>
       </div>
     </div>
         </div><!-- /bubble-device -->
@@ -3858,9 +3864,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
               <div class="sd-grp">
                 <div class="sd-lab">逻辑分辨率</div>
                 <div class="sd-wh fa-field">
-                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-dev-lw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-dev-lw" value="2880" min="1"></div>
+                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-dev-lw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-dev-lw" value="1440" min="1"></div>
                   
-                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-dev-lh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-dev-lh" value="1800" min="1"></div>
+                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-dev-lh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-dev-lh" value="900" min="1"></div>
                 </div>
               </div>
               <div class="sd-grp">
@@ -3881,7 +3887,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
               </div>
               <div class="sd-grp">
                 <div class="sd-lab">倍率 DPR</div>
-                <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="im-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="3">3x</option></select></div>
+                <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="im-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.6">2.6x</option><option value="2.75">2.75x</option><option value="3">3x</option></select></div>
+              </div>
+              <div class="sd-grp render-res" id="im-render-grp" hidden>
+                <div class="render-res-row"><span>渲染分辨率</span><span class="v" id="im-render-val">—</span></div>
               </div>
               <div class="sd-grp">
                 <div class="sd-lab">观看距离推荐 <span class="sd-rec-tag">按设备品类</span></div>
@@ -3891,11 +3900,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
               </div>
               <div class="pxlist ppi-list fa-field" aria-label="像素密度">
                 <div class="pxrow" title="物理分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k" id="im-ppi-phys-k">物理 PPI</span><span class="v" id="im-ppi-phys">227.0</span></div>
-                <div class="pxrow" title="逻辑分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">逻辑 PPI</span><span class="v" id="im-ppi-log">255.4</span></div>
+                <div class="pxrow" title="渲染分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">渲染 PPI</span><span class="v" id="im-ppi-log">255.4</span></div>
                 <div class="pxrow" title="物理 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k" id="im-ppi-phys-1-k">@1 物理 PPI</span><span class="v" id="im-ppi-phys-1">113.5</span></div>
-                <div class="pxrow" title="逻辑 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k">@1 逻辑 PPI</span><span class="v" id="im-ppi-log-1">127.7</span></div>
+                <div class="pxrow" title="渲染 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k">@1 渲染 PPI</span><span class="v" id="im-ppi-log-1">127.7</span></div>
         <div class="pxrow" title="25.4mm ÷ 物理 PPI（单个物理像素边长）"><span class="k" id="im-px-phys-k">物理像素尺寸</span><span class="v" id="im-px-phys">0.1119 mm</span></div>
-        <div class="pxrow" title="25.4mm ÷ 逻辑 PPI（单个逻辑像素边长）"><span class="k">逻辑像素尺寸</span><span class="v" id="im-px-log">0.0995 mm</span></div>
+        <div class="pxrow" title="25.4mm ÷ 渲染 PPI（单个渲染像素边长）"><span class="k">渲染像素尺寸</span><span class="v" id="im-px-log">0.0995 mm</span></div>
               </div>
             </div>
             <div id="im-print-fields" hidden>
@@ -4028,9 +4037,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <div class="pcgrp">
           <div class="glab">逻辑分辨率</div>
           <div class="pcinp">
-            <label class="whinp"><span class="wh-pre">W</span><input type="number" id="pc-lw" value="2880" min="1"></label>
+            <label class="whinp"><span class="wh-pre">W</span><input type="number" id="pc-lw" value="1440" min="1"></label>
             
-            <label class="whinp"><span class="wh-pre">H</span><input type="number" id="pc-lh" value="1800" min="1"></label>
+            <label class="whinp"><span class="wh-pre">H</span><input type="number" id="pc-lh" value="900" min="1"></label>
           </div>
         </div>
         <div class="pcgrp">
@@ -4060,17 +4069,20 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div class="vrow dpr-row">
         <div class="pcgrp">
           <div class="glab">倍率 DPR</div>
-          <div class="pcinp"><select id="pc-dpr"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="3">3x</option></select></div>
+          <div class="pcinp"><select id="pc-dpr"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.6">2.6x</option><option value="2.75">2.75x</option><option value="3">3x</option></select></div>
         </div>
         <div class="pcgrp">
-          <div class="glab">界面点 / CSS px（逻辑 ÷ 倍率）=</div>
+          <div class="glab">界面点 / CSS px（逻辑分辨率）=</div>
           <div class="pcinp"><span class="dv" id="pc-css">—</span></div>
         </div>
+      </div>
+      <div class="pcgrp render-res" id="pc-render-grp" hidden>
+        <div class="render-res-row"><span>渲染分辨率</span><span class="v" id="pc-render-val">—</span></div>
       </div>
       <div class="sep"></div>
       <div class="pxlist">
         <div class="pxrow"><span class="k">物理像素（发光点）</span><span class="v" id="pc-r1">—</span></div>
-        <div class="pxrow"><span class="k">逻辑像素尺寸（渲染点·本设备）</span><span class="v" id="pc-r2">—</span></div>
+        <div class="pxrow"><span class="k">渲染像素尺寸（渲染点·本设备）</span><span class="v" id="pc-r2">—</span></div>
         <div class="pxrow"><span class="k">界面点（CSS px）</span><span class="v" id="pc-r3">—</span></div>
       </div>
     </div>
@@ -4104,14 +4116,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   <!-- 图片信息入口：画布右上角悬浮（导航栏下方） -->
   <div class="show-readout" id="show-readout" hidden>
     <div data-hl="window">当前窗口CSS像素数：<span id="ro-px">—</span></div>
-    <div data-hl="window">当前窗口逻辑像素数：<span id="ro-logpx">—</span></div>
-    <div data-hl="point">当前设备逻辑像素尺寸：<span id="ro-grain">—</span></div>
+    <div data-hl="window">当前窗口渲染像素数：<span id="ro-logpx">—</span></div>
+    <div data-hl="point">当前设备渲染像素尺寸：<span id="ro-grain">—</span></div>
     <div data-hl="window">当前窗口尺寸：<span id="ro-disp">—</span></div>
-    <div data-hl="image" title="图片在当前窗口中的逻辑像素尺寸 = 当前窗口显示图片尺寸 ÷ 当前设备逻辑像素尺寸；CSS 像素 = 该值 ÷ DPR">当前窗口显示图片像素：<span id="ro-imgpx">—</span></div>
+    <div data-hl="image" title="图片在当前窗口中的渲染像素尺寸 = 当前窗口显示图片尺寸 ÷ 当前设备渲染像素尺寸；CSS 像素 = 该值 ÷ DPR">当前窗口显示图片像素：<span id="ro-imgpx">—</span></div>
     <div data-hl="image">当前窗口显示图片尺寸：<span id="ro-imgall">—</span></div>
     <div data-hl="image">原始图片像素：<span id="ro-srcpx">—</span></div>
     <div data-hl="image" id="ro-impx-row">终端使用图片像素：<span id="ro-impx">—</span></div>
-    <div data-hl="terminal" id="ro-termgrain-row">终端设备逻辑像素尺寸：<span id="ro-termgrain">—</span></div>
+    <div data-hl="terminal" id="ro-termgrain-row">终端设备渲染像素尺寸：<span id="ro-termgrain">—</span></div>
     <div data-hl="image">终端图片实际尺寸：<span id="ro-imgphys">—</span></div>
     <div class="ro-eq-hint" id="ro-eq-hint" hidden>已脱离等尺寸</div>
   </div>
@@ -4519,9 +4531,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
               <div class="sd-grp">
                 <div class="sd-lab">逻辑分辨率</div>
                 <div class="sd-wh fa-field">
-                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="rd-im-dev-lw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-dev-lw" value="2880" min="1"></div>
+                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="rd-im-dev-lw" title="左右拖动调节"><span data-see-icon="w" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-dev-lw" value="1440" min="1"></div>
                   
-                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="rd-im-dev-lh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-dev-lh" value="1800" min="1"></div>
+                  <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="rd-im-dev-lh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-dev-lh" value="900" min="1"></div>
                 </div>
               </div>
               <div class="sd-grp">
@@ -4539,6 +4551,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
                     <div class="addon select-only" data-size="small"><select id="u-rd-im-wh" class="addon-select" title="宽高单位"><option value="centimeters" selected>cm</option><option value="inches">英寸</option><option value="millimeters">mm</option></select></div>
                   </div>
                 </div>
+              </div>
+              <div class="sd-grp render-res" id="rd-render-grp" hidden>
+                <div class="render-res-row"><span>渲染分辨率</span><span class="v" id="rd-render-val">—</span></div>
               </div>
 </div>
             <div id="rd-im-print-fields" hidden>
@@ -7759,7 +7774,7 @@ function drawMonitor(){
   positionFloatOverlays();   // 浮层避让信息栏/视角条（放在早退之前，始终定位）
   refreshPxHeight();         // 像素单位跟随当前设备逻辑像素尺寸
   const num=id=>{const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)&&v>0?v:null;};
-  // === 显示设备：物理/逻辑分辨率 + 对角线 → PPI、CSS px、每像素尺寸 ===
+  // === 显示设备：物理/逻辑分辨率 + 对角线 → PPI、CSS px、每像素尺寸（渲染=逻辑×DPR） ===
   const rw=num('sd-rw'),rh=num('sd-rh'),lw=num('sd-lw'),lh=num('sd-lh');
   const inchRaw=num('sd-inch'),sdEx=parseFloat(($('sd-inch')||{}).dataset&&$('sd-inch').dataset.exact);
   const inch=(isFinite(sdEx)&&sdEx>0)?sdEx:(inchRaw?inchRaw*LEN[$('u-sd-inch').value]/0.0254:null);
@@ -7769,31 +7784,31 @@ function drawMonitor(){
   // 两个观看距离：按各自单位换算成米
   const sdDistM=(num('sd-dist')||500)*LEN[$('u-sd-dist').value];
   const imDistM=(num('im-dist')||500)*LEN[$('u-im-dist').value];
-  // 界面点 / CSS px = 逻辑分辨率 ÷ 倍率（只读派生）
-  const cssW=lw?lw/dpr:null,cssH=lh?lh/dpr:null;
+  // 界面点 / CSS px = 逻辑分辨率本身（只读派生）
+  const cssW=lw||null,cssH=lh||null;
   if(cssW&&cssH){set('sd-css-w',fmt(cssW));set('sd-css-h',fmt(cssH));}
   // 每 1px 的绝对物理尺寸：由屏幕物理宽 Wmm 决定
   const ratio=rw/rh,diagCm=inch*2.54;
   const Wcm=diagCm*ratio/Math.sqrt(1+ratio*ratio),Wmm=Wcm*10;
   if(Wmm>0){
     if(rw)set('sd-r1',(Wmm/rw).toFixed(4)+' mm');
-    if(lw)set('sd-r2',(Wmm/lw).toFixed(4)+' mm');
+    if(lw)set('sd-r2',(Wmm/(lw*dpr)).toFixed(4)+' mm');   // 渲染像素尺寸
     if(cssW)set('sd-r3',(Wmm/cssW).toFixed(4)+' mm');
   }
-  // === 应用尺寸 → 物理尺寸：按逻辑像素颗粒大小自动算出 ===
+  // === 应用尺寸 → 物理尺寸：按终端渲染像素颗粒大小自动算出 ===
   const sizeW=num('im-size-w'),sizeH=num('im-size-h');
-  let imgWmm,imgHmm,termGrain=null;   // termGrain = 终端设备逻辑像素尺寸(mm)，供右上角读数显示
+  let imgWmm,imgHmm,termGrain=null;   // termGrain = 终端设备渲染像素尺寸(mm)，供右上角读数显示
   const imDev=$('im-medium-radio')&&$('im-medium-radio').querySelector('input:checked');
   const imMode=imDev?imDev.value:'device';
   if(imMode==='device'){
-    // 逻辑像素颗粒 = 应用设备屏幕物理宽 ÷ 逻辑分辨率宽
-    const dlw=num('im-dev-lw'),dlh=num('im-dev-lh');
+    // 渲染像素颗粒 = 应用设备屏幕物理宽 ÷ 渲染分辨率宽（逻辑宽×终端 DPR）
+    const dlw=num('im-dev-lw'),dlh=num('im-dev-lh'),imDpr=parseFloat(($('im-dpr')||{}).value)||1;
     const dInRaw=num('im-dev-inch'),imEx=parseFloat(($('im-dev-inch')||{}).dataset&&$('im-dev-inch').dataset.exact),
       dIn=(isFinite(imEx)&&imEx>0)?imEx:(dInRaw?dInRaw*LEN[($('u-im-inch')||{}).value||'inches']/0.0254:null),drw=num('im-dev-rw'),drh=num('im-dev-rh');
     if(!(dIn&&drw&&drh&&dlw))return;
     const dratio=drw/drh,dDiagCm=dIn*2.54;
     const dWcm=dDiagCm*dratio/Math.sqrt(1+dratio*dratio);
-    const grainMm=dWcm*10/dlw;                     // 每个逻辑像素的物理毫米
+    const grainMm=dWcm*10/(dlw*imDpr);             // 每个渲染像素的物理毫米
     termGrain=grainMm;
     imgWmm=(sizeW||0)*grainMm;imgHmm=(sizeH||0)*grainMm;
     set('im-phys',(imgWmm/10).toFixed(1)+'cm×'+(imgHmm/10).toFixed(1)+'cm');
@@ -7821,7 +7836,7 @@ function drawMonitor(){
   physZoom=imgHmm>0?100*dispHmm/imgHmm:100;
   zoomInfo={imgWmm,imgHmm,dispWmm:dispWmm0,dispHmm,sdDistM,imDistM,angDeg:nativeAng*180/Math.PI};
   // === 图片在外壳中的显示尺寸：以显示设备「每 CSS px 的物理毫米」为标尺 ===
-  // 屏幕物理高度 devHmm=Wmm/ratio，CSS 高度 cssH=lw/dpr
+  // 屏幕物理高度 devHmm=Wmm/ratio，CSS 高度 cssH=逻辑高
   // → 每 CSS px 物理毫米 = devHmm/cssH；图片的 CSS 像素高度 = dispHmm / 该标尺
   // 调整距离 → dispHmm 变化 → 图片在其中心锚点等比缩放
   const imgEl=$('show-img');
@@ -7832,21 +7847,21 @@ function drawMonitor(){
     imgEl.style.width=Math.max(1,cssImgH*imgRatio)+'px';
   }
   applyImgPan();   // 重设尺寸后重新钳制平移范围并更新手柄可见性
-  // === 右上角读数：窗口像素 → 逻辑像素尺寸 → 当前窗口实际尺寸 → 图片整体显示尺寸 ===
+  // === 右上角读数：窗口像素 → 渲染像素尺寸 → 当前窗口实际尺寸 → 图片整体显示尺寸 ===
   // 当前窗口像素 = 展示区外壳(蓝框)的实际 CSS 像素尺寸，随浏览器缩放变化
   const shellEl=$('show-stage-wrap');
   const winPxW=shellEl?shellEl.clientWidth:0,winPxH=shellEl?shellEl.clientHeight:0;
-  // 逻辑像素尺寸 = Wmm/lw（显示设备每个逻辑渲染点的物理毫米）
-  const grainLogical=Wmm/(lw||1);
+  // 渲染像素尺寸 = Wmm/(逻辑宽×DPR)（显示设备每个渲染点的物理毫米）
+  const grainLogical=Wmm/((lw||1)*dpr);
   const dispWmm=dispHmm*imgRatio;                       // 图片整体显示尺寸：按图片比例算宽度
   set('ro-px',Math.round(winPxW)+'×'+Math.round(winPxH));
-  // 当前窗口逻辑像素数 = CSS 像素数 × DPR
+  // 当前窗口渲染像素数 = CSS 像素数 × DPR
   set('ro-logpx',Math.round(winPxW*dpr)+'×'+Math.round(winPxH*dpr));
   set('ro-grain',grainLogical.toFixed(4)+'毫米');
   // 当前窗口实际尺寸 = 窗口本身在设备上的物理大小（窗口 CSS 像素 × 每 CSS px 物理毫米）
   const mmPerCssPx=cssH>0&&Wmm>0 ? (Wmm/ratio)/cssH : 0;
   set('ro-disp',mmPerCssPx ? (winPxW*mmPerCssPx).toFixed(1)+'毫米×'+(winPxH*mmPerCssPx).toFixed(1)+'毫米' : '—');
-  // 当前窗口显示图片像素 = 显示图片物理尺寸 ÷ 当前设备逻辑像素尺寸（逻辑像素，与终端侧口径一致）
+  // 当前窗口显示图片像素 = 显示图片物理尺寸 ÷ 当前设备渲染像素尺寸（逻辑像素，与终端侧口径一致）
   const dispLogH=grainLogical>0?dispHmm/grainLogical:0;
   set('ro-imgpx',dispLogH>0?Math.round(dispLogH*imgRatio)+'×'+Math.round(dispLogH):'—');
   // 图片整体显示尺寸 = 整张图片在设备上的物理显示大小（按等比/等尺寸算出的 dispHmm）
@@ -7869,7 +7884,7 @@ function drawMonitor(){
     const mfi=$('mf-input'),mfp=$('mm-fit-pop');
     if(mfi&&mfp&&!mfp.hidden&&document.activeElement!==mfi)mfi.value=pct>0?(pct>=10?Math.round(pct):Math.round(pct*10)/10):'100';
   }
-  // 印刷媒介是绝对物理尺寸，无 DPR/逻辑像素概念 → 隐藏「终端图片像素」「终端设备逻辑像素尺寸」两行
+  // 印刷媒介是绝对物理尺寸，无 DPR/逻辑像素概念 → 隐藏「终端图片像素」「终端设备渲染像素尺寸」两行
   const printMode=imMode!=='device';
   if($('ro-impx-row'))$('ro-impx-row').hidden=printMode;
   if($('ro-termgrain-row'))$('ro-termgrain-row').hidden=printMode;
@@ -7877,9 +7892,9 @@ function drawMonitor(){
   const srcPw=parseFloat(($('im-pw').value||'')),srcPh=parseFloat(($('im-ph').value||''));
   set('ro-srcpx',(isFinite(srcPw)&&isFinite(srcPh))?Math.round(srcPw)+'×'+Math.round(srcPh):'—');
   set('ro-impx',(sizeW&&sizeH)?Math.round(sizeW)+'×'+Math.round(sizeH):'—');
-  // 图片实际物理尺寸 = 图片在应用媒介上按逻辑像素颗粒算出的固有物理大小（与弹框「物理尺寸」一致）
+  // 图片实际物理尺寸 = 图片在应用媒介上按渲染像素颗粒算出的固有物理大小（与弹框「物理尺寸」一致）
   set('ro-imgphys',imgWmm.toFixed(1)+'毫米×'+imgHmm.toFixed(1)+'毫米');
-  // 终端设备逻辑像素尺寸 = 终端物理宽 ÷ 终端逻辑分辨率宽（印刷媒介无此概念）
+  // 终端设备渲染像素尺寸 = 终端物理宽 ÷ 终端渲染分辨率宽（印刷媒介无此概念）
   set('ro-termgrain',termGrain?termGrain.toFixed(4)+'毫米':'—');
   // === 双距离视角图（等比：图片三角形 + 显示设备三角形，视角相等、尺寸随距离不同） ===
   triScopes.forEach(sc=>drawShowTri(sc, nativeAng, sdDistM, imDistM, imgHmm, dispHmm));
@@ -8174,7 +8189,7 @@ $('sex-sel').addEventListener('change',applySex);
 // 上传后由图片真实像素覆盖；默认与 HTML 初值一致。
 let imgRatio=2880/1800;
 // 终端图片像素默认值 = 图片原像素（不乘 DPR）
-// 物理尺寸再由「终端设备逻辑像素尺寸(毫米/像素)」换算；只在设备媒介下生效（印刷媒介用物理单位）
+// 物理尺寸再由「终端设备渲染像素尺寸(毫米/像素)」换算；只在设备媒介下生效（印刷媒介用物理单位）
 function resetImSizeToSource(){
   const imDev=$('im-medium-radio')&&$('im-medium-radio').querySelector('input:checked');
   if(imDev&&imDev.value!=='device')return;
@@ -8327,7 +8342,7 @@ function applyImModel(key){
     return;
   }
   const cw=m.c[0],ch=m.c[1],dpr=m.d||1;
-  const lw=cw*dpr,lh=ch*dpr,phys=m.p||[cw,ch];
+  const lw=cw,lh=ch,phys=m.p||[cw,ch];   // 逻辑分辨率=预设 c（CSS px），渲染=逻辑×DPR 派生
   const inch=m.i!=null?m.i:Math.hypot(cw,ch)/96;
   $('im-dev-rw').value=fmt(phys[0]);$('im-dev-rh').value=fmt(phys[1]);
   $('im-dev-lw').value=fmt(lw);$('im-dev-lh').value=fmt(lh);
@@ -8340,7 +8355,7 @@ function applyImModel(key){
   // 应用尺寸默认 = 图片原像素（如 480×880 → 480×880，与 DPR 无关）
   // 不再带入设备物理面板宽度，使默认值有确定依据
   resetImSizeToSource();
-  // 切换终端设备后必须重绘读数：终端设备逻辑像素尺寸/物理尺寸都依赖这里更新的 im-* 字段
+  // 切换终端设备后必须重绘读数：终端设备渲染像素尺寸/物理尺寸都依赖这里更新的 im-* 字段
   if(typeof drawMonitor==='function')drawMonitor();
 }
 // 设备品类 → 推荐观看距离（毫米）。切换设备预设时用它覆盖对应距离输入框。
@@ -8462,10 +8477,36 @@ function devEditRes(p,id){
   devRemember(p);
 }
 
-/* 物理/逻辑 PPI 与像素尺寸只读派生：像素尺寸＝25.4mm÷PPI；逻辑＝物理分辨率时收成设备 PPI/@1 设备 PPI/像素尺寸三行。对应分辨率对角像素数 ÷ 屏幕对角线（英寸，exact 全精度）；
-   @1 物理/逻辑 PPI = 对应 PPI ÷ 倍率 DPR。当前/终端两处电子设备面板同口径
-   （版面设置不放 PPI，用户 2026-12-25），各读本面板字段。改分辨率/物理宽高时
-   几何联动同步缩放对角线，PPI 恒定（像素间距不变）；改对角线、倍率或换预设才变。 */
+/* 物理/渲染 PPI 与像素尺寸只读派生：像素尺寸＝25.4mm÷PPI。逻辑分辨率=CSS px，
+   渲染分辨率=逻辑×DPR；渲染 PPI=逻辑 PPI×DPR，@1 渲染 PPI=逻辑 PPI。
+   渲染＝物理分辨率时收成设备 PPI/@1 设备 PPI/像素尺寸三行。对应分辨率对角
+   像素数 ÷ 屏幕对角线（英寸，exact 全精度）；@1 物理 PPI = 物理 PPI ÷ DPR。
+   当前/终端两处电子设备面板同口径（版面设置不放 PPI，用户 2026-12-25），
+   各读本面板字段。改分辨率/物理宽高时几何联动同步缩放对角线，PPI 恒定
+   （像素间距不变）；改对角线、倍率或换预设才变。 */
+function devDprOf(p){
+  if(p==='rd')return window.SEE_rdDpr?window.SEE_rdDpr():null;   // 版面无 DPR 字段，读版面内部倍率
+  return devNum(p+'-dpr');
+}
+function devRenderSame(p){
+  const c=devCfg(p),rw=devNum(c.rw),rh=devNum(c.rh),lw=devNum(c.lw),lh=devNum(c.lh),dpr=devDprOf(p);
+  return !!(rw&&rh&&lw&&lh&&dpr&&Math.abs(lw*dpr-rw)<0.01&&Math.abs(lh*dpr-rh)<0.01);
+}
+/* 渲染分辨率只读行：逻辑×DPR，与物理分辨率不一致时才显示（倍率 DPR 下方；
+   版面面板无 DPR 字段，置于屏幕尺寸下方）。六面板共用：sd/im/pc/rd 静态，
+   da/dp 克隆自 im（id 前缀自动换）。 */
+function devRefreshRenderRes(p){
+  const grp=$(p+'-render-grp'),val=$(p+'-render-val');
+  if(!grp||!val)return;
+  const c=devCfg(p),lw=devNum(c.lw),lh=devNum(c.lh),dpr=devDprOf(p);
+  const show=!!(lw&&lh&&dpr&&!devRenderSame(p));
+  grp.hidden=!show;
+  if(show){
+    const f=v=>String(Math.round(v*100)/100);
+    val.textContent=f(lw*dpr)+' × '+f(lh*dpr);
+  }
+}
+function devRefreshAllRenderRes(){['sd','im','pc','rd','da','dp'].forEach(devRefreshRenderRes);}
 function devRefreshPpi(p){
   const c=devCfg(p),inch=devDiagInches(p);
   const phys=$(p+'-ppi-phys'),log=$(p+'-ppi-log');
@@ -8473,25 +8514,26 @@ function devRefreshPpi(p){
   const pxPhys=$(p+'-px-phys'),pxLog=$(p+'-px-log');
   if(!phys&&!log&&!phys1&&!log1&&!pxPhys&&!pxLog)return;
   const rw=devNum(c.rw),rh=devNum(c.rh),lw=devNum(c.lw),lh=devNum(c.lh);
-  const dpr=devNum(p+'-dpr');
+  const dpr=devDprOf(p);
   const physPpi=(rw&&rh&&inch)?Math.hypot(rw,rh)/inch:null;
-  const logPpi=(lw&&lh&&inch)?Math.hypot(lw,lh)/inch:null;
+  const logPpi=(lw&&lh&&inch)?Math.hypot(lw,lh)/inch:null;          // 逻辑 PPI
+  const renderPpi=(logPpi&&dpr)?logPpi*dpr:null;                    // 渲染 PPI
   if(phys)phys.textContent=physPpi?physPpi.toFixed(1):'—';
-  if(log)log.textContent=logPpi?logPpi.toFixed(1):'—';
+  if(log)log.textContent=renderPpi?renderPpi.toFixed(1):'—';
   if(phys1)phys1.textContent=(physPpi&&dpr>0)?(physPpi/dpr).toFixed(1):'—';
-  if(log1)log1.textContent=(logPpi&&dpr>0)?(logPpi/dpr).toFixed(1):'—';
-  /* 像素尺寸 = 25.4mm ÷ PPI（单像素边长）；逻辑分辨率＝物理分辨率时物理/逻辑同值，
-     只显示三行：设备 PPI、@1 设备 PPI、像素尺寸（隐藏逻辑三行、物理行改名）。 */
+  if(log1)log1.textContent=logPpi?logPpi.toFixed(1):'—';            // @1 渲染 PPI = 逻辑 PPI
+  /* 像素尺寸 = 25.4mm ÷ PPI（单像素边长）；渲染分辨率＝物理分辨率时物理/渲染同值，
+     只显示三行：设备 PPI、@1 设备 PPI、像素尺寸（隐藏渲染三行、物理行改名）。 */
   if(pxPhys)pxPhys.textContent=physPpi?(25.4/physPpi).toFixed(4)+' mm':'—';
-  if(pxLog)pxLog.textContent=logPpi?(25.4/logPpi).toFixed(4)+' mm':'—';
-  const same=!!(rw&&rh&&lw&&lh&&rw===lw&&rh===lh);
+  if(pxLog)pxLog.textContent=renderPpi?(25.4/renderPpi).toFixed(4)+' mm':'—';
+  const same=devRenderSame(p);
   [log,log1,pxLog].forEach(el=>{if(el)el.closest('.pxrow').style.display=same?'none':'';});
   const kPhys=$(p+'-ppi-phys-k'),kPhys1=$(p+'-ppi-phys-1-k'),kPx=$(p+'-px-phys-k');
   if(kPhys)kPhys.textContent=same?'设备 PPI':'物理 PPI';
   if(kPhys1)kPhys1.textContent=same?'@1 设备 PPI':'@1 物理 PPI';
   if(kPx)kPx.textContent=same?'像素尺寸':'物理像素尺寸';
 }
-function devRefreshAllPpi(){['sd','im'].forEach(devRefreshPpi);}
+function devRefreshAllPpi(){['sd','im'].forEach(devRefreshPpi);devRefreshAllRenderRes();}
 // 字段 input/change 后统一刷新（冒泡到 document 时各面板自身处理已完成几何联动）；
 // 预设/快照等程序化赋值不发事件，打开面板时再刷新一次兜底。
 document.addEventListener('input',devRefreshAllPpi);
@@ -8504,7 +8546,8 @@ devRefreshAllPpi();
 /* 设备几何供版面独立逻辑调用（版面脚本在外层作用域之外，同 SEE_findPreset 先例） */
 window.SEE_devGeom={syncWHFromDiag:devSyncWHFromDiag,editWH:devEditWH,editRes:devEditRes,
   remember:devRemember,diagInches:devDiagInches,setDiag:devSetDiag,
-  whExactCm:devWHExactCm,whDisplay:devWHDisplay,refreshPpi:devRefreshPpi,refreshAllPpi:devRefreshAllPpi};
+  whExactCm:devWHExactCm,whDisplay:devWHDisplay,refreshPpi:devRefreshPpi,refreshAllPpi:devRefreshAllPpi,
+  refreshRenderRes:devRefreshRenderRes,refreshAllRenderRes:devRefreshAllRenderRes};
 /* ---- 应用媒介信息（终端设备）：物理宽高独立改，同步分辨率与对角线 ---- */
 const imToggle=$('im-dim-toggle'),imExtra=$('im-dim-extra');
 const imF1=v=>Math.round(v*10)/10;
@@ -8916,7 +8959,7 @@ if(window.ResizeObserver && $('show-stage-wrap')){
   const shell=$('show-stage-wrap'),hl=$('ro-hl'),tag=$('ro-hl-tag');
   const rows=document.querySelectorAll('#show-readout>div');
   if(!shell||!hl||!tag)return;
-  const labels={window:'整个窗口区域',image:'整张图片（含被裁切部分）',point:'单个逻辑渲染点',terminal:'终端设备单个逻辑渲染点（示意）'};
+  const labels={window:'整个窗口区域',image:'整张图片（含被裁切部分）',point:'单个渲染点',terminal:'终端设备单个渲染点（示意）'};
   let curKind=null;
   // 定位函数：供悬停与图片拖动共用，确保框随图片实时移动
   window.positionRoHl=function(){
@@ -8929,10 +8972,10 @@ if(window.ResizeObserver && $('show-stage-wrap')){
       const ir=img.getBoundingClientRect(),sr=shell.getBoundingClientRect();
       x=ir.left-sr.left;y=ir.top-sr.top;w=ir.width;h=ir.height;
     }else if(curKind==='point'){
-      const g=Wmm/(parseFloat($('sd-lw').value)||1);  // 单逻辑像素物理尺寸 → 示意小框
+      const g=Wmm/((parseFloat($('sd-lw').value)||1)*(parseFloat(($('sd-dpr')||{}).value)||1));  // 单渲染像素物理尺寸 → 示意小框
       const px=Math.max(8,g*60);x=8;y=8;w=px;h=px;
     }else if(curKind==='terminal'){
-      const tg=parseFloat(($('ro-termgrain').textContent||'')); // 终端单逻辑像素 → 示意小框
+      const tg=parseFloat(($('ro-termgrain').textContent||'')); // 终端单渲染像素 → 示意小框
       const px=Math.max(8,(isFinite(tg)?tg:0.1)*60);x=8;y=8;w=px;h=px;
     }
     hl.style.left=x+'px';hl.style.top=y+'px';
@@ -9082,7 +9125,7 @@ $('img-upload').addEventListener('change',e=>{
 /* ================= 媒介信息：统一画布预设（仿 Figma） ================= */
 // 每个预设：k 唯一键 / label 名称 / g 分组 / m 媒介(e 电子, p 印刷)
 // 电子：c=[界面点W,H](Figma画布尺寸) d=DPR p=[物理面板像素] i=英寸 t=观看距离品类
-//       lw/lh(逻辑)=界面点×DPR；界面点=lw÷DPR；即图里的 W×H 设计尺寸
+//       逻辑分辨率 lw/lh=界面点 c（CSS px）；渲染分辨率=逻辑×DPR 派生，不单独存
 // 印刷：w×h(cm 物理尺寸) dpi；成品像素由 DPI 算（Figma 里纸张用 595×842 像素标注，这里改用物理尺寸）
 // 虚拟画布(社媒/幻灯片)无真实屏幕：p=c, d=1, i 按 96dpi(CSS 标准 1px=1/96″)折算
 const CANVASES=[
@@ -9101,6 +9144,7 @@ const CANVASES=[
     {k:'ip8',label:'iPhone 8',c:[375,667],d:2,p:[750,1334],i:4.7,t:'phone'}
   ]},
   {g:'手机 · Android',items:[
+    {k:'k40s',label:'Redmi K40S',c:[393,873],d:2.75,p:[1080,2400],i:6.67,t:'phone'},
     {k:'s24',label:'Galaxy S24',c:[360,780],d:3,p:[1080,2340],i:6.2,t:'phone'},
     {k:'droidc',label:'Android Compact',c:[412,917],d:3,p:[1236,2751],i:6.5,t:'phone'},
     {k:'droidm',label:'Android Medium',c:[412,915],d:3,p:[1236,2745],i:6.5,t:'phone'},
@@ -9119,7 +9163,7 @@ const CANVASES=[
     {k:'sbook',label:'Surface Book',c:[1500,1000],d:2,p:[3000,2000],i:15,t:'computer'}
   ]},
   {g:'电脑 / 桌面',items:[
-    {k:'mbp2017',label:'MacBook Pro 13″ (2017)',c:[1440,900],d:2,p:[2560,1600],i:13.3,t:'computer'},
+    {k:'mbp2017',label:'MacBook Pro 13.3″ (2017)',c:[1440,900],d:2,p:[2560,1600],i:13.3,t:'computer'},
     {k:'mbp14',label:'MacBook Pro 14″',c:[1512,982],d:2,p:[3024,1964],i:14.2,t:'computer'},
     {k:'mbp16',label:'MacBook Pro 16″',c:[1728,1117],d:2,p:[3456,2234],i:16.2,t:'computer'},
     {k:'mba',label:'MacBook Air',c:[1280,832],d:2,p:[2560,1664],i:13.6,t:'computer'},
@@ -9362,9 +9406,9 @@ function loadModel(key,writeDist){
     $('pr-w').value=m.w;$('pr-h').value=m.h;$('pr-dpi').value=m.dpi;
     calcPrint();refreshViewDist(writeDist);return;
   }
-  // 电子：c=界面点(Figma画布) d=DPR → 逻辑=界面点×DPR；p=物理面板；i=英寸(缺省按96dpi折)
+  // 电子：c=界面点(Figma画布)=逻辑分辨率 d=DPR；渲染=逻辑×DPR；p=物理面板；i=英寸(缺省按96dpi折)
   const cw=m.c[0],ch=m.c[1],dpr=m.d||1;
-  const lw=cw*dpr,lh=ch*dpr;
+  const lw=cw,lh=ch;
   const phys=m.p||[cw,ch];
   const inch=m.i!=null?m.i:Math.hypot(cw,ch)/96;   // 虚拟画布按 CSS 96dpi
   $('pc-pw').value=fmt(phys[0]);$('pc-ph').value=fmt(phys[1]);
@@ -9383,13 +9427,13 @@ function calcElectronic(){
   if(!(pw&&ph&&lw&&lh&&inch))return;
   const ratio=pw/ph,diagCm=inch*2.54;
   const Wcm=diagCm*ratio/Math.sqrt(1+ratio*ratio),Hcm=Wcm/ratio,Wmm=Wcm*10;
-  // 界面点 / CSS px = 逻辑分辨率 ÷ 倍率（派生，不单独输入）
-  const cssW=lw/dpr,cssH=lh/dpr;
+  // 界面点 / CSS px = 逻辑分辨率本身（派生，不单独输入）
+  const cssW=lw,cssH=lh;
   const physPx=Wmm/pw;              // 物理像素 1px（发光点）
-  const logPx=Wmm/lw;               // 逻辑像素 1px（渲染/截图点）
-  const cssPx=Wmm/cssW;             // 界面点 1px（CSS 点）= 物理尺寸
+  const logPx=Wmm/(lw*dpr);         // 渲染像素 1px（渲染/截图点）
+  const cssPx=Wmm/cssW;             // 界面点 1px（CSS 点）物理尺寸
   const ppi=Math.hypot(pw,ph)/inch;
-  const renderScale=lw/pw;          // 渲染画布相对物理面板的缩放（如 2880/2560=1.125）
+  const renderScale=lw*dpr/pw;      // 渲染画布相对物理面板的缩放（如 2880/2560=1.125）
   $('pc-css').textContent=fmt(cssW)+' × '+fmt(cssH)+' px';
   $('pc-r1').textContent=physPx.toFixed(4)+' mm';
   $('pc-r2').textContent=logPx.toFixed(4)+' mm';
@@ -9736,13 +9780,13 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(!inchRaw)return null;
     const ratio=rw/rh, diagMM=inchRaw*25.4;
     const wmm=diagMM*ratio/Math.sqrt(1+ratio*ratio), hmm=diagMM/Math.sqrt(1+ratio*ratio);
-    // 逻辑分辨率 lw = 界面点(CSS px)×DPR；CSS 标尺 = 物理宽 ÷ (lw/DPR) = 每 CSS px 毫米
-    const cssW=lw/dpr;
+    // 逻辑分辨率 lw = 界面点(CSS px)；CSS 标尺 = 物理宽 ÷ lw = 每 CSS px 毫米
+    const cssW=lw;
     const mmPerCssPx=wmm/cssW;
     const label=($('im-model').options[$('im-model').selectedIndex]||{}).text||'自定义';
-    // shortPx = 终端设备逻辑分辨率短边（像素）：最大字号（实际字号 @DPR 物理像素）不得超过它
-    return {mode:'device', shortMM:Math.min(wmm,hmm), shortPx:Math.min(lw,lh), mmPerCssPx, dpr, label, wmm, hmm,
-      cssW, cssH:lh/dpr, diagIn:inchRaw};
+    // shortPx = 终端设备渲染分辨率短边（逻辑短边×DPR）：最大字号（实际字号 @DPR 物理像素）不得超过它
+    return {mode:'device', shortMM:Math.min(wmm,hmm), shortPx:Math.min(lw,lh)*dpr, mmPerCssPx, dpr, label, wmm, hmm,
+      cssW, cssH:lh, diagIn:inchRaw};
   }
   // 预览设备：预览区按所选设备（只限表格设备组中勾选的设备）的观看距离算物理字高，
   // 1:1 显示在当前屏幕（选终端=原等尺寸，选当前=原等比）。状态独立于表头 DOM，持久化设备 id。
@@ -9892,7 +9936,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     }
     if(g.presetKey==='manual'){
       const sc=g.screen||{},c=sc.c||[0,0],dpr=sc.d||1;
-      return {model:'自定义',meta:meta(c[0]*dpr,c[1]*dpr,sc.i||0)};
+      return {model:'自定义',meta:meta(c[0],c[1],sc.i||0)};
     }
     if(g.presetKey==='manual-print'){
       const sc=g.screen||{};
@@ -9902,7 +9946,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(!m)return {model:'自定义',meta:''};
     if(m.m==='p')return {model:m.label,meta:fmt(m.w*10)+'×'+fmt(m.h*10)+'mm · '+(m.dpi||300)+' DPI'};
     const dpr=m.d||1;
-    return {model:m.label,meta:meta(m.c[0]*dpr,m.c[1]*dpr,m.i!=null?m.i:Math.hypot(m.c[0],m.c[1])/96)};
+    return {model:m.label,meta:meta(m.c[0],m.c[1],m.i!=null?m.i:Math.hypot(m.c[0],m.c[1])/96)};
   }
   // 设备组观看距离(cm)：终端走 tm-dist；其余优先用 distManual（面板/表头设备块改过的值），
   // 当前设备无手动值时走 getDevDist()，自定义无手动值走品类推荐。
@@ -9934,11 +9978,10 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   // 电脑显示设备：每 CSS px 的物理毫米（导航栏「设备信息」sd-*）。
   // 实时预览渲染在这块屏幕上，必须用它把「预览物理高度」换算成屏幕 CSS px,
   // 而不能用应用媒介的 mmPerCssPx（那会让预览随媒介变化）。
-  // 当前设备分辨率高（CSS px）：逻辑分辨率高 sd-lh ÷ DPR（页面既有口径：
-  // 逻辑分辨率 = CSS px × DPR）；取不到时用 screen.height 兜底。
+  // 当前设备分辨率高（CSS px）= 逻辑分辨率高 sd-lh；取不到时用 screen.height 兜底。
   function currentDeviceCssHeight(){
-    const lh=parseFloat(($('sd-lh')||{}).value), dpr=parseFloat(($('sd-dpr')||{}).value)||1;
-    if(isFinite(lh)&&lh>0)return lh/dpr;
+    const lh=parseFloat(($('sd-lh')||{}).value);
+    if(isFinite(lh)&&lh>0)return lh;
     return (window.screen&&screen.height)||window.innerHeight;
   }
   function screenMmPerCssPx(){
@@ -9948,7 +9991,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(!inch||!lw)return 25.4/96;              // 回退：CSS 标准 96dpi
     const ratio=rw/rh, diagMM=inch*25.4;
     const wmm=diagMM*ratio/Math.sqrt(1+ratio*ratio);
-    return (wmm/(lw/dpr))||(25.4/96);
+    return (wmm/lw)||(25.4/96);
   }
 
   let lastValidRatio=1.25;
@@ -10024,7 +10067,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     // 设备信息条已移除（页面只保留表格）：此处不再写入 DOM
 
     // 层级列表：正文为 ms(0)，向上下按 r 展开
-    // 上限：电子媒介按终端设备逻辑分辨率短边（shortPx，如 MacBook Pro 2017 的 1800px），
+    // 上限：电子媒介按终端设备渲染分辨率短边（shortPx=逻辑短边×DPR，如 MacBook Pro 2017 的 1800px），
     //       实际字号 @DPR 物理像素不得超过它；印刷媒介无像素概念，按纸张物理短边(shortMM)截止。
     const dpr=dev.dpr||1;
     const rows=[];
@@ -10645,12 +10688,12 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const cw=m.c[0],ch=m.c[1],dpr=m.d||1,phys=m.p||[cw,ch];
     const inch=m.i!=null?m.i:Math.hypot(cw,ch)/96;
     $(prefix+'-dev-rw').value=fmt(phys[0]);$(prefix+'-dev-rh').value=fmt(phys[1]);
-    $(prefix+'-dev-lw').value=fmt(cw*dpr);$(prefix+'-dev-lh').value=fmt(ch*dpr);
+    $(prefix+'-dev-lw').value=fmt(cw);$(prefix+'-dev-lh').value=fmt(ch);   // 逻辑分辨率
     const inchEl=$(prefix+'-dev-inch');
     inchEl.value=Math.round(inch*10)/10;inchEl.dataset.exact=String(inch);
     const uInch=$('u-'+prefix+'-inch');if(uInch){uInch.value='inches';uInch.dataset.prev='inches';}
     ensureOption($(prefix+'-dpr'),dpr,dpr+'x');
-    if(devGeom())devGeom().syncWHFromDiag(prefix);
+    if(devGeom()){devGeom().syncWHFromDiag(prefix);devGeom().refreshRenderRes(prefix);}
     const rec=recDistForPreset(key);
     if(rec&&$(prefix+'-rec-dist'))$(prefix+'-rec-dist').value=rec+'毫米';
   }
@@ -10690,7 +10733,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const lw=num(prefix+'-dev-lw'),lh=num(prefix+'-dev-lh');
     const inch=devGeom()?devGeom().diagInches(prefix):num(prefix+'-dev-inch');
     return {medium,key,label:(sel.options[sel.selectedIndex]||{}).textContent||'自定义设备',
-      screen:{c:[lw?lw/dpr:null,lh?lh/dpr:null],d:dpr,
+      screen:{c:[lw||null,lh||null],d:dpr,
         p:[num(prefix+'-dev-rw'),num(prefix+'-dev-rh')],i:inch},
       distMm:num(prefix+'-rec-dist')};
   }
@@ -10714,13 +10757,14 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         const inch=sc.i||(Math.hypot(phys[0],phys[1])/96);
         $(prefix+'-model').value='custom';
         $(prefix+'-dev-rw').value=fmt(phys[0]);$(prefix+'-dev-rh').value=fmt(phys[1]);
-        $(prefix+'-dev-lw').value=fmt(sc.c[0]*dpr);$(prefix+'-dev-lh').value=fmt(sc.c[1]*dpr);
+        $(prefix+'-dev-lw').value=fmt(sc.c[0]);$(prefix+'-dev-lh').value=fmt(sc.c[1]);
         const inchEl=$(prefix+'-dev-inch');inchEl.value=Math.round(inch*10)/10;inchEl.dataset.exact=String(inch);
         ensureOption($(prefix+'-dpr'),dpr,dpr+'x');
         if(devGeom())devGeom().syncWHFromDiag(prefix);
       }
       if(init.distMm&&$(prefix+'-rec-dist'))$(prefix+'-rec-dist').value=Math.round(init.distMm)+'毫米';
     }
+    if(devGeom())devGeom().refreshRenderRes(prefix);   // 克隆来的渲染行旧值按本面板字段刷新
   }
   function bindDevForm(root,prefix,onUpdate){
     const markCustom=()=>{const s=$(prefix+'-model');if(s)s.value='custom';};
@@ -11280,10 +11324,11 @@ function rdLayoutMedium(){
   return document.querySelector('input[name=rd-im-medium]:checked')?.value==='print'?'print':'device';
 }
 const rdLayoutPrint=()=>rdLayoutMedium()==='print';
-// 版面 DPR：版面设置无 DPR 字段（2026-12-23 删），但版面电子设备的 CSS px
-// 换算需要它（逻辑分辨率=CSS px×DPR）。随版面快照保存：种子/全屏联动取
-// 终端 DPR，选版面设备预设取预设 DPR，手动改分辨率/尺寸不动。
+// 版面 DPR：版面设置无 DPR 字段（2026-12-23 删），但渲染分辨率（逻辑×DPR）
+// 派生行需要它。随版面快照保存：种子/全屏联动取终端 DPR，选版面设备预设
+// 取预设 DPR，手动改分辨率/尺寸不动。
 let rdLayoutDpr=2;
+window.SEE_rdDpr=()=>rdLayoutDpr;   // 供通用渲染行刷新读版面倍率
 function rdLayoutShow(){
   const print=rdLayoutMedium()==='print';
   document.querySelectorAll('input[name=rd-im-medium]').forEach(r=>
@@ -11305,6 +11350,7 @@ function rdLayoutSizeMM(){
 }
 function rdApplyLayoutSize(){
   rdEnsureLayoutOptions();rdLayoutShow();rdSyncPresetOptions();
+  if(window.SEE_devGeom)SEE_devGeom.refreshRenderRes('rd');
   const sel=$('rd-preset');
   if(sel)sel.value=rdLayoutMedium()==='print'?'custom':(($('rd-im-model')||{}).value||'custom');
   const t=rdLayoutSizeMM();
@@ -11348,7 +11394,7 @@ function rdLayoutSnapshot(){
   const fields={};RD_LAYOUT_IDS.forEach(id=>{const el=$(id);fields[id]=el?el.value:'';});
   const prev={};['rd-im-dev-rw','rd-im-dev-rh','rd-im-dev-lw','rd-im-dev-lh','u-rd-im-inch','u-rd-im-wh']
     .forEach(id=>{const el=$(id);if(el&&el.dataset.prev)prev[id]=el.dataset.prev;});
-  return {medium:rdLayoutMedium(),dpr:rdLayoutDpr,fields,prev,
+  return {medium:rdLayoutMedium(),dpr:rdLayoutDpr,logicalRes:1,fields,prev,
     exact:{inch:($('rd-im-dev-inch')||{}).dataset?.exact||'',
       cw:($('rd-im-cw')||{}).dataset?.exactCm||'',ch:($('rd-im-ch')||{}).dataset?.exactCm||''},
     dimExpanded:!!($('rd-im-dim-extra')&&$('rd-im-dim-extra').classList.contains('show'))};
@@ -11362,6 +11408,15 @@ function rdApplyLayoutSnapshot(layout){
   const presetDpr=window.SEE_findPreset&&layout.fields?window.SEE_findPreset(layout.fields['rd-im-model']):null;
   if(parseFloat(layout.dpr)>0)rdLayoutDpr=parseFloat(layout.dpr);
   else if(presetDpr&&presetDpr.d>0)rdLayoutDpr=presetDpr.d;
+  // 旧版面快照（无 logicalRes 标记）的 lw/lh 存的是渲染分辨率，迁回逻辑（÷DPR）
+  if(!layout.logicalRes&&layout.fields&&rdLayoutDpr>0){
+    ['rd-im-dev-lw','rd-im-dev-lh'].forEach(id=>{
+      const v=parseFloat(layout.fields[id]);
+      if(isFinite(v)&&v>0)layout.fields[id]=String(Math.round(v/rdLayoutDpr*100)/100);
+      const pv=layout.prev&&parseFloat(layout.prev[id]);
+      if(isFinite(pv)&&pv>0)layout.prev[id]=String(Math.round(pv/rdLayoutDpr*100)/100);
+    });
+  }
   RD_LAYOUT_IDS.forEach(id=>{const el=$(id);
     if(el&&layout.fields&&layout.fields[id]!==undefined)el.value=layout.fields[id];});
   ['rd-im-model','rd-im-print-preset'].forEach(id=>{const el=$(id);
@@ -11384,7 +11439,7 @@ function rdApplyDevicePreset(key){
   if(!m||m.m==='p'||!m.c)return;
   const dpr=m.d||1,phys=m.p||m.c;rdLayoutDpr=dpr;
   $('rd-im-dev-rw').value=phys[0];$('rd-im-dev-rh').value=phys[1];
-  $('rd-im-dev-lw').value=m.c[0]*dpr;$('rd-im-dev-lh').value=m.c[1]*dpr;
+  $('rd-im-dev-lw').value=m.c[0];$('rd-im-dev-lh').value=m.c[1];   // 逻辑分辨率
   const inch=m.i!=null?m.i:Math.hypot(m.c[0],m.c[1])/96;
   const inchEl=$('rd-im-dev-inch');
   inchEl.value=Math.round(inch*0.0254/(LEN5[($('u-rd-im-inch')||{}).value||'inches']||.0254)*10)/10;
@@ -11436,7 +11491,7 @@ function rdSeedLayoutFromPreview(desc){
       const phys=(sc.p&&sc.p[0]&&sc.p[1])?sc.p:[c[0]*dpr,c[1]*dpr];
       const rm=$('rd-im-model');if(rm)rm.value='custom';
       $('rd-im-dev-rw').value=phys[0];$('rd-im-dev-rh').value=phys[1];
-      $('rd-im-dev-lw').value=c[0]*dpr;$('rd-im-dev-lh').value=c[1]*dpr;
+      $('rd-im-dev-lw').value=c[0];$('rd-im-dev-lh').value=c[1];   // 逻辑分辨率
       const inch=sc.i||(Math.hypot(phys[0],phys[1])/96),inchEl=$('rd-im-dev-inch');
       inchEl.value=Math.round(inch*0.0254/(LEN5[($('u-rd-im-inch')||{}).value||'inches']||.0254)*10)/10;
       inchEl.dataset.exact=String(inch);
@@ -11556,7 +11611,7 @@ function mmPerCssPx(){
   if(!inch||!lw)return 25.4/96;
   const ratio=rw/rh, diagMM=inch*25.4;
   const wmm=diagMM*ratio/Math.sqrt(1+ratio*ratio);
-  return (wmm/(lw/dpr))||(25.4/96);
+  return (wmm/lw)||(25.4/96);
 }
 // 字号中央状态（物理毫米）：顶部字号条与文字细节面板两处双向同步到这里
 let sizeMM=4.2;
@@ -11565,13 +11620,13 @@ function sizeMm(){return sizeMM;}                       // render 读取的当�
 // 终端设备；字号页版面与终端独立，终端怎么变都不动这里的单位）：
 // 字号电子媒介 px、印刷媒介 pt；页边距/段间距电子 px、印刷 mm；印刷无 px
 // 选项（字号/页边距/段间距一律）。px = 版面电子设备的 CSS px，换算：
-// 版面物理宽(mm) ÷ 版面 CSS 宽(逻辑宽/版面DPR) = 每 CSS px 的毫米。
+// 版面物理宽(mm) ÷ 版面 CSS 宽(逻辑宽) = 每 CSS px 的毫米。
 // 全屏预览版面=终端设备，此时版面媒介即终端媒介、px 即终端 CSS px。
 function rdLayoutMmPerCssPx(){
   if(rdLayoutPrint())return 25.4/96; // 印刷无 px，此值不会被用到，仅兜底
   const t=rdLayoutSizeMM();if(!t||!(t.w>0))return 25.4/96;
   const lw=parseFloat(($('rd-im-dev-lw')||{}).value)||0;
-  const cssW=lw/(rdLayoutDpr||1);
+  const cssW=lw;   // 逻辑宽即 CSS 宽
   return cssW>0?t.w/cssW:25.4/96;
 }
 function toUnit(mm,unit){return unit==='pixels'?mm/rdLayoutMmPerCssPx():mm/1000/(LEN5[unit]||.01);} // mm → 指定单位的数值
@@ -12791,7 +12846,7 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
     if(!inch||!lw)return 25.4/96;
     const ratio=rw/rh, diagMM=inch*25.4;
     const wmm=diagMM*ratio/Math.sqrt(1+ratio*ratio);
-    return (wmm/(lw/dpr))||(25.4/96);
+    return (wmm/lw)||(25.4/96);
   }
   // 视角 a 在真实 1:1 下的 CSS 字号（px）：字身毫米 ÷ 每 CSS px 毫米
   const realPx=(a)=>mm(a,S.dist)/c6MmPerCssPx();
