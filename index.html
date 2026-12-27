@@ -761,6 +761,7 @@
   #page-cps6 #c6-lookup-modal .hz-modal-box{max-width:1100px;padding:16px 20px}
   /* 操作栏：卡片内普通一行（覆盖率滑杆 + CPS视角 + 语境补偿），不悬浮 */
   #page-cps6 .c6-opbar{display:grid;grid-template-columns:auto auto auto;justify-content:start;align-items:center;column-gap:32px;margin:0 0 10px} /* 输入框定宽不拉满，整组左对齐 */
+  #page-cps6 .c6-opbar .ccol-cps{order:-1} /* CPS视角在前，覆盖率次之 */
   #page-cps6 .c6-opbar .ccol-cov,#page-cps6 .c6-opbar .ccol-cps{display:flex;align-items:center;gap:10px} /* 标签左、输入框右，中号框 */
   #page-cps6 .c6-opbar .ccol-title{margin:0;flex:none}
   #page-cps6 .c6-opbar .field.slider-type{flex:none;width:260px}
@@ -779,7 +780,7 @@
   /* 快捷输入：仅文字，蓝色 */
   #page-cps6 .c6-cps-row{display:flex;align-items:stretch;gap:4px} /* 标签在上、框+后置下拉钮在下，与左滑杆上下排布一致 */
   #page-cps6 .c6-cps-row .addon{flex:1;min-width:0}
-  #page-cps6 #bubble-c6-rec{left:auto;right:0}  /* 具体字符气泡 */
+  #page-cps6 #bubble-c6-rec{left:0;right:auto} /* CPS视角已移到操作栏最前，菜单左对齐向下弹，不出左界 */  /* 具体字符气泡 */
   #c6-char-pop{position:fixed;z-index:1200;display:none;width:380px;max-width:92vw;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 34px rgba(15,23,42,.20)}
   #c6-char-pop.show{display:block}
   #c6-char-pop .cp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -9498,7 +9499,7 @@ window.closeAllBubbles=function(ev){
     // 值仍与表头共用同一状态，天然联动。
     if(willOpen&&target&&(target.id==='bubble-scale-ratio'||target.id==='bubble-cps-preset'||target.id==='bubble-c6-rec')){
       target.classList.remove('anchored');
-      target.classList.toggle('up',target.id==='bubble-c6-rec'||!!document.querySelector('.sc-table-bar.floating'));
+      target.classList.toggle('up',!!document.querySelector('.sc-table-bar.floating')); /* CPS推荐档已随操作栏入卡片顶部，向下弹 */
       target.style.top='';target.style.left='';target.style.right='';target.style.bottom='';target.style.height='';target.style.maxHeight='';target.style.overflowY='';
       if(target.id==='bubble-cps-preset'&&window.SEE_syncCpsPresets)window.SEE_syncCpsPresets();
     }
