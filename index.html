@@ -8490,7 +8490,7 @@ function devDprOf(p){
 }
 function devRenderSame(p){
   const c=devCfg(p),rw=devNum(c.rw),rh=devNum(c.rh),lw=devNum(c.lw),lh=devNum(c.lh),dpr=devDprOf(p);
-  return !!(rw&&rh&&lw&&lh&&dpr&&Math.abs(lw*dpr-rw)<0.01&&Math.abs(lh*dpr-rh)<0.01);
+  return !!(rw&&rh&&lw&&lh&&dpr&&Math.abs(lw*dpr-rw)<1&&Math.abs(lh*dpr-rh)<1);
 }
 /* 渲染分辨率只读行：逻辑×DPR，与物理分辨率不一致时才显示（倍率 DPR 下方；
    版面面板无 DPR 字段，置于屏幕尺寸下方）。六面板共用：sd/im/pc/rd 静态，
