@@ -723,6 +723,9 @@
   #page-cps6 .c6-tt-comp input{margin:0;accent-color:var(--accent);cursor:pointer}
   #page-cps6 .c6-tt-lookup{border-color:var(--accent);background:var(--accent);color:#fff}
   #page-cps6 .c6-tt-lookup:hover{background:var(--accent);filter:brightness(1.07);color:#fff}
+  #page-cps6 .c6-tt-viewer{position:relative;display:inline-block}
+  #page-cps6 .c6-tt-viewer .entry-set svg{width:16px;height:16px}
+  #page-cps6 .c6-tt-viewer [data-see-icon]{display:flex;line-height:0}
   #page-cps6 .c6-tt-font{position:relative;display:inline-block}
   /* 字体弹框：字体只读 + 字重单选 */
   #page-cps6 #bubble-c6-font{width:260px;right:0;top:calc(100% + 10px)}
@@ -3743,7 +3746,6 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
           <span>观看者参数</span>
         </button>
         <div class="pop-bubble see-ui" id="bubble-viewer">
-          <div class="vw-sub" style="margin-bottom:10px">点圆点选中一位观看者，全站按该观看者计算；点编辑图标改参数。年龄与学历共同决定认知系数 u，视力与观看环境决定 MAR。</div>
           <div class="vw-list" id="vw-list"></div>
           <div class="vw-add"><button type="button" id="vw-add-btn"><span data-see-icon="plus" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span>添加用户</button></div>
           <!-- 全站共享的“当前观看者”镜像字段：由选中观看者驱动，保留 id 供各页读取，隐藏但必须存在 -->
@@ -4702,6 +4704,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div class="c6-main-title"><span id="c6-chart-metric-name">CPS视角与覆盖率</span>
       <!-- 图表标题行最右侧操作按钮：语境补偿 / 字体选择(含字重单选) / 逐字查字 -->
       <div class="c6-toptools" id="c6-toptools">
+        <!-- 观看者单选入口：与顶栏「观看者参数」共用同一气泡/列表/新增/编辑，气泡节点在两入口间搬移 -->
+        <div class="c6-tt-viewer entry-wrap">
+          <button type="button" class="c6-tt-btn entry-set" id="c6-viewer-btn" data-bubble="bubble-viewer" title="选择观看者（与顶栏观看者参数同一套）" aria-haspopup="true" aria-expanded="false"><span data-see-icon="user" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span><span id="c6-viewer-label">观看者</span></button>
+        </div>
         <div class="c6-tt-font" id="c6-tt-font-wrap">
           <button type="button" class="c6-tt-btn" id="c6-font-btn" data-bubble="bubble-c6-font" title="选择字体与字重">字体选择</button>
           <div class="pop-bubble" id="bubble-c6-font">
@@ -9477,6 +9483,14 @@ window.closeAllBubbles=function(ev){
     let willOpen=target&&!target.classList.contains((target.id==='bubble-scale-ratio'||target.id==='bubble-cps-preset'||target.id==='bubble-c6-rec')?'open':'show');
     // 比例气泡两入口共用：若当前由表头入口(anchored)打开着，点悬浮条入口应切换到悬浮条上方而非关闭。
     if(target&&target.id==='bubble-scale-ratio'&&target.classList.contains('anchored'))willOpen=true;
+    // 观看者气泡两入口共用（顶栏/CPS卡片）：节点搬到被点入口下锚定；已在另一入口打开时切换锚点而非关闭
+    if(target&&target.id==='bubble-viewer'){
+      const anchor=btn.id||'top-viewer-btn';
+      if(target.classList.contains('show')&&target.dataset.anchor&&target.dataset.anchor!==anchor)willOpen=true;
+      const wrap=btn.closest('.entry-wrap');
+      if(wrap&&target.parentElement!==wrap)wrap.appendChild(target);
+      target.dataset.anchor=anchor;
+    }
     closeAllBubbles();
     // 表头弹层严格互斥：从底部悬浮条/右上角任一气泡入口打开时，先收起表头的预览下拉
     document.querySelectorAll('#sc-scale-head .prev-menu.open').forEach(m=>m.classList.remove('open'));
@@ -13590,8 +13604,15 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
     id:'vw'+n, name:'观看者'+n, sex:'male', age:30,
     edu:'uni', vision:1.0, k:3.4, env:defaultEnv()
   },over||{});};
-  const VIEWERS=[newViewer()];
-  let activeId=VIEWERS[0].id;
+  // 默认观看者五档（年龄/学历走 typicalEdu 映射；成人=原默认基线不变，默认选中）
+  const VIEWERS=[
+    newViewer({name:'小学一年级',age:6,edu:'g1',vision:1.0}),
+    newViewer({name:'初一',age:12,edu:'j1',vision:1.0}),
+    newViewer({name:'高一',age:15,edu:'hs',vision:1.0}),
+    newViewer({name:'成人',age:30,edu:'uni',vision:1.0}),
+    newViewer({name:'老年人',age:70,edu:'hs',vision:0.8})
+  ];
+  let activeId=VIEWERS[3].id;   // 默认选中成人
   const active=()=>VIEWERS.find(v=>v.id===activeId)||VIEWERS[0];
   const byId=id=>VIEWERS.find(v=>v.id===id);
   window.SEE_viewerSummary=()=>{const v=active();return eduLabel(v.edu)+' · '+ageStage(v.age);};
@@ -13634,6 +13655,7 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
         +'<button type="button" class="vw-op vw-del" data-act="del" title="删除观看者" '+(canDel?'':'disabled')+'>'+ICON_CLOSE+'</button>'
         +'</div>';
     }).join('');
+    const lab=$('c6-viewer-label');if(lab)lab.textContent='观看者：'+active().name;
   }
 
   // ---------- 编辑浮层 ----------
