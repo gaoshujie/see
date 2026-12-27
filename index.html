@@ -3828,10 +3828,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div class="pxlist ppi-list fa-field" aria-label="像素密度">
         <div class="pxrow" title="物理分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k" id="sd-ppi-phys-k">物理 PPI</span><span class="v" id="sd-ppi-phys">227.0</span></div>
         <div class="pxrow" title="渲染分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">渲染 PPI</span><span class="v" id="sd-ppi-log">255.4</span></div>
-        <div class="pxrow" title="物理 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k" id="sd-ppi-phys-1-k">@1 物理 PPI</span><span class="v" id="sd-ppi-phys-1">113.5</span></div>
         <div class="pxrow" title="逻辑分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">逻辑 PPI</span><span class="v" id="sd-ppi-log-1">127.7</span></div>
         <div class="pxrow" title="25.4mm ÷ 物理 PPI（单个物理像素边长）"><span class="k" id="sd-px-phys-k">物理像素尺寸</span><span class="v" id="sd-px-phys">0.1119 mm</span></div>
         <div class="pxrow" title="25.4mm ÷ 渲染 PPI（单个渲染像素边长）"><span class="k">渲染像素尺寸</span><span class="v" id="sd-px-log">0.0995 mm</span></div>
+        <div class="pxrow" title="25.4mm ÷ 逻辑 PPI（单个逻辑像素边长）"><span class="k">逻辑像素尺寸</span><span class="v" id="sd-px-logical">—</span></div>
       </div>
     </div>
         </div><!-- /bubble-device -->
@@ -3901,10 +3901,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
               <div class="pxlist ppi-list fa-field" aria-label="像素密度">
                 <div class="pxrow" title="物理分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k" id="im-ppi-phys-k">物理 PPI</span><span class="v" id="im-ppi-phys">227.0</span></div>
                 <div class="pxrow" title="渲染分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">渲染 PPI</span><span class="v" id="im-ppi-log">255.4</span></div>
-                <div class="pxrow" title="物理 PPI ÷ 倍率 DPR（归一到 @1）"><span class="k" id="im-ppi-phys-1-k">@1 物理 PPI</span><span class="v" id="im-ppi-phys-1">113.5</span></div>
                 <div class="pxrow" title="逻辑分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">逻辑 PPI</span><span class="v" id="im-ppi-log-1">127.7</span></div>
         <div class="pxrow" title="25.4mm ÷ 物理 PPI（单个物理像素边长）"><span class="k" id="im-px-phys-k">物理像素尺寸</span><span class="v" id="im-px-phys">0.1119 mm</span></div>
         <div class="pxrow" title="25.4mm ÷ 渲染 PPI（单个渲染像素边长）"><span class="k">渲染像素尺寸</span><span class="v" id="im-px-log">0.0995 mm</span></div>
+        <div class="pxrow" title="25.4mm ÷ 逻辑 PPI（单个逻辑像素边长）"><span class="k">逻辑像素尺寸</span><span class="v" id="im-px-logical">—</span></div>
               </div>
             </div>
             <div id="im-print-fields" hidden>
@@ -8511,7 +8511,7 @@ function devRefreshPpi(p){
   const c=devCfg(p),inch=devDiagInches(p);
   const phys=$(p+'-ppi-phys'),log=$(p+'-ppi-log');
   const phys1=$(p+'-ppi-phys-1'),log1=$(p+'-ppi-log-1');
-  const pxPhys=$(p+'-px-phys'),pxLog=$(p+'-px-log');
+  const pxPhys=$(p+'-px-phys'),pxLog=$(p+'-px-log'),pxLogical=$(p+'-px-logical');
   if(!phys&&!log&&!phys1&&!log1&&!pxPhys&&!pxLog)return;
   const rw=devNum(c.rw),rh=devNum(c.rh),lw=devNum(c.lw),lh=devNum(c.lh);
   const dpr=devDprOf(p);
@@ -8526,11 +8526,12 @@ function devRefreshPpi(p){
      只显示三行：设备 PPI、@1 设备 PPI、像素尺寸（隐藏渲染三行、物理行改名）。 */
   if(pxPhys)pxPhys.textContent=physPpi?(25.4/physPpi).toFixed(4)+' mm':'—';
   if(pxLog)pxLog.textContent=renderPpi?(25.4/renderPpi).toFixed(4)+' mm':'—';
+  if(pxLogical)pxLogical.textContent=logPpi?(25.4/logPpi).toFixed(4)+' mm':'—';
   const same=devRenderSame(p);
-  [log,log1,pxLog].forEach(el=>{if(el)el.closest('.pxrow').style.display=same?'none':'';});
+  [log,pxLog].forEach(el=>{if(el)el.closest('.pxrow').style.display=same?'none':'';});
   const kPhys=$(p+'-ppi-phys-k'),kPhys1=$(p+'-ppi-phys-1-k'),kPx=$(p+'-px-phys-k');
   if(kPhys)kPhys.textContent=same?'设备 PPI':'物理 PPI';
-  if(kPhys1)kPhys1.textContent=same?'逻辑 PPI':'@1 物理 PPI';
+  
   if(kPx)kPx.textContent=same?'像素尺寸':'物理像素尺寸';
 }
 function devRefreshAllPpi(){['sd','im'].forEach(devRefreshPpi);devRefreshAllRenderRes();}
