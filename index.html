@@ -418,9 +418,33 @@
   .sd-rec-tag{margin-left:4px;font-size:9.5px;font-weight:500;color:#94a3b8;background:#f1f5f9;border-radius:4px;padding:1px 4px;vertical-align:1px}
   /* 物理/渲染 PPI 只读派生行：复用 .pxlist 读数形式，前组已有 12px 间距故不再叠加 margin-top */
   .pop-bubble .ppi-list{margin-top:0}
-  /* 渲染分辨率只读行（逻辑×DPR，与物理不一致时才显示，位于倍率 DPR 下方） */
+  /* 渲染分辨率只读（用户 2026-12-28 定版：算出来的，=逻辑×倍率）：开关行在逻辑分辨率正下方，只读值在读数区顶部一行（分割线在其下方，隔开物理 PPI）；rd 版面为只读渲染分辨率行 */
   .render-res-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:var(--fs-xs,12px);color:var(--c-text-2,#475569)}
   .render-res-row .v{font-weight:600;color:var(--txt);font-variant-numeric:tabular-nums;white-space:nowrap}
+  /* 倍率公式小字：与「倍率 DPR」标签同行右对齐，不占新行；
+     标签行宽度与字段同线（.fa-field 右边缘，操作区留空在线外），
+     公式右边缘不超出下方倍率下拉框/W/H 输入框右边缘（用户 2026-12-28 红线） */
+  .dpr-lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .form-align .dpr-lab{width:calc(100% - var(--form-op-w) - var(--form-op-gap));box-sizing:border-box}
+  .dpr-row .pcinp select{flex:1;min-width:0}
+  .dpr-formula{font-size:10.5px;font-weight:400;color:#94a3b8;white-space:nowrap}
+  /* 渲染分辨率标签行（用户 2026-12-28）：逻辑分辨率正下方「渲染层+开关」一行，
+     只读值不在此，移读数区顶部一行；开关关时读数行隐藏 */
+  .render-lab{display:flex;align-items:center;gap:8px}
+  /* 分割线在渲染分辨率行下方（用户 2026-12-28 纠正：隔开渲染分辨率与物理 PPI，不在渲染行上方）：
+     开关开时读数区容器顶线去掉，线改到渲染行下边；关时无渲染行，容器顶线照旧且不重复 */
+  .pxlist.has-render-res{border-top:0}
+  .pxlist .pxrow.pxrow-render-res,.pxlist.ppi-list .pxrow.pxrow-render-res{border-top:0;margin-top:0;padding-top:2px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .pxlist.has-render-res .pxrow-render-res + .pxrow{border-top:0;padding-top:7px}
+  /* 逻辑 PPI 最重要（用户 2026-12-28）：该行标签+数值加粗，其余读数行不变 */
+  .pxlist .pxrow-strong .k{font-weight:700;color:var(--txt)}
+  .pxlist .pxrow-strong .v{font-weight:700}
+  /* 读数分组（用户 2026-12-28）：物理组 / 逻辑组 / 渲染组，组间实线分割；
+     同组 PPI 与像素尺寸之间不加虚线且间距收紧，组内紧、组间松 */
+  .pxlist .pxrow.pxrow-group{border-top:1px solid var(--line);margin-top:4px;padding-top:7px}
+  .pxlist.ppi-list .pxrow{padding:2px 0}
+  .pxlist.ppi-list .pxrow + .pxrow{border-top:0}
+  .pxlist.ppi-list .pxrow.pxrow-group{border-top:1px solid var(--line);padding-top:7px}
   @media(max-width:1120px){.stage{grid-template-columns:1fr}}
 
   /* 侧栏内字段改为纵向单列，节省横向空间 */
@@ -3796,6 +3820,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
           <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-lh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="sd-lh" value="900" min="1"></div>
         </div>
       </div>
+      <div class="sd-grp render-res" id="sd-render-grp">
+        <div class="sd-lab render-lab"><span>渲染层</span><button type="button" class="switch-btn on" id="sd-render-toggle" role="switch" aria-checked="true" aria-label="渲染层" title="渲染层：开=渲染分辨率 = 逻辑分辨率 × 倍率（只读）；关=倍率按物理 PPI ÷ 逻辑 PPI"><span class="switch" aria-hidden="true"></span></button></div>
+      </div>
       <div class="sd-grp">
         <div class="sd-lab">屏幕尺寸（对角线）</div>
         <div class="sd-wh fa-row">
@@ -3813,11 +3840,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         </div>
       </div>
       <div class="sd-grp">
-        <div class="sd-lab">倍率 DPR</div>
+        <div class="sd-lab dpr-lab"><span>倍率 DPR</span><span class="dpr-formula" id="sd-dpr-formula">渲染分辨率 = 逻辑分辨率 × 倍率</span></div>
         <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="sd-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.625">2.625x</option><option value="2.75">2.75x</option><option value="3">3x</option><option value="3.125">3.125x</option><option value="3.5">3.5x</option><option value="3.75">3.75x</option></select></div>
-      </div>
-      <div class="sd-grp render-res" id="sd-render-grp" hidden>
-        <div class="render-res-row fa-field"><span>渲染分辨率</span><span class="v" id="sd-render-val">—</span></div>
       </div>
       <div class="sd-grp">
         <div class="sd-lab">观看距离推荐 <span class="sd-rec-tag">按设备品类</span></div>
@@ -3826,12 +3850,13 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         </div>
       </div>
       <div class="pxlist ppi-list fa-field" aria-label="像素密度">
+        <div class="pxrow pxrow-render-res" id="sd-render-row" title="逻辑分辨率 × 倍率 DPR（只读派生）"><span class="k">渲染分辨率</span><span class="v" id="sd-render-val">2880 × 1800</span></div>
         <div class="pxrow" title="物理分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k" id="sd-ppi-phys-k">物理 PPI</span><span class="v" id="sd-ppi-phys">227.0</span></div>
-        <div class="pxrow" title="渲染分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">渲染 PPI</span><span class="v" id="sd-ppi-log">255.4</span></div>
-        <div class="pxrow" title="逻辑分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">逻辑 PPI</span><span class="v" id="sd-ppi-log-1">127.7</span></div>
         <div class="pxrow" title="25.4mm ÷ 物理 PPI（单个物理像素边长）"><span class="k" id="sd-px-phys-k">物理像素尺寸</span><span class="v" id="sd-px-phys">0.1119 mm</span></div>
-        <div class="pxrow" title="25.4mm ÷ 渲染 PPI（单个渲染像素边长）"><span class="k">渲染像素尺寸</span><span class="v" id="sd-px-log">0.0995 mm</span></div>
+        <div class="pxrow pxrow-strong pxrow-group" title="逻辑分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">逻辑 PPI</span><span class="v" id="sd-ppi-log-1">127.7</span></div>
         <div class="pxrow" title="25.4mm ÷ 逻辑 PPI（单个逻辑像素边长）"><span class="k">逻辑像素尺寸</span><span class="v" id="sd-px-logical">—</span></div>
+        <div class="pxrow pxrow-group" title="渲染分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">渲染 PPI</span><span class="v" id="sd-ppi-log">255.4</span></div>
+        <div class="pxrow" title="25.4mm ÷ 渲染 PPI（单个渲染像素边长）"><span class="k">渲染像素尺寸</span><span class="v" id="sd-px-log">0.0995 mm</span></div>
       </div>
     </div>
         </div><!-- /bubble-device -->
@@ -3869,6 +3894,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
                   <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-dev-lh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="im-dev-lh" value="900" min="1"></div>
                 </div>
               </div>
+              <div class="sd-grp render-res" id="im-render-grp">
+                <div class="sd-lab render-lab"><span>渲染层</span><button type="button" class="switch-btn on" id="im-render-toggle" role="switch" aria-checked="true" aria-label="渲染层" title="渲染层：开=渲染分辨率 = 逻辑分辨率 × 倍率（只读）；关=倍率按物理 PPI ÷ 逻辑 PPI"><span class="switch" aria-hidden="true"></span></button></div>
+              </div>
               <div class="sd-grp">
                 <div class="sd-lab">屏幕尺寸（对角线）</div>
                 <div class="sd-wh fa-row">
@@ -3886,11 +3914,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
                 </div>
               </div>
               <div class="sd-grp">
-                <div class="sd-lab">倍率 DPR</div>
+                <div class="sd-lab dpr-lab"><span>倍率 DPR</span><span class="dpr-formula" id="im-dpr-formula">渲染分辨率 = 逻辑分辨率 × 倍率</span></div>
                 <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="im-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.625">2.625x</option><option value="2.75">2.75x</option><option value="3">3x</option><option value="3.125">3.125x</option><option value="3.5">3.5x</option><option value="3.75">3.75x</option></select></div>
-              </div>
-              <div class="sd-grp render-res" id="im-render-grp" hidden>
-                <div class="render-res-row fa-field"><span>渲染分辨率</span><span class="v" id="im-render-val">—</span></div>
               </div>
               <div class="sd-grp">
                 <div class="sd-lab">观看距离推荐 <span class="sd-rec-tag">按设备品类</span></div>
@@ -3899,12 +3924,13 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
                 </div>
               </div>
               <div class="pxlist ppi-list fa-field" aria-label="像素密度">
+                <div class="pxrow pxrow-render-res" id="im-render-row" title="逻辑分辨率 × 倍率 DPR（只读派生）"><span class="k">渲染分辨率</span><span class="v" id="im-render-val">2880 × 1800</span></div>
                 <div class="pxrow" title="物理分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k" id="im-ppi-phys-k">物理 PPI</span><span class="v" id="im-ppi-phys">227.0</span></div>
-                <div class="pxrow" title="渲染分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">渲染 PPI</span><span class="v" id="im-ppi-log">255.4</span></div>
-                <div class="pxrow" title="逻辑分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">逻辑 PPI</span><span class="v" id="im-ppi-log-1">127.7</span></div>
-        <div class="pxrow" title="25.4mm ÷ 物理 PPI（单个物理像素边长）"><span class="k" id="im-px-phys-k">物理像素尺寸</span><span class="v" id="im-px-phys">0.1119 mm</span></div>
-        <div class="pxrow" title="25.4mm ÷ 渲染 PPI（单个渲染像素边长）"><span class="k">渲染像素尺寸</span><span class="v" id="im-px-log">0.0995 mm</span></div>
-        <div class="pxrow" title="25.4mm ÷ 逻辑 PPI（单个逻辑像素边长）"><span class="k">逻辑像素尺寸</span><span class="v" id="im-px-logical">—</span></div>
+                <div class="pxrow" title="25.4mm ÷ 物理 PPI（单个物理像素边长）"><span class="k" id="im-px-phys-k">物理像素尺寸</span><span class="v" id="im-px-phys">0.1119 mm</span></div>
+                <div class="pxrow pxrow-strong pxrow-group" title="逻辑分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">逻辑 PPI</span><span class="v" id="im-ppi-log-1">127.7</span></div>
+                <div class="pxrow" title="25.4mm ÷ 逻辑 PPI（单个逻辑像素边长）"><span class="k">逻辑像素尺寸</span><span class="v" id="im-px-logical">—</span></div>
+                <div class="pxrow pxrow-group" title="渲染分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k">渲染 PPI</span><span class="v" id="im-ppi-log">255.4</span></div>
+                <div class="pxrow" title="25.4mm ÷ 渲染 PPI（单个渲染像素边长）"><span class="k">渲染像素尺寸</span><span class="v" id="im-px-log">0.0995 mm</span></div>
               </div>
             </div>
             <div id="im-print-fields" hidden>
@@ -4042,6 +4068,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
             <label class="whinp"><span class="wh-pre">H</span><input type="number" id="pc-lh" value="900" min="1"></label>
           </div>
         </div>
+      <div class="pcgrp render-res" id="pc-render-grp">
+          <div class="glab render-lab"><span>渲染层</span><button type="button" class="switch-btn on" id="pc-render-toggle" role="switch" aria-checked="true" aria-label="渲染层" title="渲染层：开=渲染分辨率 = 逻辑分辨率 × 倍率（只读）；关=倍率按物理 PPI ÷ 逻辑 PPI"><span class="switch" aria-hidden="true"></span></button></div>
+        </div>
         <div class="pcgrp">
           <div class="glab">屏幕尺寸</div>
           <div class="pcinp">
@@ -4068,7 +4097,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div class="sep"></div>
       <div class="vrow dpr-row">
         <div class="pcgrp">
-          <div class="glab">倍率 DPR</div>
+          <div class="glab dpr-lab"><span>倍率 DPR</span><span class="dpr-formula" id="pc-dpr-formula">渲染分辨率 = 逻辑分辨率 × 倍率</span></div>
           <div class="pcinp"><select id="pc-dpr"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.625">2.625x</option><option value="2.75">2.75x</option><option value="3">3x</option><option value="3.125">3.125x</option><option value="3.5">3.5x</option><option value="3.75">3.75x</option></select></div>
         </div>
         <div class="pcgrp">
@@ -4076,11 +4105,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
           <div class="pcinp"><span class="dv" id="pc-css">—</span></div>
         </div>
       </div>
-      <div class="pcgrp render-res" id="pc-render-grp" hidden>
-        <div class="render-res-row fa-field"><span>渲染分辨率</span><span class="v" id="pc-render-val">—</span></div>
-      </div>
       <div class="sep"></div>
       <div class="pxlist">
+        <div class="pxrow pxrow-render-res" id="pc-render-row" title="逻辑分辨率 × 倍率 DPR（只读派生）"><span class="k">渲染分辨率</span><span class="v" id="pc-render-val">2880 × 1800</span></div>
         <div class="pxrow"><span class="k">物理像素（发光点）</span><span class="v" id="pc-r1">—</span></div>
         <div class="pxrow"><span class="k">渲染像素尺寸（渲染点·本设备）</span><span class="v" id="pc-r2">—</span></div>
         <div class="pxrow"><span class="k">界面点（CSS px）</span><span class="v" id="pc-r3">—</span></div>
@@ -4536,6 +4563,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
                   <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="rd-im-dev-lh" title="左右拖动调节"><span data-see-icon="h" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="number" id="rd-im-dev-lh" value="900" min="1"></div>
                 </div>
               </div>
+              <div class="sd-grp render-res" id="rd-render-grp">
+                <div class="sd-lab render-lab"><span>渲染层</span><button type="button" class="switch-btn on" id="rd-render-toggle" role="switch" aria-checked="true" aria-label="渲染层" title="渲染层：开=渲染分辨率 = 逻辑分辨率 × 倍率（只读）；关=倍率按物理 PPI ÷ 逻辑 PPI"><span class="switch" aria-hidden="true"></span></button></div>
+              </div>
               <div class="sd-grp">
                 <div class="sd-lab">屏幕尺寸（对角线）</div>
                 <div class="sd-wh fa-row">
@@ -4552,8 +4582,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
                   </div>
                 </div>
               </div>
-              <div class="sd-grp render-res" id="rd-render-grp" hidden>
-                <div class="render-res-row fa-field"><span>渲染分辨率</span><span class="v" id="rd-render-val">—</span></div>
+              <div class="sd-grp">
+                <div class="sd-lab dpr-lab"><span>倍率 DPR</span><span class="dpr-formula" id="rd-dpr-formula">渲染分辨率 = 逻辑分辨率 × 倍率</span></div>
+                <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="rd-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.625">2.625x</option><option value="2.75">2.75x</option><option value="3">3x</option><option value="3.125">3.125x</option><option value="3.5">3.5x</option><option value="3.75">3.75x</option></select></div>
+              </div>
+              <div class="sd-grp render-res" id="rd-render-row" title="逻辑分辨率 × 倍率 DPR（只读派生）">
+                <div class="render-res-row fa-field"><span>渲染分辨率</span><span class="v" id="rd-render-val">2880 × 1800</span></div>
               </div>
 </div>
             <div id="rd-im-print-fields" hidden>
@@ -8351,6 +8385,7 @@ function applyImModel(key){
   $('im-dev-inch').value=imF1(inch*LEN.inches/LEN[($('u-im-inch')||{}).value||'inches']);
   $('im-dev-inch').dataset.exact=String(inch);
   if($('im-dpr'))$('im-dpr').value=String(dpr);      // DPR 倍率随预设带入
+  devSeedRender('im',key);   // 渲染层默认：仅 MacBook Pro 13.3″ (2017) 开
   const imEx=$('im-dim-extra');
   if(typeof imSyncWHFromDiag==='function')imSyncWHFromDiag();   // 载入预设即同步物理宽高全精度（展开与否都一致）
   // 应用尺寸默认 = 图片原像素（如 480×880 → 480×880，与 DPR 无关）
@@ -8486,25 +8521,49 @@ function devEditRes(p,id){
    各读本面板字段。改分辨率/物理宽高时几何联动同步缩放对角线，PPI 恒定
    （像素间距不变）；改对角线、倍率或换预设才变。 */
 function devDprOf(p){
-  if(p==='rd')return window.SEE_rdDpr?window.SEE_rdDpr():null;   // 版面无 DPR 字段，读版面内部倍率
+  if(p==='rd')return devNum('rd-dpr')||(window.SEE_rdDpr?window.SEE_rdDpr():null);   // 版面倍率字段优先，内部变量兜底
   return devNum(p+'-dpr');
 }
 function devRenderSame(p){
   const c=devCfg(p),rw=devNum(c.rw),rh=devNum(c.rh),lw=devNum(c.lw),lh=devNum(c.lh),dpr=devDprOf(p);
   return !!(rw&&rh&&lw&&lh&&dpr&&Math.abs(lw*dpr-rw)<1&&Math.abs(lh*dpr-rh)<1);
 }
-/* 渲染分辨率只读行：逻辑×DPR，与物理分辨率不一致时才显示（倍率 DPR 下方；
-   版面面板无 DPR 字段，置于屏幕尺寸下方）。六面板共用：sd/im/pc/rd 静态，
-   da/dp 克隆自 im（id 前缀自动换）。 */
+/* 渲染层开关（用户 2026-12-28 定版）：所有预设默认关，仅 MacBook Pro
+   13.3″ (2017) 默认开（新款 Mac 默认缩放渲染=物理，相当于不开）；用户可手动开关以设置带渲染层的设备。开：开关行在逻辑分辨率下方，读数区顶部一行只读显示渲染分辨率 W×H
+   （=逻辑×倍率，随逻辑/倍率自动更新，分割线在其下方隔开物理 PPI），公式=渲染分辨率 = 逻辑分辨率 × 倍率，渲染
+   PPI/像素尺寸读数行显示。关：读数区渲染分辨率行隐藏，公式=物理PPI÷逻辑PPI。
+   六面板共用：sd/im/pc/rd 静态，da/dp 克隆自 im（id 前缀自动换）；
+   rd 版面面板同形补回倍率/开关（2026-12-28），只读行在倍率下方。 */
+function devRenderDefault(key){return key==='mbp2017';}
+function devRenderOn(p){
+  const t=$(p+'-render-toggle');
+  return t?t.classList.contains('on'):!devRenderSame(p);
+}
+function devSetRenderOn(p,on){
+  const t=$(p+'-render-toggle');
+  if(t){t.classList.toggle('on',!!on);t.setAttribute('aria-checked',on?'true':'false');}
+  devRefreshRenderRes(p);
+}
+function devSeedRender(p,key){devSetRenderOn(p,devRenderDefault(key));}
 function devRefreshRenderRes(p){
-  const grp=$(p+'-render-grp'),val=$(p+'-render-val');
-  if(!grp||!val)return;
+  const grp=$(p+'-render-grp');
+  if(!grp)return;
   const c=devCfg(p),lw=devNum(c.lw),lh=devNum(c.lh),dpr=devDprOf(p);
-  const show=!!(lw&&lh&&dpr&&!devRenderSame(p));
-  grp.hidden=!show;
-  if(show){
-    const f=v=>String(Math.round(v*100)/100);
-    val.textContent=f(lw*dpr)+' × '+f(lh*dpr);
+  const on=devRenderOn(p);
+  const fm=$(p+'-dpr-formula');   // 倍率公式随渲染层开关
+  if(fm)fm.textContent=on?'渲染分辨率 = 逻辑分辨率 × 倍率':'= 物理 PPI ÷ 逻辑 PPI';
+  const f=v=>String(Math.round(v*100)/100);
+  if($(p+'-render-toggle')){
+    grp.hidden=false;   // 开关行常驻逻辑分辨率下方；只读值在读数区顶部一行，关时隐藏该行
+    const row=$(p+'-render-row'),val=$(p+'-render-val');
+    if(row){row.style.display=on?'':'none';
+      const list=row.closest('.pxlist');   // 分割线随渲染行：开=线在渲染行下方（容器顶线去掉），关=容器顶线照旧
+      if(list)list.classList.toggle('has-render-res',!!on);}
+    if(on&&val&&lw&&lh&&dpr)val.textContent=f(lw*dpr)+' × '+f(lh*dpr);   // 只读派生：逻辑×倍率
+  }else{
+    const val=$(p+'-render-val');   // rd 只读行
+    grp.hidden=!on;
+    if(on&&val&&lw&&lh&&dpr)val.textContent=f(lw*dpr)+' × '+f(lh*dpr);
   }
 }
 function devRefreshAllRenderRes(){['sd','im','pc','rd','da','dp'].forEach(devRefreshRenderRes);}
@@ -8528,12 +8587,9 @@ function devRefreshPpi(p){
   if(pxPhys)pxPhys.textContent=physPpi?(25.4/physPpi).toFixed(4)+' mm':'—';
   if(pxLog)pxLog.textContent=renderPpi?(25.4/renderPpi).toFixed(4)+' mm':'—';
   if(pxLogical)pxLogical.textContent=logPpi?(25.4/logPpi).toFixed(4)+' mm':'—';
-  const same=devRenderSame(p);
+  const same=!devRenderOn(p);   // 渲染读数行随渲染层开关
   [log,pxLog].forEach(el=>{if(el)el.closest('.pxrow').style.display=same?'none':'';});
-  const kPhys=$(p+'-ppi-phys-k'),kPhys1=$(p+'-ppi-phys-1-k'),kPx=$(p+'-px-phys-k');
-  if(kPhys)kPhys.textContent=same?'设备 PPI':'物理 PPI';
-  
-  if(kPx)kPx.textContent=same?'像素尺寸':'物理像素尺寸';
+  /* 物理组标签恒为物理 PPI/物理像素尺寸（有无渲染层一致，用户 2026-12-28） */
 }
 function devRefreshAllPpi(){['sd','im'].forEach(devRefreshPpi);devRefreshAllRenderRes();}
 // 字段 input/change 后统一刷新（冒泡到 document 时各面板自身处理已完成几何联动）；
@@ -8544,12 +8600,24 @@ document.addEventListener('click',e=>{
   if(e.target.closest&&e.target.closest('[data-bubble]'))setTimeout(devRefreshAllPpi,0);
 });
 devRefreshAllPpi();
+/* 渲染层开关点击（委托，克隆面板 da/dp 自动生效）；sd 与 pc 镜像同步。
+   派发 change 供添加/表头表单 bindDevForm 收到并保存开关状态。 */
+document.addEventListener('click',e=>{   // capture：气泡内 click 被 stopPropagation，须先于其捕获
+  const t=e.target.closest&&e.target.closest('button[id$="-render-toggle"]');
+  if(!t)return;
+  const p=t.id.replace(/-render-toggle$/,'');
+  devSetRenderOn(p,!devRenderOn(p));
+  if(p==='sd')devSetRenderOn('pc',devRenderOn('sd'));
+  devRefreshAllPpi();
+  t.dispatchEvent(new Event('change',{bubbles:true}));
+},true);
 
 /* 设备几何供版面独立逻辑调用（版面脚本在外层作用域之外，同 SEE_findPreset 先例） */
 window.SEE_devGeom={syncWHFromDiag:devSyncWHFromDiag,editWH:devEditWH,editRes:devEditRes,
   remember:devRemember,diagInches:devDiagInches,setDiag:devSetDiag,
   whExactCm:devWHExactCm,whDisplay:devWHDisplay,refreshPpi:devRefreshPpi,refreshAllPpi:devRefreshAllPpi,
-  refreshRenderRes:devRefreshRenderRes,refreshAllRenderRes:devRefreshAllRenderRes};
+  refreshRenderRes:devRefreshRenderRes,refreshAllRenderRes:devRefreshAllRenderRes,
+  renderOn:devRenderOn,setRenderOn:devSetRenderOn,seedRender:devSeedRender,renderDefault:devRenderDefault};
 /* ---- 应用媒介信息（终端设备）：物理宽高独立改，同步分辨率与对角线 ---- */
 const imToggle=$('im-dim-toggle'),imExtra=$('im-dim-extra');
 const imF1=v=>Math.round(v*10)/10;
@@ -9142,6 +9210,9 @@ const CANVASES=[
   ]},
   {g:'手机 · Android',items:[
     {k:'k40s',label:'Redmi K40S',c:[393,873],d:2.75,p:[1080,2400],i:6.67,t:'phone'},
+    {k:'k100',label:'Redmi K100',c:[426.7,924],d:3,p:[1280,2772],i:6.83,t:'phone'},
+    {k:'k100pro',label:'Redmi K100 Pro',c:[385.3,836.7],d:3,p:[1156,2510],i:6.59,t:'phone'},
+    {k:'k100promax',label:'Redmi K100 Pro Max',c:[400,869.3],d:3,p:[1200,2608],i:6.9,t:'phone'},
     {k:'mi18promax',label:'Xiaomi 18 Pro Max',c:[402.7,874.7],d:3,p:[1208,2624],i:6.9,t:'phone'},
     {k:'mi18pro',label:'Xiaomi 18 Pro',c:[373.3,812],d:3,p:[1120,2436],i:6.4,t:'phone'},
     {k:'mate90',label:'Huawei Mate 90',c:[365.7,809.1],d:3.5,p:[1280,2832],i:6.75,t:'phone'},
@@ -9152,9 +9223,6 @@ const CANVASES=[
     {k:'pixel11proxl',label:'Google Pixel 11 Pro XL',c:[448,997.3],d:3,p:[1344,2992],i:6.8,t:'phone'},
     {k:'pixel11pro',label:'Google Pixel 11 Pro',c:[409.6,913.9],d:3.125,p:[1280,2856],i:6.3,t:'phone'},
     {k:'pixel11',label:'Google Pixel 11',c:[411.4,923.4],d:2.625,p:[1080,2424],i:6.3,t:'phone'},
-    {k:'k100',label:'Redmi K100',c:[426.7,924],d:3,p:[1280,2772],i:6.83,t:'phone'},
-    {k:'k100pro',label:'Redmi K100 Pro',c:[385.3,836.7],d:3,p:[1156,2510],i:6.59,t:'phone'},
-    {k:'k100promax',label:'Redmi K100 Pro Max',c:[400,869.3],d:3,p:[1200,2608],i:6.9,t:'phone'}
   ]},
   {g:'平板',items:[
     {k:'ipadpro13m5',label:'iPad Pro 13″ (M5)',c:[1032,1376],d:2,p:[2064,2752],i:13,t:'computer'},
@@ -9419,6 +9487,7 @@ function loadModel(key,writeDist){
   $('pc-inch').dataset.exact=String(inch);
   syncWHFromDiag();
   calcElectronic();
+  devSeedRender('sd',key);devSeedRender('pc',key);   // 渲染层默认：仅 MacBook Pro 13.3″ (2017) 开
   refreshViewDist(writeDist);
 }
 function calcElectronic(){
@@ -10693,6 +10762,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     inchEl.value=Math.round(inch*10)/10;inchEl.dataset.exact=String(inch);
     const uInch=$('u-'+prefix+'-inch');if(uInch){uInch.value='inches';uInch.dataset.prev='inches';}
     ensureOption($(prefix+'-dpr'),dpr,dpr+'x');
+    devSeedRender(prefix,key);   // 渲染层默认：仅 MacBook Pro 13.3″ (2017) 开
     if(devGeom()){devGeom().syncWHFromDiag(prefix);devGeom().refreshRenderRes(prefix);}
     const rec=recDistForPreset(key);
     if(rec&&$(prefix+'-rec-dist'))$(prefix+'-rec-dist').value=rec+'毫米';
@@ -10733,7 +10803,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const lw=num(prefix+'-dev-lw'),lh=num(prefix+'-dev-lh');
     const inch=devGeom()?devGeom().diagInches(prefix):num(prefix+'-dev-inch');
     return {medium,key,label:(sel.options[sel.selectedIndex]||{}).textContent||'自定义设备',
-      screen:{c:[lw||null,lh||null],d:dpr,
+      screen:{c:[lw||null,lh||null],d:dpr,render:devRenderOn(prefix),
         p:[num(prefix+'-dev-rw'),num(prefix+'-dev-rh')],i:inch},
       distMm:num(prefix+'-rec-dist')};
   }
@@ -10750,7 +10820,8 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       }
     }else{
       setDevFormMedium(prefix,'device');
-      if(init.key&&init.key!=='custom'){$(prefix+'-model').value=init.key;applyDevFormModel(prefix,init.key);}
+      if(init.key&&init.key!=='custom'){$(prefix+'-model').value=init.key;applyDevFormModel(prefix,init.key);
+        if(init.screen&&typeof init.screen.render==='boolean')devSetRenderOn(prefix,init.screen.render);}
       else{
         const sc=init.screen||{c:[1440,900],d:1,p:[1440,900],i:null};
         const dpr=sc.d||1,phys=(sc.p&&sc.p[0])?sc.p:[sc.c[0]*dpr,sc.c[1]*dpr];
@@ -10760,6 +10831,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         $(prefix+'-dev-lw').value=fmtRes(sc.c[0]);$(prefix+'-dev-lh').value=fmtRes(sc.c[1]);
         const inchEl=$(prefix+'-dev-inch');inchEl.value=Math.round(inch*10)/10;inchEl.dataset.exact=String(inch);
         ensureOption($(prefix+'-dpr'),dpr,dpr+'x');
+        devSetRenderOn(prefix,typeof sc.render==='boolean'?sc.render:!devRenderSame(prefix));
         if(devGeom())devGeom().syncWHFromDiag(prefix);
       }
       if(init.distMm&&$(prefix+'-rec-dist'))$(prefix+'-rec-dist').value=Math.round(init.distMm)+'毫米';
@@ -10782,6 +10854,8 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         if(onUpdate)onUpdate(readDevForm(prefix),'preset');
       }else if(id===prefix+'-dpr'){
         markCustom();if(onUpdate)onUpdate(readDevForm(prefix),'param');
+      }else if(id===prefix+'-render-toggle'){
+        if(onUpdate)onUpdate(readDevForm(prefix),'param');   // 开关状态随设备保存，不标自定义
       }else if(id===prefix+'-print-dpi'){
         if(onUpdate)onUpdate(readDevForm(prefix),'param');
       }else if(id==='u-'+prefix+'-inch'){
@@ -10880,7 +10954,8 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         const gg=devGroups.find(x=>x.id===devPickGid);if(!gg)return;
         if(kind==='dist'){if(st.distMm)gg.distManual=st.distMm/10;}
         else if(st.key!=='custom'){
-          gg.presetKey=st.key;gg.screen=null;gg.name=st.label;
+          gg.presetKey=st.key;gg.name=st.label;
+          gg.screen=(st.screen&&typeof st.screen.render==='boolean'&&st.screen.render!==devRenderDefault(st.key))?{render:st.screen.render}:null;
           if(kind==='preset'||kind==='medium')gg.distManual=null;
         }else if(st.medium==='print'){
           if(st.screen.wmm&&st.screen.hmm){gg.presetKey='manual-print';gg.screen=st.screen;}
@@ -11063,7 +11138,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const uniq=name=>{const used=devGroups.filter(g=>deviceName(g)===name).length;
         return used?name+' ('+(used+1)+')':name;};
       if(st.key!=='custom'){
-        pushDevice(uniq(st.label),st.key,null,st.distMm?st.distMm/10:null);
+        pushDevice(uniq(st.label),st.key,(st.screen&&typeof st.screen.render==='boolean'&&st.screen.render!==devRenderDefault(st.key))?{render:st.screen.render}:null,st.distMm?st.distMm/10:null);
       }else if(st.medium==='print'){
         if(!(st.screen.wmm>0&&st.screen.hmm>0)){alert('请填写纸张的宽和高（毫米）');return;}
         pushDevice(uniq('自定义印刷'),'manual-print',st.screen,null);
@@ -11306,7 +11381,7 @@ function rdSyncPresetOptions(){
 }
 const RD_TERM_PAIRS=[['im-model','rd-im-model'],['im-dev-rw','rd-im-dev-rw'],['im-dev-rh','rd-im-dev-rh'],
   ['im-dev-lw','rd-im-dev-lw'],['im-dev-lh','rd-im-dev-lh'],['im-dev-inch','rd-im-dev-inch'],['u-im-inch','u-rd-im-inch'],
-  ['im-cw','rd-im-cw'],['im-ch','rd-im-ch'],['u-im-wh','u-rd-im-wh'],['im-print-preset','rd-im-print-preset'],['im-paper-w','rd-im-paper-w'],['im-paper-h','rd-im-paper-h']];
+  ['im-cw','rd-im-cw'],['im-ch','rd-im-ch'],['u-im-wh','u-rd-im-wh'],['im-dpr','rd-dpr'],['im-print-preset','rd-im-print-preset'],['im-paper-w','rd-im-paper-w'],['im-paper-h','rd-im-paper-h']];
 let rdTermSyncing=false;
 const rdInFull=()=>{const st=$('rd-stage-wrap');return !!(st&&st.closest('.true-fullscreen'));};
 let rdFullDevice=null; // 字阶全屏所选预览设备描述（SEE_rdEnterFull 传入，退出清空）
@@ -11329,6 +11404,12 @@ const rdLayoutPrint=()=>rdLayoutMedium()==='print';
 // 取预设 DPR，手动改分辨率/尺寸不动。
 let rdLayoutDpr=2;
 window.SEE_rdDpr=()=>rdLayoutDpr;   // 供通用渲染行刷新读版面倍率
+function rdSetDpr(v){const d=parseFloat(v);if(!(d>0))return;rdLayoutDpr=d;
+  const sel=$('rd-dpr');if(sel){if(![...sel.options].some(o=>parseFloat(o.value)===d)){
+    const o=document.createElement('option');o.value=String(d);o.textContent=d+'x';sel.appendChild(o);}
+    sel.value=String(d);}}
+function rdSetRender(on){if(window.SEE_devGeom)SEE_devGeom.setRenderOn('rd',!!on);}
+function rdRenderOn(){return window.SEE_devGeom?SEE_devGeom.renderOn('rd'):true;}
 function rdLayoutShow(){
   const print=rdLayoutMedium()==='print';
   document.querySelectorAll('input[name=rd-im-medium]').forEach(r=>
@@ -11373,7 +11454,8 @@ function rdSyncFromTerminal(keepWH){
       if(ea&&eb&&document.activeElement!==eb)eb.value=ea.value;
       if(ea&&eb){if(ea.dataset.exactCm)eb.dataset.exactCm=ea.dataset.exactCm;
         if(ea.dataset.prev)eb.dataset.prev=ea.dataset.prev;}});
-    const dprEl=$('im-dpr');if(dprEl&&parseFloat(dprEl.value)>0)rdLayoutDpr=parseFloat(dprEl.value);
+    const dprEl=$('im-dpr');if(dprEl&&parseFloat(dprEl.value)>0)rdSetDpr(dprEl.value);
+    if(window.SEE_devGeom)rdSetRender(SEE_devGeom.renderOn('im'));
     const inch=$('im-dev-inch'),rInch=$('rd-im-dev-inch');
     if(inch&&rInch&&inch.dataset.exact)rInch.dataset.exact=inch.dataset.exact;
     const ex=$('im-dim-extra'),rEx=$('rd-im-dim-extra'),tg=$('rd-im-dim-toggle');
@@ -11384,7 +11466,7 @@ function rdSyncFromTerminal(keepWH){
     const sel=$('rd-preset');if(sel&&im)sel.value=print?'custom':im.value;
     if(!keepWH){const t=rdTerminalSizeMM();
       if(t&&isFinite(t.w)&&isFinite(t.h)){$('rd-w').value=Math.round(t.w*10)/10;$('rd-h').value=Math.round(t.h*10)/10;}}
-    if(window.SEE_devGeom){SEE_devGeom.remember('rd');}
+    if(window.SEE_devGeom){SEE_devGeom.remember('rd');SEE_devGeom.refreshRenderRes('rd');}
   }finally{rdTermSyncing=false;}
 }
 const rdSeedLayoutFromTerminal=()=>rdSyncFromTerminal();
@@ -11394,7 +11476,7 @@ function rdLayoutSnapshot(){
   const fields={};RD_LAYOUT_IDS.forEach(id=>{const el=$(id);fields[id]=el?el.value:'';});
   const prev={};['rd-im-dev-rw','rd-im-dev-rh','rd-im-dev-lw','rd-im-dev-lh','u-rd-im-inch','u-rd-im-wh']
     .forEach(id=>{const el=$(id);if(el&&el.dataset.prev)prev[id]=el.dataset.prev;});
-  return {medium:rdLayoutMedium(),dpr:rdLayoutDpr,logicalRes:1,fields,prev,
+  return {medium:rdLayoutMedium(),dpr:rdLayoutDpr,render:rdRenderOn(),logicalRes:1,fields,prev,
     exact:{inch:($('rd-im-dev-inch')||{}).dataset?.exact||'',
       cw:($('rd-im-cw')||{}).dataset?.exactCm||'',ch:($('rd-im-ch')||{}).dataset?.exactCm||''},
     dimExpanded:!!($('rd-im-dim-extra')&&$('rd-im-dim-extra').classList.contains('show'))};
@@ -11408,6 +11490,9 @@ function rdApplyLayoutSnapshot(layout){
   const presetDpr=window.SEE_findPreset&&layout.fields?window.SEE_findPreset(layout.fields['rd-im-model']):null;
   if(parseFloat(layout.dpr)>0)rdLayoutDpr=parseFloat(layout.dpr);
   else if(presetDpr&&presetDpr.d>0)rdLayoutDpr=presetDpr.d;
+  rdSetDpr((layout.fields&&parseFloat(layout.fields['rd-dpr'])>0)?layout.fields['rd-dpr']:rdLayoutDpr);
+  rdSetRender(typeof layout.render==='boolean'?layout.render:
+    (window.SEE_devGeom?SEE_devGeom.renderDefault(layout.fields&&layout.fields['rd-im-model']):false));
   // 旧版面快照（无 logicalRes 标记）的 lw/lh 存的是渲染分辨率，迁回逻辑（÷DPR）
   if(!layout.logicalRes&&layout.fields&&rdLayoutDpr>0){
     ['rd-im-dev-lw','rd-im-dev-lh'].forEach(id=>{
@@ -11430,14 +11515,16 @@ function rdApplyLayoutSnapshot(layout){
   if(rEx)rEx.classList.toggle('show',!!layout.dimExpanded);
   if(tg){tg.classList.toggle('on',!!layout.dimExpanded);
     tg.setAttribute('aria-expanded',String(!!layout.dimExpanded));}
+  rdSetDpr(($('rd-dpr')||{}).value||rdLayoutDpr);
   rdApplyLayoutSize();
-  if(window.SEE_devGeom){SEE_devGeom.remember('rd');}
+  if(window.SEE_devGeom){SEE_devGeom.remember('rd');SEE_devGeom.refreshRenderRes('rd');}
 }
 function rdApplyDevicePreset(key){
   if(key==='custom')return;
   const m=window.SEE_findPreset?window.SEE_findPreset(key):null;
   if(!m||m.m==='p'||!m.c)return;
-  const dpr=m.d||1,phys=m.p||m.c;rdLayoutDpr=dpr;
+  const dpr=m.d||1,phys=m.p||m.c;rdSetDpr(dpr);
+  if(window.SEE_devGeom)SEE_devGeom.seedRender('rd',key);
   $('rd-im-dev-rw').value=phys[0];$('rd-im-dev-rh').value=phys[1];
   $('rd-im-dev-lw').value=m.c[0];$('rd-im-dev-lh').value=m.c[1];   // 逻辑分辨率
   const inch=m.i!=null?m.i:Math.hypot(m.c[0],m.c[1])/96;
@@ -11467,7 +11554,7 @@ function rdSeedLayoutFromPreview(desc){
       r.checked=(r.value===(print?'print':'device'));
       r.closest('label')?.classList.toggle('on',r.checked);});
     if(print){
-      rdLayoutDpr=1;
+      rdSetDpr(1);rdSetRender(false);
       const rp=$('rd-im-print-preset');
       if(rp)rp.value=[...rp.options].some(o=>o.value===desc.presetKey)?desc.presetKey:'custom';
       if(desc.presetKey&&desc.presetKey!=='manual-print')rdApplyPrintPreset(desc.presetKey);
@@ -11482,7 +11569,8 @@ function rdSeedLayoutFromPreview(desc){
       if(si&&ri){if(si.dataset.exact)ri.dataset.exact=si.dataset.exact;else delete ri.dataset.exact;}
       [['sd-cw','rd-im-cw'],['sd-ch','rd-im-ch']].forEach(([a,b])=>{const ea=$(a),eb=$(b);
         if(ea&&eb){if(ea.dataset.exactCm)eb.dataset.exactCm=ea.dataset.exactCm;else delete eb.dataset.exactCm;}});
-      rdLayoutDpr=parseFloat(($('sd-dpr')||{}).value)||desc.dpr||1;
+      rdSetDpr(parseFloat(($('sd-dpr')||{}).value)||desc.dpr||1);
+      if(window.SEE_devGeom)rdSetRender(SEE_devGeom.renderOn('sd'));
     }else if(desc.presetKey&&desc.presetKey!=='manual'){
       const rm=$('rd-im-model');if(rm)rm.value=desc.presetKey;
       rdApplyDevicePreset(desc.presetKey);
@@ -11495,7 +11583,8 @@ function rdSeedLayoutFromPreview(desc){
       const inch=sc.i||(Math.hypot(phys[0],phys[1])/96),inchEl=$('rd-im-dev-inch');
       inchEl.value=Math.round(inch*0.0254/(LEN5[($('u-rd-im-inch')||{}).value||'inches']||.0254)*10)/10;
       inchEl.dataset.exact=String(inch);
-      rdLayoutDpr=dpr;
+      rdSetDpr(dpr);
+      rdSetRender(typeof sc.render==='boolean'?sc.render:false);
       if(window.SEE_devGeom)SEE_devGeom.syncWHFromDiag('rd');
     }
     rdLayoutShow();
@@ -11552,6 +11641,15 @@ function rdSeedLayoutFromPreview(desc){
     const wh=window.SEE_devGeom?SEE_devGeom.whExactCm('rd'):null;
     if(wh&&window.SEE_devGeom)SEE_devGeom.whDisplay('rd',wh[0],wh[1]);
     uWh.dataset.prev=uWh.value;done();}));
+  const rdDprEl=$('rd-dpr');
+  if(rdDprEl)rdDprEl.addEventListener('change',()=>{
+    rdSetDpr(rdDprEl.value);
+    if(!rdFullLinked())markCustom();   // 手动改倍率标自定义；全屏联动时终端侧标
+    done();});
+  const rdTg=$('rd-render-toggle');
+  if(rdTg)rdTg.addEventListener('change',()=>{
+    if(rdFullLinked()&&window.SEE_devGeom)SEE_devGeom.setRenderOn('im',rdRenderOn());
+    done();});   // 开关切换不标自定义
   ['rd-im-paper-w','rd-im-paper-h'].forEach(id=>{
     const el=$(id);if(el)el.addEventListener('input',home(()=>{
       const sel=$('rd-im-print-preset');if(sel)sel.value='custom';done();}));});
@@ -11581,7 +11679,8 @@ function rdSeedLayoutFromPreview(desc){
   if(btn)btn.addEventListener('click',()=>setTimeout(()=>{
     if(rdFullLinked())rdSyncFromTerminal();
     else{rdEnsureLayoutOptions();rdLayoutShow();}
-  },0));
+    if(window.SEE_devGeom)SEE_devGeom.refreshRenderRes('rd');
+  },0),true);   // capture：气泡按钮 click 被 stopPropagation，须先捕获再延时刷新
 })();
 const ARTICLES={
   story:{title:'河畔的旧书店',author:'',lines:[
@@ -11652,6 +11751,7 @@ function rdDeviceKey(p){
     v(p+'-dev-rw'),v(p+'-dev-rh'),v(p+'-dev-lw'),v(p+'-dev-lh'),
     exact(p+'-dev-inch','exact'),p==='rd-im'?String(rdLayoutDpr):v('im-dpr'),
     exact(p+'-cw','exactCm'),exact(p+'-ch','exactCm'),
+    window.SEE_devGeom?String(SEE_devGeom.renderOn(p==='rd-im'?'rd':'im')):'',
     v(p+'-paper-w'),v(p+'-paper-h')].join('|');
 }
 const rdLayoutKey=()=>rdDeviceKey('rd-im');
