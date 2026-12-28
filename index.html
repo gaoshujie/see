@@ -3814,7 +3814,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       </div>
       <div class="sd-grp">
         <div class="sd-lab">倍率 DPR</div>
-        <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="sd-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.6">2.6x</option><option value="2.75">2.75x</option><option value="3">3x</option></select></div>
+        <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="sd-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.625">2.625x</option><option value="2.75">2.75x</option><option value="3">3x</option><option value="3.125">3.125x</option><option value="3.5">3.5x</option><option value="3.75">3.75x</option></select></div>
       </div>
       <div class="sd-grp render-res" id="sd-render-grp" hidden>
         <div class="render-res-row fa-field"><span>渲染分辨率</span><span class="v" id="sd-render-val">—</span></div>
@@ -3887,7 +3887,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
               </div>
               <div class="sd-grp">
                 <div class="sd-lab">倍率 DPR</div>
-                <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="im-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.6">2.6x</option><option value="2.75">2.75x</option><option value="3">3x</option></select></div>
+                <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="im-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.625">2.625x</option><option value="2.75">2.75x</option><option value="3">3x</option><option value="3.125">3.125x</option><option value="3.5">3.5x</option><option value="3.75">3.75x</option></select></div>
               </div>
               <div class="sd-grp render-res" id="im-render-grp" hidden>
                 <div class="render-res-row fa-field"><span>渲染分辨率</span><span class="v" id="im-render-val">—</span></div>
@@ -4069,7 +4069,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div class="vrow dpr-row">
         <div class="pcgrp">
           <div class="glab">倍率 DPR</div>
-          <div class="pcinp"><select id="pc-dpr"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.6">2.6x</option><option value="2.75">2.75x</option><option value="3">3x</option></select></div>
+          <div class="pcinp"><select id="pc-dpr"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.625">2.625x</option><option value="2.75">2.75x</option><option value="3">3x</option><option value="3.125">3.125x</option><option value="3.5">3.5x</option><option value="3.75">3.75x</option></select></div>
         </div>
         <div class="pcgrp">
           <div class="glab">界面点 / CSS px（逻辑分辨率）=</div>
@@ -7198,6 +7198,7 @@ function read(k){
   const [lo,hi]=RANGE[k];
   return clamp(v*factor(k),lo,hi);
 }
+function fmtRes(v){return String(Math.round(v*10)/10);}
 function fmt(v){
   if(v===null||!isFinite(v))return '—';
   if(v===0)return '0';                  // 0 直接显示 0，不用科学计数法
@@ -8345,7 +8346,7 @@ function applyImModel(key){
   const lw=cw,lh=ch,phys=m.p||[cw,ch];   // 逻辑分辨率=预设 c（CSS px），渲染=逻辑×DPR 派生
   const inch=m.i!=null?m.i:Math.hypot(cw,ch)/96;
   $('im-dev-rw').value=fmt(phys[0]);$('im-dev-rh').value=fmt(phys[1]);
-  $('im-dev-lw').value=fmt(lw);$('im-dev-lh').value=fmt(lh);
+  $('im-dev-lw').value=fmtRes(lw);$('im-dev-lh').value=fmtRes(lh);
   // 对角线需保留 1 位小数（如 MacBook Pro 2017=13.3″），且全精度值存 dataset 供计算用
   $('im-dev-inch').value=imF1(inch*LEN.inches/LEN[($('u-im-inch')||{}).value||'inches']);
   $('im-dev-inch').dataset.exact=String(inch);
@@ -9131,64 +9132,60 @@ $('img-upload').addEventListener('change',e=>{
 // 虚拟画布(社媒/幻灯片)无真实屏幕：p=c, d=1, i 按 96dpi(CSS 标准 1px=1/96″)折算
 const CANVASES=[
   {g:'手机 · iPhone',items:[
-    {k:'ip16pm',label:'iPhone 16 Pro Max',c:[440,956],d:3,p:[1320,2868],i:6.9,t:'phone'},
-    {k:'ip16pro',label:'iPhone 16 Pro',c:[402,874],d:3,p:[1206,2622],i:6.3,t:'phone'},
-    {k:'ip16',label:'iPhone 16',c:[393,852],d:3,p:[1179,2556],i:6.1,t:'phone'},
+    {k:'ip18pm',label:'iPhone 18 Pro Max',c:[440,956],d:3,p:[1320,2868],i:6.9,t:'phone'},
+    {k:'ip18pro',label:'iPhone 18 Pro',c:[402,874],d:3,p:[1206,2622],i:6.3,t:'phone'},
+    {k:'ipair',label:'iPhone Air',c:[420,912],d:3,p:[1260,2736],i:6.5,t:'phone'},
+    {k:'ip17',label:'iPhone 17',c:[402,874],d:3,p:[1206,2622],i:6.3,t:'phone'},
+    {k:'ip17e',label:'iPhone 17e',c:[390,844],d:3,p:[1170,2532],i:6.1,t:'phone'},
     {k:'ip16plus',label:'iPhone 16 Plus',c:[430,932],d:3,p:[1290,2796],i:6.7,t:'phone'},
-    {k:'ip15pm',label:'iPhone 15 Pro Max',c:[430,932],d:3,p:[1290,2796],i:6.7,t:'phone'},
-    {k:'ip15',label:'iPhone 15 / 15 Pro',c:[393,852],d:3,p:[1179,2556],i:6.1,t:'phone'},
-    {k:'ip14pm',label:'iPhone 14 Pro Max',c:[430,932],d:3,p:[1290,2796],i:6.7,t:'phone'},
-    {k:'ip14',label:'iPhone 13 / 14',c:[390,844],d:3,p:[1170,2532],i:6.1,t:'phone'},
-    {k:'ipse',label:'iPhone SE',c:[375,667],d:2,p:[750,1334],i:4.7,t:'phone'},
-    {k:'ip11pm',label:'iPhone 11 Pro Max',c:[414,896],d:3,p:[1242,2688],i:6.5,t:'phone'},
-    {k:'ip13mini',label:'iPhone 13 mini',c:[375,812],d:3,p:[1125,2436],i:5.4,t:'phone'},
-    {k:'ip8',label:'iPhone 8',c:[375,667],d:2,p:[750,1334],i:4.7,t:'phone'}
+    {k:'ip16',label:'iPhone 16',c:[393,852],d:3,p:[1179,2556],i:6.1,t:'phone'}
   ]},
   {g:'手机 · Android',items:[
     {k:'k40s',label:'Redmi K40S',c:[393,873],d:2.75,p:[1080,2400],i:6.67,t:'phone'},
-    {k:'s24',label:'Galaxy S24',c:[360,780],d:3,p:[1080,2340],i:6.2,t:'phone'},
-    {k:'droidc',label:'Android Compact',c:[412,917],d:3,p:[1236,2751],i:6.5,t:'phone'},
-    {k:'droidm',label:'Android Medium',c:[412,915],d:3,p:[1236,2745],i:6.5,t:'phone'},
-    {k:'droidl',label:'Android Large',c:[360,800],d:3,p:[1080,2400],i:6.7,t:'phone'},
-    {k:'droids',label:'Android Small',c:[360,640],d:3,p:[1080,1920],i:5.5,t:'phone'},
-    {k:'pixel2',label:'Google Pixel 2',c:[411,731],d:2.6,p:[1080,1920],i:5,t:'phone'},
-    {k:'pixel2xl',label:'Google Pixel 2 XL',c:[411,823],d:2.6,p:[1440,2880],i:6,t:'phone'}
+    {k:'mi18promax',label:'Xiaomi 18 Pro Max',c:[402.7,874.7],d:3,p:[1208,2624],i:6.9,t:'phone'},
+    {k:'mi18pro',label:'Xiaomi 18 Pro',c:[373.3,812],d:3,p:[1120,2436],i:6.4,t:'phone'},
+    {k:'mate90',label:'Huawei Mate 90',c:[365.7,809.1],d:3.5,p:[1280,2832],i:6.75,t:'phone'},
+    {k:'pura90pro',label:'Huawei Pura 90 Pro',c:[358.9,788.6],d:3.5,p:[1256,2760],i:6.6,t:'phone'},
+    {k:'s26ultra',label:'Galaxy S26 Ultra',c:[384,832],d:3.75,p:[1440,3120],i:6.9,t:'phone'},
+    {k:'s26plus',label:'Galaxy S26+',c:[384,832],d:3.75,p:[1440,3120],i:6.7,t:'phone'},
+    {k:'s26',label:'Galaxy S26',c:[360,780],d:3,p:[1080,2340],i:6.3,t:'phone'},
+    {k:'pixel11proxl',label:'Google Pixel 11 Pro XL',c:[448,997.3],d:3,p:[1344,2992],i:6.8,t:'phone'},
+    {k:'pixel11pro',label:'Google Pixel 11 Pro',c:[409.6,913.9],d:3.125,p:[1280,2856],i:6.3,t:'phone'},
+    {k:'pixel11',label:'Google Pixel 11',c:[411.4,923.4],d:2.625,p:[1080,2424],i:6.3,t:'phone'},
+    {k:'k100promax',label:'Redmi K100 Pro Max',c:[400,869.3],d:3,p:[1200,2608],i:6.9,t:'phone'}
   ]},
   {g:'平板',items:[
-    {k:'ipadmini83',label:'iPad mini 8.3″',c:[744,1133],d:2,p:[1488,2266],i:8.3,t:'computer'},
-    {k:'ipadpro11',label:'iPad Pro 11″',c:[834,1194],d:2,p:[1668,2388],i:11,t:'computer'},
-    {k:'ipadpro129',label:'iPad Pro 12.9″',c:[1024,1366],d:2,p:[2048,2732],i:12.9,t:'computer'},
-    {k:'ipadmini5',label:'iPad mini 5',c:[768,1024],d:2,p:[1536,2048],i:7.9,t:'computer'},
-    {k:'sp8',label:'Surface Pro 8',c:[1440,960],d:2,p:[2880,1920],i:13,t:'computer'},
-    {k:'sp4',label:'Surface Pro 4',c:[1368,912],d:2,p:[2736,1824],i:12.3,t:'computer'},
-    {k:'sbook',label:'Surface Book',c:[1500,1000],d:2,p:[3000,2000],i:15,t:'computer'}
+    {k:'ipadpro13m5',label:'iPad Pro 13″ (M5)',c:[1032,1376],d:2,p:[2064,2752],i:13,t:'computer'},
+    {k:'ipadpro11m5',label:'iPad Pro 11″ (M5)',c:[834,1210],d:2,p:[1668,2420],i:11,t:'computer'},
+    {k:'ipadair13m4',label:'iPad Air 13″ (M4)',c:[1024,1366],d:2,p:[2048,2732],i:13,t:'computer'},
+    {k:'ipadair11m4',label:'iPad Air 11″ (M4)',c:[820,1180],d:2,p:[1640,2360],i:11,t:'computer'},
+    {k:'ipadmini8',label:'iPad mini 8.5″ (A20 Pro)',c:[756,1158],d:2,p:[1512,2316],i:8.5,t:'computer'},
+    {k:'ipada16',label:'iPad 11″ (A16)',c:[820,1180],d:2,p:[1640,2360],i:11,t:'computer'},
+    {k:'sp13',label:'Surface Pro 13″ (12th)',c:[1440,960],d:2,p:[2880,1920],i:13,t:'computer'}
   ]},
   {g:'电脑 / 桌面',items:[
     {k:'mbp2017',label:'MacBook Pro 13.3″ (2017)',c:[1440,900],d:2,p:[2560,1600],i:13.3,t:'computer'},
-    {k:'mbp14',label:'MacBook Pro 14″',c:[1512,982],d:2,p:[3024,1964],i:14.2,t:'computer'},
-    {k:'mbp16',label:'MacBook Pro 16″',c:[1728,1117],d:2,p:[3456,2234],i:16.2,t:'computer'},
-    {k:'mba',label:'MacBook Air',c:[1280,832],d:2,p:[2560,1664],i:13.6,t:'computer'},
-    {k:'macbook',label:'MacBook',c:[1152,700],d:2,p:[2304,1400],i:12,t:'computer'},
-    {k:'imac',label:'iMac',c:[1280,720],d:2,p:[2560,1440],i:21.5,t:'computer'},
-    {k:'desktop',label:'Desktop',c:[1440,1024],d:1,p:[1440,1024],i:null,t:'computer'},
-    {k:'wire',label:'Wireframes',c:[1440,1024],d:1,p:[1440,1024],i:null,t:'computer'},
-    {k:'mac128',label:'Macintosh 128k',c:[512,342],d:1,p:[512,342],i:9,t:'computer'}
+    {k:'mbp14m5',label:'MacBook Pro 14″ (M5)',c:[1512,982],d:2,p:[3024,1964],i:14.2,t:'computer'},
+    {k:'mbp16m5pro',label:'MacBook Pro 16″ (M5 Pro)',c:[1728,1117],d:2,p:[3456,2234],i:16.2,t:'computer'},
+    {k:'mba13m5',label:'MacBook Air 13″ (M5)',c:[1470,956],d:2,p:[2560,1664],i:13.6,t:'computer'},
+    {k:'mba15m5',label:'MacBook Air 15″ (M5)',c:[1710,1107],d:2,p:[2880,1864],i:15.3,t:'computer'},
+    {k:'imac24m5',label:'iMac 24″ (M5)',c:[2240,1260],d:2,p:[4480,2520],i:23.5,t:'computer'},
+    {k:'sl8',label:'Surface Laptop 13.8″ (8th)',c:[1536,1024],d:1.5,p:[2304,1536],i:13.8,t:'computer'},
+    {k:'studiodisplay',label:'Studio Display XDR 27″',c:[2560,1440],d:2,p:[5120,2880],i:27,t:'computer'},
+    {k:'desktop4k',label:'4K 桌面显示器 27″',c:[1920,1080],d:2,p:[3840,2160],i:27,t:'computer'}
   ]},
   {g:'电视 / 投影',items:[
-    {k:'tv',label:'TV',c:[1280,720],d:1,p:[1280,720],i:55,t:'tv'},
-    {k:'tv4k',label:'4K 电视',c:[3840,2160],d:1,p:[3840,2160],i:55,t:'tv'},
-    {k:'pj1080',label:'1080p 投影',c:[1920,1080],d:1,p:[1920,1080],i:100,t:'projector'},
-    {k:'pj4k',label:'4K 投影',c:[3840,2160],d:1,p:[3840,2160],i:100,t:'projector'}
+    {k:'tv4k65',label:'4K OLED 电视 65″',c:[1920,1080],d:2,p:[3840,2160],i:65,t:'tv'},
+    {k:'tv8k65',label:'8K 电视 65″',c:[3840,2160],d:2,p:[7680,4320],i:65,t:'tv'},
+    {k:'pj4k100',label:'4K 投影 100″',c:[3840,2160],d:1,p:[3840,2160],i:100,t:'projector'},
+    {k:'pj1080',label:'1080p 投影 100″',c:[1920,1080],d:1,p:[1920,1080],i:100,t:'projector'}
   ]},
   {g:'智能手表',items:[
-    {k:'aw45',label:'Apple Watch 45mm',c:[198,242],d:2,p:[396,484],i:1.9,t:'phone'},
-    {k:'aws7_45',label:'Apple Watch S7 45mm',c:[208,248],d:2,p:[416,496],i:1.9,t:'phone'},
-    {k:'aw44',label:'Apple Watch 44mm',c:[184,224],d:2,p:[368,448],i:1.8,t:'phone'},
-    {k:'aw41',label:'Apple Watch 41mm',c:[176,215],d:2,p:[352,430],i:1.7,t:'phone'},
-    {k:'aws7_41',label:'Apple Watch S7 41mm',c:[187,223],d:2,p:[374,446],i:1.7,t:'phone'},
-    {k:'aw40',label:'Apple Watch 40mm',c:[162,197],d:2,p:[324,394],i:1.6,t:'phone'},
-    {k:'aw42',label:'Apple Watch 42mm',c:[156,195],d:2,p:[312,390],i:1.5,t:'phone'},
-    {k:'aw38',label:'Apple Watch 38mm',c:[136,170],d:2,p:[272,340],i:1.3,t:'phone'}
+    {k:'awultra4',label:'Apple Watch Ultra 4 49mm',c:[211,257],d:2,p:[422,514],i:1.98,t:'phone'},
+    {k:'aws12_46',label:'Apple Watch Series 12 46mm',c:[208,248],d:2,p:[416,496],i:1.96,t:'phone'},
+    {k:'aws12_42',label:'Apple Watch Series 12 42mm',c:[187,223],d:2,p:[374,446],i:1.79,t:'phone'},
+    {k:'awse44',label:'Apple Watch SE 44mm',c:[184,224],d:2,p:[368,448],i:1.78,t:'phone'},
+    {k:'awse40',label:'Apple Watch SE 40mm',c:[162,197],d:2,p:[324,394],i:1.57,t:'phone'}
   ]},
   {g:'幻灯片',items:[
     {k:'slide169',label:'Slide 16:9',c:[1920,1080]},
@@ -9413,7 +9410,7 @@ function loadModel(key,writeDist){
   const phys=m.p||[cw,ch];
   const inch=m.i!=null?m.i:Math.hypot(cw,ch)/96;   // 虚拟画布按 CSS 96dpi
   $('pc-pw').value=fmt(phys[0]);$('pc-ph').value=fmt(phys[1]);
-  $('pc-lw').value=fmt(lw);$('pc-lh').value=fmt(lh);
+  $('pc-lw').value=fmtRes(lw);$('pc-lh').value=fmtRes(lh);
   $('pc-dpr').value=String(dpr);
   $('u-pc-inch').value='inches';$('u-pc-inch').dataset.prev='inches';
   $('pc-inch').value=Math.round(inch*10)/10;   // 对角线显示保留一位小数，全精度存 exact
@@ -9441,7 +9438,7 @@ function calcElectronic(){
   $('pc-r3').textContent=cssPx.toFixed(4)+' mm';
   // 显示设备信息：取自示意界面所选设备（物理/逻辑分辨率、对角线、DPR）
   $('sd-rw').value=fmt(pw);$('sd-rh').value=fmt(ph);
-  $('sd-lw').value=fmt(lw);$('sd-lh').value=fmt(lh);
+  $('sd-lw').value=fmtRes(lw);$('sd-lh').value=fmtRes(lh);
   $('sd-dpr').value=String(dpr);
   $('u-sd-inch').value='inches';if($('u-sd-inch'))$('u-sd-inch').dataset.prev='inches';$('sd-inch').value=(Math.round(inch*10)/10);
   $('sd-inch').dataset.exact=String(inch);devSyncWHFromDiag('sd');
@@ -10689,7 +10686,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const cw=m.c[0],ch=m.c[1],dpr=m.d||1,phys=m.p||[cw,ch];
     const inch=m.i!=null?m.i:Math.hypot(cw,ch)/96;
     $(prefix+'-dev-rw').value=fmt(phys[0]);$(prefix+'-dev-rh').value=fmt(phys[1]);
-    $(prefix+'-dev-lw').value=fmt(cw);$(prefix+'-dev-lh').value=fmt(ch);   // 逻辑分辨率
+    $(prefix+'-dev-lw').value=fmtRes(cw);$(prefix+'-dev-lh').value=fmtRes(ch);   // 逻辑分辨率
     const inchEl=$(prefix+'-dev-inch');
     inchEl.value=Math.round(inch*10)/10;inchEl.dataset.exact=String(inch);
     const uInch=$('u-'+prefix+'-inch');if(uInch){uInch.value='inches';uInch.dataset.prev='inches';}
@@ -10758,7 +10755,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         const inch=sc.i||(Math.hypot(phys[0],phys[1])/96);
         $(prefix+'-model').value='custom';
         $(prefix+'-dev-rw').value=fmt(phys[0]);$(prefix+'-dev-rh').value=fmt(phys[1]);
-        $(prefix+'-dev-lw').value=fmt(sc.c[0]);$(prefix+'-dev-lh').value=fmt(sc.c[1]);
+        $(prefix+'-dev-lw').value=fmtRes(sc.c[0]);$(prefix+'-dev-lh').value=fmtRes(sc.c[1]);
         const inchEl=$(prefix+'-dev-inch');inchEl.value=Math.round(inch*10)/10;inchEl.dataset.exact=String(inch);
         ensureOption($(prefix+'-dpr'),dpr,dpr+'x');
         if(devGeom())devGeom().syncWHFromDiag(prefix);
@@ -12606,7 +12603,7 @@ function rdRestore(snap,applyPreset){
     // 其余标自定义保留原宽高；自定义但宽高恰为终端物理尺寸的，认回当前终端设备
     const sel=$('rd-preset'),saved=snap.fields&&snap.fields['rd-preset']&&snap.fields['rd-preset'].v;
     if(sel&&saved!==undefined){
-      const mapped={phone67:'ip16plus',phone61:'ip16',tablet:'ipadpro11',kindle:'custom',a4:'custom'}[saved];
+      const mapped={phone67:'ipair',phone61:'ip17e',tablet:'ipadpro11m5',kindle:'custom',a4:'custom'}[saved];
       if(mapped!==undefined){
         sel.value=mapped;
         const ds=rdDeviceSizeMM(mapped);
