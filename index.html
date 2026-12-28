@@ -415,6 +415,21 @@
   .sd-wh .wh-pre{cursor:ew-resize;user-select:none;padding:2px 5px;border-radius:4px;transition:.15s;font-size:11px;align-self:stretch;height:100%;display:inline-flex;align-items:center}
   .sd-wh .wh-pre:hover{background:#e0ecff;color:var(--accent)}
   .sd-wh .whinp.dragging-h,.sd-wh .uni-field.dragging-h{background:#e0ecff;border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.13)}  /* 观看距离推荐：品类标签 + 只读参考值 */
+  .rec-lab{display:flex;align-items:baseline;gap:4px}
+  .form-align .rec-lab{width:calc(100% - var(--form-op-w) - var(--form-op-gap));box-sizing:border-box}
+  .rec-custom-btn{margin-left:auto;border:0;background:none;padding:2px 4px;font-size:11px;font-weight:500;color:var(--accent,#2563eb);cursor:pointer;border-radius:4px;white-space:nowrap}
+  .rec-custom-btn:hover{background:#eff6ff}
+  /* 自定义计算：不在面板内展开，点击后在设备气泡左侧弹出小气泡框（top 由 JS 对齐按钮行） */
+  .rec-calc{display:none;position:absolute;right:calc(100% + 10px);width:260px;z-index:90;background:#fff;border-radius:var(--r-lg,12px);box-shadow:var(--shadow-3);padding:12px 14px;box-sizing:border-box}
+  .rec-calc.open{display:block}
+  .rec-calc::after{content:"";position:absolute;top:14px;right:-8px;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:8px solid #fff}
+  .rec-calc-formula{font-size:11px;line-height:1.6;color:var(--c-text-2,#475569);margin-bottom:8px;word-break:break-all}
+  .rec-calc-formula b{color:var(--txt,#0f172a)}
+  .rec-calc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-size:11.5px;color:var(--c-text-2,#475569)}
+  .rec-calc-row input{width:96px;height:26px;border:0;border-radius:6px;background:#eef2f7;padding:0 8px;font-size:12px;font-weight:600;color:var(--txt,#0f172a);text-align:right;box-sizing:border-box}
+  .rec-calc-row input:focus{outline:2px solid rgba(37,99,235,.35);background:#fff}
+  .rec-calc-reset{margin-top:10px;border:0;background:none;padding:2px 0;font-size:11px;color:#94a3b8;cursor:pointer}
+  .rec-calc-reset:hover{color:var(--accent,#2563eb)}
   .sd-rec-tag{margin-left:4px;font-size:9.5px;font-weight:500;color:#94a3b8;background:#f1f5f9;border-radius:4px;padding:1px 4px;vertical-align:1px}
   /* 物理/渲染 PPI 只读派生行：复用 .pxlist 读数形式，前组已有 12px 间距故不再叠加 margin-top */
   .pop-bubble .ppi-list{margin-top:0}
@@ -3844,11 +3859,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="sd-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.625">2.625x</option><option value="2.75">2.75x</option><option value="3">3x</option><option value="3.125">3.125x</option><option value="3.5">3.5x</option><option value="3.75">3.75x</option></select></div>
       </div>
       <div class="sd-grp">
-        <div class="sd-lab">观看距离推荐 <span class="sd-rec-tag">按设备品类</span></div>
+        <div class="sd-lab rec-lab"><span>观看距离推荐</span><span class="sd-rec-tag">按品类×观看者</span><button type="button" class="rec-custom-btn" aria-expanded="false" title="查看计算方式并调整参数">自定义计算</button></div>
         <div class="sd-wh fa-field">
           <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="sd-rec-dist" title="左右拖动调节"><span data-see-icon="length" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="sd-rec-dist" value="500毫米" data-attached-unit="毫米" min="1" step="10" title="当前设备品类的推荐观看距离（毫米），切换设备时自动填入"></div>
         </div>
       </div>
+      <div class="rec-calc" hidden></div>
       <div class="pxlist ppi-list fa-field" aria-label="像素密度">
         <div class="pxrow pxrow-render-res" id="sd-render-row" title="逻辑分辨率 × 倍率 DPR（只读派生）"><span class="k">渲染分辨率</span><span class="v" id="sd-render-val">2880 × 1800</span></div>
         <div class="pxrow" title="物理分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k" id="sd-ppi-phys-k">物理 PPI</span><span class="v" id="sd-ppi-phys">227.0</span></div>
@@ -3918,11 +3934,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
                 <div class="addon select-only dpr-sel fa-field" data-size="small"><select id="im-dpr" class="addon-select" aria-label="倍率 DPR"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x</option><option value="2.625">2.625x</option><option value="2.75">2.75x</option><option value="3">3x</option><option value="3.125">3.125x</option><option value="3.5">3.5x</option><option value="3.75">3.75x</option></select></div>
               </div>
               <div class="sd-grp">
-                <div class="sd-lab">观看距离推荐 <span class="sd-rec-tag">按设备品类</span></div>
+                <div class="sd-lab rec-lab"><span>观看距离推荐</span><span class="sd-rec-tag">按品类×观看者</span><button type="button" class="rec-custom-btn" aria-expanded="false" title="查看计算方式并调整参数">自定义计算</button></div>
                 <div class="sd-wh fa-field">
                   <div class="addon" data-size="small"><span class="pre sd-drag" data-sd="im-rec-dist" title="左右拖动调节"><span data-see-icon="length" data-icon-size="16" data-icon-weight="400" aria-hidden="true"></span></span><input class="adv-input" type="text" inputmode="decimal" id="im-rec-dist" value="500毫米" data-attached-unit="毫米" min="1" step="10" title="该设备品类的推荐观看距离（毫米），切换设备时自动填入"></div>
                 </div>
               </div>
+              <div class="rec-calc" hidden></div>
               <div class="pxlist ppi-list fa-field" aria-label="像素密度">
                 <div class="pxrow pxrow-render-res" id="im-render-row" title="逻辑分辨率 × 倍率 DPR（只读派生）"><span class="k">渲染分辨率</span><span class="v" id="im-render-val">2880 × 1800</span></div>
                 <div class="pxrow" title="物理分辨率对角像素数 ÷ 屏幕对角线（英寸）"><span class="k" id="im-ppi-phys-k">物理 PPI</span><span class="v" id="im-ppi-phys">227.0</span></div>
@@ -8394,31 +8411,191 @@ function applyImModel(key){
   // 切换终端设备后必须重绘读数：终端设备渲染像素尺寸/物理尺寸都依赖这里更新的 im-* 字段
   if(typeof drawMonitor==='function')drawMonitor();
 }
-// 设备品类 → 推荐观看距离（毫米）。切换设备预设时用它覆盖对应距离输入框。
-// 手机/手表 300、平板 400、电脑 500、电视 2700、投影 3000、印刷=纸张对角线×1.15；虚拟画布（幻灯片/社媒）不覆盖。
-function recDistForPreset(key){
-  if(!key||key==='custom')return null;
+// 默认观看距离：观看者（年龄/身高）× 设备品类（2026-12-28 多方查证表）。
+// 手持（手机/手表/平板/社媒）按身高人体工程学：D=0.97×0.204×H×c(H)+20+P(age)，H 身高 mm，
+// c(H) 儿童臂长比例修正，P(age) 40 岁后老花后移（70 岁 +60 封顶）；成人 166.7cm → 手机 350。
+// 桌面/座位按推荐距离×人体工程学系数微调；印刷=对角线×1.15×手持人体工程学系数，不托底。
+const DIST_AGES=[6,12,15,30,70];
+const DIST_COEF={hand:[0.71,0.86,0.94,1.00,1.17],desk:[0.80,0.90,0.96,1.00,1.10],seat:[0.89,0.96,1.00,1.00,1.04]};
+const AVG_HEIGHT_CM=[[6,118.2],[12,152.3],[15,163.7],[18,166.7],[70,166.7]]; // 中国平均身高，18 岁后封顶
+function interpAge(age,pts){
+  const a=Math.min(70,Math.max(6,parseFloat(age)||30));
+  for(let i=1;i<pts.length;i++){if(a<=pts[i][0]){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];return y0+(y1-y0)*(a-x0)/(x1-x0);}}
+  return pts[pts.length-1][1];
+}
+window.SEE_avgHeightCm=age=>interpAge(age,AVG_HEIGHT_CM);
+function viewerAgeHeight(){
+  const age=parseFloat(($('viewer-age')||{}).value)||30;
+  let hCm=parseFloat(($('viewer-height')||{}).value);
+  if(!isFinite(hCm)||hCm<50||hCm>250)hCm=window.SEE_avgHeightCm(age);
+  return {age,hMm:hCm*10};
+}
+function presbyopiaMm(age){
+  const a=parseFloat(age)||30;
+  if(a<=40)return 0;
+  if(a<=55)return 2.67*(a-40);
+  if(a<=70)return 40+1.33*(a-55);
+  return 60;
+}
+const DIST_CUSTOM={}; // 自定义计算覆盖：{prefix:{presby,offset,base,coef}}
+function distCustom(prefix){return (prefix&&DIST_CUSTOM[prefix])||{};}
+function handDistMm(prefix){ // 手机基准：身高算法 + 老花后移
+  const {age,hMm}=viewerAgeHeight();
+  const c=(1-0.030*Math.exp(-(hMm-1100)/350))/0.9941;
+  const presby=distCustom(prefix).presby!=null?distCustom(prefix).presby:presbyopiaMm(age);
+  return 0.97*0.204*hMm*c+20+presby;
+}
+function ageCoef(kind){
+  const {age}=viewerAgeHeight();
+  return interpAge(age,DIST_AGES.map((a,i)=>[a,DIST_COEF[kind][i]]));
+}
+const DESKTOP_KEYS=['imac24m5','studiodisplay','desktop4k']; // 台式机从笔记本拆出 600
+function recDistForPreset(key,prefix){
+  if(!key)return null;
+  const {age}=viewerAgeHeight();
+  if(key==='custom'){ // 自定义按对角线猜品类
+    const inch=(typeof devDiagInches==='function')?devDiagInches('sd'):null;
+    const cu=distCustom(prefix);
+    if(!inch)return Math.round(handDistMm(prefix)+(cu.offset||0));
+    if(inch<=7)return Math.round(handDistMm(prefix)+(cu.offset||0));
+    if(inch<=13)return Math.round(handDistMm(prefix)+(cu.offset!=null?cu.offset:50));
+    if(inch<=18)return Math.round((cu.base!=null?cu.base:500)*ageCoef('desk'));
+    if(inch<=32)return Math.round((cu.base!=null?cu.base:600)*ageCoef('desk'));
+    if(inch<=85)return Math.round((cu.base!=null?cu.base:2700)*ageCoef('seat'));
+    return Math.round((cu.base!=null?cu.base:3000)*ageCoef('seat'));
+  }
   const m=(typeof findPreset==='function')?findPreset(key):null;
   if(!m)return null;
   let g='';
   if(typeof CANVASES!=='undefined')for(const grp of CANVASES){if(grp.items.some(x=>x.k===key)){g=grp.g||'';break;}}
-  if(g.indexOf('手机')>=0||g.indexOf('手表')>=0)return 300;
-  if(g.indexOf('平板')>=0)return 400;
-  if(g.indexOf('电视')>=0||g.indexOf('投影')>=0)return m.t==='projector'?3000:2700;
-  if(m.t==='phone')return 300;
-  if(m.t==='computer')return 500;
-  // 印刷媒介：舒适视距 ≈ 纸张对角线 × 1.15（KD.print 0.9–1.4 中值），毫米
-  if(m.m==='p'&&m.w&&m.h)return Math.round(Math.hypot(m.w,m.h)*10*1.15);
-  return null;
+  const cu=distCustom(prefix);
+  if(m.m==='p'&&m.w&&m.h)return Math.round(Math.hypot(m.w,m.h)*10*(cu.coef!=null?cu.coef:1.15)*ageCoef('hand')); // 印刷不托底
+  if(g.indexOf('手表')>=0)return Math.round(handDistMm(prefix)+(cu.offset!=null?cu.offset:-50));
+  if(g.indexOf('手机')>=0||m.t==='phone')return Math.round(handDistMm(prefix)+(cu.offset||0));
+  if(g.indexOf('平板')>=0)return Math.round(handDistMm(prefix)+(cu.offset!=null?cu.offset:50));
+  if(g.indexOf('社交')>=0)return Math.round(handDistMm(prefix)+(cu.offset||0));
+  if(g.indexOf('幻灯片')>=0)return Math.round((cu.base!=null?cu.base:3000)*ageCoef('seat'));
+  if(g.indexOf('电视')>=0||g.indexOf('投影')>=0)return Math.round((cu.base!=null?cu.base:(m.t==='projector'?3000:2700))*ageCoef('seat'));
+  if(m.t==='computer')return Math.round((cu.base!=null?cu.base:(DESKTOP_KEYS.includes(key)?600:500))*ageCoef('desk'));
+  return Math.round(handDistMm(prefix)+(cu.offset||0));
 }
+window.SEE_recDistForPreset=recDistForPreset;
+// 用户手动改过的距离不被观看者切换覆盖；程序写入不算手动
+const distManual={};
+let distWriting=false;
+window.SEE_distManual=distManual;
+['sd-dist','im-dist','in-distance'].forEach(id=>{
+  document.addEventListener('input',e=>{if(e.target&&e.target.id===id&&!distWriting)distManual[id]=true;},true);
+});
+function writeDistMm(distId,unitId,mm){
+  const d=$(distId),u=$(unitId);if(!d||!u)return;
+  const dec=u.value==='meters'?3:(u.value==='centimeters'?1:0);
+  distWriting=true;
+  d.value=(mm/1000/LEN[u.value]).toFixed(dec);
+  d.dispatchEvent(new Event('input',{bubbles:true}));
+  distWriting=false;
+}
+// 观看者变化：推荐框必更新；距离框仅未手动改过才跟随
+function refreshRecDists(){
+  [['sd-rec-dist','sd-dist','u-sd-dist','sd-model'],['im-rec-dist','im-dist','u-im-dist','im-model']].forEach(([recId,distId,unitId,modelId])=>{
+    const key=($(modelId)||{}).value;const mm=recDistForPreset(key,recId.replace(/-rec-dist$/,''));
+    if(mm==null)return;
+    const rec=$(recId);if(rec)rec.value=mm+'毫米';
+    if(!distManual[distId])writeDistMm(distId,unitId,mm);
+  });
+  document.querySelectorAll('[id$="-rec-dist"]').forEach(rec=>{
+    if(rec.id==='sd-rec-dist'||rec.id==='im-rec-dist')return;
+    const prefix=rec.id.replace(/-rec-dist$/,'');
+    const key=($(prefix+'-model')||{}).value;const mm=key?recDistForPreset(key,prefix):null;
+    if(mm!=null)rec.value=mm+'毫米';
+  });
+}
+window.SEE_refreshRecDists=refreshRecDists;
+window.SEE_ageCoefHand=()=>ageCoef('hand');
+// 自定义计算：公式 + 可调参数，调参实时回填推荐距离框（及未手动改过的距离框）
+function recDistKind(key){
+  const m=(typeof findPreset==='function')?findPreset(key):null;
+  let g='';if(typeof CANVASES!=='undefined')for(const grp of CANVASES){if(grp.items.some(x=>x.k===key)){g=grp.g||'';break;}}
+  if(m&&m.m==='p'&&m.w&&m.h)return {kind:'print',m,g,diag:Math.hypot(m.w,m.h)*10};
+  if(g.indexOf('手表')>=0)return {kind:'hand',m,g,offset:-50,label:'手表'};
+  if(g.indexOf('平板')>=0)return {kind:'hand',m,g,offset:50,label:'平板'};
+  if(g.indexOf('幻灯片')>=0)return {kind:'seat',m,g,base:3000,label:'幻灯片'};
+  if(g.indexOf('电视')>=0||g.indexOf('投影')>=0)return {kind:'seat',m,g,base:(m&&m.t==='projector'?3000:2700),label:(m&&m.t==='projector'?'投影':'电视')};
+  if(m&&m.t==='computer')return {kind:'desk',m,g,base:(DESKTOP_KEYS.includes(key)?600:500),label:(DESKTOP_KEYS.includes(key)?'台式机':'笔记本')};
+  return {kind:'hand',m,g,offset:0,label:'手机'};
+}
+function renderRecCalc(panel,prefix){
+  const key=($(prefix+'-model')||{}).value;
+  const info=recDistKind(key),cu=distCustom(prefix),{age,hMm}=viewerAgeHeight();
+  const mm=recDistForPreset(key,prefix);
+  let formula='',rows='';
+  const row=(label,param,val,unit,step)=>'<label class="rec-calc-row"><span>'+label+'</span><span><input type="number" data-rec-param="'+param+'" value="'+val+'" step="'+step+'"> '+unit+'</span></label>';
+  if(info.kind==='hand'){
+    const presby=cu.presby!=null?cu.presby:Math.round(presbyopiaMm(age));
+    const offset=cu.offset!=null?cu.offset:info.offset;
+    formula=info.label+'：<b>0.97 × 0.204 × 身高 × 臂长修正 + 20 + 老花后移 '+(offset?((offset>0?'+ ':'− ')+Math.abs(offset)):'')+' = '+mm+' 毫米</b>';
+    rows=row('身高','height',(hMm/10).toFixed(1),'cm','0.1')+row('年龄','age',age,'岁','1')+row('老花后移','presby',presby,'毫米','5')+row('品类偏移','offset',offset,'毫米','10');
+  }else if(info.kind==='print'){
+    const coef=cu.coef!=null?cu.coef:1.15;
+    formula='印刷：<b>对角线 '+Math.round(info.diag)+' × '+coef+' × 人体工程学系数 '+ageCoef('hand').toFixed(2)+' = '+mm+' 毫米</b>（不托底）';
+    rows=row('年龄','age',age,'岁','1')+row('对角线系数','coef',coef,'','0.01');
+  }else{
+    const base=cu.base!=null?cu.base:info.base;
+    const coef=ageCoef(info.kind);
+    formula=info.label+'：<b>品类基准 '+base+' × 人体工程学系数 '+coef.toFixed(2)+' = '+mm+' 毫米</b>';
+    rows=row('品类基准','base',base,'毫米','50')+row('年龄','age',age,'岁','1');
+  }
+  panel.innerHTML='<div class="rec-calc-formula">'+formula+'</div>'+rows+'<button type="button" class="rec-calc-reset">恢复默认</button>';
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest&&e.target.closest('.rec-custom-btn');
+  if(btn){
+    e.stopPropagation();
+    const grp=btn.closest('.sd-grp');const rec=grp&&grp.querySelector('[id$="-rec-dist"]');
+    const prefix=rec?rec.id.replace(/-rec-dist$/,''):'sd';
+    // 面板在推荐组之后（ppi 读数之前）
+    let panel=grp&&grp.parentElement.querySelector(':scope > .rec-calc');
+    if(!panel&&grp){panel=document.createElement('div');panel.className='rec-calc';grp.after(panel);}
+    const open=panel.classList.toggle('open');panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+    if(open){
+      renderRecCalc(panel,prefix);
+      // 小气泡框在设备气泡左侧，顶部对齐「自定义计算」按钮行
+      const bubble=btn.closest('.pop-bubble');
+      if(bubble)panel.style.top=Math.max(0,btn.getBoundingClientRect().top-bubble.getBoundingClientRect().top-8)+'px';
+    }
+    return;
+  }
+  const reset=e.target.closest&&e.target.closest('.rec-calc-reset');
+  if(reset){
+    const panel=reset.closest('.rec-calc');
+    const bubble=panel.closest('.pop-bubble');const rec=bubble&&bubble.querySelector('[id$="-rec-dist"]');
+    const prefix=rec?rec.id.replace(/-rec-dist$/,''):'sd';
+    delete DIST_CUSTOM[prefix];refreshRecDists();renderRecCalc(panel,prefix);
+  }
+},true);
+document.addEventListener('input',e=>{
+  const inp=e.target.closest&&e.target.closest('[data-rec-param]');if(!inp)return;
+  const panel=inp.closest('.rec-calc');const bubble=panel.closest('.pop-bubble');
+  const rec=bubble&&bubble.querySelector('[id$="-rec-dist"]');
+  const prefix=rec?rec.id.replace(/-rec-dist$/,''):'sd';
+  const param=inp.dataset.recParam,val=parseFloat(inp.value);
+  if(!isFinite(val))return;
+  if(param==='height'){const vh=$('viewer-height');if(vh){vh.value=val;vh.dispatchEvent(new Event('input',{bubbles:true}));vh.dispatchEvent(new Event('change',{bubbles:true}));}}
+  else if(param==='age'){const va=$('viewer-age');if(va){va.value=String(Math.round(Math.min(100,Math.max(3,val))));va.dispatchEvent(new Event('change',{bubbles:true}));}}
+  else{DIST_CUSTOM[prefix]=DIST_CUSTOM[prefix]||{};DIST_CUSTOM[prefix][param]=val;refreshRecDists();}
+  // 只更新公式行，不重建输入框（免打断输入）
+  const key=($(prefix+'-model')||{}).value;const mm=recDistForPreset(key,prefix);
+  const f=panel.querySelector('.rec-calc-formula');
+  if(f){const tmp=document.createElement('div');renderRecCalc(tmp,prefix);f.innerHTML=tmp.querySelector('.rec-calc-formula').innerHTML;}
+},true);
+
 // 切设备：把推荐值（毫米）按当前单位换算写入距离输入框，并同步气泡里的推荐框
 function applyRecDist(recId,distId,unitId,key){
-  const mm=recDistForPreset(key);
+  const mm=recDistForPreset(key,recId.replace(/-rec-dist$/,''));
   if(mm==null)return;
   const rec=$(recId);if(rec)rec.value=mm+'毫米';
-  const d=$(distId),u=$(unitId);
-  if(d&&u){const dec=u.value==='meters'?3:(u.value==='centimeters'?1:0);
-    d.value=(mm/1000/LEN[u.value]).toFixed(dec);d.dispatchEvent(new Event('input',{bubbles:true}));}
+  delete distManual[distId]; // 换设备即重置（既有逻辑）
+  writeDistMm(distId,unitId,mm);
 }
 const imModel=$('im-model');
 if(imModel)imModel.addEventListener('change',e=>{applyImModel(e.target.value);applyRecDist('im-rec-dist','im-dist','u-im-dist',e.target.value);});
@@ -9328,7 +9505,7 @@ let curMode='e';   // 当前媒介模式：e 电子 / p 印刷，由所选画布
 const isElectronic=()=>curMode==='e';
 
 /* ---- 默认观看距离推算 ----
-   经验模型：舒适视距 ≈ 媒介对角线 × 品类系数区间 × 视力系数 × 年龄系数
+   经验模型：舒适视距 ≈ 媒介对角线 × 品类系数区间 × 视力系数 × 人体工程学系数
    品类系数(对角线倍数)经校准，使 6.1″手机≈10–13″、13.3″笔记本≈13–18″ */
 const KD={
   phone:[1.6,2.2],
@@ -9353,24 +9530,20 @@ function guessKind(inch){
   if(inch<=85)return 'tv';
   return 'projector';
 }
-// 返回 cm 为单位的推荐区间 {lo,hi,rec,diagIn,kLo,kHi,vCoef,aCoef,kind}
+// 返回 cm 为单位的推荐区间：品类×观看者推荐值为中值，区间 ±15%
 function viewDistData(){
-  let diagIn,kind;
+  let mm,kind;
   if(isElectronic()){
-    diagIn=screenDiagInches();if(!diagIn)return null;
-    const pr=findPreset($('pc-model').value);
-    kind=(pr&&pr.t)||guessKind(diagIn);
+    const key=($('pc-model')||{}).value;
+    mm=recDistForPreset(key==='custom'?'custom':key);
+    const pr=findPreset(key);kind=(pr&&pr.t)||'computer';
   }else{
     const w=pcNum('pr-w'),h=pcNum('pr-h');if(!(w&&h))return null;
-    diagIn=Math.hypot(w,h)/2.54;    // cm → 英寸
-    kind='print';
+    mm=Math.hypot(w,h)*10*1.15*ageCoef('hand');kind='print';
   }
-  const [kLo,kHi]=KD[kind]||KD.computer;
-  const vCoef=VISION_COEF(parseFloat($('viewer-vision').value)||1);
-  const aCoef=AGE_COEF($('viewer-age').value);
-  const factor=k=>diagIn*k*vCoef*aCoef*2.54;   // 英寸→厘米
-  const lo=factor(kLo),hi=factor(kHi);
-  return {lo,hi,rec:(lo+hi)/2,diagIn,kLo,kHi,vCoef,aCoef,kind};
+  if(!mm)return null;
+  const rec=mm/10;
+  return {lo:rec*0.85,hi:rec*1.15,rec,diagIn:screenDiagInches()||0,kLo:0,kHi:0,vCoef:1,aCoef:ageCoef('hand'),kind};
 }
 function renderViewDist(d){
   // 第3页底部「观看距离参数」面板已移除；仍保留本函数供写回逻辑调用，无面板时直接返回
@@ -9395,9 +9568,9 @@ function renderViewDist(d){
 function refreshViewDist(writeBack){
   const d=viewDistData();
   renderViewDist(d);
-  if(writeBack&&d){
+  if(writeBack&&d&&!distManual['in-distance']){
     $('u-distance').value='centimeters';           // 统一用 cm 写回，读数直观
-    $('in-distance').value=fmt(d.rec);
+    distWriting=true;$('in-distance').value=fmt(d.rec);distWriting=false;
     recalc('distance');
   }
 }
@@ -9566,7 +9739,8 @@ $('pc-model').addEventListener('change',e=>loadModel(e.target.value));
   $(id).addEventListener('input',()=>{$('pc-model').value='custom';calcPrint();refreshViewDist(true);});
 });
 // 观看者参数变化 → 重算推荐距离并写回
-['viewer-vision','viewer-age'].forEach(id=>$(id).addEventListener('change',()=>refreshViewDist(true)));
+['viewer-vision','viewer-age'].forEach(id=>$(id).addEventListener('change',()=>{refreshRecDists();refreshViewDist(true);}));
+$('viewer-height').addEventListener('change',()=>{refreshRecDists();refreshViewDist(true);});
 $('u-distance').value='millimeters';$('u-size').value='millimeters';$('u-angle').value='arcminutes';
 $('in-distance').value=500;$('in-size').value=40;
 // 年龄下拉：具体岁数 3–100，默认 30 岁（成人基准）
@@ -10023,7 +10197,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(g.presetKey==null)return Math.max(1,distInputCm($('tm-dist'))||30);
     if(g.distManual!=null&&g.distManual>0)return g.distManual;
     if(g.presetKey==='current')return getDevDist();
-    if(g.presetKey==='manual-print'&&g.screen)return Math.hypot(g.screen.wmm||0,g.screen.hmm||0)*1.15/10||50;
+    if(g.presetKey==='manual-print'&&g.screen)return Math.hypot(g.screen.wmm||0,g.screen.hmm||0)*1.15*(window.SEE_ageCoefHand?window.SEE_ageCoefHand():1)/10||50;
     const mm=recDistForPreset(g.presetKey);
     return mm!=null?mm/10:50;
   }
@@ -10737,6 +10911,9 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const src=document.querySelector('#bubble-app-medium .panel');
     const node=src.cloneNode(true);
     const ppi=node.querySelector('.ppi-list');if(ppi)ppi.remove();
+    // 自定义计算面板默认不显示：克隆不继承终端面板的展开状态，点「自定义计算」才弹出
+    node.querySelectorAll('.rec-calc').forEach(p=>{p.classList.remove('open');p.hidden=true;p.innerHTML='';});
+    node.querySelectorAll('.rec-custom-btn').forEach(b=>b.setAttribute('aria-expanded','false'));
     node.querySelectorAll('[id]').forEach(el=>{
       el.id=el.id.replace(/^u-im-/,'u-'+prefix+'-').replace(/^im-/,prefix+'-');
     });
@@ -13683,6 +13860,7 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
   <div class="vw-edit-row">
     <div class="vw-field"><span>性别</span><select id="ve-sex"><option value="male">男</option><option value="female">女</option></select></div>
     <div class="vw-field"><span>年龄</span><select id="ve-age"></select></div>
+    <div class="vw-field"><span>身高（cm）</span><input type="number" id="ve-height" min="50" max="250" step="0.1"></div>
   </div>
   <div class="vw-field"><span>学历（年级）</span><select id="ve-edu"></select></div>
   <div class="vw-field"><span>视力（小数记录）</span><select id="ve-vision">
@@ -13770,16 +13948,16 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
 
   let seq=1;
   const newViewer=(over)=>{const n=seq++;return Object.assign({
-    id:'vw'+n, name:'观看者'+n, sex:'male', age:30,
+    id:'vw'+n, name:'观看者'+n, sex:'male', age:30, heightCm:166.7,
     edu:'uni', vision:1.0, k:3.4, env:defaultEnv()
   },over||{});};
   // 默认观看者五档（年龄/学历走 typicalEdu 映射；成人=原默认基线不变，默认选中）
   const VIEWERS=[
-    newViewer({name:'小学一年级',age:6,edu:'g1',vision:1.0}),
-    newViewer({name:'初一',age:12,edu:'j1',vision:1.0}),
-    newViewer({name:'高一',age:15,edu:'hs',vision:1.0}),
+    newViewer({name:'小学一年级',age:6,heightCm:118.2,edu:'g1',vision:1.0}),
+    newViewer({name:'初一',age:12,heightCm:152.3,edu:'j1',vision:1.0}),
+    newViewer({name:'高一',age:15,heightCm:163.7,edu:'hs',vision:1.0}),
     newViewer({name:'成人',age:30,edu:'uni',vision:1.0}),
-    newViewer({name:'老年人',age:70,edu:'hs',vision:0.8})
+    newViewer({name:'老年人',age:70,heightCm:166.7,edu:'hs',vision:0.8})
   ];
   let activeId=VIEWERS[3].id;   // 默认选中成人
   const active=()=>VIEWERS.find(v=>v.id===activeId)||VIEWERS[0];
@@ -13798,7 +13976,10 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
       const val=hit?hit.value:String(v.vision);
       if(vv.value!==val){vv.value=val;vv.dispatchEvent(new Event('change',{bubbles:true}));}
     }
-    // 身高不随观看者变化（已取消该字段），保留默认
+    // 身高随观看者：年龄给默认平均身高，用户改身高后以其值为准（须在性别之后写，免被平均身高覆盖）
+    const vh=$('viewer-height');
+    if(vh){const hv=(+v.heightCm>0?+v.heightCm:(window.SEE_avgHeightCm?window.SEE_avgHeightCm(v.age):166.7)).toFixed(1);
+      if(vh.value!==hv){vh.value=hv;vh.dispatchEvent(new Event('input',{bubbles:true}));vh.dispatchEvent(new Event('change',{bubbles:true}));}}
   }
   // 应用当前观看者到全站（第6页 + 镜像 + 列表回显）
   function applyActive(){
@@ -13838,6 +14019,7 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
     $('ve-sex').value=v.sex;
     buildAge(v.age);
     $('ve-age').value=String(v.age);
+    if($('ve-height'))$('ve-height').value=(+v.heightCm>0?+v.heightCm:(window.SEE_avgHeightCm?window.SEE_avgHeightCm(v.age):166.7)).toFixed(1);
     // 视力用数值匹配 option（"1" 与 "1.0" 对齐）
     const vs=$('ve-vision');
     if(vs){const hit=[].slice.call(vs.options).find(o=>Math.abs(parseFloat(o.value)-(+v.vision))<1e-6);vs.value=hit?hit.value:String(v.vision);}
@@ -13878,7 +14060,7 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
     const env=defaultEnv();ENV_KEYS.forEach(k=>{const el=$('ve-'+k);if(el)env[k]=parseFloat(el.value)||1;});
     return {
       name:($('ve-name').value||'').trim()||'观看者',
-      sex:$('ve-sex').value, age:age, edu:$('ve-edu').value,
+      sex:$('ve-sex').value, age:age, heightCm:parseFloat(($('ve-height')||{}).value)||(window.SEE_avgHeightCm?window.SEE_avgHeightCm(age):166.7), edu:$('ve-edu').value,
       vision:parseFloat($('ve-vision').value)||1,
       k:Math.min(8,Math.max(1,parseFloat(($('ve-k')&&$('ve-k').value))||3.4)),
       env:env
@@ -13924,7 +14106,10 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
       positionPop();
     });
     if($('ve-age'))$('ve-age').addEventListener('change',e=>{
-      buildEdu(parseInt(e.target.value,10)||30,null);updateEditInfo();
+      const a=parseInt(e.target.value,10)||30;
+      buildEdu(a,null);
+      if($('ve-height')&&window.SEE_avgHeightCm)$('ve-height').value=window.SEE_avgHeightCm(a).toFixed(1); // 年龄给默认平均身高，可再手改
+      updateEditInfo();
     });
     ['ve-edu','ve-vision','ve-sex','ve-name','ve-k'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',updateEditInfo);if(el)el.addEventListener('change',updateEditInfo);});
     ENV_KEYS.forEach(k=>{const el=$('ve-'+k);if(el)el.addEventListener('change',updateEditInfo);});
