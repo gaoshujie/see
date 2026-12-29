@@ -447,7 +447,7 @@
      只读值不在此，移读数区顶部一行；开关关时读数行隐藏 */
   .render-lab{display:flex;align-items:center;gap:8px}
   /* 分割线在渲染分辨率行下方（用户 2026-12-28 纠正：隔开渲染分辨率与物理 PPI，不在渲染行上方）：
-     开关开时读数区容器顶线去掉，线改到渲染行下边；关时无渲染行，容器顶线照旧且不重复 */
+     读数区容器无顶线；开关开时线在渲染行下边，关时无渲染行、物理 PPI 上方也无线（用户 2026-12-29） */
   .pxlist.has-render-res{border-top:0}
   .pxlist .pxrow.pxrow-render-res,.pxlist.ppi-list .pxrow.pxrow-render-res{border-top:0;margin-top:0;padding-top:2px;padding-bottom:6px;border-bottom:1px solid var(--line)}
   .pxlist.has-render-res .pxrow-render-res + .pxrow{border-top:0;padding-top:7px}
@@ -874,7 +874,7 @@
   .sc-scale-head small{font-size:12px;font-weight:500;color:var(--muted)}
   /* 表头格子文字定位到分组框之上 */
   /* 设备组：表头第一行是横排组名（跨本组所有列），第二行才是列名；不再用 16px 竖排小字标签列 */
-  .sc-head-cols{display:grid;gap:4px;align-items:center}
+  .sc-head-cols{display:grid;gap:4px;align-items:center;color:var(--see-ink-strong)} /* 表头文字标题级（2026-12-29 用户定版） */
   .sc-head-groups{display:grid;gap:4px;align-items:center;margin-bottom:5px}
   .sc-head-groups .hg-name{display:flex;align-items:center;flex-wrap:wrap;column-gap:6px;row-gap:1px;min-width:0;padding:6px 8px;border-radius:7px;
     font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden}
@@ -884,13 +884,13 @@
      无圆点两行——第一行型号独占整行，第二行头一个位置线形小标签
      （当前/终端设备），其后分辨率|尺寸（分隔线代逗号，标签间隙 6） */
   .sc-head-groups .hg-model{grid-area:model;flex:0 1 auto;font-size:12px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .sc-head-groups .hg-tag{grid-area:tag;flex:none;margin-right:6px;padding:0 5px;border:1px solid currentColor;border-radius:4px;background:transparent;font-size:12px;font-weight:600;line-height:16px}
+  .sc-head-groups .hg-tag{grid-area:tag;flex:none;margin-left:6px;padding:0 2px;border:0;border-radius:3px;color:#fff;font-size:10px;font-weight:600;line-height:14px} /* 实心底白字（底色随组色内联），紧跟型号后（2026-12-29 用户定版） */
   /* 组头可点击编辑（库 .tbl-group-pick v4.15.99 同步）：两行整块按钮热区
      （型号行+标签/分辨率行），默认无下拉箭头且不预留图标位（右
      padding 与左同为 5，型号整宽）；悬停/聚焦/展开右 padding 扩到
      27 给编辑图标让位（16×16，right:5，图标距块右缘 8），点击弹框
      编辑/选择设备；悬停两行灰底 */
-  .sc-head-groups .hg-pick{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"model model" "tag meta";justify-content:start;align-items:center;column-gap:0;row-gap:1px;flex:1 1 100%;min-width:0;margin:-2px -5px;padding:2px 5px;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .12s,padding-right .12s}
+  .sc-head-groups .hg-pick{position:relative;display:grid;grid-template-columns:minmax(0,auto) auto;grid-template-areas:"model tag" "meta meta";justify-content:start;align-items:center;column-gap:0;row-gap:1px;flex:1 1 100%;min-width:0;margin:-2px -5px;padding:2px 5px;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .12s,padding-right .12s}
   .sc-head-groups .hg-pick:hover{padding-right:27px;background:var(--hg-pick-hover,#eef1f6)}
   .sc-head-groups .hg-pick[aria-expanded="true"]{padding-right:27px;background:var(--hg-pick-hover,#eef1f6)}
   .sc-head-groups .hg-pick:focus-visible{padding-right:27px;outline:2px solid currentColor;outline-offset:1px}
@@ -962,15 +962,14 @@
     background:linear-gradient(#eef1f6,#eef1f6) center/calc(100% - 6px) calc(100% - 6px) no-repeat,#fff}
   .sc-head-groups .hg-dist .addon.label-drag:has(>.adv-input:focus) .unit-box{
     box-shadow:inset 0 1.5px 0 #1257f5,inset 0 -1.5px 0 #1257f5,inset -1.5px 0 0 #1257f5}
-  .sc-scale-head .hg-dev{color:#334155}
+  .sc-scale-head .hg-dev{color:var(--see-ink-strong)}
   .sc-scale-head .hg-dev small{color:#64748b}  /* 实时预览：自定义下拉（文字 + 三角），整块可点，左对齐 */
   .sc-scale-head .hg-prev{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding-left:2em} /* 预览列左内缩 2em（库 .tbl-col-inset 同步），与示例同起始 */
   .sc-scale-head .prev-dev-sel{flex:none}
   .prev-dev-name{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
   .prev-dev-sel .prev-menu{left:0;right:auto;min-width:220px}
   .prev-dev-opt{gap:8px}
-  .prev-dev-opt .pd-dot{width:8px;height:8px;border-radius:50%;flex:none}
-  .prev-dev-opt .pd-meta{margin-left:auto;color:#94a3b8;font-size:11px;font-weight:400}
+  .prev-dev-opt .pd-tag{flex:none;padding:0 2px;border:0;border-radius:3px;color:#fff;font-size:10px;font-weight:600;line-height:14px} /* 角色标签同设备卡片 .hg-tag：设备名在前，当前/终端实心白字标签跟随在后 */
   /* 预览控制（库 .preview-controls 同步 v4.15.96：示例文字确定后生效、推荐旁侧下拉填回、em框开关入弹框）：列头「预览：设备名」下拉选预览设备，列末尾统一「预览设置」一钮（字体/字重/示例文字/em框同一弹框），蓝色文字按钮（库 .btn.text，v4.15.101：无框无底、蓝字、悬停浅蓝底框）在列最右侧 */
   .preview-controls{display:inline-flex;align-items:center;gap:8px;min-width:0;margin-left:auto}
   .preview-controls .btn{font-size:12px}
@@ -992,7 +991,7 @@
   /* 表头下拉入口统一形式（比例 / 当前设备距离 / 终端设备距离 / 预览，同一套）：
      默认纯文字+灰色下拉箭头；悬停/展开/键盘聚焦显示灰底圆角 pill、箭头变蓝；展开时箭头翻转。
      距离曾单独用白底悬停（旧分组框时代），双行表头后底色已是白色，白底等于没有悬停效果——删特例，四处一致。 */
-  .sc-th-btn,.prev-sel-btn{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:6px;padding:3px 7px;margin:-3px -7px;background:transparent;color:var(--txt);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .12s}
+  .sc-th-btn,.prev-sel-btn{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:6px;padding:3px 7px;margin:-3px -7px;background:transparent;color:var(--see-ink-strong);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .12s}
   .sc-th-btn:hover,.prev-sel-btn:hover,.sc-th-btn[aria-expanded=true],.prev-sel-btn[aria-expanded=true]{background:#eef1f6}
   .sc-th-btn:focus-visible,.prev-sel-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px;background:#eef1f6}
   .sc-th-btn:hover .tri-box .ic,.prev-sel-btn:hover .tri-box .ic,.sc-th-btn:focus-visible .tri-box .ic,.prev-sel-btn:focus-visible .tri-box .ic{color:var(--accent)}
@@ -1012,16 +1011,16 @@
   .sc-row:nth-child(even){--rowbg:#f8fafc}
   /* 字阶块（2026-12-29 改版）：ms 10px 不加粗 / 视角 16px 加粗 / 比例 12px 在视角下 */
   .sc-row .sc-lead{display:flex;flex-direction:column;justify-content:center;line-height:1.35;font-variant-numeric:tabular-nums}
-  .sc-row .sc-lead .lv{font-size:10px;font-weight:400;color:var(--txt)}
+  .sc-row .sc-lead .lv{font-size:10px;font-weight:400;color:var(--see-ink)}
   .sc-row.base .sc-lead .lv{color:#dc2626} /* 基准行 ms(0) 红色 */
-  .sc-row .sc-lead .ang{font-size:16px;font-weight:700;color:var(--txt)}
-  .sc-row .sc-lead .mul{font-size:12px;color:var(--muted)}
-  /* 设备字号三行：标签 12px 50% 黑，数字 12px 90% 黑，逻辑字号加粗 */
+  .sc-row .sc-lead .ang{font-size:16px;font-weight:700;color:var(--see-ink)}
+  .sc-row .sc-lead .mul{font-size:12px;color:var(--see-muted)}
+  /* 设备字号三行：标签 12px 库次要色 --see-muted，数字 12px 正文级 --see-ink，逻辑字号加粗 */
   .sc-row .dev-font{display:flex;flex-direction:column;justify-content:center;line-height:1.5;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .sc-row .dev-font .df-lab{color:rgba(0,0,0,.5)}
-  .sc-row .dev-font .df-val{color:rgba(0,0,0,.9)}
+  .sc-row .dev-font .df-lab{color:var(--see-muted)}
+  .sc-row .dev-font .df-val{color:var(--see-ink)}
   .sc-row .dev-font .df-logic .df-val{font-weight:700}
-  .sc-row .density{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .sc-row .density{font-size:12px;color:var(--see-ink);font-variant-numeric:tabular-nums}
   /* 预览真尺寸：字号不缩小、不封顶；列宽固定，超出部分只在预览格内部滚动，
      整表不被撑宽、数据列始终可见。最大行高=当前设备分辨率高的 2/3（÷3→÷2→2/3，用户 2026-12-25）：
      行上下内边距共 8px，故预览块（徽标+视窗）封顶
@@ -1161,26 +1160,34 @@
     margin:-4px;padding:4px}
   #sc-scale .sc-row .sc-lead{margin-left:-12px;padding-left:12px;align-items:flex-start} /* 左边缘与表头「字阶」同一竖线，不继承固定列居中 */  .sc-scale-head .h-set{--fix-bg:#fff;align-self:stretch;display:flex;align-items:center;justify-content:flex-end}
   /* 信息密度列整体右对齐（表头+数值）：不走指标列光学居中起始，右缘齐列右缘 */
-  .sc-head-cols .h-density{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:2px;color:#334155;white-space:nowrap;text-align:right}
+  .sc-head-cols .h-density{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:2px;color:var(--see-ink-strong);white-space:nowrap;text-align:right}
   #sc-scale .sc-row .density{align-self:center;text-align:right}
   .sc-head-cols .h-density .tb,#sc-scale .sc-row .density .tb{left:auto;right:0;transform:none;width:196px}
-  /* 信息密度下拉：箭头紧贴列名，弹框复用库 .pop + .addon（同字号尺寸预览页
-     行高/字间距两列形式，标签在上、图标拖动、% 贴数字）；弹框靠右免出表缘 */
-  .dens-btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;
-    padding:3px 2px;margin:-3px 0;background:transparent;color:var(--txt);cursor:pointer;flex:none;transition:background .12s}
+  /* 信息密度下拉：整个「信息密度⌄」为一个按钮（文字+箭头+内距全可点，
+     同 .sc-th-btn 表头按钮形式，负外边距抵内距保视觉位置不变），
+     弹框复用库 .pop + .addon（同字号尺寸预览页行高/字间距两列形式，
+     标签在上、图标拖动、% 贴数字）；弹框靠右免出表缘 */
+  .dens-btn{display:inline-flex;align-items:center;gap:2px;border:0;border-radius:6px;
+    padding:3px 7px;margin:-3px -7px;background:transparent;color:var(--see-ink-strong);
+    font:inherit;font-size:12px;font-weight:700;cursor:pointer;flex:none;white-space:nowrap;transition:background .12s}
   .dens-btn:hover,.dens-btn[aria-expanded=true]{background:#eef1f6}
   .dens-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px;background:#eef1f6}
+  .dens-btn:hover .tri-box .ic,.dens-btn:focus-visible .tri-box .ic{color:var(--accent)}
   .dens-btn[aria-expanded=true] .tri-box .ic{color:var(--accent);transform:rotate(180deg)}
-  .h-density .density-pop{left:auto;right:0;width:264px;white-space:normal}
+  .dens-btn[aria-expanded=true] .tb{display:none} /* 弹框开着时不再叠悬停说明 */
+  .h-density .density-pop{left:auto;right:0;width:264px;white-space:normal;text-align:left} /* 弹框内标签/说明左对齐，不继承信息密度列右对齐（用户 2026-12-29） */
   .density-pop-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .density-pop .preview-pop-row+.preview-pop-row{margin-top:0}
   .density-pop-note{margin-top:10px;font-size:11px;line-height:1.5;color:var(--muted)}
-  /* 齿轮与表头下拉同形式：默认无框，悬停/展开灰底圆角+蓝图标 */
-  .sc-set-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;flex:none;transition:background .12s,color .12s}
-  .sc-set-btn:hover,.sc-set-btn[aria-expanded=true]{background:#eef1f6;color:var(--accent)}
-  .sc-set-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px;background:#eef1f6;color:var(--accent)}
-  .sc-set-btn svg{width:20px;height:20px;display:block}  /* 设备设置面板 */
-  .sc-devset-pop{position:fixed;z-index:96;top:0;left:0;width:376px;max-width:calc(100vw - 24px);max-height:calc(100vh - 72px);overflow-y:auto;background:#fff;border:1px solid #e2e6ee;border-radius:8px;box-shadow:0 8px 24px rgba(17,24,39,.12);padding:12px 13px 13px}
+  /* 对比设备：库小号线框按钮（26px）带文字，用户 2026-12-29 定——
+     原纯齿轮图标看不懂用途，改正常按钮写明「对比设备」。
+     内间距按库带图标按钮规范（左右内距 --pad、图标文字距 6）以墨迹计：
+     settings 齿轮墨迹在 24 画布内左右各内缩 2.1（路径 x=2.1/21.9），
+     同全屏预览钮墨迹距边公式，左内距与图标文字距各扣内缩，
+     使墨迹距边=文字距边、墨迹→文字=6 */
+  .btn.sc-set-btn{flex:none;padding-left:calc(var(--pad) - var(--icon)*2.1/24);gap:calc(6px - var(--icon)*2.1/24)}
+  .btn.sc-set-btn[aria-expanded=true]{background:var(--see-disabled-bg);border-color:var(--see-disabled-line)}  /* 设备设置面板 */
+  .sc-devset-pop{position:fixed;z-index:96;top:0;left:0;width:420px;max-width:calc(100vw - 24px);max-height:calc(100vh - 72px);overflow-y:auto;background:#fff;border:1px solid #e2e6ee;border-radius:8px;box-shadow:0 8px 24px rgba(17,24,39,.12);padding:12px 13px 13px}
   .sc-devset-pop[hidden]{display:none}
   /* 表头设备选择弹框：锚定设备块下方；当前/终端借用右上角设备面板
      （预设+自定义参数全套，同一节点搬入搬回），自定义组在此生成表单 */
@@ -1192,23 +1199,40 @@
   .sc-devpick-pop .dev-pick{padding-bottom:13px;margin-bottom:13px;border-bottom:1px solid var(--line)}
   .sc-devpick-pop .dev-pick-lab{margin-bottom:6px}
   .sc-devpick-form{display:flex;flex-direction:column;gap:8px}
-  .sc-devset-h{font-size:12.5px;font-weight:700;color:var(--txt);margin-bottom:3px}
-  .sc-devset-sub{font-size:10px;color:var(--muted);line-height:1.5;margin-bottom:9px}
-  .sc-devset-list{display:flex;flex-direction:column;gap:2px;max-height:240px;overflow-y:auto}
-  .ds-row{display:flex;align-items:center;gap:7px;padding:5px 4px;border-radius:7px}
-  .ds-row:hover{background:#f8fafc}
-  .ds-row input[type=checkbox]{accent-color:var(--accent);width:14px;height:14px;cursor:pointer;flex:none;margin:0}
-  .ds-dot{width:9px;height:9px;border-radius:50%;flex:none}
-  .ds-name{flex:1;min-width:0;display:flex}
-  .ds-name .addon{flex:1;min-width:0}
-  /* 设置面板密集行：改名/距离调用库 .addon 小号 */
-  .ds-badge{font-size:9px;color:var(--muted);border:1px solid var(--bd);border-radius:999px;padding:1px 5px;flex:none}
-  .ds-col{border:1px solid var(--bd);background:#fff;color:var(--muted);cursor:pointer;font-size:9.5px;line-height:1;padding:3px 5px;border-radius:5px;flex:none}
-  .ds-col:hover{border-color:var(--accent);color:var(--accent)}
-  .ds-del{border:0;background:transparent;color:#94a3b8;cursor:pointer;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:2px;border-radius:5px;flex:none}
-  .ds-del .ic{width:13px;height:13px;display:block}
-  .ds-del:hover{background:#fee2e2;color:#dc2626}
-  .ds-del:disabled{opacity:.28;cursor:not-allowed;background:transparent;color:#94a3b8}
+  .sc-devset-h{font-size:15px;font-weight:700;color:var(--see-ink-strong,#111827);margin-bottom:10px}
+  .sc-devset-list{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto}
+  /* 小卡片形式（2026-12-29 用户定）：每台一张卡，同字阶表设备卡片
+     （型号+实心标签 / 分辨率|尺寸 / 距离），卡前多选复选框；
+     无列标题/说明行/内置基准徽章，显示行入口已撤（cols 数据保留默认全开） */
+  /* 行=卡片列+操作列定宽网格：所有卡同宽右边缘齐平，编辑按钮成列，
+     当前设备删除位留空（占位同宽）保对齐（用户 2026-12-29） */
+  .ds-row{display:grid;grid-template-columns:minmax(0,1fr) 66px;align-items:center;gap:10px}
+  .ds-card{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.3}
+  .ds-card>input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;cursor:pointer;margin:0;flex:none} /* 卡内垂直居中，浅色底包裹 */
+  .ds-info{flex:1;min-width:0}
+  .ds-row.off .ds-card{opacity:.5}
+  .ds-name{display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}
+  .ds-model{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:700}
+  .ds-tag{flex:none;margin-left:6px;padding:0 2px;border-radius:3px;color:#fff;font-size:10px;font-weight:600;line-height:14px;white-space:nowrap} /* 同设备卡片 .hg-tag */
+  .ds-meta{display:flex;align-items:center;min-height:18px;min-width:0;font-size:12px;font-weight:500;opacity:.78;font-variant-numeric:tabular-nums;overflow:hidden;white-space:nowrap}
+  .ds-sep{flex:none;width:1px;height:.8em;margin:0 4px;background:currentColor;opacity:.5} /* 同 .hg-sep */
+  .ds-distwrap{margin-top:3px}
+  .ds-card .addon.label-drag{width:100%;background:transparent;overflow:visible}
+  .ds-card .addon.label-drag:hover,.ds-card .addon.label-drag:focus-within{box-shadow:none}
+  .ds-card .drag-label{margin-left:-1px;padding:0 5px 0 1px;font-size:12px;font-weight:400;color:#111827}
+  .ds-card .adv-input{background:#fff;border-radius:4px 0 0 4px;padding-left:8px;font-size:12px;font-weight:400;box-shadow:inset 0 1px 0 #d7dbe2,inset 0 -1px 0 #d7dbe2,inset 1px 0 0 #d7dbe2}
+  .ds-card .stepper{background:#fff;border-radius:0;opacity:1;box-shadow:inset 0 1px 0 #d7dbe2,inset 0 -1px 0 #d7dbe2}
+  .ds-card .stepper:last-child{border-radius:0 4px 4px 0;box-shadow:inset 0 1px 0 #d7dbe2,inset 0 -1px 0 #d7dbe2,inset -1px 0 0 #d7dbe2}
+  .ds-card .stepper button{opacity:0;transition:opacity .12s}
+  .ds-card .addon.label-drag:has(>.adv-input:hover) .stepper button,.ds-card .stepper:hover button,.ds-card .addon.label-drag:has(>.adv-input:focus) .stepper button,.ds-card .stepper:focus-within button{opacity:1}
+  .ds-card .unit-box{align-self:stretch;height:auto;margin:0;background:#fff;border-radius:0 4px 4px 0;font-size:12px;box-shadow:inset 0 1px 0 #d7dbe2,inset 0 -1px 0 #d7dbe2,inset -1px 0 0 #d7dbe2}
+  /* 编辑/删除：线框图标按钮左右排在卡外右侧 */
+  .ds-actions{display:flex;flex-direction:row;align-items:center;gap:6px}
+  .ds-act{width:30px;height:30px;flex:none;border:1px solid #d7dde8;background:#fff;border-radius:6px;color:var(--see-muted,#5b6b82);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .ds-act .ic{width:16px;height:16px;display:block}
+  .ds-act:hover{background:#eef1f6;color:var(--see-ink-strong,#111827)}
+  .ds-act.ds-del:hover{background:#fee2e2;border-color:#fecaca;color:#dc2626}
+  .ds-act-ph{width:30px;height:30px;flex:none} /* 当前设备删除位留空保对齐 */
   /* 列显隐浮层 */
   .sc-col-pop{position:fixed;z-index:99;top:0;left:0;width:150px;max-height:calc(100vh - 72px);overflow-y:auto;background:#fff;border:1px solid #e2e6ee;border-radius:8px;padding:9px 10px;box-shadow:0 8px 24px rgba(17,24,39,.12)}
   .sc-col-pop[hidden]{display:none}
@@ -1219,7 +1243,7 @@
   #da-restore{margin:2px 0 6px}
   #da-restore button{width:100%;height:28px;border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:6px;font-size:11px;cursor:pointer}
   #da-restore button:hover{background:#eff6ff}
-  .sc-devset-add{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .sc-devset-add{display:flex;gap:6px;margin-top:10px}
   .sc-devset-add select{flex:1;min-width:0;height:29px;border:1px solid var(--bd);border-radius:6px;font-size:11px;padding:0 5px;background:#fff;color:var(--txt)}
   .sc-devset-add button{height:29px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;padding:0 11px;font-size:11px;font-weight:600;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}
   .sc-devset-add button .ic{width:13px;height:13px;display:block;filter:brightness(0) invert(1)}
@@ -1289,7 +1313,7 @@
   .dim-extra .glab .lockpill{font-size:9px;color:var(--accent);background:#eef4ff;border-radius:4px;padding:1px 5px}
   .dim-extra .pcinp{gap:5px}
   /* ---- 像素尺寸列表（低调提示，行间横线） ---- */
-  .pxlist{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}  .pxlist .pxrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;font-size:10.5px}
+  .pxlist{margin-top:8px;padding-top:8px}  .pxlist .pxrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;font-size:10.5px}
   .pxlist .pxrow + .pxrow{border-top:1px dashed var(--line)}
   .pxlist .pxrow .k{color:var(--muted)}
   .pxlist .pxrow .v{font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums;white-space:nowrap}  /* ---- 身高滑动调节图标 ---- */
@@ -4506,7 +4530,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div id="sc-devpick-body"></div>
     </div>
 
-    <!-- 表格设备组设置面板：由表头齿轮入口弹出，多选要在表格中对比的设备 -->
+    <!-- 表格设备组设置面板：由表头「对比设备」按钮弹出，多选要在表格中对比的设备 -->
     <div class="sc-devset-pop see-ui" id="sc-devset-pop" hidden>
       <div class="sc-devset-h">表格设备组</div>
       <div class="sc-devset-list" id="sc-devset-list"></div>
@@ -8417,7 +8441,7 @@ function applyImModel(key){
   $('im-dev-rw').value=fmt(phys[0]);$('im-dev-rh').value=fmt(phys[1]);
   $('im-dev-lw').value=fmtRes(lw);$('im-dev-lh').value=fmtRes(lh);
   // 对角线需保留 1 位小数（如 MacBook Pro 2017=13.3″），且全精度值存 dataset 供计算用
-  $('im-dev-inch').value=imF1(inch*LEN.inches/LEN[($('u-im-inch')||{}).value||'inches']);
+  $('im-dev-inch').value=fmtDiagVal(inch*LEN.inches/LEN[($('u-im-inch')||{}).value||'inches']);
   $('im-dev-inch').dataset.exact=String(inch);
   if($('im-dpr'))$('im-dpr').value=String(dpr);      // DPR 倍率随预设带入
   devSeedRender('im',key);   // 渲染层默认：仅 MacBook Pro 13.3″ (2017) 开
@@ -8774,6 +8798,7 @@ function devCfg(p){
 }
 function devNum(id){const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)&&v>0?v:null;}
 function devF1(v){return Math.round(v*10)/10;}
+function fmtDiagVal(v){return Math.round(v*100)/100;} // 对角线显示两位小数（真实值如6.86）
 function devDiagInches(p){
   const c=devCfg(p),el=$(c.diag);
   const exact=el&&parseFloat(el.dataset.exact);
@@ -8782,7 +8807,7 @@ function devDiagInches(p){
 }
 function devSetDiag(p,inchExact){
   const c=devCfg(p),el=$(c.diag);if(!el||!(inchExact>0))return;
-  el.value=devF1(inchExact*LEN.inches/LEN[($(c.uDiag)||{}).value||'inches']);
+  el.value=fmtDiagVal(inchExact*LEN.inches/LEN[($(c.uDiag)||{}).value||'inches']);
   el.dataset.exact=String(inchExact);
 }
 function devRemember(p){
@@ -8889,7 +8914,7 @@ function devRefreshRenderRes(p){
     grp.hidden=false;   // 开关行常驻逻辑分辨率下方；只读值在读数区顶部一行，关时隐藏该行
     const row=$(p+'-render-row'),val=$(p+'-render-val');
     if(row){row.style.display=on?'':'none';
-      const list=row.closest('.pxlist');   // 分割线随渲染行：开=线在渲染行下方（容器顶线去掉），关=容器顶线照旧
+      const list=row.closest('.pxlist');   // 分割线随渲染行：开=线在渲染行下方，关=无渲染行也无线（容器无顶线）
       if(list)list.classList.toggle('has-render-res',!!on);}
     if(on&&val&&lw&&lh&&dpr)val.textContent=f(lw*dpr)+' × '+f(lh*dpr);   // 只读派生：逻辑×倍率
   }else{
@@ -9534,44 +9559,44 @@ $('img-upload').addEventListener('change',e=>{
 
 /* ================= 媒介信息：统一画布预设（仿 Figma） ================= */
 // 每个预设：k 唯一键 / label 名称 / g 分组 / m 媒介(e 电子, p 印刷)
-// 电子：c=[界面点W,H](Figma画布尺寸) d=DPR p=[物理面板像素] i=英寸 t=观看距离品类
+// 电子：c=[界面点W,H](Figma画布尺寸) d=DPR p=[物理面板像素] i=真实矩形对角线英寸（官方脚注/官方PPI反推，2026-12-29核；非宣传尺寸） t=观看距离品类
 //       逻辑分辨率 lw/lh=界面点 c（CSS px）；渲染分辨率=逻辑×DPR 派生，不单独存
 // 印刷：w×h(cm 物理尺寸) dpi；成品像素由 DPI 算（Figma 里纸张用 595×842 像素标注，这里改用物理尺寸）
 // 虚拟画布(社媒/幻灯片)无真实屏幕：p=c, d=1, i 按 96dpi(CSS 标准 1px=1/96″)折算
 const CANVASES=[
   {g:'手机 · iPhone',items:[
-    {k:'ip18pm',label:'iPhone 18 Pro Max',c:[440,956],d:3,p:[1320,2868],i:6.9,t:'phone'},
-    {k:'ip18pro',label:'iPhone 18 Pro',c:[402,874],d:3,p:[1206,2622],i:6.3,t:'phone'},
-    {k:'ipair',label:'iPhone Air',c:[420,912],d:3,p:[1260,2736],i:6.5,t:'phone'},
-    {k:'ip17',label:'iPhone 17',c:[402,874],d:3,p:[1206,2622],i:6.3,t:'phone'},
-    {k:'ip17e',label:'iPhone 17e',c:[390,844],d:3,p:[1170,2532],i:6.1,t:'phone'},
-    {k:'ip16plus',label:'iPhone 16 Plus',c:[430,932],d:3,p:[1290,2796],i:6.7,t:'phone'},
-    {k:'ip16',label:'iPhone 16',c:[393,852],d:3,p:[1179,2556],i:6.1,t:'phone'}
+    {k:'ip18pm',label:'iPhone 18 Pro Max',c:[440,956],d:3,p:[1320,2868],i:6.86,t:'phone'},
+    {k:'ip18pro',label:'iPhone 18 Pro',c:[402,874],d:3,p:[1206,2622],i:6.27,t:'phone'},
+    {k:'ipair',label:'iPhone Air',c:[420,912],d:3,p:[1260,2736],i:6.55,t:'phone'},
+    {k:'ip17',label:'iPhone 17',c:[402,874],d:3,p:[1206,2622],i:6.27,t:'phone'},
+    {k:'ip17e',label:'iPhone 17e',c:[390,844],d:3,p:[1170,2532],i:6.06,t:'phone'},
+    {k:'ip16plus',label:'iPhone 16 Plus',c:[430,932],d:3,p:[1290,2796],i:6.69,t:'phone'},
+    {k:'ip16',label:'iPhone 16',c:[393,852],d:3,p:[1179,2556],i:6.12,t:'phone'}
   ]},
   {g:'手机 · Android',items:[
     {k:'k40s',label:'Redmi K40S',c:[393,873],d:2.75,p:[1080,2400],i:6.67,t:'phone'},
     {k:'k100',label:'Redmi K100',c:[426.7,924],d:3,p:[1280,2772],i:6.83,t:'phone'},
-    {k:'k100pro',label:'Redmi K100 Pro',c:[385.3,836.7],d:3,p:[1156,2510],i:6.59,t:'phone'},
-    {k:'k100promax',label:'Redmi K100 Pro Max',c:[400,869.3],d:3,p:[1200,2608],i:6.9,t:'phone'},
-    {k:'mi18promax',label:'Xiaomi 18 Pro Max',c:[402.7,874.7],d:3,p:[1208,2624],i:6.9,t:'phone'},
-    {k:'mi18pro',label:'Xiaomi 18 Pro',c:[373.3,812],d:3,p:[1120,2436],i:6.4,t:'phone'},
+    {k:'k100pro',label:'Redmi K100 Pro',c:[385.3,836.7],d:3,p:[1156,2510],i:6.595,t:'phone'},
+    {k:'k100promax',label:'Redmi K100 Pro Max',c:[400,869.3],d:3,p:[1200,2608],i:6.85,t:'phone'},
+    {k:'mi18promax',label:'Xiaomi 18 Pro Max',c:[402.7,874.7],d:3,p:[1208,2624],i:6.894,t:'phone'},
+    {k:'mi18pro',label:'Xiaomi 18 Pro',c:[373.3,812],d:3,p:[1120,2436],i:6.399,t:'phone'},
     {k:'mate90',label:'Huawei Mate 90',c:[365.7,809.1],d:3.5,p:[1280,2832],i:6.75,t:'phone'},
-    {k:'pura90pro',label:'Huawei Pura 90 Pro',c:[358.9,788.6],d:3.5,p:[1256,2760],i:6.6,t:'phone'},
-    {k:'s26ultra',label:'Galaxy S26 Ultra',c:[384,832],d:3.75,p:[1440,3120],i:6.9,t:'phone'},
-    {k:'s26plus',label:'Galaxy S26+',c:[384,832],d:3.75,p:[1440,3120],i:6.7,t:'phone'},
-    {k:'s26',label:'Galaxy S26',c:[360,780],d:3,p:[1080,2340],i:6.3,t:'phone'},
-    {k:'pixel11proxl',label:'Google Pixel 11 Pro XL',c:[448,997.3],d:3,p:[1344,2992],i:6.8,t:'phone'},
-    {k:'pixel11pro',label:'Google Pixel 11 Pro',c:[409.6,913.9],d:3.125,p:[1280,2856],i:6.3,t:'phone'},
-    {k:'pixel11',label:'Google Pixel 11',c:[411.4,923.4],d:2.625,p:[1080,2424],i:6.3,t:'phone'},
+    {k:'pura90pro',label:'Huawei Pura 90 Pro',c:[358.9,788.6],d:3.5,p:[1256,2760],i:6.58,t:'phone'},
+    {k:'s26ultra',label:'Galaxy S26 Ultra',c:[384,832],d:3.75,p:[1440,3120],i:6.89,t:'phone'},
+    {k:'s26plus',label:'Galaxy S26+',c:[384,832],d:3.75,p:[1440,3120],i:6.66,t:'phone'},
+    {k:'s26',label:'Galaxy S26',c:[360,780],d:3,p:[1080,2340],i:6.27,t:'phone'},
+    {k:'pixel11proxl',label:'Google Pixel 11 Pro XL',c:[448,997.3],d:3,p:[1344,2992],i:6.75,t:'phone'},
+    {k:'pixel11pro',label:'Google Pixel 11 Pro',c:[409.6,913.9],d:3.125,p:[1280,2856],i:6.32,t:'phone'},
+    {k:'pixel11',label:'Google Pixel 11',c:[411.4,923.4],d:2.625,p:[1080,2424],i:6.29,t:'phone'},
   ]},
   {g:'平板',items:[
     {k:'ipadpro13m5',label:'iPad Pro 13″ (M5)',c:[1032,1376],d:2,p:[2064,2752],i:13,t:'computer'},
-    {k:'ipadpro11m5',label:'iPad Pro 11″ (M5)',c:[834,1210],d:2,p:[1668,2420],i:11,t:'computer'},
-    {k:'ipadair13m4',label:'iPad Air 13″ (M4)',c:[1024,1366],d:2,p:[2048,2732],i:13,t:'computer'},
-    {k:'ipadair11m4',label:'iPad Air 11″ (M4)',c:[820,1180],d:2,p:[1640,2360],i:11,t:'computer'},
+    {k:'ipadpro11m5',label:'iPad Pro 11″ (M5)',c:[834,1210],d:2,p:[1668,2420],i:11.1,t:'computer'},
+    {k:'ipadair13m4',label:'iPad Air 13″ (M4)',c:[1024,1366],d:2,p:[2048,2732],i:12.9,t:'computer'},
+    {k:'ipadair11m4',label:'iPad Air 11″ (M4)',c:[820,1180],d:2,p:[1640,2360],i:10.86,t:'computer'},
     {k:'ipadmini8',label:'iPad mini 8.5″ (A20 Pro)',c:[756,1158],d:2,p:[1512,2316],i:8.5,t:'computer'},
-    {k:'ipada16',label:'iPad 11″ (A16)',c:[820,1180],d:2,p:[1640,2360],i:11,t:'computer'},
-    {k:'sp13',label:'Surface Pro 13″ (12th)',c:[1440,960],d:2,p:[2880,1920],i:13,t:'computer'}
+    {k:'ipada16',label:'iPad 11″ (A16)',c:[820,1180],d:2,p:[1640,2360],i:10.86,t:'computer'},
+    {k:'sp13',label:'Surface Pro 13″ (12th)',c:[1440,960],d:2,p:[2880,1920],i:12.96,t:'computer'}
   ]},
   {g:'电脑 / 桌面',items:[
     {k:'mbp2017',label:'MacBook Pro 13.3″ (2017)',c:[1440,900],d:2,p:[2560,1600],i:13.3,t:'computer'},
@@ -9582,20 +9607,20 @@ const CANVASES=[
     {k:'imac24m5',label:'iMac 24″ (M5)',c:[2240,1260],d:2,p:[4480,2520],i:23.5,t:'computer'},
     {k:'sl8',label:'Surface Laptop 13.8″ (8th)',c:[1536,1024],d:1.5,p:[2304,1536],i:13.8,t:'computer'},
     {k:'studiodisplay',label:'Studio Display XDR 27″',c:[2560,1440],d:2,p:[5120,2880],i:27,t:'computer'},
-    {k:'desktop4k',label:'4K 桌面显示器 27″',c:[1920,1080],d:2,p:[3840,2160],i:27,t:'computer'}
+    {k:'desktop4k',label:'4K 桌面显示器 27″',c:[1920,1080],d:2,p:[3840,2160],i:26.96,t:'computer'}
   ]},
   {g:'电视 / 投影',items:[
-    {k:'tv4k65',label:'4K OLED 电视 65″',c:[1920,1080],d:2,p:[3840,2160],i:65,t:'tv'},
-    {k:'tv8k65',label:'8K 电视 65″',c:[3840,2160],d:2,p:[7680,4320],i:65,t:'tv'},
+    {k:'tv4k65',label:'4K OLED 电视 65″',c:[1920,1080],d:2,p:[3840,2160],i:64.5,t:'tv'},
+    {k:'tv8k65',label:'8K 电视 65″',c:[3840,2160],d:2,p:[7680,4320],i:64.5,t:'tv'},
     {k:'pj4k100',label:'4K 投影 100″',c:[3840,2160],d:1,p:[3840,2160],i:100,t:'projector'},
     {k:'pj1080',label:'1080p 投影 100″',c:[1920,1080],d:1,p:[1920,1080],i:100,t:'projector'}
   ]},
   {g:'智能手表',items:[
-    {k:'awultra4',label:'Apple Watch Ultra 4 49mm',c:[211,257],d:2,p:[422,514],i:1.98,t:'phone'},
-    {k:'aws12_46',label:'Apple Watch Series 12 46mm',c:[208,248],d:2,p:[416,496],i:1.96,t:'phone'},
-    {k:'aws12_42',label:'Apple Watch Series 12 42mm',c:[187,223],d:2,p:[374,446],i:1.79,t:'phone'},
-    {k:'awse44',label:'Apple Watch SE 44mm',c:[184,224],d:2,p:[368,448],i:1.78,t:'phone'},
-    {k:'awse40',label:'Apple Watch SE 40mm',c:[162,197],d:2,p:[324,394],i:1.57,t:'phone'}
+    {k:'awultra4',label:'Apple Watch Ultra 4 49mm',c:[211,257],d:2,p:[422,514],i:2.04,t:'phone'},
+    {k:'aws12_46',label:'Apple Watch Series 12 46mm',c:[208,248],d:2,p:[416,496],i:1.986,t:'phone'},
+    {k:'aws12_42',label:'Apple Watch Series 12 42mm',c:[187,223],d:2,p:[374,446],i:1.786,t:'phone'},
+    {k:'awse44',label:'Apple Watch SE 44mm',c:[184,224],d:2,p:[368,448],i:1.778,t:'phone'},
+    {k:'awse40',label:'Apple Watch SE 40mm',c:[162,197],d:2,p:[324,394],i:1.565,t:'phone'}
   ]},
   {g:'幻灯片',items:[
     {k:'slide169',label:'Slide 16:9',c:[1920,1080]},
@@ -9796,7 +9821,7 @@ function loadModel(key,writeDist){
   $('pc-lw').value=fmtRes(lw);$('pc-lh').value=fmtRes(lh);
   $('pc-dpr').value=String(dpr);
   $('u-pc-inch').value='inches';$('u-pc-inch').dataset.prev='inches';
-  $('pc-inch').value=Math.round(inch*10)/10;   // 对角线显示保留一位小数，全精度存 exact
+  $('pc-inch').value=fmtDiagVal(inch);   // 对角线显示真实值两位小数，全精度存 exact
   $('pc-inch').dataset.exact=String(inch);
   syncWHFromDiag();
   calcElectronic();
@@ -9824,7 +9849,7 @@ function calcElectronic(){
   $('sd-rw').value=fmt(pw);$('sd-rh').value=fmt(ph);
   $('sd-lw').value=fmtRes(lw);$('sd-lh').value=fmtRes(lh);
   $('sd-dpr').value=String(dpr);
-  $('u-sd-inch').value='inches';if($('u-sd-inch'))$('u-sd-inch').dataset.prev='inches';$('sd-inch').value=(Math.round(inch*10)/10);
+  $('u-sd-inch').value='inches';if($('u-sd-inch'))$('u-sd-inch').dataset.prev='inches';$('sd-inch').value=fmtDiagVal(inch);
   $('sd-inch').dataset.exact=String(inch);devSyncWHFromDiag('sd');
   // 同步展示页设备下拉（与示意界面同预设；custom 时标记自定义）
   const sdSel=$('sd-model');
@@ -10203,7 +10228,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       if(isFinite(+sv.letter))densLetter=Math.min(50,Math.max(-10,+sv.letter));}}catch(e){}
   const saveDensity=()=>{try{localStorage.setItem(LS_DENSITY,JSON.stringify({line:densLine,letter:densLetter}));}catch(e){}};
   const densFmt=v=>String(Math.round(v*10)/10);
-  const densHeadTip=()=>'首字贴终端左上边，字间距/行高只在字与字、行与行之间：宽=1＋（终端宽－字号）÷（字号＋字间距）、高=1＋（终端高－字号）÷行高，各向下取整（半个字不算）后相乘：整屏能容纳的完整字符数。当前行高 '+densFmt(densLine)+'%、字间距 '+densFmt(densLetter)+'%，点右侧箭头调整。悬停每行数值看宽、高各容纳多少。';
+  const densHeadTip=()=>'首字贴终端左上边，字间距/行高只在字与字、行与行之间：宽=1＋（终端宽－字号）÷（字号＋字间距）、高=1＋（终端高－字号）÷行高，各向下取整（半个字不算）后相乘：整屏能容纳的完整字符数。当前行高 '+densFmt(densLine)+'%、字间距 '+densFmt(densLetter)+'%，点击调整。悬停每行数值看宽、高各容纳多少。';
   const savePrev=()=>{try{localStorage.setItem(LS_PREV,JSON.stringify({font:prevFont,weight:prevWeight,text:prevText,em:prevEmBox}));}catch(e){}};
   // 每组显示哪些指标列：距离列恒定；mm=物理字高、px=逻辑字号(印刷为字号pt)、rpx=渲染字号
   // 默认不显示「渲染字号」：程序/设计通常以 逻辑字号为准
@@ -10509,8 +10534,8 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     // 表头：比例/实时预览就地可调；等比时「当前设备距离」插在视角之后
     const head=$('sc-scale-head');
     const ratioBtn='<button type="button" class="sc-th-btn" data-role="ratio" aria-haspopup="true" aria-expanded="false" title="字阶：点击调整层级比例（与底部悬浮条同步）">字阶 <span class="tri-box">'+ICONS.chev+'</span></button>'; // 表头「字阶」后常驻下拉箭头承接比例选择
-    const prevDevOpts=prevDevs.map(g=>{const on=!!prevDev&&g.id===prevDev.id,model=groupInfo(g).model;
-      return '<label class="chk prev-opt prev-dev-opt'+(on?' on':'')+'"><input type="radio" name="sc-prev-dev" value="'+g.id+'"'+(on?' checked':'')+'><span class="pd-dot" style="background:'+g.color+'"></span><span>'+esc(deviceName(g))+'</span>'+(model&&model!==deviceName(g)?'<span class="pd-meta">'+esc(model)+'</span>':'')+'</label>';}).join('')||'<span class="prev-opt" style="cursor:default;color:var(--muted)">未勾选设备（在表格设备组里勾选）</span>';
+    const prevDevOpts=prevDevs.map(g=>{const on=!!prevDev&&g.id===prevDev.id,model=groupInfo(g).model,name=model||deviceName(g);
+      return '<label class="chk prev-opt prev-dev-opt'+(on?' on':'')+'"><input type="radio" name="sc-prev-dev" value="'+g.id+'"'+(on?' checked':'')+'><span>'+esc(name)+'</span>'+(g.builtin&&deviceName(g)!==name?'<span class="pd-tag" style="background:'+g.color+'">'+esc(deviceName(g))+'</span>':'')+'</label>';}).join('')||'<span class="prev-opt" style="cursor:default;color:var(--muted)">未勾选设备（在表格设备组里勾选）</span>';
     const modeHead='<span class="h-prev hg-prev">'
       +'<span class="prev-sel prev-dev-sel"><button type="button" class="prev-sel-btn" data-role="prevdev" aria-haspopup="true" aria-expanded="false" aria-label="预览，当前预览设备：'+esc(prevDevName)+'，点击切换" title="预览设备：'+esc(prevDevName)+'。点击切换，只列表格设备组中勾选的设备，单选其一，预览区按该设备距离的物理字高在当前屏幕 1:1 显示">预览：<span class="prev-dev-name">'+esc(prevDevName)+'</span><span class="tri-box">'+ICONS.chev+'</span></button>'
       +'<span class="prev-menu" role="radiogroup" aria-label="选择预览设备">'+prevDevOpts+'</span></span><span class="preview-controls">'
@@ -10523,16 +10548,16 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       +'<label class="preview-pop-row">示例文字<span class="field-with-preset" data-size="small" data-preset-label="选择推荐示例文字" data-presets="'+esc(JSON.stringify(PREV_TEXT_PRESETS.map(value=>({value}))))+'"><span class="addon" data-size="small"><input class="adv-input prev-text-input" type="text" value="'+esc(prevText)+'" maxlength="20" placeholder="示例文字" aria-label="示例文字"></span><button type="button" class="btn outline preset-btn prev-text-preset-btn" data-size="small" aria-haspopup="listbox" aria-expanded="false" aria-label="选择推荐示例文字" title="不想自己写时选推荐示例文字，选中填入后点确定生效">推荐</button></span></label>'
       +'<span class="preview-pop-row"><button type="button" class="switch-btn prev-em-toggle'+(prevEmBox?' on':'')+'" role="switch" aria-checked="'+prevEmBox+'" title="显示/隐藏预览文字的 em 框（中文逐字方框、英文整词长框）">em框<span class="switch" aria-hidden="true"></span></button></span><span class="preview-pop-actions"><button type="button" class="btn primary prev-text-confirm">确定</button></span>'
       +'</span></span></span></span>';
-    // 设置齿轮：上移到设备块同一行最右（信息密度列位）；原列改信息密度
-    const densityHead='<span class="h-density"><span class="info-tip" tabindex="0">信息密度<span class="tb">'+densHeadTip()+'</span></span>'
-      +'<button type="button" class="dens-btn" data-role="density" aria-haspopup="true" aria-expanded="'+densityPopOpen+'" aria-label="调整信息密度的行高与字间距" title="调整行高与字间距"><span class="tri-box">'+ICONS.chev+'</span></button>'
+    // 对比设备按钮：设备块同一行最右（信息密度列位）；原列改信息密度
+    const densityHead='<span class="h-density">'
+      +'<button type="button" class="dens-btn" data-role="density" aria-haspopup="true" aria-expanded="'+densityPopOpen+'" aria-label="信息密度：调整行高与字间距" title="调整行高与字间距"><span class="info-tip">信息密度<span class="tb">'+densHeadTip()+'</span></span><span class="tri-box">'+ICONS.chev+'</span></button>'
       +'<span class="pop density-pop'+(densityPopOpen?' open':'')+'"><span class="density-pop-fields">'
       +'<label class="preview-pop-row">行高<span class="addon" data-size="small"><span class="pre" data-drag title="按住左右拖动调节行高">' + ((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('height',{size:16,weight:400}):'') + '</span><input class="adv-input dens-line" type="text" inputmode="decimal" value="'+densFmt(densLine)+'%" data-attached-unit="%" min="100" max="300" step="5" aria-label="行高百分比"></span></label>'
       +'<label class="preview-pop-row">字间距<span class="addon" data-size="small"><span class="pre" data-drag title="按住左右拖动调节字间距">' + ((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('length',{size:16,weight:400}):'') + '</span><input class="adv-input dens-letter" type="text" inputmode="decimal" value="'+densFmt(densLetter)+'%" data-attached-unit="%" min="-10" max="50" step="1" aria-label="字间距百分比"></span></label>'
       +'</span><span class="density-pop-note" style="display:block">宽按字宽＋字间距、高按行高计算，向下取整。默认行高 150%、字间距 0%。</span></span></span>';
-    const gearIcon=(window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('settings',{size:20,weight:500}):ICONS.chev;
-    const setHead='<span class="h-set fix-cell-r" style="--fix-right:12px"><button type="button" class="sc-set-btn" data-role="devset" title="设置要对比的设备组（勾选/改名/距离/显示列）" aria-label="设置表格设备组" aria-haspopup="true" aria-expanded="false">'
-      +gearIcon+'</button></span>';
+    const gearIcon=(window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('settings',{size:16,weight:400}):ICONS.chev;
+    const setHead='<span class="h-set fix-cell-r" style="--fix-right:12px"><button type="button" class="btn outline sc-set-btn" data-size="small" data-role="devset" title="设置要对比的设备组（勾选/距离）" aria-label="对比设备：设置要对比的设备组" aria-haspopup="true" aria-expanded="false">'
+      +gearIcon+'对比设备</button></span>';
     // 每组可见列：距离已移入表头设备块（备选版B），表格不再有距离列；
     // 按该组 cols 决定 mm/px(印刷pt)/rpx 是否显示
     // 设备字号三行显隐（列设置开关映射到行）：px=逻辑字号行 / rpx=渲染·物理字号行 / mm=实际尺寸行，默认全显
@@ -10555,7 +10580,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const du=distUnitOf(g); // 距离单位（默认毫米），物理字高列随之联动
       grpHeads+='<span class="hg-name" data-gid="'+g.id+'" style="grid-column:span 1;background:'+g.color+'14;color:'+g.color+';--hg-pick-hover:'+(g.builtin==='current'?'#fee2e2':g.builtin==='terminal'?'#dbe7ff':'color-mix(in srgb,'+g.color+' 16%,transparent)')+'">'
         +'<button type="button" class="hg-pick" data-gid="'+g.id+'" aria-haspopup="true" aria-expanded="'+(devPickGid===g.id)+'" title="点击编辑'+esc(deviceName(g))+'（'+esc(info.model+' '+info.meta)+'）"><span class="hg-model">'+esc(info.model)+'</span>'
-        +(g.builtin?'<span class="hg-tag hg-nm">'+esc(deviceName(g))+'</span>':'') /* 线形小标签只标角色（当前/终端设备）；添加的设备型号本身即名称，不再重复做标签 */
+        +(g.builtin?'<span class="hg-tag hg-nm" style="background:'+g.color+'">'+esc(deviceName(g))+'</span>':'') /* 实心白字小标签只标角色（当前/终端设备），紧跟型号后；添加的设备型号本身即名称，不再重复做标签 */
         +'<span class="hg-meta">'+info.meta.split('，').map(esc).join('<span class="hg-sep"></span>')+'</span>'
         +'<span class="hg-edit" aria-hidden="true">'+((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('edit',{size:16,weight:400}):ICONS.pencil)+'</span></button>'
         +'<span class="hg-dist"><span class="addon label-drag" data-size="small" style="--hg-label-hover:'+(g.builtin==='current'?'#fee2e2':g.builtin==='terminal'?'#dbe7ff':'color-mix(in srgb,currentColor 16%,transparent)')+'"><span class="drag-label" data-drag-step="'+du.dragStep+'" title="按住左右拖动调节距离">距离</span><input class="adv-input hg-dist-input" type="number" data-gid="'+g.id+'" value="'+(dist*10/du.factor).toFixed(du.decimals)+'" min="'+(50/du.factor)+'" step="'+du.step+'" aria-label="'+esc(deviceName(g))+'距离" title="人距'+esc(deviceName(g))+'距离"><button type="button" class="unit-box" data-unit="'+du.value+'" aria-label="选择距离单位" data-unit-groups=\''+JSON.stringify(DIST_UNITS)+'\'><span class="unit-label">'+du.face+'</span></button></span></span></span>';
@@ -11068,7 +11093,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     $(prefix+'-dev-rw').value=fmt(phys[0]);$(prefix+'-dev-rh').value=fmt(phys[1]);
     $(prefix+'-dev-lw').value=fmtRes(cw);$(prefix+'-dev-lh').value=fmtRes(ch);   // 逻辑分辨率
     const inchEl=$(prefix+'-dev-inch');
-    inchEl.value=Math.round(inch*10)/10;inchEl.dataset.exact=String(inch);
+    inchEl.value=fmtDiagVal(inch);inchEl.dataset.exact=String(inch);
     const uInch=$('u-'+prefix+'-inch');if(uInch){uInch.value='inches';uInch.dataset.prev='inches';}
     ensureOption($(prefix+'-dpr'),dpr,dpr+'x');
     devSeedRender(prefix,key);   // 渲染层默认：仅 MacBook Pro 13.3″ (2017) 开
@@ -11138,7 +11163,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         $(prefix+'-model').value='custom';
         $(prefix+'-dev-rw').value=fmt(phys[0]);$(prefix+'-dev-rh').value=fmt(phys[1]);
         $(prefix+'-dev-lw').value=fmtRes(sc.c[0]);$(prefix+'-dev-lh').value=fmtRes(sc.c[1]);
-        const inchEl=$(prefix+'-dev-inch');inchEl.value=Math.round(inch*10)/10;inchEl.dataset.exact=String(inch);
+        const inchEl=$(prefix+'-dev-inch');inchEl.value=fmtDiagVal(inch);inchEl.dataset.exact=String(inch);
         ensureOption($(prefix+'-dpr'),dpr,dpr+'x');
         devSetRenderOn(prefix,typeof sc.render==='boolean'?sc.render:!devRenderSame(prefix));
         if(devGeom())devGeom().syncWHFromDiag(prefix);
@@ -11238,11 +11263,13 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(devPickHome){const ppi=devPickHome.panel.querySelector('.ppi-list');if(ppi)ppi.style.display='';devPickHome.parent.appendChild(devPickHome.panel);devPickHome=null;}
     document.querySelectorAll('.hg-pick[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));
   }
-  function openDevPickPop(anchor,gid){
+  function openDevPickPop(anchor,gid,keepDevSet){
     const pop=$('sc-devpick-pop');if(!pop)return;
-    if(!pop.hidden&&devPickGid===gid){closeHeadPops();return;} // 二次点击关闭
+    if(!pop.hidden&&devPickGid===gid){if(keepDevSet)closeDevPickPop();else closeHeadPops();return;} // 二次点击关闭
     const g=devGroups.find(x=>x.id===gid);if(!g)return;
-    closeAllBubbles();closeHeadPops();
+    closeAllBubbles();
+    if(keepDevSet){closeDevPickPop();const dap=$('sc-devadd-pop');if(dap)dap.hidden=true;closeColPop();} // 从设备组面板编辑：面板留着，编辑弹框叠在旁
+    else closeHeadPops();
     devPickGid=gid;
     const body=$('sc-devpick-body');body.innerHTML='';
     const bubbleId=g.presetKey==='current'?'bubble-device':(g.presetKey==null?'bubble-app-medium':null);
@@ -11290,7 +11317,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     });
     // 点弹框外部 / Esc 关闭；点右上角入口先把面板搬回（捕获阶段抢在气泡开关前）
     document.addEventListener('click',ev=>{
-      if(!pop.hidden&&!ev.target.closest('#sc-devpick-pop,.hg-pick'))closeDevPickPop();
+      if(!pop.hidden&&!ev.target.closest('#sc-devpick-pop,.hg-pick,.ds-edit'))closeDevPickPop();
     });
     document.addEventListener('click',ev=>{
       if(ev.target.closest('[data-bubble]'))closeDevPickPop();
@@ -11307,19 +11334,22 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     list.innerHTML=devGroups.map((g,i)=>{
       const noDel=g.builtin==='current';                 // 当前设备=用户正在观看的设备，绝对不可删
       const dist=fmt(groupDistCm(g)*10);
-      const badge=g.builtin==='terminal'?'基准':(g.builtin==='current'?'内置':'');
-      const colAvail=isPrintGroup(g)?['mm','px']:['mm','px','rpx'];
-      const colN=colAvail.filter(k=>normCols(g.cols)[k]!==false).length;
-      return '<div class="ds-row" data-id="'+g.id+'">'
-        +'<input type="checkbox" data-act="on" '+(g.on?'checked':'')+' title="在表格中显示这组">'
-        +'<span class="ds-dot" style="background:'+g.color+'"></span>'
-        +'<span class="ds-name"><span class="addon" data-size="small"><input class="adv-input" type="text" value="'+esc(deviceName(g))+'" data-act="name" title="可重命名此设备（表头标签同步更新）"></span></span>'
-        +'<span class="addon" data-size="small" style="width:124px;flex:none"><span class="pre" data-drag title="左右拖动调节">'+SeeUI.iconSVG('length',{size:16,weight:400})+'</span><input class="adv-input ds-dist" type="number" value="'+dist+'" min="50" step="10" data-act="dist" title="观看距离">'+distUnitBtnHTML()+'</span>'
-        +(badge?'<span class="ds-badge">'+badge+'</span>':'')
-        +'<button type="button" class="ds-col" data-act="col" title="设置该组设备字号显示哪些行">行 '+colN+'/'+colAvail.length+' ▾</button>'
-        // 当前设备是用户正在观看的设备，绝对不可移除：干脆不渲染删除按钮（不留灰叉占位）
-        +(noDel?'':'<button type="button" class="ds-del" data-act="del" title="移除此设备">'+ICONS.close+'</button>')
-        +'</div>';
+      const info=groupInfo(g),model=info.model||deviceName(g);
+      const editIc=(window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('edit',{size:16,weight:400}):ICONS.pencil;
+      const trashIc=(window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('trash',{size:16,weight:400}):ICONS.close;
+      return '<div class="ds-row'+(g.on?'':' off')+'" data-id="'+g.id+'">'
+        +'<div class="ds-card" style="background:'+g.color+'14;color:'+g.color+'">'
+        +'<input type="checkbox" data-act="on" '+(g.on?'checked':'')+' title="在表格中显示这台设备">'
+        +'<div class="ds-info">'
+        +'<div class="ds-name"><span class="ds-model">'+esc(model)+'</span>'
+        +(g.builtin?'<span class="ds-tag" style="background:'+g.color+'">'+esc(deviceName(g))+'</span>':'')+'</div>'
+        +'<div class="ds-meta">'+info.meta.split('，').map(esc).join('<span class="ds-sep"></span>')+'</div>'
+        +'<div class="ds-distwrap"><span class="addon label-drag" data-size="small"><span class="drag-label" data-drag-step="1" title="按住左右拖动调节距离">距离</span><input class="adv-input ds-dist" type="number" value="'+dist+'" min="50" step="10" data-act="dist" aria-label="'+esc(deviceName(g))+'距离" title="观看距离">'+distUnitBtnHTML()+'</span></div>'
+        +'</div></div>'
+        // 编辑/删除线框按钮在卡外右侧左右排；当前设备无删除，删除位留空保对齐
+        +'<div class="ds-actions"><button type="button" class="ds-act ds-edit" data-act="edit" title="编辑此设备" aria-label="编辑'+esc(deviceName(g))+'">'+editIc+'</button>'
+        +(noDel?'<span class="ds-act-ph" aria-hidden="true"></span>':'<button type="button" class="ds-act ds-del" data-act="del" title="移除此设备" aria-label="移除'+esc(deviceName(g))+'">'+trashIc+'</button>')
+        +'</div></div>';
     }).join('');
     if(window.SeeUI)SeeUI.init(list);
     // 终端被删时，添加弹窗显示恢复入口
@@ -11364,13 +11394,14 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
         devGroups=devGroups.filter(x=>x.id!==id);
         saveDevGroups();renderDevSetList();render();return;
       }
+      if(act==='edit'&&row){e.stopPropagation();openDevPickPop(ctl,row.getAttribute('data-id'),true);return;}
       if(act==='col'&&row){e.stopPropagation();openColPop(ctl,row.getAttribute('data-id'));return;}
     });
     pop.addEventListener('change',e=>{
       const act=e.target.getAttribute('data-act');
       const row=e.target.closest('.ds-row');if(!row)return;
       const g=devGroups.find(x=>x.id===row.getAttribute('data-id'));if(!g)return;
-      if(act==='on'){g.on=e.target.checked;saveDevGroups();render();}
+      if(act==='on'){g.on=e.target.checked;row.classList.toggle('off',!g.on);saveDevGroups();render();}
       else if(act==='dist'){
         const v=distInputCm(e.target);g.distManual=(isFinite(v)&&v>0)?v:null;
         if(g.presetKey==='current')devDistManual=g.distManual;   // 与当前设备块距离联动
@@ -11527,7 +11558,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       // 空态「添加设备」入口：所有组删光时表格里的大按钮
       const ae=e.target.closest('.sc-empty-add[data-role="add-empty"]');
       if(ae){e.stopPropagation();openDevAddPop(ae);return;}
-      // 设备设置齿轮：弹出设备组勾选面板
+      // 对比设备按钮：弹出设备组勾选面板
       const setBtn=e.target.closest('.sc-set-btn[data-role="devset"]');
       if(setBtn){e.stopPropagation();toggleDevSetPop(setBtn);return;}
       // 设备块型号行：弹框选设备（当前/终端/自定义一致）
