@@ -902,7 +902,8 @@
      同字号同起始，88 列宽起始 44−24=20。三列列宽统一 88
      （库 --see-tbl-metric-col，物理/CSS/实际、印刷 pt 同列），
      首列不另加宽；设备块占满两整列 180、块内 6/8 */
-  .sc-head-cols .hg-dev,#sc-scale .sc-row .mm,#sc-scale .sc-row .px,#sc-scale .sc-row .rpx,#sc-scale .sc-row .pt{padding-left:calc(50% - 2*12px);text-align:left}
+  /* 设备字号列：表头与数据标签左边缘 = 设备卡片内文字左边缘（卡片 padding 8px），同一竖线 */
+  .sc-head-cols .hg-dev,#sc-scale .sc-row .dev-font{padding-left:8px;text-align:left}
   .sc-head-groups .hg-meta{grid-area:meta;display:flex;align-items:center;min-height:18px;min-width:0;font-size:12px;font-weight:500;opacity:.78;
     font-variant-numeric:tabular-nums;overflow:hidden;white-space:nowrap}
   /* 分隔线代逗号（库 .tbl-group-sep 同步）：1px 竖线、高=该行文字 0.8em、距左右文字各 4px */
@@ -1009,21 +1010,25 @@
   .sc-row{display:grid;gap:4px;align-items:center;grid-template-columns:64px 68px 60px 78px 96px 96px 100px minmax(0,1fr);--rowbg:#fff;position:relative;padding:4px 12px;min-height:42px;background:var(--rowbg)}
   .sc-row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);z-index:6;pointer-events:none}
   .sc-row:nth-child(even){--rowbg:#f8fafc}
-  .sc-row .lv{font-size:12px;font-weight:700;color:var(--txt)}
-  /* 基准行 ms(0) 用红色突出（不再追加"正文"标签） */
-  .sc-row.base .lv{color:#dc2626}
-  .sc-row .mul,.sc-row .ang,.sc-row .dist,.sc-row .mm,.sc-row .px,.sc-row .pt,.sc-row .density{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .sc-row .px b,.sc-row .pt b{color:var(--txt);font-size:12px}
-  .sc-row .rpx{font-size:12px;font-variant-numeric:tabular-nums;color:var(--txt);font-weight:400}
-  .sc-row .ang b{color:var(--txt)}
+  /* 字阶块（2026-12-29 改版）：ms 10px 不加粗 / 视角 16px 加粗 / 比例 12px 在视角下 */
+  .sc-row .sc-lead{display:flex;flex-direction:column;justify-content:center;line-height:1.35;font-variant-numeric:tabular-nums}
+  .sc-row .sc-lead .lv{font-size:10px;font-weight:400;color:var(--txt)}
+  .sc-row.base .sc-lead .lv{color:#dc2626} /* 基准行 ms(0) 红色 */
+  .sc-row .sc-lead .ang{font-size:16px;font-weight:700;color:var(--txt)}
+  .sc-row .sc-lead .mul{font-size:12px;color:var(--muted)}
+  /* 设备字号三行：标签 12px 50% 黑，数字 12px 90% 黑，逻辑字号加粗 */
+  .sc-row .dev-font{display:flex;flex-direction:column;justify-content:center;line-height:1.5;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sc-row .dev-font .df-lab{color:rgba(0,0,0,.5)}
+  .sc-row .dev-font .df-val{color:rgba(0,0,0,.9)}
+  .sc-row .dev-font .df-logic .df-val{font-weight:700}
+  .sc-row .density{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
   /* 预览真尺寸：字号不缩小、不封顶；列宽固定，超出部分只在预览格内部滚动，
      整表不被撑宽、数据列始终可见。最大行高=当前设备分辨率高的 2/3（÷3→÷2→2/3，用户 2026-12-25）：
      行上下内边距共 8px，故预览块（徽标+视窗）封顶
      calc(var(--true-device-height,100vh)*2/3 - 8px)，整行不超 2/3；
      不超过完整展示，超过才格内滚动。--true-device-height 由 render
      按当前设备参数写入（逻辑分辨率高，取不到 screen.height）。 */
-  .sc-row .prev{font-size:12px;color:#1f2937;line-height:1.15;display:flex;flex-direction:column;gap:3px;min-width:0;padding-left:calc(2em - 3px); /* 2em 内缩抵 prev-inner 防裁 3px，方框起始恰 2em 与表头对齐 */max-height:calc(var(--true-device-height,100vh)*2/3 - 8px)}
-  .sc-row .prev .prev-badge{flex:none;align-self:flex-start;margin-left:3px;display:inline-flex;align-items:center;height:16px;font-size:10px;font-weight:400;line-height:1;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:2px;padding:0 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .sc-row .prev{position:relative;align-self:stretch; /* 撑满行高：全屏钮锚定行顶右角，每行位置一致，不随预览字号在行内居中漂移 */font-size:12px;color:#1f2937;line-height:1.15;display:flex;flex-direction:column;justify-content:center; /* 预览文字在行高内垂直居中（2026-12-29 用户定版）；全屏钮绝对定位锚右上角，不受居中影响 */gap:3px;min-width:0;padding-left:calc(2em - 3px); /* 2em 内缩抵 prev-inner 防裁 3px，方框起始恰 2em 与表头对齐 */max-height:calc(var(--true-device-height,100vh)*2/3 - 8px)}
   /* display:block 去掉行内 strut 撑高；内容四周留 3px 内边距（见 prev-inner），
      否则参照方框贴着滚动视窗左上角，4px 圆角裁切把方框角遮掉（实测 dx=0,dy=0） */
   .sc-row .prev .prev-view{display:block;min-width:0;min-height:0;max-width:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(15,23,42,.28) transparent;overscroll-behavior:auto;border-radius:4px}
@@ -1051,16 +1056,21 @@
     background-image:linear-gradient(rgb(230,230,230),rgb(230,230,230)),linear-gradient(rgb(230,230,230),rgb(230,230,230)),linear-gradient(rgb(230,230,230),rgb(230,230,230)),linear-gradient(rgb(230,230,230),rgb(230,230,230));
     background-size:100% 1px,100% 1px,1px 100%,1px 100%;background-position:0 0,0 100%,0 0,100% 0}
 
-  .sc-row.capped .lv::after{content:" 短边";font-size:12px;color:#b45309;font-weight:700}
-  .sc-row.capped .prev-badge{color:#b45309;background:#fffbeb;border-color:#fde68a}
+  .sc-row.capped .sc-lead .lv::after{content:" 短边";font-size:10px;color:#b45309;font-weight:700}
 
   /* 全屏预览（与组件库 .true-preview-head/.true-fullscreen 同步，v4.15.52）：
      徽标旁全屏钮，点击克隆该行真尺寸内容进覆盖层真全屏查看 */
-  .sc-row .prev .prev-head{display:flex;align-items:center;gap:6px;flex:none;margin-left:3px}
-  .sc-row .prev .prev-head .prev-badge{margin-left:0}
-  .sc-row .prev .prev-full-btn{display:inline-flex;align-items:center;gap:4px;height:16px;padding:0 4px;border:1px solid #e2e8f0;border-radius:2px;background:#fff;color:#475569;font:inherit;font-size:10px;font-weight:400;line-height:1;cursor:pointer;white-space:nowrap}
-  .sc-row .prev .prev-full-btn:hover{background:#eef1f6;color:#1f2937}
-  .sc-row .prev .prev-full-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  /* 全屏预览固定在预览格右上角（距顶 3px：行上内边距 4 + 3 = 7px，与大字号行参考方框顶边距行顶的默认距离一致，按钮顶边与方框顶边对齐，固定值不动态跟随；距右 7px 使按钮右边缘与表头「预览设置」文字右边缘对齐），
+     不占行、不随预览文字大小或格内滚动移动；白底不透明 + z-index 高于预览文字，大字从其下流过时按钮始终完整可见可点（2026-12-29） */
+  /* 超小号 xsmall（21px，v4.15.108）；文字常规字重 400 不加粗
+     （库按钮默认 500，本钮行内弱操作改 400，用户 2026-12-29）。
+     内间距按库带图标按钮规范（左右内距 --pad、图标文字距 6）以墨迹计：
+     maximize 墨迹在图标框内左右各内缩约 icon/8（路径 x=4/24 扣描边），
+     同库下拉箭头墨迹距边公式，左内距与图标文字距各扣内缩，使墨迹距边=文字距边、
+     墨迹→文字=6；公式随档位变量自动适配（xsmall：pad8、icon14） */
+  .sc-row .prev .prev-full-btn{position:absolute;right:7px;top:3px;z-index:10;background:#fff;
+    font-weight:400;padding-left:calc(var(--pad) - var(--icon)/8);gap:calc(6px - var(--icon)/8)}
+  .sc-row .prev .prev-full-btn:hover{background:#fff}
 
   /* 边距 MarginInput（与组件库 .margin-input 同步，v4.15.53）：小号带图标输入框，图标可左右拖；收起左右/上下，联动钮展开四边 */
   .margin-input{display:grid;grid-template-columns:1fr 1fr 26px;gap:8px;align-items:start}
@@ -1149,7 +1159,7 @@
   .sc-head-groups .hg-lead{--fix-bg:#fff;margin:-9px -4px 0 -12px}
   #sc-scale .sc-row .fix-cell{--fix-bg:var(--rowbg);align-self:stretch;display:flex;align-items:center;
     margin:-4px;padding:4px}
-  #sc-scale .sc-row .lv{margin-left:-12px;padding-left:12px}  .sc-scale-head .h-set{--fix-bg:#fff;align-self:stretch;display:flex;align-items:center;justify-content:flex-end}
+  #sc-scale .sc-row .sc-lead{margin-left:-12px;padding-left:12px;align-items:flex-start} /* 左边缘与表头「字阶」同一竖线，不继承固定列居中 */  .sc-scale-head .h-set{--fix-bg:#fff;align-self:stretch;display:flex;align-items:center;justify-content:flex-end}
   /* 信息密度列整体右对齐（表头+数值）：不走指标列光学居中起始，右缘齐列右缘 */
   .sc-head-cols .h-density{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:2px;color:#334155;white-space:nowrap;text-align:right}
   #sc-scale .sc-row .density{align-self:center;text-align:right}
@@ -1519,7 +1529,7 @@
 
   #bubble-rd-text .rd-preset-btn{width:100%;padding:0}
 </style>
-<style>/* SEE UI v4.15.107 内嵌：单文件预览不加载外部链接；一页只一份 */
+<style>/* SEE UI v4.15.108 内嵌：单文件预览不加载外部链接；一页只一份 */
 /* SEE UI 设计令牌 —— 唯一真源。改颜色/层级只改这里，组件 CSS 不硬编码颜色。
    作用域 .see-ui；宿主可覆盖任意 --see-* 变量换肤。 */
 .see-ui{
@@ -1575,9 +1585,9 @@
   --see-radius-small:4px; --see-radius-medium:6px; --see-radius-large:8px;
   --see-icon-small:16px; --see-icon-medium:20px; --see-icon-large:24px;
   --see-label-small:11px; --see-label-medium:12px; --see-label-large:13px;
-  /* 设备指标列宽（物理字高/CSS 字号/实际字号，印刷 pt 同列）：三列统一
+  /* 设备指标列宽（物理字高/逻辑字号/渲染字号，印刷 pt 同列）：三列统一
      88px（2026-12-22 用户定，112→96 仍太宽改 88），首列不另加宽；设备块跨两列 =
-     88×2+列距 4 = 180，含实际字号跨三列 = 88×3+4×2 = 272。 */
+     88×2+列距 4 = 180，含渲染字号跨三列 = 88×3+4×2 = 272。 */
   --see-tbl-metric-col:88px;
   /* 间距规范（唯一真源，2026-12-22 改等比）：与尺寸档同源的等比阶梯，
      不是等差。公比 r=10^0.1≈1.259（尺寸档 26/32/42 即按此公比
@@ -2442,6 +2452,10 @@
 /* ---------- 按钮：整套定版 ----------
    三档与输入框同高同圆角：small26/圆角4/字13/图标16，
    medium32/6/14/20，large42/8/15/24；左右内距10/12/14，图标文字距6。
+   超小号 xsmall（v4.15.108 用户定，按钮专有档，输入框无此档）：
+   高21=26÷r(1.259)≈20.6取整，圆角3=4÷r≈3.2取整，字12=13−1，
+   图标14，左右内距8=10−2，下拉内距6=8−2，图标文字距仍6；
+   用在行内弱操作（如表格行全屏预览），不做主操作。
    类型：实心主按钮、实心次按钮、线框、文字、危险实心、危险线框/文字、
    图标、图标+文字、按钮组、分裂下拉、整行。状态：默认/hover加深或浅底/
    active再加深/focus蓝外圈/disabled灰字无反应/loading转圈且不可点。
@@ -2453,6 +2467,7 @@
   font:inherit;font-size:var(--font);font-weight:500;line-height:1;
   cursor:pointer;white-space:nowrap;user-select:none;-webkit-user-select:none;
   transition:background .12s,border-color .12s,color .12s,box-shadow .12s}
+.btn[data-size="xsmall"]{--h:21px;--r:3px;--font:12px;--icon:14px;--pad:8px;--sel-pad:6px}
 .btn[data-size="medium"]{--h:32px;--r:6px;--font:14px;--icon:20px;--pad:12px;--sel-pad:10px}
 .btn[data-size="large"]{--h:42px;--r:8px;--font:15px;--icon:24px;--pad:14px;--sel-pad:12px}
 .btn svg{width:var(--icon)!important;height:var(--icon)!important;flex:0 0 auto}
@@ -2514,7 +2529,7 @@ a.btn{text-decoration:none}
 .btn.danger-outline:active:not(:disabled):not(.loading){background:color-mix(in srgb,var(--see-danger) 12%,transparent)}
 .btn.text.danger-text{color:var(--see-danger)}
 .btn.text.danger-text:hover:not(:disabled):not(.loading){background:color-mix(in srgb,var(--see-danger) 8%,transparent)}
-/* 图标按钮：正方形，图标16/20/24居中 */
+/* 图标按钮：正方形，图标14/16/20/24居中 */
 /* 开关态（展开/收起类图标按钮，如设备气泡物理宽高展开）：浅蓝底+蓝图标，
    与按钮组 .on 的蓝底白字区分——这里是单按钮的已展开状态，不是单选 */
 .btn.secondary.on,.btn.icon-only.on{background:color-mix(in srgb,var(--see-blue) 12%,transparent);color:var(--see-blue)}
@@ -2538,6 +2553,7 @@ a.btn{text-decoration:none}
 .btn-split .btn:last-child{border-radius:0 var(--r) var(--r) 0;padding:0 6px;
   box-shadow:inset 1px 0 0 color-mix(in srgb,var(--see-white) 35%,transparent)}
 .btn-split .btn.outline:last-child{box-shadow:inset 1px 0 0 var(--see-line-strong);margin-left:-1px}
+.btn[data-size="xsmall"] .chev-ic{width:7px!important;height:14px!important;transform:translateY(.5px)}
 .btn-split .chev-ic{width:8px!important;height:16px!important;transform:translateY(.5px)}
 .btn[data-size="medium"] .chev-ic{width:10px!important;height:20px!important;transform:translateY(1px)}
 .btn[data-size="large"] .chev-ic{width:12px!important;height:24px!important;transform:translateY(1px)} /* 分裂按钮大号箭头随档 12×24，同输入框 */
@@ -2552,6 +2568,7 @@ a.btn{text-decoration:none}
 .btn .spinner{width:14px;height:14px;flex:0 0 auto;border-radius:50%;
   border:2px solid currentColor;border-top-color:transparent;
   animation:btn-spin .7s linear infinite}
+.btn[data-size="xsmall"] .spinner{width:12px;height:12px}
 .btn[data-size="medium"] .spinner{width:16px;height:16px}
 .btn[data-size="large"] .spinner{width:20px;height:20px}
 @keyframes btn-spin{to{transform:rotate(360deg)}}
@@ -3010,9 +3027,9 @@ a.btn{text-decoration:none}
    内边距按间距规范紧凑容器档：上下 --see-space-sm(6)、左右
    --see-space-md(8)，左右相等上下相等；组内第一列
    .tbl-group-first 左内缩同为 space-md。指标列（物理字高/CSS
-   字号/实际字号，印刷 pt 同列）列宽统一 --see-tbl-metric-col
+   字号/渲染字号，印刷 pt 同列）列宽统一 --see-tbl-metric-col
    88px，首列不另加宽（2026-12-22 用户定三列一致，112→96 仍太宽改 88）；
-   设备块跨两列 = 88×2+列距 4 = 180，含实际字号跨三列 = 272。 */
+   设备块跨两列 = 88×2+列距 4 = 180，含渲染字号跨三列 = 272。 */
 .tbl-group-first{padding-left:var(--see-space-md)}
 /* 列文字光学居中起始（字阶页 2026-12-22）：数据仍左对齐，起始位=
    列宽一半再往左移 2em（自身文字大小，用户 2026-12-22 定，3em 调回 2em），视觉上像居中。列名与数值
@@ -4159,15 +4176,15 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   </div>
   <!-- 图片信息入口：画布右上角悬浮（导航栏下方） -->
   <div class="show-readout" id="show-readout" hidden>
-    <div data-hl="window">当前窗口CSS像素数：<span id="ro-px">—</span></div>
-    <div data-hl="window">当前窗口渲染像素数：<span id="ro-logpx">—</span></div>
-    <div data-hl="point">当前设备渲染像素尺寸：<span id="ro-grain">—</span></div>
+    <div data-hl="window">当前窗口逻辑分辨率：<span id="ro-px">—</span></div>
+    <div data-hl="window"><span id="ro-winres-lab">当前窗口渲染分辨率</span>：<span id="ro-logpx">—</span></div>
+    <div data-hl="point"><span id="ro-grain-lab">当前设备渲染像素尺寸</span>：<span id="ro-grain">—</span></div>
     <div data-hl="window">当前窗口尺寸：<span id="ro-disp">—</span></div>
     <div data-hl="image" title="图片在当前窗口中的渲染像素尺寸 = 当前窗口显示图片尺寸 ÷ 当前设备渲染像素尺寸；CSS 像素 = 该值 ÷ DPR">当前窗口显示图片像素：<span id="ro-imgpx">—</span></div>
     <div data-hl="image">当前窗口显示图片尺寸：<span id="ro-imgall">—</span></div>
     <div data-hl="image">原始图片像素：<span id="ro-srcpx">—</span></div>
     <div data-hl="image" id="ro-impx-row">终端使用图片像素：<span id="ro-impx">—</span></div>
-    <div data-hl="terminal" id="ro-termgrain-row">终端设备渲染像素尺寸：<span id="ro-termgrain">—</span></div>
+    <div data-hl="terminal" id="ro-termgrain-row"><span id="ro-termgrain-lab">终端设备渲染像素尺寸</span>：<span id="ro-termgrain">—</span></div>
     <div data-hl="image">终端图片实际尺寸：<span id="ro-imgphys">—</span></div>
     <div class="ro-eq-hint" id="ro-eq-hint" hidden>已脱离等尺寸</div>
   </div>
@@ -4500,10 +4517,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 
     <!-- 设备组列显隐浮层：由设置面板某行的「列 ▾」弹出，勾选该组在表格里显示哪些指标列 -->
     <div class="sc-col-pop see-ui" id="sc-col-pop" hidden>
-      <div class="sc-col-pop-t">显示的列</div>
-      <label class="sc-col-item"><input type="checkbox" data-col="mm" checked> 物理字高</label>
-      <label class="sc-col-item"><input type="checkbox" data-col="px" checked> CSS 字号</label>
-      <label class="sc-col-item"><input type="checkbox" data-col="rpx"> 实际字号</label>
+      <div class="sc-col-pop-t">显示的行</div>
+      <label class="sc-col-item"><input type="checkbox" data-col="mm" checked> 实际尺寸</label>
+      <label class="sc-col-item"><input type="checkbox" data-col="px" checked> 逻辑字号</label>
+      <label class="sc-col-item"><input type="checkbox" data-col="rpx" checked> 渲染字号</label>
       <div class="sc-col-pop-note">距离在表头设备块里调整</div>
     </div>
 
@@ -5049,7 +5066,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 </div>
 
 <script>
-/* SEE UI v4.15.107 — generated by scripts/build.mjs, do not edit */
+/* SEE UI v4.15.108 — generated by scripts/build.mjs, do not edit */
 /* SEE UI 行为脚本：图标/字段/选择等。演示区初始化在宿主页面自动跳过（按元素存在守卫）。 */
 /* IIFE 包裹：内部声明不进全局，只暴露 window.SeeUI 一个命名空间，
    避免与宿主同名函数/变量冲突（旧 window.SEE_UI 双命名空间已删，无引用）。 */
@@ -7160,7 +7177,7 @@ function destroySeeUI(root){
   }
   return n;
 }
-window.SeeUI = {init:initSeeUI, destroy:destroySeeUI, version:'4.15.107', iconSVG, icons:ICONS, iconWeights:ICON_WEIGHTS, iconGlyphStrokes:ICON_GLYPH_STROKES, fieldHTML, selectHTML, labeledHTML, emTextHTML, emAlign, emShift, setLocked:setFieldLocked, dragValue:bindDragValue, inputSelection:bindInputSelection, lengthUnitGroups:LENGTH_UNIT_GROUPS, physHeightUnit, trueFullscreen:openTrueFullscreen, marginHTML,
+window.SeeUI = {init:initSeeUI, destroy:destroySeeUI, version:'4.15.108', iconSVG, icons:ICONS, iconWeights:ICON_WEIGHTS, iconGlyphStrokes:ICON_GLYPH_STROKES, fieldHTML, selectHTML, labeledHTML, emTextHTML, emAlign, emShift, setLocked:setFieldLocked, dragValue:bindDragValue, inputSelection:bindInputSelection, lengthUnitGroups:LENGTH_UNIT_GROUPS, physHeightUnit, trueFullscreen:openTrueFullscreen, marginHTML,
   color:{parse:parseColor,hsvToRgb,rgbToHsv,rgbToHsl,hslToRgb,rgbToHex}};
 if(document.readyState === 'loading')
   document.addEventListener('DOMContentLoaded', ()=>initSeeUI());
@@ -8906,7 +8923,14 @@ function devRefreshPpi(p){
   [log,pxLog].forEach(el=>{if(el)el.closest('.pxrow').style.display=same?'none':'';});
   /* 物理组标签恒为物理 PPI/物理像素尺寸（有无渲染层一致，用户 2026-12-28） */
 }
-function devRefreshAllPpi(){['sd','im'].forEach(devRefreshPpi);devRefreshAllRenderRes();}
+function devRefreshAllPpi(){['sd','im'].forEach(devRefreshPpi);devRefreshAllRenderRes();
+  /* 感知读数标签随渲染层开关：开=渲染，关=物理（无渲染层时逻辑×倍率即物理） */
+  const sdOn=devRenderOn('sd'),imOn=devRenderOn('im');
+  const setLab=(id,txt)=>{const el=$(id);if(el)el.textContent=txt;};
+  setLab('ro-winres-lab',sdOn?'当前窗口渲染分辨率':'当前窗口物理分辨率');
+  setLab('ro-grain-lab',sdOn?'当前设备渲染像素尺寸':'当前设备物理像素尺寸');
+  setLab('ro-termgrain-lab',imOn?'终端设备渲染像素尺寸':'终端设备物理像素尺寸');
+}
 // 字段 input/change 后统一刷新（冒泡到 document 时各面板自身处理已完成几何联动）；
 // 预设/快照等程序化赋值不发事件，打开面板时再刷新一次兜底。
 document.addEventListener('input',devRefreshAllPpi);
@@ -8925,6 +8949,7 @@ document.addEventListener('click',e=>{   // capture：气泡内 click 被 stopPr
   if(p==='sd')devSetRenderOn('pc',devRenderOn('sd'));
   devRefreshAllPpi();
   t.dispatchEvent(new Event('change',{bubbles:true}));
+  if(window.SEE_scaleRender)setTimeout(window.SEE_scaleRender,0);
 },true);
 
 /* 设备几何供版面独立逻辑调用（版面脚本在外层作用域之外，同 SEE_findPreset 先例） */
@@ -8982,7 +9007,7 @@ if(imInchEl)imInchEl.addEventListener('input',()=>{
   if(isFinite(v)&&v>0){imInchEl.dataset.exact=String(v*LEN[($('u-im-inch')||{}).value||'inches']/0.0254);imSyncWHFromDiag();}
   if(typeof drawMonitor==='function')drawMonitor();
 });
-// DPR 变化：影响 @1x 字号与实际字号，重算两页（终端图片像素默认与原图像素一致，不随 DPR 变）
+// DPR 变化：影响 @1x 字号与渲染字号，重算两页（终端图片像素默认与原图像素一致，不随 DPR 变）
 const imDpr=$('im-dpr');
 if(imDpr)imDpr.addEventListener('change',()=>{markImCustom();if(typeof drawMonitor==='function')drawMonitor();});
 // 印刷精度 DPI 变化：按新精度重算终端图片实际尺寸默认（原图像素÷DPI）
@@ -10142,7 +10167,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const cssW=lw;
     const mmPerCssPx=wmm/cssW;
     const label=($('im-model').options[$('im-model').selectedIndex]||{}).text||'自定义';
-    // shortPx = 终端设备渲染分辨率短边（逻辑短边×DPR）：最大字号（实际字号 @DPR 物理像素）不得超过它
+    // shortPx = 终端设备渲染分辨率短边（逻辑短边×DPR）：最大字号（渲染字号 @DPR 物理像素）不得超过它
     return {mode:'device', shortMM:Math.min(wmm,hmm), shortPx:Math.min(lw,lh)*dpr, mmPerCssPx, dpr, label, wmm, hmm,
       cssW, cssH:lh, diagIn:inchRaw};
   }
@@ -10180,10 +10205,10 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
   const densFmt=v=>String(Math.round(v*10)/10);
   const densHeadTip=()=>'首字贴终端左上边，字间距/行高只在字与字、行与行之间：宽=1＋（终端宽－字号）÷（字号＋字间距）、高=1＋（终端高－字号）÷行高，各向下取整（半个字不算）后相乘：整屏能容纳的完整字符数。当前行高 '+densFmt(densLine)+'%、字间距 '+densFmt(densLetter)+'%，点右侧箭头调整。悬停每行数值看宽、高各容纳多少。';
   const savePrev=()=>{try{localStorage.setItem(LS_PREV,JSON.stringify({font:prevFont,weight:prevWeight,text:prevText,em:prevEmBox}));}catch(e){}};
-  // 每组显示哪些指标列：距离列恒定；mm=物理字高、px=CSS字号(印刷为字号pt)、rpx=实际字号
-  // 默认不显示「实际字号」：程序/设计通常以 CSS 字号为准
-  function defaultCols(){return {mm:true,px:true,rpx:false};}
-  function normCols(c){return {mm:!c||c.mm!==false,px:!c||c.px!==false,rpx:!!c&&c.rpx===true};}
+  // 每组显示哪些指标列：距离列恒定；mm=物理字高、px=逻辑字号(印刷为字号pt)、rpx=渲染字号
+  // 默认不显示「渲染字号」：程序/设计通常以 逻辑字号为准
+  function defaultCols(){return {mm:true,px:true,rpx:true,v2:true};} // 三行默认全显（2026-12-29 改版）
+  function normCols(c){return {mm:!c||c.mm!==false,px:!c||c.px!==false,rpx:!c||!c.v2||c.rpx!==false,v2:true};} // 旧存档 rpx=false 是旧默认隐藏，迁移为显示
   // 距离单位表（库 SeeUI.lengthUnitGroups v4.15.44 同步）：无点 pt/皮卡 pc；
   // 拖动 1px 增量随单位变大变小（毫米1/厘米0.1/米0.001/千米0.000001，
   // 英寸0.05/英尺0.005/码0.001/英里0.000001，各单位 1px≈1mm），步进键=10px 拖动量，精度见 decimals。
@@ -10385,10 +10410,11 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const mirror=$('sc-ratio-mirror');if(mirror&&document.activeElement!==mirror)mirror.value=fmtRatio(r);
   }
 
+  window.SEE_scaleRender=()=>render(); // 渲染层开关切换后刷新表头渲染/物理字号
   function render(){
     // 视力：唯一数据源 = 导航栏「观看者参数」
     const acuity=Math.max(0.1,parseFloat($('viewer-vision').value)||1);
-    // 终端设备距离（人距终端设备）= 表头 tm-dist：决定表格里的物理字高/CSS 字号/视角
+    // 终端设备距离（人距终端设备）= 表头 tm-dist：决定表格里的物理字高/逻辑字号/视角
     const appDistCm=Math.max(1,distInputCm($('tm-dist'))||30);
     const appDmm=appDistCm*10;
     const r=ratioValue(), dev=tmMedium();
@@ -10426,7 +10452,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
 
     // 层级列表：正文为 ms(0)，向上下按 r 展开
     // 上限：电子媒介按终端设备渲染分辨率短边（shortPx=逻辑短边×DPR，如 MacBook Pro 2017 的 1800px），
-    //       实际字号 @DPR 物理像素不得超过它；印刷媒介无像素概念，按纸张物理短边(shortMM)截止。
+    //       渲染字号 @DPR 物理像素不得超过它；印刷媒介无像素概念，按纸张物理短边(shortMM)截止。
     const dpr=dev.dpr||1;
     const rows=[];
     // 齐奏 1:1（r=1）时字高不随层级变化，只输出基准行（否则会生成 300 行相同的行）
@@ -10437,8 +10463,8 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     for(let n=-3;n<=300 && r>1.0001;n++){
       const h=hApp*Math.pow(r,n);
       const ang=2*Math.atan(h/(2*appDmm))/radPerArcmin;   // 终端设备距离处的张角
-      const px=h/dev.mmPerCssPx;                          // CSS 字号 = @1x 一倍图
-      const rpx=px*dpr;                                   // 实际字号 = 物理像素
+      const px=h/dev.mmPerCssPx;                          // 逻辑字号 = @1x 一倍图
+      const rpx=px*dpr;                                   // 渲染字号 = 物理像素
       const capLimit=dev.shortPx; // 终端设备短边本身（@DPR 物理像素）
       const capMM=dev.shortMM;    // 纸张短边本身（印刷媒介 / 无逻辑分辨率时的回退）
       const over=isPrint ? h>capMM : (dev.shortPx>0 ? rpx>capLimit : h>capMM);
@@ -10482,9 +10508,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
 
     // 表头：比例/实时预览就地可调；等比时「当前设备距离」插在视角之后
     const head=$('sc-scale-head');
-    const ratioBtn='<button type="button" class="sc-th-btn" data-role="ratio" aria-haspopup="true" aria-expanded="false" title="点击调整层级比例（与底部悬浮条同步）">比例 <span class="tri-box">'+ICONS.chev+'</span></button>';
-    const pxTip='<span class="tb">@1x 一倍图：CSS 逻辑像素 1:1 时的字号</span>';
-    const rpxTip='<span class="tb">@DPR 物理像素：实际屏幕物理像素字号</span>';
+    const ratioBtn='<button type="button" class="sc-th-btn" data-role="ratio" aria-haspopup="true" aria-expanded="false" title="字阶：点击调整层级比例（与底部悬浮条同步）">字阶 <span class="tri-box">'+ICONS.chev+'</span></button>'; // 表头「字阶」后常驻下拉箭头承接比例选择
     const prevDevOpts=prevDevs.map(g=>{const on=!!prevDev&&g.id===prevDev.id,model=groupInfo(g).model;
       return '<label class="chk prev-opt prev-dev-opt'+(on?' on':'')+'"><input type="radio" name="sc-prev-dev" value="'+g.id+'"'+(on?' checked':'')+'><span class="pd-dot" style="background:'+g.color+'"></span><span>'+esc(deviceName(g))+'</span>'+(model&&model!==deviceName(g)?'<span class="pd-meta">'+esc(model)+'</span>':'')+'</label>';}).join('')||'<span class="prev-opt" style="cursor:default;color:var(--muted)">未勾选设备（在表格设备组里勾选）</span>';
     const modeHead='<span class="h-prev hg-prev">'
@@ -10511,11 +10535,12 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       +gearIcon+'</button></span>';
     // 每组可见列：距离已移入表头设备块（备选版B），表格不再有距离列；
     // 按该组 cols 决定 mm/px(印刷pt)/rpx 是否显示
+    // 设备字号三行显隐（列设置开关映射到行）：px=逻辑字号行 / rpx=渲染·物理字号行 / mm=实际尺寸行，默认全显
     const visCols=(g)=>{
-      const c=g.cols||defaultCols(), out=[];
+      const c=normCols(g.cols), out=[];
+      if(c.px!==false)out.push('px');
+      if(!isPrintGroup(g)&&c.rpx!==false)out.push('rpx'); // 印刷组无渲染层，不出第二行
       if(c.mm!==false)out.push('mm');
-      if(isPrintGroup(g)){if(c.px!==false)out.push('pt');} // 印刷组（终端/添加的印刷媒介）无 CSS px/DPR，换 pt 且无实际字号列
-      else{if(c.px!==false)out.push('px');if(c.rpx===true)out.push('rpx');}
       return out;
     };
     // 每组：第一行横排组名（跨本组列，颜色与设置面板圆点一致），第二行列头
@@ -10523,38 +10548,33 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     groups.forEach((G,i)=>{
       const {g,dist}=G;
       const cls='g'+i;
-      const hc={mm:'<span class="h-mm hg-dev '+cls+'">物理字高</span>',
-        pt:'<span class="h-pt hg-dev '+cls+'"><span class="info-tip" tabindex="0">字号<span class="tb">印刷字号 pt（1pt = 25.4/72 mm），无 CSS px</span></span></span>',
-        px:'<span class="h-px hg-dev '+cls+'"><span class="info-tip" tabindex="0">CSS 字号'+pxTip+'</span></span>',
-        rpx:'<span class="h-rpx hg-dev '+cls+'"><span class="info-tip" tabindex="0">实际字号'+rpxTip+'</span></span>'};
-      const n=visCols(g).length;
+      const rOn=g.presetKey==='current'?devRenderOn('sd'):g.presetKey==null?devRenderOn('im'):(g.screen&&typeof g.screen.render==='boolean'?g.screen.render:devRenderDefault(g.presetKey));
+      G.rOn=rOn;
+      const n=1; // 每设备组一列「设备字号」，位于设备卡片正下方
       const info=groupInfo(g);
       const du=distUnitOf(g); // 距离单位（默认毫米），物理字高列随之联动
-      grpHeads+='<span class="hg-name" data-gid="'+g.id+'" style="grid-column:span '+n+';background:'+g.color+'14;color:'+g.color+';--hg-pick-hover:'+(g.builtin==='current'?'#fee2e2':g.builtin==='terminal'?'#dbe7ff':'color-mix(in srgb,'+g.color+' 16%,transparent)')+'">'
+      grpHeads+='<span class="hg-name" data-gid="'+g.id+'" style="grid-column:span 1;background:'+g.color+'14;color:'+g.color+';--hg-pick-hover:'+(g.builtin==='current'?'#fee2e2':g.builtin==='terminal'?'#dbe7ff':'color-mix(in srgb,'+g.color+' 16%,transparent)')+'">'
         +'<button type="button" class="hg-pick" data-gid="'+g.id+'" aria-haspopup="true" aria-expanded="'+(devPickGid===g.id)+'" title="点击编辑'+esc(deviceName(g))+'（'+esc(info.model+' '+info.meta)+'）"><span class="hg-model">'+esc(info.model)+'</span>'
         +(g.builtin?'<span class="hg-tag hg-nm">'+esc(deviceName(g))+'</span>':'') /* 线形小标签只标角色（当前/终端设备）；添加的设备型号本身即名称，不再重复做标签 */
         +'<span class="hg-meta">'+info.meta.split('，').map(esc).join('<span class="hg-sep"></span>')+'</span>'
         +'<span class="hg-edit" aria-hidden="true">'+((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('edit',{size:16,weight:400}):ICONS.pencil)+'</span></button>'
         +'<span class="hg-dist"><span class="addon label-drag" data-size="small" style="--hg-label-hover:'+(g.builtin==='current'?'#fee2e2':g.builtin==='terminal'?'#dbe7ff':'color-mix(in srgb,currentColor 16%,transparent)')+'"><span class="drag-label" data-drag-step="'+du.dragStep+'" title="按住左右拖动调节距离">距离</span><input class="adv-input hg-dist-input" type="number" data-gid="'+g.id+'" value="'+(dist*10/du.factor).toFixed(du.decimals)+'" min="'+(50/du.factor)+'" step="'+du.step+'" aria-label="'+esc(deviceName(g))+'距离" title="人距'+esc(deviceName(g))+'距离"><button type="button" class="unit-box" data-unit="'+du.value+'" aria-label="选择距离单位" data-unit-groups=\''+JSON.stringify(DIST_UNITS)+'\'><span class="unit-label">'+du.face+'</span></button></span></span></span>';
-      devHeads+=visCols(g).map(k=>hc[k]).join('');
+      devHeads+='<span class="hg-dev '+cls+'">设备字号</span>';
     });
     const emptyAll=groups.length===0;
     const emptyHead=emptyAll?'<span class="h-emptygrp"><button type="button" class="sc-empty-add btn-dashed" data-role="add-empty">'+ICONS.plus+'添加设备</button></span>':'';
-    const leadCols=3;
+    const leadCols=1;
     const keepHead=head&&(densityPopOpen||hgDistDragging||(document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('hg-dist-input')));
     if(head&&!keepHead)head.innerHTML='<div class="sc-head-groups fix-head"><span class="hg-lead fix-cell fix-group-lead" style="grid-column:span '+leadCols+';--fix-left:0"></span>'
       +grpHeads+(emptyAll?'<span></span>':'')+'<span></span>'+setHead+'</div>'
-      +'<div class="sc-head-cols fix-head"><span class="h-lv fix-cell" style="--fix-left:0">字阶</span>'
-      +'<span class="h-mul fix-cell" style="--fix-left:76px">'+ratioBtn+'</span>'
-      +'<span class="h-ang fix-cell fix-l-last" style="--fix-left:148px">视角</span>'
+      +'<div class="sc-head-cols fix-head"><span class="h-lv fix-cell fix-l-last" style="--fix-left:0">'+ratioBtn+'</span>'
       +devHeads+emptyHead+modeHead+densityHead+'</div>';
     if(head&&!keepHead&&window.SeeUI)SeeUI.init(head);
     const scaleEl=$('sc-scale');
     // 动态网格列：层级/比例/视角(3) + 每组可见列 + [空态:添加(1)] + 预览(1) + 信息密度(1)（齿轮在设备块行最右，不占列）
-    const CW={mm:'88px',pt:'88px',px:'88px',rpx:'88px'}; // 指标三列统一 88（库 --see-tbl-metric-col，96 仍太宽改 88）
     const PREV_MIN=340; // 预览列保底宽度；超大字号真尺寸显示、格内滚动，不把整表撑宽
-    const cols=['64px','68px','60px'];
-    groups.forEach(G=>{visCols(G.g).forEach(k=>cols.push(CW[k]));}); // 三列同宽 88，首列不另加宽
+    const cols=['84px']; // 字阶块（ms/视角/比例三行）
+    groups.forEach(()=>cols.push('200px')); // 每设备一列设备字号（三行标签+数值，实际尺寸 mm/pt 一行放得下）
     if(emptyAll)cols.push('minmax(150px,1fr)');
     cols.push('minmax('+PREV_MIN+'px,1fr)');
     cols.push('88px'); // 信息密度列同指标列宽 88
@@ -10611,18 +10631,17 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const rowOverCap=(((prevHasDesc?1.25:1)*truePx)+33)>currentDeviceCssHeight()*2/3;
       const prevIsPrint=!!(prevDev&&groupScreen(prevDev)&&groupScreen(prevDev).mode==='print');
       const badgeText='字框 = '+physW+' mm = '+(physMm*PT_PER_MM).toFixed(2)+' pt'+(prevIsPrint?'':' = '+(physMm/prevDevMmPerCss).toFixed(1)+'px(CSS)')+(rowOverCap?' · 格内滚动':'');
-      const capBadge='<span class="prev-head"><span class="prev-badge">'+badgeText+'</span><button type="button" class="prev-full-btn" data-prev-full data-ms-n="'+x.n+'" title="全屏文章预览（预览设备：'+esc(prevDevName)+'版面，底部选 ms 级）">'+((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('maximize',{size:16,weight:400}):'')+'全屏预览</button></span>';
+      const capBadge='<button type="button" class="btn outline prev-full-btn" data-size="xsmall" data-prev-full data-ms-n="'+x.n+'" title="全屏文章预览（预览设备：'+esc(prevDevName)+'版面，底部选 ms 级）">'+((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('maximize',{size:14,weight:400}):'')+'全屏预览</button>'; // 浮预览格右上角，字框徽章已去
       const gs=truePx.toFixed(1)+'px';
       const gsq='<span class="gsq" style="width:'+gs+';height:'+gs+'" title="真实大小参照方框：边长 '+gs+' = 真实字号（物理 '+physW+' mm ÷ 当前屏幕 '+screenMmPx.toFixed(4)+' mm/px）"></span>';
       let devCells='';
       groups.forEach(G=>{
-        const m=groupMetrics(x,G);
-        const du=distUnitOf(G.g); const pu=['inches','feet','yards','miles'].includes(du.value)?{face:'pt',perMm:PT_PER_MM}:{face:'mm',perMm:1}; // 公制 mm / 英制 pt
-        const cells={mm:'<span class="mm">'+fmtPhys(m.h*pu.perMm)+' '+pu.face+'</span>',
-          pt:'<span class="pt"><b>'+(m.h*PT_PER_MM).toFixed(1)+' pt</b></span>',
-          px:'<span class="px"><b>'+m.px.toFixed(1)+' px</b></span>',
-          rpx:'<span class="rpx">'+m.rpx.toFixed(1)+' px</span>'};
-        devCells+=visCols(G.g).map(k=>cells[k]).join('');
+        const m=groupMetrics(x,G), print=isPrintGroup(G.g);
+        const lines={
+          px:'<span class="df-line df-logic"><span class="df-lab">逻辑字号</span> <span class="df-val">'+(print?(m.h*PT_PER_MM).toFixed(1)+' pt':m.px.toFixed(1)+' px')+'</span></span>',
+          rpx:'<span class="df-line"><span class="df-lab">'+(G.rOn?'渲染字号':'物理字号')+'</span> <span class="df-val">'+m.rpx.toFixed(1)+' px</span></span>',
+          mm:'<span class="df-line"><span class="df-lab">实际尺寸</span> <span class="df-val">'+m.h.toFixed(2)+' mm / '+(m.h*PT_PER_MM).toFixed(2)+' pt</span></span>'};
+        devCells+='<span class="dev-font">'+visCols(G.g).map(k=>lines[k]).join('')+'</span>';
       });
       // 信息密度：首字贴左上边，字间距/行高只在字间/行间（行高多出部分上下各半，首行顶头不预留整行高）；
       // 宽=1+floor((终端宽-字号)/(字号+字间距))、高=1+floor((终端高-字号)/行高)，乘积=整屏容纳完整字符数
@@ -10631,9 +10650,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const densTotal=densCols*densRows;
       const densTip='宽可容纳 '+densCols+' 个字<br>高可容纳 '+densRows+' 个字<br>终端 '+dev.wmm.toFixed(1)+'×'+dev.hmm.toFixed(1)+' mm<br>物理字号 '+x.h.toFixed(2)+' mm';
       return '<div class="sc-row'+(x.n===0?' base':'')+(x.capped?' capped':'')+'">'+
-        '<span class="lv fix-cell" style="--fix-left:0">'+(x.capped?'上限':'ms('+x.n+')')+'</span>'+
-        '<span class="mul fix-cell" style="--fix-left:76px">×'+mul.toFixed(3)+'</span>'+
-        '<span class="ang fix-cell fix-l-last" style="--fix-left:148px"><b>'+x.ang.toFixed(1)+'′</b></span>'+
+        '<span class="sc-lead fix-cell fix-l-last" style="--fix-left:0"><span class="lv">'+(x.capped?'上限':'ms('+x.n+')')+'</span><span class="ang">'+x.ang.toFixed(1)+'′</span><span class="mul">×'+mul.toFixed(3)+'</span></span>'+
         devCells+(emptyAll?'<span class="emptygrp-cell"></span>':'')+
         '<span class="prev" title="'+prevTitle+'">'+capBadge+'<span class="prev-view" tabindex="0" aria-label="预览真尺寸 '+truePx.toFixed(1)+'px，'+badgeText+'，可在格内滚动"><span class="prev-inner">'+gsq+'<span class="prev-txt'+(prevHasDesc?' has-descender':'')+'" role="img" aria-label="'+esc(preview)+'，中文逐字 EM 方框" style="font-size:'+truePx.toFixed(1)+'px;font-family:'+prevFont+';font-weight:'+prevWeight+';--em-shift:'+emShift.toFixed(4)+'em">'+previewHtml+'</span></span></span></span>'+
         '<span class="density"><span class="info-tip" tabindex="0" aria-label="信息密度 '+densTotal+'，宽可容纳 '+densCols+' 个字，高可容纳 '+densRows+' 个字">'+densTotal.toLocaleString('en-US')+'<span class="tb">'+densTip+'</span></span></span>'+
@@ -11292,14 +11309,14 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       const dist=fmt(groupDistCm(g)*10);
       const badge=g.builtin==='terminal'?'基准':(g.builtin==='current'?'内置':'');
       const colAvail=isPrintGroup(g)?['mm','px']:['mm','px','rpx'];
-      const colN=g.cols?colAvail.filter(k=>k==='rpx'?g.cols.rpx===true:g.cols[k]!==false).length:colAvail.length;
+      const colN=colAvail.filter(k=>normCols(g.cols)[k]!==false).length;
       return '<div class="ds-row" data-id="'+g.id+'">'
         +'<input type="checkbox" data-act="on" '+(g.on?'checked':'')+' title="在表格中显示这组">'
         +'<span class="ds-dot" style="background:'+g.color+'"></span>'
         +'<span class="ds-name"><span class="addon" data-size="small"><input class="adv-input" type="text" value="'+esc(deviceName(g))+'" data-act="name" title="可重命名此设备（表头标签同步更新）"></span></span>'
         +'<span class="addon" data-size="small" style="width:124px;flex:none"><span class="pre" data-drag title="左右拖动调节">'+SeeUI.iconSVG('length',{size:16,weight:400})+'</span><input class="adv-input ds-dist" type="number" value="'+dist+'" min="50" step="10" data-act="dist" title="观看距离">'+distUnitBtnHTML()+'</span>'
         +(badge?'<span class="ds-badge">'+badge+'</span>':'')
-        +'<button type="button" class="ds-col" data-act="col" title="设置该组在表格显示哪些列">列 '+colN+'/'+colAvail.length+' ▾</button>'
+        +'<button type="button" class="ds-col" data-act="col" title="设置该组设备字号显示哪些行">行 '+colN+'/'+colAvail.length+' ▾</button>'
         // 当前设备是用户正在观看的设备，绝对不可移除：干脆不渲染删除按钮（不留灰叉占位）
         +(noDel?'':'<button type="button" class="ds-del" data-act="del" title="移除此设备">'+ICONS.close+'</button>')
         +'</div>';
@@ -11315,10 +11332,10 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     const g=devGroups.find(x=>x.id===gid);if(!g)return;
     colPopGid=gid;
     const print=isPrintGroup(g);
-    pop.querySelectorAll('[data-col]').forEach(cb=>{cb.checked=g.cols?(cb.getAttribute('data-col')==='rpx'?g.cols.rpx===true:g.cols[cb.getAttribute('data-col')]!==false):cb.getAttribute('data-col')!=='rpx';
+    pop.querySelectorAll('[data-col]').forEach(cb=>{cb.checked=normCols(g.cols)[cb.getAttribute('data-col')]!==false;
       const lab=cb.closest('.sc-col-item');
       if(lab){lab.style.display=(print&&cb.getAttribute('data-col')==='rpx')?'none':'';
-        if(cb.getAttribute('data-col')==='px')lab.childNodes[1].textContent=print?' 字号 pt':' CSS 字号';}});
+        if(cb.getAttribute('data-col')==='px')lab.childNodes[1].textContent=' 逻辑字号';}});
     pop.hidden=false;
     placePop(pop,anchor);
   }
@@ -11379,8 +11396,8 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       saveDevGroups();render();renderDevSetList();
       const row=pop.querySelector('.ds-row[data-id="'+colPopGid+'"] .ds-col');
       if(row){const avail=isPrintGroup(g)?['mm','px']:['mm','px','rpx'];
-        const n=avail.filter(k=>k==='rpx'?g.cols.rpx===true:g.cols[k]!==false).length;
-        row.textContent='列 '+n+'/'+avail.length+' ▾';}
+        const n=avail.filter(k=>normCols(g.cols)[k]!==false).length;
+        row.textContent='行 '+n+'/'+avail.length+' ▾';}
     });
     // 点面板外部收起（与表头其它弹层一致；二级弹窗/列浮层打开时不误关）
     document.addEventListener('click',ev=>{
@@ -13240,7 +13257,7 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
     const wmm=diagMM*ratio/Math.sqrt(1+ratio*ratio);
     return (wmm/lw)||(25.4/96);
   }
-  // 视角 a 在真实 1:1 下的 CSS 字号（px）：字身毫米 ÷ 每 CSS px 毫米
+  // 视角 a 在真实 1:1 下的 逻辑字号（px）：字身毫米 ÷ 每 CSS px 毫米
   const realPx=(a)=>mm(a,S.dist)/c6MmPerCssPx();
   const rec=(ch,w)=>DB&&DB[ch]?DB[ch][String(w)]:null;
   const cpsOf=v=>{const base=v.theta*S.mar*(1-S.u*(1-v.D))*K;return (useComp()&&v.ctxPct>0)?base*(1-v.ctxPct/100):base;};
