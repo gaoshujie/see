@@ -7496,6 +7496,7 @@ function applySex(){
   $('person-path').setAttribute('d',PPATH[sex]);
   const e=PERSON_EYE[sex];$('eye-mark').setAttribute('transform',`translate(${e.x},${e.y})`);
   $('viewer-height').value=(HEIGHT[sex]*100).toFixed(1);   // 性别切换自动填入对应平均身高
+  $('viewer-height').dispatchEvent(new Event('change',{bubbles:true})); // 触发推荐距离重算（原缺失：身高变了推荐值不动）
   paintViz(VIZ.D||baseVals.distance,VIZ.S||baseVals.size,VIZ.A||baseVals.angle);
 }
 // 身高输入框：手动修改后联动人物比例（更新当前性别的身高常量并重绘）
@@ -8412,11 +8413,56 @@ function applyImModel(key){
   if(typeof drawMonitor==='function')drawMonitor();
 }
 // 默认观看距离：观看者（年龄/身高）× 设备品类（2026-12-28 多方查证表）。
-// 手持（手机/手表/平板/社媒）按身高人体工程学：D=0.97×0.204×H×c(H)+20+P(age)，H 身高 mm，
-// c(H) 儿童臂长比例修正，P(age) 40 岁后老花后移（70 岁 +60 封顶）；成人 166.7cm → 手机 350。
-// 桌面/座位按推荐距离×人体工程学系数微调；印刷=对角线×1.15×手持人体工程学系数，不托底。
+// 手持（手机/手表/平板/社媒）按身高人体工程学：D=(0.97×0.204×H×c(H)+20)×姿势系数(age)+P(age)，H 身高 mm，
+// c(H) 儿童臂长比例修正；姿势系数：青少年习惯前倾拿得比臂长几何更近（12 岁 0.935、15 岁 0.96，
+// 实测 13 岁上下手机约 275mm、平板约 310–320mm，均明显小于纯身高几何值），6 岁与成人为 1；
+// P(age) 40 岁后老花后移（70 岁 +60 封顶）；成人 166.7cm → 手机 350，12 岁 → 300，15 岁 → 330。
+// 桌面/座位按推荐距离×人体工程学系数微调；印刷=对角线×1.05×印刷年龄系数，不托底。
+// 印刷系数 1.15→1.05（第4轮）：成人纸质实测中心约 360（Shieh & Lee 书/纸）–400（传统标准/
+// 大学生近距表 399.9），40cm 标准本身无实测出处（Rosenfield 2024）；A4 由 418→382，
+// 6 岁 248（实测 242–254）、12 岁 298（被动阅读约 306）三档同时对齐。
+// 桌面儿童系数 0.80/0.90→0.88/0.94（第4轮）：屏位由桌深+键盘决定、家具不随年龄缩小，
+// 各指南电脑距离均 ≥50cm 且不分年龄（卫健委/AAP/OSHA）；6 岁笔记本 440/台式 528。
+// 印刷年龄系数比手持更低（6 岁 0.65/12 岁 0.78/15 岁 0.88）：纸质阅读多在桌面低头，
+// 实测 6–8 岁约 242mm、13 岁上下被动阅读约 306mm，均明显小于手持系数推出的 297/360mm。
+// 40 岁后老花对印刷/桌面/座位统一为加性后移并随基准距离衰减：P(age)×min(1,400/基准)，
+// 不再乘系数——乘法会让海报/电视被老花放大上百毫米，而老花是近焦点问题，远距离应趋近于零；
+// A4（基准 382）70 岁 +60=442，与手机 +60 同口径，名片 +60、海报 50×70 仅 +27。
+// 系数类（印刷/桌面/座位）再乘身高偏离因子 (H/H同龄平均)^α：印刷 α=0.9（手持，近全随身高）、
+// 桌面 α=0.5（受桌椅键盘约束）、座位 α=0.25（座位决定）；默认身高时因子=1，表值不变，单改身高全品类都变。
+// 座位类双口径（2026-12-28 第3轮）：电视日常客厅口径 65″→2500（水平视角约 32°，家庭实测
+// 平均约 2.5m；原 2700 是 SMPTE 30° 远端），投影影院口径 100″→3200（约 38°，BenQ 电影
+// 1.3×对角线≈3300、THX 36°≈3407、中国行业表 100″ 约 3000 之间；原 3000 是 THX 40° 近端）。
+// 基准随对角线等比缩放（视角不变），自定义大屏不知品类取中间视角约 35°（35mm/英寸）；
+// 幻灯片是演示观众席口径，独立保留 3000，不随投影改（第5轮 DISCAS 复核：BDM 最远
+// =200×最小元素高，3% 元素高时为 6×画面高，65″ 屏最远约 4.9m，观众席中位约 3m 合理）。
+// 平板保留手持行（第5轮）：实测手持距离不随平板尺寸显著变化（Rempel 约 33cm），
+// 支架/桌面 45–70cm 是人体工程学推荐而非习惯距离，属使用场景不属设备，自定义计算可调。
+// 身高极端不封顶（第5轮）：130cm→274、200cm→417，与 Harmon 肘–指节几何（265/408）
+// 同比，儿童实测距离与身高/Harmon 显著相关（Bhandari & Ostrin）；成人前臂长相关弱，
+// 但性别差（女 347/男 382）与身高斜率方向一致，线性外推保留。
+// 低视力凑近（第6轮）：视力 ≥0.8 不动距离——正常范围内近视力质量与手机距离无显著
+// 相关（Boccardo 2021），老年人预设 0.8 与五档表值因此不变；<0.8 才按
+// (视力/0.8)^指数 缩短，手持/印刷指数 0.45、桌面 0.35、座位 0.25（家具约束递增）。
+// 依据：低视力 logMAR 1.0（小数 0.1）数字阅读距离缩至正常约 1/2.8、字号放大 6 倍
+// （Crossland 等 2018，距离与放大分担）；中央视力损伤者看电视平均 4.3 英尺 vs
+// 正常 7.6 英尺（Woods & Satgunam 2011，约 0.57），座位指数 0.25 在 0.1 视力给 0.60。
+// 视力对字号的影响仍由 MAR=1/视力 单独承担，这里只补习惯距离的凑近分量，不重复放大。
+// 儿童座位系数 0.89 使 6 岁电视
+// 2225，与家庭实测儿童约 2253mm（1985，≤17 岁均值）吻合，系数不改。
+// 自定义设备按对角线连续插值（第9轮）：原 7/13/18/32″ 硬分档在边界跳变
+// （成人 350→399→500→600→1120，32″ 台式与 33″ 大屏差 520mm），而真实使用
+// 随尺寸渐变——折叠屏/小平板、13″ 平板与笔记本、24–32″ 显示器、32–43″
+// 桌面大屏与电视之间本无断点。现品类锚点不变（手机 ≤7″、平板 9–13″、
+// 笔记本 14.5–18″、台式 27″=600、大屏 ≥43″ 按 35mm/英寸），锚点之间
+// smoothstep 平滑过渡；27–32″ 基准 600→850（32″ 显示器指南多为 70–100cm、
+// 32″ 电视 THX 约 98cm/SMPTE 约 131cm，取 85cm 为桌面偏远端），32–43″
+// 基准 850→1505 并由桌面系数渐变到座位系数（43″ 桌面电视指南约
+// 90–163cm、电视座位约 131–178cm，1505 与 35mm/英寸线相接）。
+// 仅对角线猜品类不知宽高比：34″ 带鱼屏实际多在 75–95cm，本模型给约
+// 97cm 偏远，属已知偏差，自定义计算可调基准。预设设备走各自品类行，不受影响。
 const DIST_AGES=[6,12,15,30,70];
-const DIST_COEF={hand:[0.71,0.86,0.94,1.00,1.17],desk:[0.80,0.90,0.96,1.00,1.10],seat:[0.89,0.96,1.00,1.00,1.04]};
+const DIST_COEF={hand:[0.71,0.86,0.94,1.00,1.17],print:[0.65,0.78,0.88,1.00,1.00],desk:[0.88,0.94,0.96,1.00,1.00],seat:[0.89,0.96,1.00,1.00,1.00]}; // 70 岁身体系数=1，老花另行加性衰减（见 presbyNearMm）
 const AVG_HEIGHT_CM=[[6,118.2],[12,152.3],[15,163.7],[18,166.7],[70,166.7]]; // 中国平均身高，18 岁后封顶
 function interpAge(age,pts){
   const a=Math.min(70,Math.max(6,parseFloat(age)||30));
@@ -8424,6 +8470,26 @@ function interpAge(age,pts){
   return pts[pts.length-1][1];
 }
 window.SEE_avgHeightCm=age=>interpAge(age,AVG_HEIGHT_CM);
+// 性别只决定默认身高，距离公式不再叠加性别系数（第7轮）：实测性别差女 347/男 382mm
+// （Boccardo 2021，2023 复现 328/381），与男女身高差 11.7cm×斜率约 2mm/cm 预测的
+// 约 23mm 同向同量级，作者亦归因于体型；身高已含性别差，再乘系数即重复计算。
+// 分性别默认身高：12/15 岁取 WS/T 612-2018 中位数（12 岁女 152.4 略高于男 152.2、
+// 15 岁男 169.0/女 158.5），成人取卫健委 18–44 岁男 169.7/女 158.0，6 岁按混合
+// 118.2 上下各 0.5；70 岁不缩（臂长锚点，与混合表一致）。五档预设仍用混合身高，
+// 表值不变；用户在编辑浮层改性别/年龄时才填入分性别默认身高，之后可手改。
+// 坐姿/站姿不建模（第7轮）：站比坐远约 13mm（361→374，Boccardo 2021），47% 受试者
+// 差值 <0.25D 临床无意义，观看者参数也无姿势字段，默认值取坐站混合口径。
+// 任务/持握/光照不建模（第8轮）：本表锚点是阅读/交互口径（字号可读性正是此口径），
+// 不按视频口径外推——电脑视频 623mm vs 游戏/打字/搜索约 544mm（Argilés 2016）、
+// 手机打字 293 vs 被动阅读 323mm（Panke 2019）、短信 362 vs 网页 322mm
+// （Bababekova 2011，字号不同所致）；儿童五任务（含明/暗视频）无显著差异
+// （Richards 2024，个体差异占方差 60%）。单手浏览/双手打字距离主效应不显著、
+// 与站/走姿势交互方向反转（Chen & Nguyen 2023），无稳定系数可加。环境光照
+// 50→16000 lux 使阅读距离变长（Yang 等 2012）但无可移植的毫米系数，且光照
+// 对可读性的影响已由 MAR 环境分量承担，再动距离即重复计算。任务/场景差异
+// 留给自定义计算调基准，不进默认公式。
+const AVG_HEIGHT_SEX_CM={male:[[6,118.7],[12,152.2],[15,169.0],[18,169.7],[70,169.7]],female:[[6,117.7],[12,152.4],[15,158.5],[18,158.0],[70,158.0]]};
+window.SEE_avgHeightCmSex=(age,sex)=>interpAge(age,AVG_HEIGHT_SEX_CM[sex]||AVG_HEIGHT_CM);
 function viewerAgeHeight(){
   const age=parseFloat(($('viewer-age')||{}).value)||30;
   let hCm=parseFloat(($('viewer-height')||{}).value);
@@ -8439,44 +8505,95 @@ function presbyopiaMm(age){
 }
 const DIST_CUSTOM={}; // 自定义计算覆盖：{prefix:{presby,offset,base,coef}}
 function distCustom(prefix){return (prefix&&DIST_CUSTOM[prefix])||{};}
-function handDistMm(prefix){ // 手机基准：身高算法 + 老花后移
+const POSTURE_COEF=[[6,1.00],[12,0.935],[15,0.96],[20,1.00],[70,1.00]]; // 青少年前倾姿势修正
+function postureCoef(age){return interpAge(age,POSTURE_COEF);}
+const VISION_EXP={hand:0.45,print:0.45,desk:0.35,seat:0.25}; // 低视力凑近强度，家具约束越强越弱
+function visionCoef(kind){ // 视力 ≥0.8 返回 1；以下按 (v/0.8)^指数 缩短
+  const v=parseFloat(($('viewer-vision')||{}).value)||1;
+  if(v>=0.8)return 1;
+  return Math.pow(Math.max(0.05,v)/0.8,VISION_EXP[kind]!=null?VISION_EXP[kind]:0.45);
+}
+window.SEE_visionCoef=visionCoef;
+function handDistMm(prefix){ // 手机基准：身高算法 × 姿势系数 + 老花后移
   const {age,hMm}=viewerAgeHeight();
   const c=(1-0.030*Math.exp(-(hMm-1100)/350))/0.9941;
   const presby=distCustom(prefix).presby!=null?distCustom(prefix).presby:presbyopiaMm(age);
-  return 0.97*0.204*hMm*c+20+presby;
+  return ((0.97*0.204*hMm*c+20)*postureCoef(age)+presby)*visionCoef('hand');
 }
+function handOffsetMm(label,prefix){ // 手表/平板相对手机的品类偏移：按比例而非固定毫米（儿童/高矮个都成比例）
+  const d=handDistMm(prefix);
+  return label==='watch'?-Math.round(d*0.145):Math.round(d*0.14);
+}
+const HEIGHT_ALPHA={hand:0.9,print:0.9,desk:0.5,seat:0.25}; // 身高偏离同龄平均时各品类的跟随强度
 function ageCoef(kind){
-  const {age}=viewerAgeHeight();
-  return interpAge(age,DIST_AGES.map((a,i)=>[a,DIST_COEF[kind][i]]));
+  const {age,hMm}=viewerAgeHeight();
+  const base=interpAge(age,DIST_AGES.map((a,i)=>[a,DIST_COEF[kind][i]]));
+  return base*Math.pow(hMm/(window.SEE_avgHeightCm(age)*10),HEIGHT_ALPHA[kind]||0);
 }
+function presbyNearMm(baseMm){ // 老花后移随基准距离衰减：近用全额，远距离趋零
+  const {age}=viewerAgeHeight();
+  return presbyopiaMm(age)*Math.min(1,400/Math.max(1,baseMm));
+}
+function printDistMm(diagMm,coef){const base=diagMm*(coef!=null?coef:1.05);return (base*ageCoef('print')+presbyNearMm(base))*visionCoef('print');}
+function baseDistMm(baseMm,kind){return (baseMm*ageCoef(kind)+presbyNearMm(baseMm))*visionCoef(kind);} // 桌面/座位：身体系数 + 老花衰减，再乘低视力凑近
+function seatBaseMm(inch,type){ // 座位基准随对角线等比缩放，保持品类视角：电视约32°/投影约38°/自定义大屏约35°
+  if(!inch)return type==='projector'?3200:2500;
+  if(type==='projector')return 3200*inch/100;
+  if(type==='tv')return 2500*inch/65;
+  return 35*inch;
+}
+function smooth01(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);}
+function customBaseMm(inch){ // 自定义桌面/大屏基准（成人 mm）：27″600→32″850→43″1505→35mm/英寸
+  if(inch<=18)return 500;
+  if(inch<=27)return 500+100*smooth01((inch-18)/9);
+  if(inch<=32)return 600+250*(inch-27)/5;
+  if(inch<=43)return 850+(35*43-850)*(inch-32)/11;
+  return 35*inch;
+}
+function customDistMm(inch,prefix){ // 自定义设备：锚点间平滑过渡，无跳变（第9轮）
+  const cu=distCustom(prefix);
+  if(!inch)return handDistMm(prefix)+(cu.offset||0);
+  if(inch<=13){ // 手持段：7–9″ 手机→平板偏移渐增，用户设偏移则按其值
+    const w=smooth01((inch-7)/2);
+    const off=cu.offset!=null?cu.offset:Math.round(handOffsetMm('tablet',prefix)*w);
+    return handDistMm(prefix)+off;
+  }
+  if(cu.base!=null)return baseDistMm(cu.base,inch>32?'seat':'desk'); // 用户设基准则按其值
+  if(inch<14.5){ // 13–14.5″ 平板→笔记本
+    const w=smooth01((inch-13)/1.5);
+    return (handDistMm(prefix)+handOffsetMm('tablet',prefix))*(1-w)+baseDistMm(500,'desk')*w;
+  }
+  const base=customBaseMm(inch);
+  if(inch<=32)return baseDistMm(base,'desk');
+  if(inch<43){const w=smooth01((inch-32)/11);return baseDistMm(base,'desk')*(1-w)+baseDistMm(base,'seat')*w;}
+  return baseDistMm(base,'seat');
+}
+window.SEE_printDistMm=printDistMm;
 const DESKTOP_KEYS=['imac24m5','studiodisplay','desktop4k']; // 台式机从笔记本拆出 600
+// 社交/网页虚拟画布按主导载体分流（第5轮）：IG/FB/X 含 App 以手机为主，走手持行；
+// Dribbble 桌面约83%、Figma 桌面73–93%、LinkedIn 网页端桌面约69–74%，走笔记本行 500。
+const WEB_DESK_KEYS=['drib','dribhd','linkedin','pluginicon','profilebanner','filecover'];
 function recDistForPreset(key,prefix){
   if(!key)return null;
   const {age}=viewerAgeHeight();
   if(key==='custom'){ // 自定义按对角线猜品类
-    const inch=(typeof devDiagInches==='function')?devDiagInches('sd'):null;
-    const cu=distCustom(prefix);
-    if(!inch)return Math.round(handDistMm(prefix)+(cu.offset||0));
-    if(inch<=7)return Math.round(handDistMm(prefix)+(cu.offset||0));
-    if(inch<=13)return Math.round(handDistMm(prefix)+(cu.offset!=null?cu.offset:50));
-    if(inch<=18)return Math.round((cu.base!=null?cu.base:500)*ageCoef('desk'));
-    if(inch<=32)return Math.round((cu.base!=null?cu.base:600)*ageCoef('desk'));
-    if(inch<=85)return Math.round((cu.base!=null?cu.base:2700)*ageCoef('seat'));
-    return Math.round((cu.base!=null?cu.base:3000)*ageCoef('seat'));
+    const inch=(typeof devDiagInches==='function')?devDiagInches(prefix||'sd'):null;
+    return Math.round(customDistMm(inch,prefix)); // 对角线连续插值，锚点间无跳变（第9轮）
   }
   const m=(typeof findPreset==='function')?findPreset(key):null;
   if(!m)return null;
   let g='';
   if(typeof CANVASES!=='undefined')for(const grp of CANVASES){if(grp.items.some(x=>x.k===key)){g=grp.g||'';break;}}
   const cu=distCustom(prefix);
-  if(m.m==='p'&&m.w&&m.h)return Math.round(Math.hypot(m.w,m.h)*10*(cu.coef!=null?cu.coef:1.15)*ageCoef('hand')); // 印刷不托底
-  if(g.indexOf('手表')>=0)return Math.round(handDistMm(prefix)+(cu.offset!=null?cu.offset:-50));
+  if(m.m==='p'&&m.w&&m.h)return Math.round(printDistMm(Math.hypot(m.w,m.h)*10,cu.coef)); // 印刷不托底
+  if(g.indexOf('手表')>=0)return Math.round(handDistMm(prefix)+(cu.offset!=null?cu.offset:handOffsetMm('watch',prefix)));
   if(g.indexOf('手机')>=0||m.t==='phone')return Math.round(handDistMm(prefix)+(cu.offset||0));
-  if(g.indexOf('平板')>=0)return Math.round(handDistMm(prefix)+(cu.offset!=null?cu.offset:50));
+  if(g.indexOf('平板')>=0)return Math.round(handDistMm(prefix)+(cu.offset!=null?cu.offset:handOffsetMm('tablet',prefix)));
+  if(WEB_DESK_KEYS.includes(key))return Math.round(baseDistMm(cu.base!=null?cu.base:500,'desk')); // 桌面端为主的网页画布
   if(g.indexOf('社交')>=0)return Math.round(handDistMm(prefix)+(cu.offset||0));
-  if(g.indexOf('幻灯片')>=0)return Math.round((cu.base!=null?cu.base:3000)*ageCoef('seat'));
-  if(g.indexOf('电视')>=0||g.indexOf('投影')>=0)return Math.round((cu.base!=null?cu.base:(m.t==='projector'?3000:2700))*ageCoef('seat'));
-  if(m.t==='computer')return Math.round((cu.base!=null?cu.base:(DESKTOP_KEYS.includes(key)?600:500))*ageCoef('desk'));
+  if(g.indexOf('幻灯片')>=0)return Math.round(baseDistMm(cu.base!=null?cu.base:3000,'seat'));
+  if(g.indexOf('电视')>=0||g.indexOf('投影')>=0)return Math.round(baseDistMm(cu.base!=null?cu.base:seatBaseMm(m.i,m.t),'seat'));
+  if(m.t==='computer')return Math.round(baseDistMm(cu.base!=null?cu.base:(DESKTOP_KEYS.includes(key)?600:500),'desk'));
   return Math.round(handDistMm(prefix)+(cu.offset||0));
 }
 window.SEE_recDistForPreset=recDistForPreset;
@@ -8513,36 +8630,57 @@ function refreshRecDists(){
 window.SEE_refreshRecDists=refreshRecDists;
 window.SEE_ageCoefHand=()=>ageCoef('hand');
 // 自定义计算：公式 + 可调参数，调参实时回填推荐距离框（及未手动改过的距离框）
-function recDistKind(key){
+function recDistKind(key,prefix){
   const m=(typeof findPreset==='function')?findPreset(key):null;
   let g='';if(typeof CANVASES!=='undefined')for(const grp of CANVASES){if(grp.items.some(x=>x.k===key)){g=grp.g||'';break;}}
+  if(key==='custom'){ // 与 recDistForPreset 同一品类猜测，弹窗公式不再误走手机
+    const inch=(typeof devDiagInches==='function')?devDiagInches(prefix||'sd'):null;
+    const cu=distCustom(prefix);
+    if(inch>13&&inch<14.5&&cu.base==null)return {kind:'blend',m,g,inch,label:'平板→笔记本过渡'};
+    if(inch>32&&inch<43&&cu.base==null)return {kind:'blend',m,g,inch,label:'桌面大屏→座位过渡'};
+    if(inch>32)return {kind:'seat',m,g,base:Math.round(cu.base!=null?cu.base:customBaseMm(inch)),label:'大屏'};
+    if(inch>18)return {kind:'desk',m,g,base:Math.round(cu.base!=null?cu.base:customBaseMm(inch)),label:'台式机'};
+    if(inch>13)return {kind:'desk',m,g,base:Math.round(cu.base!=null?cu.base:customBaseMm(inch)),label:'笔记本'};
+    if(inch>7)return {kind:'hand',m,g,offset:Math.round(handOffsetMm('tablet',prefix)*smooth01((inch-7)/2)),label:'平板'};
+    return {kind:'hand',m,g,offset:0,label:'手机'};
+  }
   if(m&&m.m==='p'&&m.w&&m.h)return {kind:'print',m,g,diag:Math.hypot(m.w,m.h)*10};
-  if(g.indexOf('手表')>=0)return {kind:'hand',m,g,offset:-50,label:'手表'};
-  if(g.indexOf('平板')>=0)return {kind:'hand',m,g,offset:50,label:'平板'};
+  if(g.indexOf('手表')>=0)return {kind:'hand',m,g,offset:handOffsetMm('watch',prefix),label:'手表'};
+  if(g.indexOf('平板')>=0)return {kind:'hand',m,g,offset:handOffsetMm('tablet',prefix),label:'平板'};
   if(g.indexOf('幻灯片')>=0)return {kind:'seat',m,g,base:3000,label:'幻灯片'};
-  if(g.indexOf('电视')>=0||g.indexOf('投影')>=0)return {kind:'seat',m,g,base:(m&&m.t==='projector'?3000:2700),label:(m&&m.t==='projector'?'投影':'电视')};
+  if(g.indexOf('电视')>=0||g.indexOf('投影')>=0)return {kind:'seat',m,g,base:Math.round(seatBaseMm(m&&m.i,m&&m.t)),label:(m&&m.t==='projector'?'投影':'电视')};
+  if(WEB_DESK_KEYS.includes(key))return {kind:'desk',m,g,base:500,label:'网页（桌面端）'};
   if(m&&m.t==='computer')return {kind:'desk',m,g,base:(DESKTOP_KEYS.includes(key)?600:500),label:(DESKTOP_KEYS.includes(key)?'台式机':'笔记本')};
   return {kind:'hand',m,g,offset:0,label:'手机'};
 }
 function renderRecCalc(panel,prefix){
   const key=($(prefix+'-model')||{}).value;
-  const info=recDistKind(key),cu=distCustom(prefix),{age,hMm}=viewerAgeHeight();
+  const info=recDistKind(key,prefix),cu=distCustom(prefix),{age,hMm}=viewerAgeHeight();
   const mm=recDistForPreset(key,prefix);
   let formula='',rows='';
   const row=(label,param,val,unit,step)=>'<label class="rec-calc-row"><span>'+label+'</span><span><input type="number" data-rec-param="'+param+'" value="'+val+'" step="'+step+'"> '+unit+'</span></label>';
   if(info.kind==='hand'){
     const presby=cu.presby!=null?cu.presby:Math.round(presbyopiaMm(age));
     const offset=cu.offset!=null?cu.offset:info.offset;
-    formula=info.label+'：<b>0.97 × 0.204 × 身高 × 臂长修正 + 20 + 老花后移 '+(offset?((offset>0?'+ ':'− ')+Math.abs(offset)):'')+' = '+mm+' 毫米</b>';
+    const post=postureCoef(age);
+    const vcH=visionCoef('hand');
+    formula=info.label+'：<b>((0.97 × 0.204 × 身高 × 臂长修正 + 20)'+(post!==1?' × 姿势系数 '+post.toFixed(3):'')+' + 老花后移 '+presby+')'+(vcH<1?' × 低视力系数 '+vcH.toFixed(2):'')+(offset?((offset>0?' + ':' − ')+Math.abs(offset)):'')+' = '+mm+' 毫米</b>';
     rows=row('身高','height',(hMm/10).toFixed(1),'cm','0.1')+row('年龄','age',age,'岁','1')+row('老花后移','presby',presby,'毫米','5')+row('品类偏移','offset',offset,'毫米','10');
+  }else if(info.kind==='blend'){
+    formula='自定义 '+info.inch.toFixed(1)+'″（'+info.label+'，品类锚点间平滑插值）：<b>= '+mm+' 毫米</b>';
+    rows=row('年龄','age',age,'岁','1')+row('品类基准（设后按此值）','base',Math.round(customBaseMm(info.inch)),'毫米','50');
   }else if(info.kind==='print'){
-    const coef=cu.coef!=null?cu.coef:1.15;
-    formula='印刷：<b>对角线 '+Math.round(info.diag)+' × '+coef+' × 人体工程学系数 '+ageCoef('hand').toFixed(2)+' = '+mm+' 毫米</b>（不托底）';
+    const coef=cu.coef!=null?cu.coef:1.05;
+    const pNear=Math.round(presbyNearMm(info.diag*coef));
+    const vcP=visionCoef('print');
+    formula='印刷：<b>(对角线 '+Math.round(info.diag)+' × '+coef+' × 印刷年龄系数 '+ageCoef('print').toFixed(2)+(pNear?' + 老花后移 '+pNear:'')+')'+(vcP<1?' × 低视力系数 '+vcP.toFixed(2):'')+' = '+mm+' 毫米</b>（不托底）';
     rows=row('年龄','age',age,'岁','1')+row('对角线系数','coef',coef,'','0.01');
   }else{
     const base=cu.base!=null?cu.base:info.base;
     const coef=ageCoef(info.kind);
-    formula=info.label+'：<b>品类基准 '+base+' × 人体工程学系数 '+coef.toFixed(2)+' = '+mm+' 毫米</b>';
+    const pNear=Math.round(presbyNearMm(base));
+    const vcB=visionCoef(info.kind);
+    formula=info.label+'：<b>(品类基准 '+base+' × 人体工程学系数 '+coef.toFixed(2)+(pNear?' + 老花后移 '+pNear:'')+')'+(vcB<1?' × 低视力系数 '+vcB.toFixed(2):'')+' = '+mm+' 毫米</b>';
     rows=row('品类基准','base',base,'毫米','50')+row('年龄','age',age,'岁','1');
   }
   panel.innerHTML='<div class="rec-calc-formula">'+formula+'</div>'+rows+'<button type="button" class="rec-calc-reset">恢复默认</button>';
@@ -9505,31 +9643,8 @@ let curMode='e';   // 当前媒介模式：e 电子 / p 印刷，由所选画布
 const isElectronic=()=>curMode==='e';
 
 /* ---- 默认观看距离推算 ----
-   经验模型：舒适视距 ≈ 媒介对角线 × 品类系数区间 × 视力系数 × 人体工程学系数
-   品类系数(对角线倍数)经校准，使 6.1″手机≈10–13″、13.3″笔记本≈13–18″ */
-const KD={
-  phone:[1.6,2.2],
-  computer:[1.0,1.4],
-  tv:[1.2,2.0],
-  projector:[0.9,1.6],
-  print:[0.9,1.4]
-};
-const VISION_COEF=v=>clamp(Math.pow(v,0.7),0.55,1.32);   // 视力差→系数小→凑近
-// 年龄按具体岁数分段：儿童近、青少年次近、成人基准、长者稍远
-const AGE_COEF=age=>{
-  const a=parseFloat(age)||30;
-  if(a<=12)return 0.9;    // 儿童 6–12
-  if(a<=17)return 0.95;   // 青少年 13–17
-  if(a<60)return 1.0;     // 成人 18–59
-  return 1.1;             // 长者 60+
-};
-
-function guessKind(inch){
-  if(inch<=7)return 'phone';
-  if(inch<=32)return 'computer';
-  if(inch<=85)return 'tv';
-  return 'projector';
-}
+   现模型见 recDistForPreset（品类×观看者年龄/身高/视力，2026-12-28 多方查证表）；
+   旧对角线×系数模型（KD/VISION_COEF/AGE_COEF/guessKind）零引用已删（第7轮）。 */
 // 返回 cm 为单位的推荐区间：品类×观看者推荐值为中值，区间 ±15%
 function viewDistData(){
   let mm,kind;
@@ -9539,11 +9654,11 @@ function viewDistData(){
     const pr=findPreset(key);kind=(pr&&pr.t)||'computer';
   }else{
     const w=pcNum('pr-w'),h=pcNum('pr-h');if(!(w&&h))return null;
-    mm=Math.hypot(w,h)*10*1.15*ageCoef('hand');kind='print';
+    mm=printDistMm(Math.hypot(w,h)*10);kind='print';
   }
   if(!mm)return null;
   const rec=mm/10;
-  return {lo:rec*0.85,hi:rec*1.15,rec,diagIn:screenDiagInches()||0,kLo:0,kHi:0,vCoef:1,aCoef:ageCoef('hand'),kind};
+  return {lo:rec*0.85,hi:rec*1.15,rec,diagIn:screenDiagInches()||0,kLo:0,kHi:0,vCoef:1,aCoef:ageCoef(kind==='print'?'print':'hand'),kind};
 }
 function renderViewDist(d){
   // 第3页底部「观看距离参数」面板已移除；仍保留本函数供写回逻辑调用，无面板时直接返回
@@ -10197,7 +10312,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
     if(g.presetKey==null)return Math.max(1,distInputCm($('tm-dist'))||30);
     if(g.distManual!=null&&g.distManual>0)return g.distManual;
     if(g.presetKey==='current')return getDevDist();
-    if(g.presetKey==='manual-print'&&g.screen)return Math.hypot(g.screen.wmm||0,g.screen.hmm||0)*1.15*(window.SEE_ageCoefHand?window.SEE_ageCoefHand():1)/10||50;
+    if(g.presetKey==='manual-print'&&g.screen)return (window.SEE_printDistMm?window.SEE_printDistMm(Math.hypot(g.screen.wmm||0,g.screen.hmm||0)):Math.hypot(g.screen.wmm||0,g.screen.hmm||0)*1.05)/10||50;
     const mm=recDistForPreset(g.presetKey);
     return mm!=null?mm/10:50;
   }
@@ -14108,8 +14223,12 @@ rdSave(LS_RD,true);                     // 种子/迁移结果立即落存：之
     if($('ve-age'))$('ve-age').addEventListener('change',e=>{
       const a=parseInt(e.target.value,10)||30;
       buildEdu(a,null);
-      if($('ve-height')&&window.SEE_avgHeightCm)$('ve-height').value=window.SEE_avgHeightCm(a).toFixed(1); // 年龄给默认平均身高，可再手改
+      if($('ve-height')&&window.SEE_avgHeightCmSex)$('ve-height').value=window.SEE_avgHeightCmSex(a,$('ve-sex').value).toFixed(1); // 年龄×性别给默认平均身高，可再手改
       updateEditInfo();
+    });
+    if($('ve-sex'))$('ve-sex').addEventListener('change',e=>{ // 改性别填入该性别同龄平均身高（距离只认身高，不另加性别系数）
+      const a=parseInt($('ve-age').value,10)||30;
+      if($('ve-height')&&window.SEE_avgHeightCmSex)$('ve-height').value=window.SEE_avgHeightCmSex(a,e.target.value).toFixed(1);
     });
     ['ve-edu','ve-vision','ve-sex','ve-name','ve-k'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',updateEditInfo);if(el)el.addEventListener('change',updateEditInfo);});
     ENV_KEYS.forEach(k=>{const el=$('ve-'+k);if(el)el.addEventListener('change',updateEditInfo);});
