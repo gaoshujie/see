@@ -1009,12 +1009,12 @@
   .sc-row{display:grid;gap:4px;align-items:center;grid-template-columns:64px 68px 60px 78px 96px 96px 100px minmax(0,1fr);--rowbg:#fff;position:relative;padding:4px 12px;min-height:42px;background:var(--rowbg)}
   .sc-row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);z-index:6;pointer-events:none}
   .sc-row:nth-child(even){--rowbg:#f8fafc}
-  /* 字阶块（2026-12-29 改版）：ms 10px 不加粗 / 视角 16px 加粗 / 比例 12px 在视角下 */
+  /* 字阶块：ms 12px 常规 / 视角 18px 常规 / 比例 10px 在视角下 */
   .sc-row .sc-lead{display:flex;flex-direction:column;justify-content:center;line-height:1.35;font-variant-numeric:tabular-nums}
-  .sc-row .sc-lead .lv{font-size:10px;font-weight:400;color:var(--see-ink)}
+  .sc-row .sc-lead .lv{font-size:12px;font-weight:400;color:var(--see-ink)}
   .sc-row.base .sc-lead .lv{color:#dc2626} /* 基准行 ms(0) 红色 */
-  .sc-row .sc-lead .ang{font-size:16px;font-weight:700;color:var(--see-ink)}
-  .sc-row .sc-lead .mul{font-size:12px;color:var(--see-muted)}
+  .sc-row .sc-lead .ang{font-size:18px;font-weight:400;color:var(--see-ink)}
+  .sc-row .sc-lead .mul{font-size:10px;color:var(--see-muted)}
   /* 设备字号三行：标签 12px 库次要色 --see-muted，数字 12px 正文级 --see-ink，逻辑字号加粗 */
   .sc-row .dev-font{display:flex;flex-direction:column;justify-content:center;line-height:1.5;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
   .sc-row .dev-font .df-lab{color:var(--see-muted)}
@@ -4029,7 +4029,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div class="ctrlrow see-ui">
         <div class="ctrl" data-k="angle">
           <div class="label-row"><div class="field-label">视角</div><button type="button" class="ulock lab-lock" aria-pressed="false" data-k="angle" title="锁定此量（最多锁一个）"></button></div>
-          <div class="field firstpage white-shadow" data-size="large" data-type="firstpage" id="cell-angle" title="点数字直接输入；按住左侧图标左右拖动调节视角">
+          <div class="field firstpage white-shadow" data-size="large" data-type="firstpage" id="cell-angle" data-unit-groups='[{"label":"常用角度","options":[{"value":"arcseconds","label":"角秒 ″","face":"角秒"},{"value":"arcminutes","label":"角分 ′","face":"角分"},{"value":"degrees","label":"度 °","face":"度"}]},{"label":"其他表示","options":[{"value":"radians","label":"弧度 rad","face":"弧度"},{"value":"refpixels","label":"参考像素 px","face":"参考像素"},{"value":"dmm","label":"dmm (1mm@1m)","face":"dmm"}]}]' title="点数字直接输入；按住左侧图标左右拖动调节视角">
             <span class="drag" title="按住左右拖动调节"><span data-see-icon="angle" data-icon-size="24" data-icon-weight="400" aria-hidden="true"></span></span>
             <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" id="in-angle" aria-label="视角数值">
             <span class="stepper"><button type="button" class="up" aria-label="增加"><span class="ic"><span data-see-icon="stepper-up" data-icon-size="16" data-icon-weight="400" data-icon-style="filled" aria-hidden="true"></span></span></button><button type="button" class="down" aria-label="减少"><span class="ic"><span data-see-icon="stepper-down" data-icon-size="16" data-icon-weight="400" data-icon-style="filled" aria-hidden="true"></span></span></button></span><button type="button" class="unit-box" id="unitbtn-angle" aria-haspopup="listbox" aria-expanded="false" aria-label="选择视角单位"><span class="unit-label" id="face-angle"></span><span data-see-icon="chevron-down-narrow" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></button><select id="u-angle" hidden aria-hidden="true" tabindex="-1"><optgroup label="常用角度"><option value="arcseconds">角秒 ″</option><option value="arcminutes">角分 ′</option><option value="degrees">度 °</option></optgroup><optgroup label="其他表示"><option value="radians">弧度 rad</option><option value="refpixels">参考像素 px</option><option value="dmm">dmm (1mm@1m)</option></optgroup></select>
@@ -4037,7 +4037,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         </div>
         <div class="ctrl" data-k="distance">
           <div class="label-row"><div class="field-label">距离</div><button type="button" class="ulock lab-lock" aria-pressed="false" data-k="distance" title="锁定此量（最多锁一个）"></button></div>
-          <div class="field firstpage white-shadow" data-size="large" data-type="firstpage" id="cell-distance" title="点数字直接输入；按住左侧图标左右拖动调节距离">
+          <div class="field firstpage white-shadow" data-size="large" data-type="firstpage" id="cell-distance" data-unit-groups='[{"label":"公制","options":[{"value":"millimeters","label":"毫米 mm","face":"mm"},{"value":"centimeters","label":"厘米 cm","face":"cm"},{"value":"meters","label":"米 m","face":"m"},{"value":"kilometers","label":"千米 km","face":"km"}]},{"label":"英制 · 印刷","options":[{"value":"points","label":"点 pt","face":"pt"},{"value":"picas","label":"皮卡 pc","face":"pc"},{"value":"inches","label":"英寸 in","face":"in"},{"value":"feet","label":"英尺 ft","face":"ft"},{"value":"yards","label":"码 yd","face":"yd"},{"value":"miles","label":"英里 mi","face":"mi"}]}]' title="点数字直接输入；按住左侧图标左右拖动调节距离">
             <span class="drag" title="按住左右拖动调节"><span data-see-icon="length" data-icon-size="24" data-icon-weight="400" aria-hidden="true"></span></span>
             <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" id="in-distance" aria-label="距离数值">
             <span class="stepper"><button type="button" class="up" aria-label="增加"><span class="ic"><span data-see-icon="stepper-up" data-icon-size="16" data-icon-weight="400" data-icon-style="filled" aria-hidden="true"></span></span></button><button type="button" class="down" aria-label="减少"><span class="ic"><span data-see-icon="stepper-down" data-icon-size="16" data-icon-weight="400" data-icon-style="filled" aria-hidden="true"></span></span></button></span><button type="button" class="unit-box" id="unitbtn-distance" aria-haspopup="listbox" aria-expanded="false" aria-label="选择距离单位"><span class="unit-label" id="face-distance"></span><span data-see-icon="chevron-down-narrow" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></button><select id="u-distance" hidden aria-hidden="true" tabindex="-1"><optgroup label="公制"><option value="millimeters">毫米 mm</option><option value="centimeters">厘米 cm</option><option value="meters">米 m</option><option value="kilometers">千米 km</option></optgroup><optgroup label="英制 · 印刷"><option value="points">点 pt</option><option value="picas">皮卡 pc</option><option value="inches">英寸 in</option><option value="feet">英尺 ft</option><option value="yards">码 yd</option><option value="miles">英里 mi</option></optgroup></select>
@@ -4045,7 +4045,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         </div>
         <div class="ctrl" data-k="size">
           <div class="label-row"><div class="field-label">高度</div><button type="button" class="ulock lab-lock" aria-pressed="false" data-k="size" title="锁定此量（最多锁一个）"></button></div>
-          <div class="field firstpage white-shadow" data-size="large" data-type="firstpage" id="cell-size" title="点数字直接输入；按住左侧图标左右拖动调节高度">
+          <div class="field firstpage white-shadow" data-size="large" data-type="firstpage" id="cell-size" data-unit-groups='[{"label":"公制","options":[{"value":"millimeters","label":"毫米 mm","face":"mm"},{"value":"centimeters","label":"厘米 cm","face":"cm"},{"value":"meters","label":"米 m","face":"m"},{"value":"kilometers","label":"千米 km","face":"km"}]},{"label":"英制 · 印刷","options":[{"value":"points","label":"点 pt","face":"pt"},{"value":"picas","label":"皮卡 pc","face":"pc"},{"value":"inches","label":"英寸 in","face":"in"},{"value":"feet","label":"英尺 ft","face":"ft"},{"value":"yards","label":"码 yd","face":"yd"},{"value":"miles","label":"英里 mi","face":"mi"}]},{"label":"当前设备","options":[{"value":"pixels","label":"像素 px（当前设备）","face":"px"}]}]' title="点数字直接输入；按住左侧图标左右拖动调节高度">
             <span class="drag" title="按住左右拖动调节"><span data-see-icon="height" data-icon-size="24" data-icon-weight="400" aria-hidden="true"></span></span>
             <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" id="in-size" aria-label="高度数值">
             <span class="stepper"><button type="button" class="up" aria-label="增加"><span class="ic"><span data-see-icon="stepper-up" data-icon-size="16" data-icon-weight="400" data-icon-style="filled" aria-hidden="true"></span></span></button><button type="button" class="down" aria-label="减少"><span class="ic"><span data-see-icon="stepper-down" data-icon-size="16" data-icon-weight="400" data-icon-style="filled" aria-hidden="true"></span></span></button></span><button type="button" class="unit-box" id="unitbtn-size" aria-haspopup="listbox" aria-expanded="false" aria-label="选择高度单位"><span class="unit-label" id="face-size"></span><span data-see-icon="chevron-down-narrow" data-icon-size="20" data-icon-weight="400" aria-hidden="true"></span></button><select id="u-size" hidden aria-hidden="true" tabindex="-1"><optgroup label="公制"><option value="millimeters">毫米 mm</option><option value="centimeters">厘米 cm</option><option value="meters">米 m</option><option value="kilometers">千米 km</option></optgroup><optgroup label="英制 · 印刷"><option value="points">点 pt</option><option value="picas">皮卡 pc</option><option value="inches">英寸 in</option><option value="feet">英尺 ft</option><option value="yards">码 yd</option><option value="miles">英里 mi</option></optgroup><optgroup label="当前设备"><option value="pixels">像素 px（当前设备）</option></optgroup></select>
@@ -4071,8 +4071,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
           <g clip-path="url(#viz-clip)">
 
             <polygon id="viz-cone" points="" fill="rgba(16,185,129,.08)"/>
-            <line id="viz-green-top" x1="0" y1="0" x2="0" y2="0" stroke="#16a34a" stroke-width="1" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
-            <line id="viz-green-bot" x1="0" y1="0" x2="0" y2="0" stroke="#16a34a" stroke-width="1" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+            <line id="viz-green-top" x1="0" y1="0" x2="0" y2="0" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>
+            <line id="viz-green-bot" x1="0" y1="0" x2="0" y2="0" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>
             <path id="viz-blue" d="" fill="#2563eb" stroke="none"/>
             <path id="viz-red" d="" fill="#ef4444" stroke="none"/>
             <path id="viz-arc" d="" fill="none" stroke="#16a34a" stroke-width="1" vector-effect="non-scaling-stroke"/>
@@ -4252,12 +4252,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
             <label>视角图宽度 <input type="range" id="mt-width" min="180" max="360" value="240"><span id="mt-width-val">240</span></label>
           </div>
           <div class="show-tri-bar">
-            <svg id="show-tri" viewBox="0 0 900 200" preserveAspectRatio="none">
+            <svg id="show-tri" viewBox="0 0 900 200" preserveAspectRatio="xMidYMid meet">
               <!-- 视轴红线 -->
               <line id="st-axis" x1="70" y1="100" x2="860" y2="100" stroke="#ef4444" stroke-width="1" vector-effect="non-scaling-stroke" marker-end="url(#ar-red)"/>
               <!-- 张角绿虚线（两条视线，共用视点） -->
-              <line id="st-green-top" x1="70" y1="100" x2="860" y2="30" stroke="#16a34a" stroke-width="1" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
-              <line id="st-green-bot" x1="70" y1="100" x2="860" y2="170" stroke="#16a34a" stroke-width="1" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+              <line id="st-green-top" x1="70" y1="100" x2="860" y2="30" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>
+              <line id="st-green-bot" x1="70" y1="100" x2="860" y2="170" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>
               <!-- 视角填充 -->
               <polygon id="st-fill" points="70,100 860,30 860,170" fill="rgba(16,185,129,.08)" stroke="none"/>
               <!-- 图片位置蓝线（更远，两端箭头） -->
@@ -4290,7 +4290,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
               <text id="st-dev-plab" class="st-lab" x="0" y="0" fill="#ef4444" font-size="10" font-weight="700" text-anchor="middle">当前设备距离</text>
               <text id="st-img-plab" class="st-lab" x="0" y="0" fill="#2563eb" font-size="10" font-weight="700" text-anchor="middle">终端设备距离</text>
               <!-- 角度标注 -->
-              <text id="st-ang" x="74" y="88" fill="#16a34a" font-size="12" font-weight="700">∠ —</text>
+              <text id="st-ang" x="74" y="88" fill="#16a34a" font-size="11" font-weight="400">∠ —</text>
               <!-- 图片距离/高度标注（蓝）：「高度」在虚线左、数值在右 -->
               <text id="st-img-dist" class="st-lab" x="0" y="0" fill="#2563eb" font-size="11" text-anchor="middle">—</text>
               <text id="st-img-hlabel" x="0" y="0" fill="#2563eb" font-size="11" text-anchor="end">高度</text>
@@ -4307,12 +4307,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <!-- 比值面板：点比值按钮弹出，浮在视角缩略图上方盖住它；与视角图共用同一套数据变量 -->
         <div class="mm-zoom-pop mm-ratio-pop see-ui" id="mm-ratio-pop" hidden>
           <div class="show-tri-bar">
-            <svg id="show-tri-r" viewBox="0 0 900 200" preserveAspectRatio="none">
+            <svg id="show-tri-r" viewBox="0 0 900 200" preserveAspectRatio="xMidYMid meet">
               <!-- 视轴红线 -->
               <line id="st-axis-r" x1="70" y1="100" x2="860" y2="100" stroke="#ef4444" stroke-width="1" vector-effect="non-scaling-stroke" marker-end="url(#ar-red)"/>
               <!-- 张角绿虚线（两条视线，共用视点） -->
-              <line id="st-green-top-r" x1="70" y1="100" x2="860" y2="30" stroke="#16a34a" stroke-width="1" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
-              <line id="st-green-bot-r" x1="70" y1="100" x2="860" y2="170" stroke="#16a34a" stroke-width="1" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+              <line id="st-green-top-r" x1="70" y1="100" x2="860" y2="30" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>
+              <line id="st-green-bot-r" x1="70" y1="100" x2="860" y2="170" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>
               <!-- 视角填充 -->
               <polygon id="st-fill-r" points="70,100 860,30 860,170" fill="rgba(16,185,129,.08)" stroke="none"/>
               <!-- 图片位置蓝线（更远，两端箭头） -->
@@ -4345,7 +4345,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
               <text id="st-dev-plab-r" class="st-lab" x="0" y="0" fill="#ef4444" font-size="10" font-weight="700" text-anchor="middle">当前设备距离</text>
               <text id="st-img-plab-r" class="st-lab" x="0" y="0" fill="#2563eb" font-size="10" font-weight="700" text-anchor="middle">终端设备距离</text>
               <!-- 角度标注 -->
-              <text id="st-ang-r" x="74" y="88" fill="#16a34a" font-size="12" font-weight="700">∠ —</text>
+              <text id="st-ang-r" x="74" y="88" fill="#16a34a" font-size="11" font-weight="400">∠ —</text>
               <!-- 图片距离/高度标注（蓝）：「高度」在虚线左、数值在右 -->
               <text id="st-img-dist-r" class="st-lab" x="0" y="0" fill="#2563eb" font-size="11" text-anchor="middle">—</text>
               <text id="st-img-hlabel-r" x="0" y="0" fill="#2563eb" font-size="11" text-anchor="end">高度</text>
@@ -6908,6 +6908,10 @@ function initField(field){
      段间距 %/mm/px 保持实际量，首页面型只换选项标签。 */
   const unitBtn=field.querySelector('.unit,.unit-box');
   if(unitBtn){
+    /* 宿主 firstpage 字段带隐藏 select 存单位值：当前值以它为准（宿主初始化
+       可能晚于库绑定改默认值），选中后同步回它并派发 change 走宿主换算。 */
+    const hiddenSel=type==='firstpage'?field.querySelector('select[hidden]'):null;
+    if(hiddenSel&&hiddenSel.value)unit=hiddenSel.value;
     const unitGroups=parseUnitGroups(field.dataset.unitGroups)
       ||[{label:'',options:type==='firstpage'?['选项一','选项二','选项三']:['%','mm','px']}];
     const flat=unitGroups.flatMap(g=>g.options);
@@ -6915,15 +6919,17 @@ function initField(field){
       ||flat.find(o=>(typeof o==='string'?o:String(o.face||o.label||o.value))===unit);
     if(cur)unit=typeof cur==='string'?cur:String(cur.value);
     setupUnitMenu(field,ctx,{button:unitBtn,input,groups:unitGroups,
-      ariaLabel:type==='firstpage'?'选项':'单位',current:()=>unit,
+      ariaLabel:type==='firstpage'?'单位':'单位',current:()=>hiddenSel?hiddenSel.value:unit,
       releaseOnOutside:true,
       onSelect:next=>{
         const target=next.value;
-        if(target===unit)return;
+        if(target===(hiddenSel?hiddenSel.value:unit)){unit=target;return;}
         const label=unitBtn.querySelector('.unit-label');
         if(type==='firstpage'){
           unit=target;
           if(label)label.textContent=next.face||unit;
+          if(hiddenSel){hiddenSel.value=target;
+            hiddenSel.dispatchEvent(new Event('change',{bubbles:true}));}
           return;}
         const fontMM=parseFloat(field.dataset.fontMm)>0?parseFloat(field.dataset.fontMm):FONT_MM;
         const pxPerMM=parseFloat(field.dataset.pxPerMm)>0?parseFloat(field.dataset.pxPerMm):96/25.4;
@@ -7438,7 +7444,7 @@ function blueArrowPath(g){
   const ex=g.ex, top=g.top, bot=g.bot;
   const h=Math.min(blueHot?11:5, Math.max(3,(bot-top)/2-0.5)); // 箭头三角底边宽取奇数（1px 中心线对称），hover 放大
   const w=h/2;                                                  // 三角半宽
-  const sw=blueHot?1.75:0.5;                                    // 中间竖条半宽 = 原线宽/2
+  const sw=blueHot?1.5:0.5;                                    // 中间竖条半宽 = 原线宽/2
   const t1=top+h, b1=bot-h;
   return `M ${ex} ${top} L ${ex+w} ${t1} L ${ex+sw} ${t1} L ${ex+sw} ${b1} L ${ex+w} ${b1} L ${ex} ${bot} L ${ex-w} ${b1} L ${ex-sw} ${b1} L ${ex-sw} ${t1} L ${ex-w} ${t1} Z`;
 }
@@ -7449,22 +7455,51 @@ function redArrowPath(g){
   const sx=EYE.x, ex=g.ex, y=EYE.y;
   const h=Math.min(redHot?11:5, Math.max(3,g.redLen/2)); // 三角长度取奇数（1px 中心线对称），hover 放大
   const w=h/2;                // 三角半宽
-  const sw=redHot?1.75:0.5;   // 水平细条半高 = 原线宽/2
+  const sw=redHot?1.5:0.5;   // 水平细条半高 = 原线宽/2
   const bx=ex-h;              // 三角底边 x
   return `M ${sx} ${y-sw} L ${bx} ${y-sw} L ${bx} ${y-w} L ${ex} ${y} L ${bx} ${y+w} L ${bx} ${y+sw} L ${sx} ${y+sw} Z`;
 }
 
+// 绿线（实线）与尺寸标注线线宽 = 观看者屏幕 1 个物理像素的粗细（用户 2026-12-29）：
+// 优先按浏览器实际倍率 window.devicePixelRatio（渲染倍率）算：线宽 = 1÷DPR CSS px，
+// 谁看都是自己屏幕的 1 个物理像素；无此值时回退当前设备物理倍率
+// （1 物理像素 = 逻辑分辨率对角 ÷ 物理分辨率对角）。
+function syncGreenStroke(){
+  const num=id=>{const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)&&v>0?v:null;};
+  const dpr=window.devicePixelRatio;
+  let w=(isFinite(dpr)&&dpr>0)?1/dpr:null;
+  if(!(w>0)){
+    const rw=num('sd-rw'),rh=num('sd-rh'),lw=num('sd-lw'),lh=num('sd-lh');
+    w=(rw&&rh&&lw&&lh)?Math.hypot(lw,lh)/Math.hypot(rw,rh):null;
+    if(!(w>0)){const sd=num('sd-dpr');w=sd?1/sd:1;}
+  }
+  ['viz-green-top','viz-green-bot','dim-size','st-green-top','st-green-bot','st-green-top-r','st-green-bot-r'].forEach(id=>{const e=$(id);if(e)e.setAttribute('stroke-width',w.toFixed(4));});
+  // 感知页三角弹窗蓝/红竖线 = 3 个渲染像素（用户 2026-12-29）
+  ['st-img-line','st-dev-line','st-img-line-r','st-dev-line-r'].forEach(id=>{const e=$(id);if(e)e.setAttribute('stroke-width',(3*w).toFixed(4));});
+  return w;
+}
+// 窗口缩放 / DPR 变化（浏览器缩放、拖到不同倍率的显示器）时刷新线宽
+window.addEventListener('resize',syncGreenStroke);
+(function watchDpr(){
+  const dpr=window.devicePixelRatio;
+  if(!(isFinite(dpr)&&dpr>0)||!window.matchMedia)return;
+  const mq=window.matchMedia(`(resolution: ${dpr}dppx)`);
+  const onChange=()=>{syncGreenStroke();watchDpr();};
+  if(mq.addEventListener)mq.addEventListener('change',onChange,{once:true});
+  else if(mq.addListener)mq.addListener(onChange);
+})();
 function paintViz(D,S,A){
   // 允许高度为0/视角为0：三角形退化成一条水平线（物理正确）
   if(!(D>0&&S>=0&&A>=0&&A<Math.PI))return;
+  syncGreenStroke();
   const g=geom(D,S,A);
   setA('viz-cone',{points:`${EYE.x},${EYE.y} ${g.ex},${g.top} ${g.ex},${g.bot}`});
   setA('viz-green-top',{x1:EYE.x,y1:EYE.y,x2:g.ex,y2:g.top});
   setA('viz-green-bot',{x1:EYE.x,y1:EYE.y,x2:g.ex,y2:g.bot});
   setA('viz-blue',{d:blueArrowPath(g)});
   setA('viz-red',{d:redArrowPath(g)});
-  // 角度弧半径：往右挪，让小角度时弧的张口也看得清；但不超过三角形长度，避免弧跑到三角外
-  const arcR=Math.min(100, g.redLen*0.35);
+  // 角度弧半径：放在红色线段（眼睛到目标）的 1/4 处（用户 2026-12-29）
+  const arcR=g.redLen/4;
   setA('viz-arc',{d:`M ${EYE.x+arcR*Math.cos(-A/2)} ${EYE.y+arcR*Math.sin(-A/2)} A ${arcR} ${arcR} 0 0 1 ${EYE.x+arcR*Math.cos(A/2)} ${EYE.y+arcR*Math.sin(A/2)}`});
   // 人物是比例尺参照物：人物图上高 : 红线长 = 身高 : 距离（严格同一比例尺）。
   // 红线长 redLen 同时是三角形与人物共用的基准，故无论 redLen 因视角怎么缩放，比例始终锁定。
@@ -7864,6 +7899,7 @@ function refreshPxHeight(){
   if(vs)vs.textContent=fmt(b/f);
 }
 function drawMonitor(){
+  syncGreenStroke();   // 当前设备/倍率变化时绿虚线线宽跟随（1 物理像素）
   const set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
   positionFloatOverlays();   // 浮层避让信息栏/视角条（放在早退之前，始终定位）
   refreshPxHeight();         // 像素单位跟随当前设备逻辑像素尺寸
@@ -8010,7 +8046,13 @@ function drawShowTri(sc, ang, sdDistM, imDistM, imgHmm, dispHmm){
   const svg=sc.svg;
   if(!(svg && ang>0 && ang<Math.PI && sdDistM>0 && imDistM>0 && imgHmm>0))return;
   // viewBox 与渲染尺寸 1:1 → x/y 同一比例尺，图上张角==真实视角 tan(θ/2)
-  const W=svg.clientWidth||846,H=svg.clientHeight||180;
+  // 隐藏/未布局时 clientWidth=0：不画、不写兜底 viewBox。旧兜底 846×180 写进
+  // viewBox 后弹窗以真实尺寸（240×164 等）显示，preserveAspectRatio 非等比
+  // 缩放会把文字横向压扁（2026-12-29 乱码截图）。尺寸就绪后由下方
+  // ResizeObserver 按真实尺寸补画。
+  const W=svg.clientWidth,H=svg.clientHeight;
+  if(!(W>0&&H>0))return;
+  sc._last=[ang,sdDistM,imDistM,imgHmm,dispHmm];sc._drawnW=W;sc._drawnH=H;
   svg.setAttribute('viewBox','0 0 '+W+' '+H);
   // RIGHT：最远竖线留 40px 给底部标签居中；BASE_LEFT/RIGHT：黑色基线两端贴边；视点 EYE_Y 落在基线上方方格的垂直正中
   const EYE_X=32,RIGHT=W-40,BASE_Y=H-46,BASE_LEFT=8,BASE_RIGHT=W-8,EYE_Y=BASE_Y/2;
@@ -8159,6 +8201,24 @@ function drawShowTri(sc, ang, sdDistM, imDistM, imgHmm, dispHmm){
   };
   lockAt('st-sdlock','st-dev-dist');
 }
+// 视角图容器尺寸变化（弹窗由隐藏变显示、改宽度/短边、窗口缩放）时按真实尺寸补画：
+// viewBox 必须与容器 1:1，否则文字被非等比压扁。drawMonitor 可能因字段未就绪
+// 提前返回而没画到三角图，故这里用上次参数直接重画本份；从未画过则走 drawMonitor。
+if(window.ResizeObserver){
+  triScopes.forEach(sc=>{
+    const bar=sc.svg&&sc.svg.closest('.show-tri-bar');if(!bar)return;
+    let queued=false;
+    new ResizeObserver(()=>{
+      const W=sc.svg.clientWidth,H=sc.svg.clientHeight;
+      if(!(W>0&&H>0)||(W===sc._drawnW&&H===sc._drawnH)||queued)return;
+      queued=true;
+      requestAnimationFrame(()=>{queued=false;
+        if(sc._last)drawShowTri(sc,...sc._last);
+        else if(typeof drawMonitor==='function')drawMonitor();
+      });
+    }).observe(bar);
+  });
+}
 
 // 单位下拉收起时显示的数学符号（展开列表仍用中文 option 文字）
 const UNIT_FACE={degrees:'°',radians:'rad',arcminutes:'′',arcseconds:'″',refpixels:'px',dmm:'dmm',
@@ -8208,55 +8268,7 @@ KEYS.forEach(k=>{
   cell.addEventListener('click',e=>{ if(e.target.closest('.stepper')) setTimeout(notify,0); });
   inp.addEventListener('keydown',e=>{ if(e.key==='ArrowUp'||e.key==='ArrowDown'||e.key==='Enter') setTimeout(notify,0); });
   inp.addEventListener('blur',()=>setTimeout(()=>{ if(userLock!==k) recalc(k); },0));
-  // 单位菜单：选项来自隐藏 select（小到大排序），选中后走原 change 换算
-  const ubtn=$('unitbtn-'+k),usel=$('u-'+k);
-  const menu=document.createElement('div');
-  menu.className='unit-menu';menu.setAttribute('role','listbox');menu.setAttribute('aria-label',ubtn.getAttribute('aria-label'));
-  const optHTML=o=>'<div role="option" tabindex="-1" data-unit="'+o.value+'">'+o.textContent+'</div>';
-  menu.innerHTML=[...usel.children].map(node=>node.tagName==='OPTGROUP'
-    ? '<div class="unit-menu-group" role="group" aria-label="'+node.label+'"><div class="unit-menu-heading" aria-hidden="true">'+node.label+'</div>'+[...node.children].map(optHTML).join('')+'</div>'
-    : optHTML(node)).join('');
-  cell.appendChild(menu);
-  const closeMenu=()=>{menu.classList.remove('open');ubtn.setAttribute('aria-expanded','false');};
-  const markOn=()=>menu.querySelectorAll('[data-unit]').forEach(b=>{
-    const on=b.dataset.unit===usel.value;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
-  const placeMenu=()=>{const r=cell.getBoundingClientRect();
-    menu.style.left=Math.max(4,Math.min(r.right-menu.offsetWidth,innerWidth-menu.offsetWidth-4))+'px';
-    let top=r.bottom+4; if(top+menu.offsetHeight>innerHeight-4)top=Math.max(4,r.top-menu.offsetHeight-4);
-    menu.style.top=top+'px';};
-  ubtn.addEventListener('click',e=>{
-    e.stopPropagation();
-    document.querySelectorAll('.unit-menu.open').forEach(m=>{if(m!==menu){m.classList.remove('open');
-      const ob=m.parentElement&&m.parentElement.querySelector('.unit-box');
-      if(ob)ob.setAttribute('aria-expanded','false');}});
-    markOn();
-    const open=menu.classList.toggle('open');
-    ubtn.setAttribute('aria-expanded',open?'true':'false');
-    if(open)placeMenu();
-  });
-  menu.addEventListener('click',e=>{
-    const b=e.target.closest('[data-unit]'); if(!b)return;
-    e.stopPropagation(); closeMenu();
-    if(b.dataset.unit!==usel.value){usel.value=b.dataset.unit;usel.dispatchEvent(new Event('change',{bubbles:true}));}
-    ubtn.blur();
-  });
-  ubtn.addEventListener('keydown',e=>{
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();markOn();menu.classList.add('open');
-      ubtn.setAttribute('aria-expanded','true');placeMenu();
-      const cur=menu.querySelector('[data-unit].on')||menu.querySelector('[data-unit]');cur&&cur.focus();}
-    else if(e.key==='Escape')closeMenu();
-  });
-  menu.addEventListener('keydown',e=>{
-    const list=[...menu.querySelectorAll('[data-unit]')],i=list.indexOf(document.activeElement);
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
-      const n=e.key==='ArrowDown'?list[Math.min(list.length-1,i+1)]:list[Math.max(0,i-1)];n&&n.focus();}
-    else if(e.key==='Enter'||e.key===' '){e.preventDefault();document.activeElement.click();}
-    else if(e.key==='Escape'){closeMenu();ubtn.focus();}
-    else if(e.key==='Tab')closeMenu();
-  });
-  document.addEventListener('click',e=>{if(!cell.contains(e.target))closeMenu();});
-  addEventListener('resize',closeMenu);
-  document.addEventListener('scroll',e=>{if(menu.classList.contains('open')&&!menu.contains(e.target))closeMenu();},true);
+  // 单位菜单走组件库单核（字段 data-unit-groups 给真实单位，选中同步隐藏 select 派发 change）
 });
 // 图标统一经组件库 iconSVG 调用（四档字重），不手写 SVG
 document.querySelectorAll('[data-see-icon]').forEach(el=>{
