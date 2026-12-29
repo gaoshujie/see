@@ -4071,10 +4071,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
           <g clip-path="url(#viz-clip)">
 
             <polygon id="viz-cone" points="" fill="rgba(16,185,129,.08)"/>
-            <line id="viz-green-top" x1="0" y1="0" x2="0" y2="0" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>
-            <line id="viz-green-bot" x1="0" y1="0" x2="0" y2="0" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>
             <path id="viz-blue" d="" fill="#2563eb" stroke="none"/>
             <path id="viz-red" d="" fill="#ef4444" stroke="none"/>
+            <line id="viz-green-top" x1="0" y1="0" x2="0" y2="0" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>
+            <line id="viz-green-bot" x1="0" y1="0" x2="0" y2="0" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>
             <path id="viz-arc" d="" fill="none" stroke="#16a34a" stroke-width="1" vector-effect="non-scaling-stroke"/>
             <!-- 尺寸标注线：右侧高度（距离数字已直接压在红色线上，无需底部标注线） -->
             <g id="dim-size" stroke="#94a3b8" stroke-width="1">
@@ -7460,10 +7460,11 @@ function redArrowPath(g){
   return `M ${sx} ${y-sw} L ${bx} ${y-sw} L ${bx} ${y-w} L ${ex} ${y} L ${bx} ${y+w} L ${bx} ${y+sw} L ${sx} ${y+sw} Z`;
 }
 
-// 绿线（实线）与尺寸标注线线宽 = 观看者屏幕 1 个物理像素的粗细（用户 2026-12-29）：
-// 优先按浏览器实际倍率 window.devicePixelRatio（渲染倍率）算：线宽 = 1÷DPR CSS px，
-// 谁看都是自己屏幕的 1 个物理像素；无此值时回退当前设备物理倍率
-// （1 物理像素 = 逻辑分辨率对角 ÷ 物理分辨率对角）。
+// 绿色虚线线宽固定 1px CSS（用户 2026-12-29 改回，不再按 1÷DPR 算），
+// 第一页与感知页（含 -r 副本）一致，虚线 3/2、层级在红线之上均保留。
+// 尺寸标注线仍 = 观看者屏幕 1 个物理像素：优先按浏览器实际倍率
+// window.devicePixelRatio（渲染倍率）算，线宽 = 1÷DPR CSS px；无此值时
+// 回退当前设备物理倍率（1 物理像素 = 逻辑分辨率对角 ÷ 物理分辨率对角）。
 function syncGreenStroke(){
   const num=id=>{const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)&&v>0?v:null;};
   const dpr=window.devicePixelRatio;
@@ -7473,7 +7474,8 @@ function syncGreenStroke(){
     w=(rw&&rh&&lw&&lh)?Math.hypot(lw,lh)/Math.hypot(rw,rh):null;
     if(!(w>0)){const sd=num('sd-dpr');w=sd?1/sd:1;}
   }
-  ['viz-green-top','viz-green-bot','dim-size','st-green-top','st-green-bot','st-green-top-r','st-green-bot-r'].forEach(id=>{const e=$(id);if(e)e.setAttribute('stroke-width',w.toFixed(4));});
+  ['viz-green-top','viz-green-bot','st-green-top','st-green-bot','st-green-top-r','st-green-bot-r'].forEach(id=>{const e=$(id);if(e)e.setAttribute('stroke-width','1');});
+  const dim=$('dim-size');if(dim)dim.setAttribute('stroke-width',w.toFixed(4));
   // 感知页三角弹窗蓝/红竖线 = 3 个渲染像素（用户 2026-12-29）
   ['st-img-line','st-dev-line','st-img-line-r','st-dev-line-r'].forEach(id=>{const e=$(id);if(e)e.setAttribute('stroke-width',(3*w).toFixed(4));});
   return w;
@@ -7899,7 +7901,7 @@ function refreshPxHeight(){
   if(vs)vs.textContent=fmt(b/f);
 }
 function drawMonitor(){
-  syncGreenStroke();   // 当前设备/倍率变化时绿虚线线宽跟随（1 物理像素）
+  syncGreenStroke();   // 绿虚线固定 1px；尺寸线/感知页红蓝竖线随倍率刷新
   const set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
   positionFloatOverlays();   // 浮层避让信息栏/视角条（放在早退之前，始终定位）
   refreshPxHeight();         // 像素单位跟随当前设备逻辑像素尺寸
