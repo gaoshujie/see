@@ -987,16 +987,16 @@
   .prev-opt.on{color:var(--accent);font-weight:600;background:rgba(18,87,245,.07)}
   /* 操作指示：空心线性下拉箭头（全站图标统一） */
   .tri-box{display:inline-flex;align-items:center;justify-content:center;flex:none}
-  .tri-box .ic,.tri-box svg{width:12px;height:12px;display:block;color:#6b7280;transition:color .12s,transform .12s}
+  .tri-box .ic,.tri-box svg{width:8px;height:16px;display:block;color:#6b7280;transform:translateY(.5px);transition:color .12s,transform .12s} /* 库小号半EM箭头8×16，光学下移.5（同库--chev-dy） */
   /* 表头下拉入口统一形式（比例 / 当前设备距离 / 终端设备距离 / 预览，同一套）：
      默认纯文字+灰色下拉箭头；悬停/展开/键盘聚焦显示灰底圆角 pill、箭头变蓝；展开时箭头翻转。
      距离曾单独用白底悬停（旧分组框时代），双行表头后底色已是白色，白底等于没有悬停效果——删特例，四处一致。 */
-  .sc-th-btn,.prev-sel-btn{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:6px;padding:3px 7px;margin:-3px -7px;background:transparent;color:var(--see-ink-strong);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .12s}
+  .sc-th-btn,.prev-sel-btn{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:6px;padding:3px 7px;margin:-3px -7px;background:transparent;color:var(--see-ink-strong);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .12s}
   .sc-th-btn:hover,.prev-sel-btn:hover,.sc-th-btn[aria-expanded=true],.prev-sel-btn[aria-expanded=true]{background:#eef1f6}
   .sc-th-btn:focus-visible,.prev-sel-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px;background:#eef1f6}
   .sc-th-btn:hover .tri-box .ic,.prev-sel-btn:hover .tri-box .ic,.sc-th-btn:focus-visible .tri-box .ic,.prev-sel-btn:focus-visible .tri-box .ic{color:var(--accent)}
-  .sc-th-btn[aria-expanded=true] .tri-box .ic{color:var(--accent);transform:rotate(180deg)}
-  .prev-sel-btn[aria-expanded=true] .tri-box .ic{color:var(--accent);transform:rotate(180deg)}
+  .sc-th-btn[aria-expanded=true] .tri-box .ic{color:var(--accent);transform:translateY(.5px) rotate(180deg)}
+  .prev-sel-btn[aria-expanded=true] .tri-box .ic{color:var(--accent);transform:translateY(.5px) rotate(180deg)}
     /* 人距终端设备距离浮层 */
   .sc-empty-add{height:30px;padding:0 12px;border:1px dashed var(--accent);background:#eff6ff;color:var(--accent);border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
   .sc-empty-add .ic{width:13px;height:13px;display:block}
@@ -1167,13 +1167,13 @@
      同 .sc-th-btn 表头按钮形式，负外边距抵内距保视觉位置不变），
      弹框复用库 .pop + .addon（同字号尺寸预览页行高/字间距两列形式，
      标签在上、图标拖动、% 贴数字）；弹框靠右免出表缘 */
-  .dens-btn{display:inline-flex;align-items:center;gap:2px;border:0;border-radius:6px;
+  .dens-btn{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:6px;
     padding:3px 7px;margin:-3px -7px;background:transparent;color:var(--see-ink-strong);
     font:inherit;font-size:12px;font-weight:700;cursor:pointer;flex:none;white-space:nowrap;transition:background .12s}
   .dens-btn:hover,.dens-btn[aria-expanded=true]{background:#eef1f6}
   .dens-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px;background:#eef1f6}
   .dens-btn:hover .tri-box .ic,.dens-btn:focus-visible .tri-box .ic{color:var(--accent)}
-  .dens-btn[aria-expanded=true] .tri-box .ic{color:var(--accent);transform:rotate(180deg)}
+  .dens-btn[aria-expanded=true] .tri-box .ic{color:var(--accent);transform:translateY(.5px) rotate(180deg)}
   .dens-btn[aria-expanded=true] .tb{display:none} /* 弹框开着时不再叠悬停说明 */
   .h-density .density-pop{left:auto;right:0;width:264px;white-space:normal;text-align:left} /* 弹框内标签/说明左对齐，不继承信息密度列右对齐（用户 2026-12-29） */
   .density-pop-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -10533,11 +10533,11 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
 
     // 表头：比例/实时预览就地可调；等比时「当前设备距离」插在视角之后
     const head=$('sc-scale-head');
-    const ratioBtn='<button type="button" class="sc-th-btn" data-role="ratio" aria-haspopup="true" aria-expanded="false" title="字阶：点击调整层级比例（与底部悬浮条同步）">字阶 <span class="tri-box">'+ICONS.chev+'</span></button>'; // 表头「字阶」后常驻下拉箭头承接比例选择
+    const ratioBtn='<button type="button" class="sc-th-btn" data-role="ratio" aria-haspopup="true" aria-expanded="false" title="字阶：点击调整层级比例（与底部悬浮条同步）">字阶<span class="tri-box">'+((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('chevron-down-narrow',{size:16,weight:700}):ICONS.chev)+'</span></button>'; // 表头「字阶」后常驻下拉箭头承接比例选择
     const prevDevOpts=prevDevs.map(g=>{const on=!!prevDev&&g.id===prevDev.id,model=groupInfo(g).model,name=model||deviceName(g);
       return '<label class="chk prev-opt prev-dev-opt'+(on?' on':'')+'"><input type="radio" name="sc-prev-dev" value="'+g.id+'"'+(on?' checked':'')+'><span>'+esc(name)+'</span>'+(g.builtin&&deviceName(g)!==name?'<span class="pd-tag" style="background:'+g.color+'">'+esc(deviceName(g))+'</span>':'')+'</label>';}).join('')||'<span class="prev-opt" style="cursor:default;color:var(--muted)">未勾选设备（在表格设备组里勾选）</span>';
     const modeHead='<span class="h-prev hg-prev">'
-      +'<span class="prev-sel prev-dev-sel"><button type="button" class="prev-sel-btn" data-role="prevdev" aria-haspopup="true" aria-expanded="false" aria-label="预览，当前预览设备：'+esc(prevDevName)+'，点击切换" title="预览设备：'+esc(prevDevName)+'。点击切换，只列表格设备组中勾选的设备，单选其一，预览区按该设备距离的物理字高在当前屏幕 1:1 显示">预览：<span class="prev-dev-name">'+esc(prevDevName)+'</span><span class="tri-box">'+ICONS.chev+'</span></button>'
+      +'<span class="prev-sel prev-dev-sel"><button type="button" class="prev-sel-btn" data-role="prevdev" aria-haspopup="true" aria-expanded="false" aria-label="预览，当前预览设备：'+esc(prevDevName)+'，点击切换" title="预览设备：'+esc(prevDevName)+'。点击切换，只列表格设备组中勾选的设备，单选其一，预览区按该设备距离的物理字高在当前屏幕 1:1 显示">预览：<span class="prev-dev-name">'+esc(prevDevName)+'</span><span class="tri-box">'+((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('chevron-down-narrow',{size:16,weight:700}):ICONS.chev)+'</span></button>'
       +'<span class="prev-menu" role="radiogroup" aria-label="选择预览设备">'+prevDevOpts+'</span></span><span class="preview-controls">'
       +'<span class="pop-wrap"><button type="button" class="btn text prev-pop-btn" data-pop="settings" aria-haspopup="true" aria-expanded="'+(prevPopOpen==='settings')+'" title="预览设置：字体、字重、示例文字与 em 框">预览设置</button>'
       +'<span class="pop preview-pop'+(prevPopOpen==='settings'?' open':'')+'">'
@@ -10550,7 +10550,7 @@ setTimeout(()=>{$('concl').classList.add('show');},50);
       +'</span></span></span></span>';
     // 对比设备按钮：设备块同一行最右（信息密度列位）；原列改信息密度
     const densityHead='<span class="h-density">'
-      +'<button type="button" class="dens-btn" data-role="density" aria-haspopup="true" aria-expanded="'+densityPopOpen+'" aria-label="信息密度：调整行高与字间距" title="调整行高与字间距"><span class="info-tip">信息密度<span class="tb">'+densHeadTip()+'</span></span><span class="tri-box">'+ICONS.chev+'</span></button>'
+      +'<button type="button" class="dens-btn" data-role="density" aria-haspopup="true" aria-expanded="'+densityPopOpen+'" aria-label="信息密度：调整行高与字间距" title="调整行高与字间距"><span class="info-tip">信息密度<span class="tb">'+densHeadTip()+'</span></span><span class="tri-box">'+((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('chevron-down-narrow',{size:16,weight:700}):ICONS.chev)+'</span></button>'
       +'<span class="pop density-pop'+(densityPopOpen?' open':'')+'"><span class="density-pop-fields">'
       +'<label class="preview-pop-row">行高<span class="addon" data-size="small"><span class="pre" data-drag title="按住左右拖动调节行高">' + ((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('height',{size:16,weight:400}):'') + '</span><input class="adv-input dens-line" type="text" inputmode="decimal" value="'+densFmt(densLine)+'%" data-attached-unit="%" min="100" max="300" step="5" aria-label="行高百分比"></span></label>'
       +'<label class="preview-pop-row">字间距<span class="addon" data-size="small"><span class="pre" data-drag title="按住左右拖动调节字间距">' + ((window.SeeUI&&SeeUI.iconSVG)?SeeUI.iconSVG('length',{size:16,weight:400}):'') + '</span><input class="adv-input dens-letter" type="text" inputmode="decimal" value="'+densFmt(densLetter)+'%" data-attached-unit="%" min="-10" max="50" step="1" aria-label="字间距百分比"></span></label>'
